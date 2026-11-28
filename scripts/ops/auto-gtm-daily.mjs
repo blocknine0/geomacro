@@ -72,23 +72,22 @@ function buildTweetText(finds) {
   return `GeoMacro Risk Brief (${TODAY}) [${domain}]: ${headline}\n\nVerify before your agent executes ($0.15 USDC on Base, Polygon, Arc): https://geomacro.live/risk-gate`;
 }
 
-function oauth1Header({ method, url, apiKey, apiSecret, accessToken, accessSecret }) {
+async function oauth1Header({ method, url, consumerId, consumerCred, tokenId, tokenCred }) {
   const oauth = {
-    oauth_consumer_key: apiKey,
+    oauth_consumer_key: consumerId,
     oauth_nonce: crypto.randomBytes(16).toString("hex"),
     oauth_signature_method: "HMAC-SHA1",
     oauth_timestamp: String(Math.floor(Date.now() / 1000)),
-    oauth_token: accessToken,
+    oauth_token: tokenId,
     oauth_version: "1.0",
   };
-  const enc = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
-  const paramStr = Object.keys(oauth)
-    .sort()
-    .map((k) => `${enc(k)}=${enc(oauth[k])}`)
-    .join("&");
+  const enc = (v) => encodeURIComponent(v).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+  const paramStr = Object.keys(oauth).sort().map((k) => `${enc(k)}=${enc(oauth[k])}`).join("&");
   const baseStr = `${method.toUpperCase()}&${enc(url)}&${enc(paramStr)}`;
-  const signingKey = `${enc(apiSecret)}&${enc(accessSecret)}`;
-  oauth.oauth_signature = crypto.createHmac("sha1", signingKey).update(baseStr).digest("base64");
+  const keyBytes = new TextEncoder().encode(`${enc(consumerCred)}&${enc(tokenCred)}`);
+  const hmacKey = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+  const sigBuf = await crypto.subtle.sign("HMAC", hmacKey, new TextEncoder().encode(baseStr));
+  oauth.oauth_signature = Buffer.from(sigBuf).toString("base64");
   return "OAuth " + Object.keys(oauth).sort().map((k) => `${enc(k)}="${enc(oauth[k])}"`).join(", ");
 }
 
@@ -160,16 +159,16 @@ async function run() {
       summaryLines.push("- Dev.to publish: skipped (`DEVTO_API_KEY` not configured)");
     }
 
-    const { X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET } = process.env;
-    if (X_API_KEY && X_API_SECRET && X_ACCESS_TOKEN && X_ACCESS_SECRET) {
+    const xCreds = [process.env.X_API_KEY, process.env.X_API_SECRET, process.env.X_ACCESS_TOKEN, process.env.X_ACCESS_SECRET];
+    if (xCreds.every(Boolean)) {
       const xUrl = "https://api.x.com/2/tweets";
-      const auth = oauth1Header({
+      const auth = await oauth1Header({
         method: "POST",
         url: xUrl,
-        apiKey: X_API_KEY,
-        apiSecret: X_API_SECRET,
-        accessToken: X_ACCESS_TOKEN,
-        accessSecret: X_ACCESS_SECRET,
+        consumerId: xCreds[0],
+        consumerCred: xCreds[1],
+        tokenId: xCreds[2],
+        tokenCred: xCreds[3],
       });
       const xRes = await fetchJson(xUrl, {
         method: "POST",
