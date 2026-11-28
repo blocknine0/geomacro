@@ -30,6 +30,7 @@
     "ask-unscored-no-funds-acceptance.yml",
     "auto-distribution-check.yml",
     "auto-distribution-shadow.yml",
+    "auto-gtm-daily.yml",
     "auto-ingest-news.yml",
     "b2-account-readonly-quota-receipt.yml",
     "b2-agent-governed-modules-snapshot.yml",
