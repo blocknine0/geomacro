@@ -25,21 +25,22 @@ async function fetchJson(url, options = {}) {
   return { ok: res.ok, status: res.status, data };
 }
 
-function extractFinds(payload) {
-  if (Array.isArray(payload)) return payload;
-  if (!payload || typeof payload !== "object") return [];
-  for (const key of ["finds", "cards", "items", "data", "results"]) {
-    if (Array.isArray(payload[key])) return payload[key];
-  }
-  return [];
+function selectQualityFinds(payload) {
+  const cards = Array.isArray(payload?.cards) ? payload.cards : [];
+  const clean = cards.filter((c) => {
+    const h = String(c?.headline || "").toLowerCase();
+    return h && !h.startsWith("actor not verified") && c?.detail_state !== "LIMITED";
+  });
+  return clean.length > 0 ? clean : cards.filter((c) => !String(c?.headline || "").toLowerCase().startsWith("actor not verified"));
 }
 
 function formatFindBullet(item) {
-  const domain = String(item.domain || item.category || "GLOBAL").toUpperCase();
-  const country = item.country_iso3 || item.country || item.subject || "";
-  const title = item.title || item.headline || item.summary || item.claim || "Verified risk observation";
-  const prefix = country ? `[${domain} | ${country}]` : `[${domain}]`;
-  return `- **${prefix}** ${String(title).replace(/\s+/g, " ").trim().slice(0, 220)}`;
+  const domain = String(item.domain || "GLOBAL").toUpperCase();
+  const countries = Array.isArray(item.subjects?.countries) ? item.subjects.countries.join(", ") : "";
+  const headline = String(item.headline || "Verified risk observation").replace(/\s+/g, " ").trim();
+  const why = String(item.why_it_matters || "").replace(/^WHY IT MATTERS\s*[—-]\s*/i, "").replace(/\s+/g, " ").trim().slice(0, 180);
+  const tag = countries ? `[${domain} | ${countries}]` : `[${domain}]`;
+  return why ? `- **${tag}** ${headline} — ${why}` : `- **${tag}** ${headline}`;
 }
 
 function buildDevtoArticle(finds) {
@@ -66,9 +67,9 @@ Before an AI agent or automated treasury workflow moves funds, GeoMacro provides
 
 function buildTweetText(finds) {
   const first = finds[0];
-  const domain = String(first?.domain || first?.category || "Global").toUpperCase();
-  const headline = String(first?.title || first?.headline || first?.summary || "Live global risk signals updated").replace(/\s+/g, " ").trim().slice(0, 125);
-  return `GeoMacro Daily Risk Brief (${TODAY}) [${domain}]: ${headline}\n\nVerify before your agent executes ($0.15 USDC on Base, Polygon, Arc): https://geomacro.live/risk-gate`;
+  const domain = String(first?.domain || "GLOBAL").toUpperCase();
+  const headline = String(first?.headline || "Live global risk signals updated").replace(/\s+/g, " ").trim().slice(0, 130);
+  return `GeoMacro Risk Brief (${TODAY}) [${domain}]: ${headline}\n\nVerify before your agent executes ($0.15 USDC on Base, Polygon, Arc): https://geomacro.live/risk-gate`;
 }
 
 function oauth1Header({ method, url, apiKey, apiSecret, accessToken, accessSecret }) {
@@ -102,12 +103,12 @@ async function run() {
   if (!findsRes.ok) {
     throw new Error(`Failed to fetch /api/v1/finds: HTTP ${findsRes.status}`);
   }
-  const finds = extractFinds(findsRes.data);
-  summaryLines.push(`- Live finds fetched: **${finds.length}**`);
+  const finds = selectQualityFinds(findsRes.data);
+  summaryLines.push(`- High-signal finds selected: **${finds.length}**`);
   summaryLines.push(`- Commercial public key status: **HTTP ${keyRes.status}**`);
 
   if (finds.length === 0) {
-    summaryLines.push("- Fail-closed: 0 finds available, skipping external publishing.");
+    summaryLines.push("- Fail-closed: 0 high-signal finds available, skipping external publishing.");
     console.log(summaryLines.join("\n"));
     return;
   }
@@ -119,7 +120,6 @@ async function run() {
     summaryLines.push(`- [DRY RUN] Dev.to title: \`${article.title}\``);
     summaryLines.push(`- [DRY RUN] X post (${tweetText.length} chars): \`${tweetText.replace(/\n/g, " ")}\``);
   } else {
-    // 1. IndexNow Ping (free, zero secrets required)
     const indexRes = await fetchJson("https://api.indexnow.org/indexnow", {
       method: "POST",
       headers: { "content-type": "application/json; charset=utf-8" },
@@ -138,7 +138,6 @@ async function run() {
     });
     summaryLines.push(`- IndexNow ping: **HTTP ${indexRes.status}**`);
 
-    // 2. Dev.to Auto-Publish
     if (process.env.DEVTO_API_KEY) {
       const devtoRes = await fetchJson("https://dev.to/api/articles", {
         method: "POST",
@@ -161,7 +160,6 @@ async function run() {
       summaryLines.push("- Dev.to publish: skipped (`DEVTO_API_KEY` not configured)");
     }
 
-    // 3. X Auto-Post
     const { X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET } = process.env;
     if (X_API_KEY && X_API_SECRET && X_ACCESS_TOKEN && X_ACCESS_SECRET) {
       const xUrl = "https://api.x.com/2/tweets";
