@@ -3,7 +3,12 @@
   "info": {
     "title": "GeoMacro Global Risk Gate API",
     "version": "1.0.0",
-    "description": "Explainable, fail-closed Pre-Execution Risk Gate for AI agents and USDC workflows across Geopolitics, Macro / FX, and Critical Minerals. Ed25519-signed advisory verdicts (execution_authorized=false)."
+    "description": "Explainable, fail-closed Pre-Execution Risk Gate for AI agents and USDC workflows across Geopolitics, Macro / FX, and Critical Minerals. Ed25519-signed advisory verdicts (execution_authorized=false).",
+    "contact": {
+      "name": "GeoMacro",
+      "email": "contact@geomacro.live",
+      "url": "https://geomacro.live"
+    }
   },
   "servers": [
     {
@@ -37,23 +42,21 @@
         "summary": "Pay-per-call USDC Risk Gate via x402 ($0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX)",
         "x-payment-info": {
           "protocols": ["x402"],
-          "pricingMode": "range",
-          "minPrice": "0.15",
-          "maxPrice": "0.30",
+          "pricingMode": "fixed",
+          "price": "0.15",
           "currency": "USD"
         },
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["country_iso3", "category", "tier", "network"],
                 "properties": {
-                  "country_iso3": { "type": "string", "pattern": "^[A-Z]{3}$", "example": "IND" },
-                  "category": { "type": "string", "enum": ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"] },
-                  "tier": { "type": "string", "enum": ["BASIC", "STANDARD", "COMPLEX"] },
-                  "network": { "type": "string", "enum": ["base", "polygon", "arc"] }
+                  "country_iso3": { "type": "string", "pattern": "^[A-Z]{3}$", "default": "IND", "example": "IND" },
+                  "category": { "type": "string", "enum": ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"], "default": "GEOPOLITICS", "example": "GEOPOLITICS" },
+                  "tier": { "type": "string", "enum": ["BASIC", "STANDARD", "COMPLEX"], "default": "BASIC", "example": "BASIC" },
+                  "network": { "type": "string", "enum": ["base", "polygon", "arc"], "default": "base", "example": "base" }
                 }
               }
             }
