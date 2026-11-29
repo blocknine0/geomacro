@@ -5,6 +5,7 @@ const worker = "geomacro-web-production-staging";
 export function allowedStagingBinding(binding) {
   return (binding?.type === "assets" && binding.name === "ASSETS") ||
     (binding?.type === "plain_text" && binding.name === "GEOMACRO_SUPABASE_RUNTIME_MODE" && binding.text === "standby") ||
+    (binding?.type === "plain_text" && binding.name === "GEOMACRO_ASK_FREE_GROQ_ENABLED" && binding.text === "false") ||
     (binding?.type === "secret_text" && [
       "B2_ARCHIVE_READ_KEY_ID", "B2_ARCHIVE_READ_APPLICATION_KEY",
       "GEOMACRO_SECURITY_FINGERPRINT_PEPPER",
