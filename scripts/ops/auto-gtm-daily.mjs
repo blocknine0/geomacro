@@ -146,12 +146,12 @@ async function collectRevenueAndTraffic() {
 async function collectDailyLeads() {
   const since = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
   const segments = [
-    { name: "Algo & Crypto Traders", q: `("algorithmic-trading" OR "trading bot" OR "crypto trading") pushed:>${since} fork:false` },
-    { name: "x402 & USDC Agent Builders", q: `(x402 OR "usdc" "ai agent") pushed:>${since} fork:false` },
-    { name: "MCP Finance & Macro Builders", q: `("mcp server" OR "modelcontextprotocol") (finance OR macro OR trading) pushed:>${since} fork:false` },
-    { name: "Treasury & Supply-Chain Risk", q: `("cross-border" OR "treasury" OR "supply chain") risk pushed:>${since} fork:false` },
+    { name: "Algo & Crypto Traders", q: "trading bot fork:false" },
+    { name: "x402 & USDC Agent Builders", q: "x402 fork:false" },
+    { name: "MCP Finance & Macro Builders", q: "mcp finance fork:false" },
+    { name: "Treasury & Supply-Chain Risk", q: "treasury risk fork:false" },
   ];
-  const headers = process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
+  const headers = { accept: "application/vnd.github+json", ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
   const lines = ["### Daily Target Leads (Traders, Agents & B2B Builders)"];
   for (const seg of segments) {
     try {
