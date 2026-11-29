@@ -1676,6 +1676,7 @@
     "approved_paths": [
       "public/llms.txt"
     ],
-    "exact_blob_lock": true
+    "exact_blob_lock": true,
+    "approved_source_commit": "bbd5b4a0226c3ac32556de9f6b3d2ded61f3376c"
   }
 }
