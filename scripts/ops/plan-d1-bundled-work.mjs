@@ -378,7 +378,7 @@ export function planD1BundledWork(snapshot,{now=new Date(),paidProof=null,ownerE
        sourceIntake&&archive?Math.min(20,sourceRows):0,
       phase2h_raw_archive_max_rows_per_slot:300,
       phase2h_raw_archive_requires_atomic_b2_quota:true,
-      historical_recovery_max_rows:0,source_intake_interval_minutes:sourceIntake?20:null,
+      historical_recovery_max_rows:0,source_intake_interval_minutes:sourceIntake?15:null,
       registered_private_max_new_rows:0,
       source_intake_max_new_rows:sourceIntake?sourceRows:0,snapshot_refresh:false,
       structural_snapshot:false,
