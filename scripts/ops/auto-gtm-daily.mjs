@@ -144,18 +144,28 @@ async function collectRevenueAndTraffic() {
 
 function selectQualityFinds(payload) {
   const cards = Array.isArray(payload?.cards) ? payload.cards : [];
-  const clean = cards.filter((c) => {
+  const pool = cards.filter((c) => {
     const h = String(c?.headline || "").toLowerCase();
     return h && !h.startsWith("actor not verified") && c?.detail_state !== "LIMITED";
   });
-  return clean.length > 0 ? clean : cards.filter((c) => !String(c?.headline || "").toLowerCase().startsWith("actor not verified"));
+  const list = pool.length > 0 ? pool : cards.filter((c) => !String(c?.headline || "").toLowerCase().startsWith("actor not verified"));
+  const seen = new Set();
+  return list.filter((c) => {
+    const key = String(c?.headline || "").trim().toLowerCase();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 function formatFindBullet(item) {
   const domain = String(item.domain || "GLOBAL").toUpperCase();
   const countries = Array.isArray(item.subjects?.countries) ? item.subjects.countries.join(", ") : "";
   const headline = String(item.headline || "Verified risk observation").replace(/\s+/g, " ").trim();
-  const why = String(item.why_it_matters || "").replace(/^WHY IT MATTERS\s*[—-]\s*/i, "").replace(/\s+/g, " ").trim().slice(0, 180);
+  let why = String(item.why_it_matters || "").replace(/^WHY IT MATTERS\s*[—-]\s*/i, "").replace(/\s+/g, " ").trim();
+  if (why.length > 220) {
+    why = why.slice(0, 220).replace(/\s+\S*$/, "") + "...";
+  }
   const tag = countries ? `[${domain} | ${countries}]` : `[${domain}]`;
   return why ? `- **${tag}** ${headline} - ${why}` : `- **${tag}** ${headline}`;
 }
