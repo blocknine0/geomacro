@@ -1,0 +1,29 @@
+{
+  "serverInfo": {
+    "name": "geomacro",
+    "title": "GeoMacro Global Risk Gate",
+    "version": "1.0.0",
+    "description": "Explainable pre-execution Risk Gate and global risk intelligence across Geopolitics, Macro / FX, and Critical Minerals. Returns Ed25519-signed advisory verdicts (execution_authorized=false).",
+    "websiteUrl": "https://geomacro.live/risk-gate",
+    "registryId": "io.github.blocknine0/geomacro"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://geomacro.live/api/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "type": "none",
+    "payment": {
+      "protocol": "x402",
+      "endpoint": "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+      "networks": ["eip155:8453", "eip155:137", "eip155:5042"],
+      "pricingUrl": "https://geomacro.live/pricing"
+    }
+  }
+}

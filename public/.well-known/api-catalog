@@ -1,0 +1,40 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+      "service-desc": [
+        {
+          "href": "https://geomacro.live/api/v1/agent?view=openapi",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://geomacro.live/pricing#api-endpoints",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://geomacro.live/api/health",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://geomacro.live/api/mcp",
+      "service-desc": [
+        {
+          "href": "https://geomacro.live/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://geomacro.live/docs",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}
