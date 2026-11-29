@@ -1678,5 +1678,13 @@
     ],
     "exact_blob_lock": true,
     "approved_source_commit": "bbd5b4a0226c3ac32556de9f6b3d2ded61f3376c"
+  },
+  "approved_readme_mermaid_20261130": {
+    "approval": "Founder approved updating README.md with high-level Mermaid architecture diagram and live MCP/x402 quickstarts on 2026-11-30.",
+    "approved_source_commit": "a0b74c829521bb40620c442c38b6dc77083627ee",
+    "approved_paths": [
+      "README.md"
+    ],
+    "exact_blob_lock": true
   }
 }
