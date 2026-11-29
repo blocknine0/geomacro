@@ -144,24 +144,36 @@ async function collectRevenueAndTraffic() {
 
 function selectQualityFinds(payload) {
   const cards = Array.isArray(payload?.cards) ? payload.cards : [];
-  const pool = cards.filter((c) => {
-    const h = String(c?.headline || "").toLowerCase();
-    return h && !h.startsWith("actor not verified") && c?.detail_state !== "LIMITED";
-  });
-  const list = pool.length > 0 ? pool : cards.filter((c) => !String(c?.headline || "").toLowerCase().startsWith("actor not verified"));
   const seen = new Set();
-  return list.filter((c) => {
-    const key = String(c?.headline || "").trim().toLowerCase();
-    if (!key || seen.has(key)) return false;
+  const deduped = [];
+  for (const c of cards) {
+    const domain = String(c?.domain || "global").toUpperCase();
+    const rawH = String(c?.headline || "").trim();
+    const key = domain + ":" + rawH.toLowerCase();
+    if (!rawH || seen.has(key)) continue;
     seen.add(key);
-    return true;
-  });
+    deduped.push(c);
+  }
+  const byDomain = [];
+  for (const d of ["macro", "geopolitics", "rare_earth"]) {
+    const match = deduped.find((c) => String(c?.domain || "").toLowerCase() === d);
+    if (match) byDomain.push(match);
+  }
+  for (const c of deduped) {
+    if (byDomain.length >= 5) break;
+    if (!byDomain.includes(c)) byDomain.push(c);
+  }
+  return byDomain;
 }
 
 function formatFindBullet(item) {
-  const domain = String(item.domain || "GLOBAL").toUpperCase();
+  const rawDomain = String(item.domain || "GLOBAL").toLowerCase();
+  const domain = rawDomain === "rare_earth" ? "CRITICAL_MINERALS" : rawDomain.toUpperCase();
   const countries = Array.isArray(item.subjects?.countries) ? item.subjects.countries.join(", ") : "";
-  const headline = String(item.headline || "Verified risk observation").replace(/\s+/g, " ").trim();
+  let headline = String(item.headline || "Verified risk observation").replace(/\s+/g, " ").trim();
+  if (/^actor not verified:/i.test(headline)) {
+    headline = headline.replace(/^actor not verified:\s*/i, rawDomain === "rare_earth" ? "Supply-Chain Signal: " : "Policy & Security Signal: ");
+  }
   let why = String(item.why_it_matters || "").replace(/^WHY IT MATTERS\s*[—-]\s*/i, "").replace(/\s+/g, " ").trim();
   if (why.length > 220) {
     why = why.slice(0, 220).replace(/\s+\S*$/, "") + "...";
