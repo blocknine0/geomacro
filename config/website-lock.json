@@ -1652,5 +1652,15 @@
       "public/robots.txt"
     ],
     "exact_blob_lock": true
+  },
+  "approved_agent_diagnostics_20261129": {
+    "approval": "Founder approved MCP Server Card, RFC 9727 API Catalog, and Content-Signal in robots.txt on 2026-11-29.",
+    "approved_source_commit": "633a4870dfde346f998946096ace23a6b033a22c",
+    "approved_paths": [
+      "public/.well-known/mcp/server-card.json",
+      "public/.well-known/api-catalog",
+      "public/robots.txt"
+    ],
+    "exact_blob_lock": true
   }
 }
