@@ -253,7 +253,7 @@ const MCP_TOOL_USAGE_GUIDANCE: Record<string, string> = {
   change_since_last_verified: "Use when checking what materially changed since the previous published verified state for a country or corridor. Do not use if you only need the current baseline snapshot (use country_risk or three_domain_state) or causal drivers (use why_changed). Paid via x402 USDC.",
   why_changed: "Use when investigating the specific drivers and causes behind the latest verified risk-state change for a country or corridor. Do not use for current static risk levels (use country_risk) or pre-payment policy gates (use risk_gate_decision_context). Paid via x402 USDC.",
   three_domain_state: "Use when you want a unified snapshot across all three Geomacro domains (geopolitics, macro/FX, and critical minerals) for a country or corridor. Do not use when filtering to a single domain (use country_risk or a category *_query tool). Paid via x402 USDC.",
-  risk_gate_decision_context: "Use before a treasury, vendor, or agent payment or exposure review to obtain a policy-aware, non-executing Risk Gate decision context (CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE). Do not use for general news summaries. Paid via x402 USDC; execution_authorized is always false.",
+  risk_gate_decision_context: "Use before a treasury, vendor, or agent payment or exposure review to obtain a policy-aware, non-executing Risk Gate decision context (CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE). Do not use for general news summaries. Paid via x402 USDC (live endpoint: POST https://geomacro.live/api/v1/payments/usdc-risk-gate at $0.15 BASIC, $0.20 STANDARD, $0.30 COMPLEX on Base, Polygon, and Arc; prepaid packs at https://geomacro.live/pricing); execution_authorized is always false.",
   verify_risk_object: "Use when verifying the Ed25519 signature and integrity of a signed Geomacro Risk Object already in your possession. Free (no payment required) and read-only; verifies cryptographic authenticity only and never authorizes execution.",
 };
 
@@ -607,7 +607,7 @@ export const geomacroMcpHandlers = {
           version: GEOMACRO_MCP_SERVER_VERSION,
         },
         instructions:
-          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. Paid intelligence tools route through the canonical x402 intelligence API. No tool authorizes trading, payments or financial execution.",
+          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. For live pay-per-call USDC Risk Gate ($0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX on Base, Polygon, Arc; $0 on insufficient evidence), call POST https://geomacro.live/api/v1/payments/usdc-risk-gate (or get prepaid credit packs at https://geomacro.live/pricing). No tool authorizes trading, payments or financial execution.",
       });
     }
 

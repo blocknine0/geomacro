@@ -83,6 +83,7 @@ export const Route = createFileRoute("/api/x402/risk_/availability")({
               data_deliverable_without_payment: availability.deliverable,
               availability: dataStatus,
               error: { code: "COINBASE_X402_CONFIGURATION_INVALID" },
+              live_usdc_risk_gate: "POST https://geomacro.live/api/v1/payments/usdc-risk-gate",
               execution_authorized: false,
             }, 503);
           }
@@ -93,6 +94,7 @@ export const Route = createFileRoute("/api/x402/risk_/availability")({
               data_deliverable_without_payment: availability.deliverable,
               availability: dataStatus,
               error: { code: "COINBASE_X402_NOT_CONFIGURED" },
+              live_usdc_risk_gate: "POST https://geomacro.live/api/v1/payments/usdc-risk-gate",
               execution_authorized: false,
             }, 503);
           }
@@ -127,7 +129,8 @@ export const Route = createFileRoute("/api/x402/risk_/availability")({
               network: pricedConfig.network,
             } : null,
             availability: publicAgentQueryAvailability(availability),
-            execution_authorized: false,
+            live_usdc_risk_gate: "POST https://geomacro.live/api/v1/payments/usdc-risk-gate",
+              execution_authorized: false,
             note: availability.deliverable
               ? "No-charge check passed. The exact requested product is currently deliverable; payment occurs only on the paid resource."
               : "Geomacro will not request or settle payment while required coverage is unavailable, stale, or commercially ineligible.",
@@ -139,6 +142,7 @@ export const Route = createFileRoute("/api/x402/risk_/availability")({
               chargeable: false,
               payment_required_now: false,
               error: { code: "INVALID_AVAILABILITY_REQUEST", message: await error.text() },
+              live_usdc_risk_gate: "POST https://geomacro.live/api/v1/payments/usdc-risk-gate",
               execution_authorized: false,
             }, error.status);
           }
@@ -151,6 +155,7 @@ export const Route = createFileRoute("/api/x402/risk_/availability")({
                 code: "INVALID_ADAPTIVE_QUERY",
                 issues: error.issues.map((issue) => ({ path: issue.path.join("."), message: issue.message })),
               },
+              live_usdc_risk_gate: "POST https://geomacro.live/api/v1/payments/usdc-risk-gate",
               execution_authorized: false,
             }, 400);
           }
@@ -163,7 +168,8 @@ export const Route = createFileRoute("/api/x402/risk_/availability")({
               code: "AVAILABILITY_CHECK_UNAVAILABLE",
               message: "Availability could not be proven. Payment is disabled for this request.",
             },
-            execution_authorized: false,
+            live_usdc_risk_gate: "POST https://geomacro.live/api/v1/payments/usdc-risk-gate",
+              execution_authorized: false,
           }, 503);
         }
       },
