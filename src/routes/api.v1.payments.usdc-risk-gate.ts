@@ -361,6 +361,18 @@ export const Route = createFileRoute("/api/v1/payments/usdc-risk-gate")({
   server: {
     handlers: {
       OPTIONS: async ({ request }) => handleUsdcPayPerCall(request),
+      GET: async ({ request }) => {
+        const u = new URL(request.url);
+        const payload = {
+          country_iso3: u.searchParams.get("country_iso3") || "IND",
+          category: u.searchParams.get("category") || "GEOPOLITICS",
+          tier: u.searchParams.get("tier") || "BASIC",
+          network: u.searchParams.get("network") || "base",
+        };
+        const headers = new Headers(request.headers);
+        headers.set("content-type", "application/json");
+        return handleUsdcPayPerCall(new Request(request.url, { method: "POST", headers, body: JSON.stringify(payload) }));
+      },
       GET: async ({ request }) => handleUsdcPayPerCall(request),
       POST: async ({ request }) => handleUsdcPayPerCall(request),
     },
