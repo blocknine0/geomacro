@@ -214,7 +214,7 @@ export async function handleUsdcPayPerCall(
     const accepts = [
       {
         scheme: "exact",
-        network: chain.id,
+        network: chain.caip2,
         maxAmountRequired: price.atomic,
         amount: price.atomic,
         resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
@@ -253,7 +253,7 @@ export async function handleUsdcPayPerCall(
       chargeable: false,
       decision_support_notice: DECISION_SUPPORT_NOTICE,
       payment_instructions: {
-        network: chain.id,
+        network: chain.caip2,
         caip2: chain.caip2,
         chain_id: chain.chainId,
         asset: chain.asset,
