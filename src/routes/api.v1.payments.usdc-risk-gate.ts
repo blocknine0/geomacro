@@ -214,7 +214,7 @@ export async function handleUsdcPayPerCall(
     const accepts = [
       {
         scheme: "exact",
-        network: chain.caip2,
+        network: chain.id,
         maxAmountRequired: price.atomic,
         amount: price.atomic,
         resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
@@ -223,6 +223,19 @@ export async function handleUsdcPayPerCall(
         payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
         maxTimeoutSeconds: 300,
         asset: chain.asset,
+        outputSchema: {
+          input: {
+            type: "http",
+            method: "POST",
+            bodyType: "json",
+            bodyFields: {
+              country_iso3: { type: "string", required: true, description: "3-letter ISO country code (e.g. IND, USA)" },
+              category: { type: "string", required: true, enum: ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"] },
+              tier: { type: "string", required: true, enum: ["BASIC", "STANDARD", "COMPLEX"] },
+              network: { type: "string", required: false, enum: ["base", "polygon", "arc"] },
+            },
+          },
+        },
         extra: { name: "USD Coin", version: "2" },
       },
     ];
