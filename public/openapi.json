@@ -21,27 +21,137 @@
         "operationId": "evaluateUsdcRiskGateGet",
         "summary": "x402 USDC Risk Gate challenge and evaluation (Base, Polygon, Arc)",
         "x-payment-info": {
-          "protocols": ["x402"],
+          "protocols": [
+            "x402"
+          ],
           "pricingMode": "fixed",
           "price": "0.15",
           "currency": "USD"
         },
         "parameters": [
-          { "name": "country_iso3", "in": "query", "required": false, "schema": { "type": "string", "default": "IND" } },
-          { "name": "category", "in": "query", "required": false, "schema": { "type": "string", "enum": ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"], "default": "GEOPOLITICS" } },
-          { "name": "tier", "in": "query", "required": false, "schema": { "type": "string", "enum": ["BASIC", "STANDARD", "COMPLEX"], "default": "BASIC" } },
-          { "name": "network", "in": "query", "required": false, "schema": { "type": "string", "enum": ["base", "polygon", "arc"], "default": "base" } }
+          {
+            "name": "country_iso3",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "IND"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "GEOPOLITICS",
+                "MACRO_FX",
+                "CRITICAL_MINERALS"
+              ],
+              "default": "GEOPOLITICS"
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "BASIC",
+                "STANDARD",
+                "COMPLEX"
+              ],
+              "default": "BASIC"
+            }
+          },
+          {
+            "name": "network",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "base",
+                "polygon",
+                "arc"
+              ],
+              "default": "base"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Ed25519-signed Risk Gate verdict (execution_authorized=false)" },
-          "402": { "description": "x402 Payment Required" }
+          "200": {
+            "description": "Ed25519-signed Risk Gate verdict (execution_authorized=false)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "execution_authorized": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "country_iso3": {
+                      "type": "string",
+                      "example": "IND"
+                    },
+                    "category": {
+                      "type": "string",
+                      "example": "GEOPOLITICS"
+                    },
+                    "tier": {
+                      "type": "string",
+                      "example": "BASIC"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "CONTINUE",
+                        "REDUCE_LIMIT",
+                        "REQUIRE_APPROVAL",
+                        "PAUSE"
+                      ]
+                    },
+                    "risk_score": {
+                      "type": "number"
+                    },
+                    "confidence": {
+                      "type": "number"
+                    },
+                    "analyst_brief": {
+                      "type": "string"
+                    },
+                    "decision_signed_payload": {
+                      "type": "object"
+                    },
+                    "signature": {
+                      "type": "string"
+                    },
+                    "key_id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "x402 Payment Required"
+          }
         }
       },
       "post": {
         "operationId": "evaluateUsdcRiskGatePost",
         "summary": "Pay-per-call USDC Risk Gate via x402 ($0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX)",
         "x-payment-info": {
-          "protocols": ["x402"],
+          "protocols": [
+            "x402"
+          ],
           "pricingMode": "fixed",
           "price": "0.15",
           "currency": "USD"
@@ -53,18 +163,109 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "country_iso3": { "type": "string", "pattern": "^[A-Z]{3}$", "default": "IND", "example": "IND" },
-                  "category": { "type": "string", "enum": ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"], "default": "GEOPOLITICS", "example": "GEOPOLITICS" },
-                  "tier": { "type": "string", "enum": ["BASIC", "STANDARD", "COMPLEX"], "default": "BASIC", "example": "BASIC" },
-                  "network": { "type": "string", "enum": ["base", "polygon", "arc"], "default": "base", "example": "base" }
+                  "country_iso3": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$",
+                    "default": "IND",
+                    "example": "IND"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "GEOPOLITICS",
+                      "MACRO_FX",
+                      "CRITICAL_MINERALS"
+                    ],
+                    "default": "GEOPOLITICS",
+                    "example": "GEOPOLITICS"
+                  },
+                  "tier": {
+                    "type": "string",
+                    "enum": [
+                      "BASIC",
+                      "STANDARD",
+                      "COMPLEX"
+                    ],
+                    "default": "BASIC",
+                    "example": "BASIC"
+                  },
+                  "network": {
+                    "type": "string",
+                    "enum": [
+                      "base",
+                      "polygon",
+                      "arc"
+                    ],
+                    "default": "base",
+                    "example": "base"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Ed25519-signed Risk Gate verdict (execution_authorized=false)" },
-          "402": { "description": "x402 Payment Required" }
+          "200": {
+            "description": "Ed25519-signed Risk Gate verdict (execution_authorized=false)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "execution_authorized": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "country_iso3": {
+                      "type": "string",
+                      "example": "IND"
+                    },
+                    "category": {
+                      "type": "string",
+                      "example": "GEOPOLITICS"
+                    },
+                    "tier": {
+                      "type": "string",
+                      "example": "BASIC"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "CONTINUE",
+                        "REDUCE_LIMIT",
+                        "REQUIRE_APPROVAL",
+                        "PAUSE"
+                      ]
+                    },
+                    "risk_score": {
+                      "type": "number"
+                    },
+                    "confidence": {
+                      "type": "number"
+                    },
+                    "analyst_brief": {
+                      "type": "string"
+                    },
+                    "decision_signed_payload": {
+                      "type": "object"
+                    },
+                    "signature": {
+                      "type": "string"
+                    },
+                    "key_id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "x402 Payment Required"
+          }
         }
       }
     },
@@ -74,7 +275,9 @@
         "summary": "Ed25519 public key discovery for Risk Gate verification",
         "security": [],
         "responses": {
-          "200": { "description": "Public verification key" }
+          "200": {
+            "description": "Public verification key"
+          }
         }
       }
     },
@@ -84,7 +287,9 @@
         "summary": "Public unscored research Find cards",
         "security": [],
         "responses": {
-          "200": { "description": "Find cards list" }
+          "200": {
+            "description": "Find cards list"
+          }
         }
       }
     },
@@ -94,7 +299,9 @@
         "summary": "Service health check",
         "security": [],
         "responses": {
-          "200": { "description": "Healthy" }
+          "200": {
+            "description": "Healthy"
+          }
         }
       }
     }
