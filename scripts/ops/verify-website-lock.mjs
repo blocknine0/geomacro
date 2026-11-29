@@ -216,6 +216,7 @@ const approvedPricing = [
   config.approved_agent_diagnostics_20261129,
   config.approved_openapi_json_20261129,
   config.approved_llms_live_status_20261130,
+  config.approved_readme_mermaid_20261130,
 ];
 // Each explicit founder approval is limited to EXACT committed blob content,
 // not a wildcard route or a mutable baseline. Future UI changes require a
