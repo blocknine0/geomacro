@@ -206,10 +206,10 @@ export async function fetchRiskStreamPublicTeasers(
  const response=await fetchPublicReadWithRetry(fetchImpl,GEOMACRO_RISK_STREAM_PUBLIC_TEASERS_URL,{
   method:"GET",headers:{Accept:"application/json"},
  },8_000);
- if(!response.ok||Number(response.headers.get("content-length")??0)>512_000)
+ if(!response.ok||Number(response.headers.get("content-length")??0)>2_097_152)
   throw Error("RISK_STREAM_PUBLIC_TEASERS_UNAVAILABLE");
  const body=await response.text();
- if(body.length>512_000)throw Error("RISK_STREAM_PUBLIC_TEASERS_OVERSIZE");
+ if(body.length>2_097_152)throw Error("RISK_STREAM_PUBLIC_TEASERS_OVERSIZE");
  const doc=JSON.parse(body) as Record<string,unknown>;
  const checked=Date.parse(String(doc.checked_at??""));
  if(doc.ok!==true||doc.schema!=="geomacro.risk-stream-public-teasers.v1"||
@@ -253,10 +253,10 @@ export async function fetchEdgeLatestDerivedNews(
     signal:AbortSignal.timeout(7_000),
   });
   if(!response.ok||response.headers.get("X-GeoMacro-Public-Offload")!=="r2"||
-     Number(response.headers.get("content-length")??0)>512_000)
+     Number(response.headers.get("content-length")??0)>2_097_152)
     throw Error("DERIVED_NEWS_EDGE_R2_UNAVAILABLE");
   const body=await response.text();
-  if(body.length>512_000)throw Error("DERIVED_NEWS_EDGE_R2_OVERSIZE");
+  if(body.length>2_097_152)throw Error("DERIVED_NEWS_EDGE_R2_OVERSIZE");
   const doc=JSON.parse(body) as Record<string,unknown>;
   const checked=Date.parse(String(doc.checked_at??""));
   if(!Number.isFinite(checked)||checked>now+60_000||
@@ -273,11 +273,11 @@ export async function fetchDirectDerivedNews(
     method:"GET",
     headers:{Accept:"application/json"},
   },8_000);
-  if (!response.ok || Number(response.headers.get("content-length") ?? 0) > 512_000) {
+  if (!response.ok || Number(response.headers.get("content-length") ?? 0) > 2_097_152) {
     throw Error("DERIVED_NEWS_PUBLIC_FETCH_UNAVAILABLE");
   }
   const text = await response.text();
-  if (text.length > 512_000) throw Error("DERIVED_NEWS_PUBLIC_TOO_LARGE");
+  if (text.length > 2_097_152) throw Error("DERIVED_NEWS_PUBLIC_TOO_LARGE");
   return checkedDerivedNews(JSON.parse(text), now);
 }
 
@@ -392,10 +392,10 @@ async function fetchAllDerivedNewsLegacy(
     const init:RequestInit={method:"GET",redirect:"error",headers};
     if(fresh)init.cache="no-store";
     const response=await fetchPublicReadWithRetry(fetchImpl,url,init,8_000);
-    if(!response.ok||Number(response.headers.get("content-length")??0)>512_000)
+    if(!response.ok||Number(response.headers.get("content-length")??0)>2_097_152)
       throw Error("DERIVED_NEWS_PAGE_UNAVAILABLE");
     const body=await response.text();
-    if(body.length>512_000)throw Error("DERIVED_NEWS_PAGE_TOO_LARGE");
+    if(body.length>2_097_152)throw Error("DERIVED_NEWS_PAGE_TOO_LARGE");
     const doc=JSON.parse(body) as Record<string,unknown>;
     const checkedAt=Date.parse(String(doc.checked_at??""));
     if(!Number.isFinite(checkedAt)||checkedAt>now+5_000||now-checkedAt>(fresh?30_000:360_000))
