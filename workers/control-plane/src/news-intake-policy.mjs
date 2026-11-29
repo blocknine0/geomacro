@@ -10,7 +10,7 @@ export async function loadNewsIntakePolicy(env){
 }
 export async function readNewsIntakePolicy(env){return reply({ok:true,schema,policy:await loadNewsIntakePolicy(env)});}
 export async function storeNewsIntakePolicy(env,body,now=Date.now()){
- if(!body||body.schema!==schema||![5,10,15,30,60].includes(body.interval_minutes)||![3,5,10,25,50].includes(body.max_new_rows)||!Number.isFinite(Date.parse(body.last_success_at))||Date.parse(body.last_success_at)>now+60000||now-Date.parse(body.last_success_at)>15*60000)
+ if(!body||body.schema!==schema||![5,10,15,20,30,60].includes(body.interval_minutes)||![3,5,10,25,50].includes(body.max_new_rows)||!Number.isFinite(Date.parse(body.last_success_at))||Date.parse(body.last_success_at)>now+60000||now-Date.parse(body.last_success_at)>15*60000)
   return reply({ok:false,error:'NEWS_INTAKE_POLICY_INVALID'},400);
  const policy={schema,interval_minutes:body.interval_minutes,max_new_rows:body.max_new_rows,last_success_at:new Date(Math.min(now,Date.parse(body.last_success_at))).toISOString()};
  await env.DB.prepare(`INSERT INTO control_state(key,value_json,version,updated_at) VALUES(?,?,1,?)
