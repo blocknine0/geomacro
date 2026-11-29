@@ -269,7 +269,7 @@ curl -sS "https://geomacro.live/api/v1/payments/usdc-risk-gate?country=IND&categ
 - **Discovery & Verification**: [OpenAPI Spec](https://geomacro.live/openapi.json) | [Glama](https://glama.ai/mcp/connectors/io.github.blocknine0/geomacro) | [x402scan](https://www.x402scan.com/recipient/0x95ba71d21c41bda8bba9533f96d25f793e4137b5/resources) | [Ed25519 Public Key](https://geomacro.live/v1/risk-stream/commercial-public-key)
 
 ## For Small Enterprises: Custom Monthly Packs
-Test a live Risk Gate check free at https://geomacro.live/risk-gate, or start with self-serve packs ($15 / $30 / $60) at https://geomacro.live/pricing. Need custom countries, domains, or cadence? Email **contact@geomacro.live** to design a custom monthly pack around your exact workflow.
+Test a live Risk Gate check free at https://geomacro.live/risk-gate, or start with self-serve packs ($15 / $30 / $60) at https://geomacro.live/pricing. Need custom countries, domains, or cadence? Email **contact@geomacro.live** to design a paid Custom Monthly Pack (including curated 1950-2025 Critical Minerals & Macro historical baselines paired with live Risk Gate) tailored to your exact workflow.
 `;
   return { title, body, extraTag: angle.tag };
 }
