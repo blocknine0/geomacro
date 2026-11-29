@@ -58,8 +58,8 @@ describe("public SEO contract", () => {
   it("keeps AI discovery commercial-only", () => {
     const llms = read("public/llms.txt");
     expect(llms).toContain("Risk Intelligence: LIVE");
-    expect(llms).toContain("Risk Gate: PRIVATE PILOT");
-    expect(llms).toContain("PRODUCTION GATED");
+    expect(llms).toContain("Risk Gate: LIVE");
+    expect(llms).toContain("x402");
     expect(llms.toLowerCase()).not.toMatch(/testnet|prediction market|bridge & swap|arc testnet/);
   });
 });

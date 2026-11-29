@@ -66,8 +66,8 @@ describe("public production coverage proof", () => {
       expect(content).toContain("execution_authorized=false");
     }
 
-    expect(llms).toContain("Risk Gate: PRIVATE PILOT");
-    expect(llms).toContain("PRODUCTION GATED");
+    expect(llms).toContain("Risk Gate: LIVE");
+    expect(llms).toContain("x402");
     expect(llms).toContain("execution_authorized=false");
     expect(coverage).toContain("did not activate x402, Base mainnet, real-money settlement or autonomous execution");
     expect(launch).toContain("did not activate x402, real-money settlement or Base mainnet");

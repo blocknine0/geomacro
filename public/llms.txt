@@ -12,10 +12,10 @@ Geomacro turns real-world geopolitical, macroeconomic and strategic-resource dev
 - Critical Minerals Risk Index: LIVE
 - Ask Geomacro: LIVE
 - Research and methodology: LIVE
-- Risk API: PRIVATE PILOT
-- Risk Gate: PRIVATE PILOT
-- Signed country and directional-corridor Risk Objects: PRIVATE PILOT
-- Paid agent / x402 access: PRODUCTION GATED; real-money settlement remains fail-closed until explicit production activation
+- Risk API: LIVE (Structured intelligence and signed Risk Objects)
+- Risk Gate: LIVE (Free explorer at https://geomacro.live/risk-gate; MCP at https://geomacro.live/api/mcp)
+- Signed country and directional-corridor Risk Objects: LIVE (Ed25519 signed; execution_authorized=false)
+- Paid agent / x402 access: LIVE ($0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX USDC on Base, Polygon, and Arc via https://geomacro.live/api/v1/payments/usdc-risk-gate)
 
 The public Risk Indices page has been retired. Historical GRI proofs are internal audit references, not a live customer-facing product.
 
@@ -35,7 +35,7 @@ The public Risk Indices page has been retired. Historical GRI proofs are interna
 
 ## Risk Gate and customer-control boundary
 
-Risk Gate is a controlled Private Pilot capability for country and directional-corridor risk workflows.
+Risk Gate is a live capability for country and directional-corridor risk workflows.
 
 - Geomacro verifies the applicable Risk Object and returns bounded external risk context and a recommendation.
 - Customer identity, permissions and policy are applied by the customer's system after the Geomacro response.
@@ -109,7 +109,7 @@ A commercial entitlement defines the permitted capability, subject scope, histor
 
 ## Privacy and security contact
 
-Public intelligence can be viewed without creating an account. Private Pilot and commercial workflows may process information intentionally supplied for those workflows together with operational and audit metadata required by the implemented service. Users should never submit seed phrases, private keys or unnecessary confidential information through public surfaces.
+Public intelligence can be viewed without creating an account. Commercial and Risk Gate workflows may process information intentionally supplied for those workflows together with operational and audit metadata required by the implemented service. Users should never submit seed phrases, private keys or unnecessary confidential information through public surfaces.
 
 Security contact: https://geomacro.live/.well-known/security.txt
 Privacy and product-use boundaries: https://geomacro.live/about#privacy and https://geomacro.live/about#product-use
