@@ -51,8 +51,15 @@ async function fetchUsdcBalance(rpcUrl, tokenAddress, wallet) {
 
 async function fetchCloudflareTraffic() {
   const token = process.env.CLOUDFLARE_API_TOKEN;
-  const zoneId = process.env.CLOUDFLARE_ZONE_ID;
-  if (!token || !zoneId) return null;
+  let zoneId = process.env.CLOUDFLARE_ZONE_ID;
+  if (!token) return null;
+  if (!zoneId) {
+    const z = await fetchJson("https://api.cloudflare.com/client/v4/zones?name=geomacro.live", {
+      headers: { authorization: `Bearer ${token}` },
+    });
+    zoneId = z.data?.result?.[0]?.id;
+  }
+  if (!zoneId) return null;
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const query = `query($zoneTag: String!, $since: Date!, $until: Date!) {
     viewer {
@@ -100,7 +107,7 @@ async function queryD1(sql) {
 async function collectRevenueAndTraffic() {
   const [baseBal, polyBal, cfTraffic, payPerCallRows, predgeRows] = await Promise.all([
     fetchUsdcBalance("https://mainnet.base.org", "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", MERCHANT_WALLET),
-    fetchUsdcBalance("https://polygon-rpc.com", "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", MERCHANT_WALLET),
+    fetchUsdcBalance("https://polygon-bor-rpc.publicnode.com", "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", MERCHANT_WALLET),
     fetchCloudflareTraffic(),
     queryD1(`SELECT
       COUNT(*) AS total_calls,
