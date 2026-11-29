@@ -1664,8 +1664,8 @@
     "exact_blob_lock": true
   },
   "approved_openapi_json_20261129": {
-    "approval": "Founder approved public/openapi.json for x402scan discovery on 2026-11-29.",
-    "approved_source_commit": "c04d2b0bd732f11064e597d70f49f4a88e5352a3",
+    "approval": "Founder approved public/openapi.json with contact email on 2026-11-29.",
+    "approved_source_commit": "35e0f385769a8a1c2226b96be402a1f32c320c3e",
     "approved_paths": [
       "public/openapi.json"
     ],
