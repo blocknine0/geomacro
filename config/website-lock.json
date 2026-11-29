@@ -1662,5 +1662,13 @@
       "public/robots.txt"
     ],
     "exact_blob_lock": true
+  },
+  "approved_openapi_json_20261129": {
+    "approval": "Founder approved public/openapi.json for x402scan discovery on 2026-11-29.",
+    "approved_source_commit": "c04d2b0bd732f11064e597d70f49f4a88e5352a3",
+    "approved_paths": [
+      "public/openapi.json"
+    ],
+    "exact_blob_lock": true
   }
 }
