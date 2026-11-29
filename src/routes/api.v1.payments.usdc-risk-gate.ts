@@ -177,7 +177,7 @@ export async function handleUsdcPayPerCall(
         category,
         country_iso3: countryIso3,
         tier,
-        network: chain.id,
+        network: chain.caip2,
         caip2: chain.caip2,
         asset: chain.asset,
         recipient: GEOMACRO_MAINNET_USDC_RECIPIENT,
@@ -242,7 +242,12 @@ export async function handleUsdcPayPerCall(
     const x402Body = {
       ok: false,
       error: "PAYMENT_REQUIRED",
-      x402Version: 1,
+      x402Version: 2,
+      resource: {
+        url: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+        description: `GeoMacro ${tier} Risk Gate for ${countryIso3} (${category})`,
+        mimeType: "application/json",
+      },
       accepts,
       execution_authorized: false,
       chargeable: false,
@@ -262,7 +267,7 @@ export async function handleUsdcPayPerCall(
       status: 402,
       headers: {
         ...HEADERS,
-        "PAYMENT-REQUIRED": Buffer.from(JSON.stringify({ x402Version: 1, accepts: accepts.map(({ outputSchema: _o, ...rest }) => rest) }), "utf8").toString("base64"),
+        "PAYMENT-REQUIRED": Buffer.from(JSON.stringify({ x402Version: 2, resource: x402Body.resource, accepts: accepts.map(({ outputSchema: _o, ...rest }) => rest) }), "utf8").toString("base64"),
       },
     });
   }
