@@ -142,6 +142,49 @@ async function collectRevenueAndTraffic() {
   return lines;
 }
 
+
+async function collectDailyLeads() {
+  const since = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
+  const segments = [
+    { name: "Algo & Crypto Traders", q: "trading bot fork:false" },
+    { name: "x402 & USDC Agent Builders", q: "x402 fork:false" },
+    { name: "MCP Finance & Macro Builders", q: "mcp finance fork:false" },
+    { name: "Treasury & Supply-Chain Risk", q: "treasury risk fork:false" },
+  ];
+  const headers = { accept: "application/vnd.github+json", ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
+  const lines = ["### Daily Target Leads (Traders, Agents & B2B Builders)"];
+  for (const seg of segments) {
+    try {
+      const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(seg.q)}&sort=updated&order=desc&per_page=3`;
+      const res = await fetchJson(url, { headers });
+      const items = Array.isArray(res.data?.items) ? res.data.items : [];
+      lines.push(`- **${seg.name}**:`);
+      if (items.length === 0) {
+        lines.push("  - No recent matches");
+        continue;
+      }
+      for (const repo of items) {
+        const owner = repo.owner?.login;
+        let extra = "";
+        if (owner) {
+          const u = await fetchJson(`https://api.github.com/users/${owner}`, { headers });
+          const parts = [];
+          if (u.data?.twitter_username) parts.push(`X: @${u.data.twitter_username}`);
+          if (u.data?.blog) parts.push(`Web: ${u.data.blog}`);
+          if (u.data?.email) parts.push(`Email: ${u.data.email}`);
+          if (u.data?.location) parts.push(u.data.location);
+          if (parts.length > 0) extra = ` (${parts.join(" | ")})`;
+        }
+        const desc = String(repo.description || "").replace(/\s+/g, " ").trim().slice(0, 90);
+        lines.push(`  - [${repo.full_name}](${repo.html_url}) by **${owner}**${extra} - ${desc}`);
+      }
+    } catch {
+      lines.push(`- **${seg.name}**: lookup skipped`);
+    }
+  }
+  return lines;
+}
+
 function selectQualityFinds(payload) {
   const cards = Array.isArray(payload?.cards) ? payload.cards : [];
   const seen = new Set();
@@ -260,10 +303,11 @@ async function oauth1Header({ method, url, consumerId, consumerCred, tokenId, to
 async function run() {
   const summaryLines = [`## GeoMacro Auto-GTM Run (${TODAY})`, `Dry run: \`${DRY_RUN}\``];
 
-  const [findsRes, keyRes, telemetryLines] = await Promise.all([
+  const [findsRes, keyRes, telemetryLines, leadLines] = await Promise.all([
     fetchJson(`${BASE_URL}/api/v1/finds`),
     fetchJson(`${BASE_URL}/v1/risk-stream/commercial-public-key`),
     collectRevenueAndTraffic(),
+    collectDailyLeads(),
   ]);
 
   if (!findsRes.ok) {
@@ -351,7 +395,7 @@ async function run() {
     }
   }
 
-  summaryLines.push("", ...telemetryLines);
+  summaryLines.push("", ...telemetryLines, "", ...leadLines);
   const output = summaryLines.join("\n");
   console.log(output);
   if (process.env.GITHUB_STEP_SUMMARY) {
