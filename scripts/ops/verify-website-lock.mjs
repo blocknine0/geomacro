@@ -215,6 +215,7 @@ const approvedPricing = [
   config.approved_aeo_llms_robots_20261128,
   config.approved_agent_diagnostics_20261129,
   config.approved_openapi_json_20261129,
+  config.approved_llms_live_status_20261130,
 ];
 // Each explicit founder approval is limited to EXACT committed blob content,
 // not a wildcard route or a mutable baseline. Future UI changes require a
