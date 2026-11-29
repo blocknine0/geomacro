@@ -182,26 +182,53 @@ function formatFindBullet(item) {
   return why ? `- **${tag}** ${headline} - ${why}` : `- **${tag}** ${headline}`;
 }
 
+const BUYER_ANGLES = [
+  {
+    tag: "fintech",
+    titlePrefix: "Cross-Border Treasury & FX Risk Gate Brief",
+    hook: "Cross-border payment and treasury pipelines face sudden sanctions, central-bank, and corridor shocks. Run a deterministic pre-execution Risk Gate before releasing payouts.",
+  },
+  {
+    tag: "supplychain",
+    titlePrefix: "Critical Minerals & Supply-Chain Risk Gate Brief",
+    hook: "Rare-earth export controls and maritime disruptions hit procurement margins fast. Screen your target countries before automated POs or shipments execute.",
+  },
+  {
+    tag: "agents",
+    titlePrefix: "AI Agent & Quant Pre-Trade Risk Gate Brief",
+    hook: "Wire a deterministic geopolitical, macro, and critical-minerals Risk Gate into any MCP or x402 agent in under two minutes, with Ed25519-signed decision receipts.",
+  },
+];
+
 function buildDevtoArticle(finds) {
   const top = finds.slice(0, 5);
   const bullets = top.map(formatFindBullet).join("\n");
-  const title = `Global Risk & AI Agent Risk Gate Brief (${TODAY})`;
-  const body = `Daily verified geopolitical, macro/FX, and critical-minerals intelligence from [GeoMacro](https://geomacro.live/risk-gate).
+  const dayIndex = Math.floor(Date.now() / 86400000) % BUYER_ANGLES.length;
+  const angle = BUYER_ANGLES[dayIndex];
+  const title = `${angle.titlePrefix} (${TODAY})`;
+  const body = `${angle.hook}
 
 ## Today's Verified Risk Signals
 ${bullets}
 
-## Pre-Execution Risk Gate for AI Agents & USDC Workflows
-Before an AI agent or automated treasury workflow moves funds, GeoMacro provides a fail-closed, Ed25519-signed advisory verdict (\`CONTINUE\`, \`REDUCE_LIMIT\`, \`REQUIRE_APPROVAL\`, or \`PAUSE\`) with \`execution_authorized=false\`:
+## Try It in 10 Seconds (Free Explorer, MCP & x402 v2 USDC)
+Before your agent or treasury workflow executes, GeoMacro returns a fail-closed, Ed25519-signed verdict (\`CONTINUE\`, \`REDUCE_LIMIT\`, \`REQUIRE_APPROVAL\`, or \`PAUSE\`) with \`execution_authorized=false\`:
 
-- **Free Public Explorer (no wallet required)**: https://geomacro.live/risk-gate
-- **Live Intelligence Feed**: https://geomacro.live/intelligence
-- **Streamable HTTP MCP Server (13 tools)**: \`POST https://geomacro.live/api/mcp\` (Official MCP Registry: \`io.github.blocknine0/geomacro\`, [Glama](https://glama.ai/mcp/connectors/io.github.blocknine0/geomacro))
-- **Pay-Per-Call x402 USDC Risk Gate**: \`POST https://geomacro.live/api/v1/payments/usdc-risk-gate\` ($0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX on Base, Polygon, and Arc; $0 on insufficient evidence)
-- **Ed25519 Public Key**: \`GET https://geomacro.live/v1/risk-stream/commercial-public-key\`
-- **Prepaid Team Packs ($15 / $30 / $60)**: https://geomacro.live/pricing
+- **Free Public Explorer (no wallet needed)**: https://geomacro.live/risk-gate
+- **Live x402 v2 Probe (Base / Polygon / Arc, $0.15-$0.30 USDC)**:
+\`\`\`bash
+curl -sS "https://geomacro.live/api/v1/payments/usdc-risk-gate?country=IND&category=GEOPOLITICS&tier=BASIC&network=base"
+\`\`\`
+- **Streamable HTTP MCP Config (13 tools)**:
+\`\`\`json
+{ "mcpServers": { "geomacro": { "type": "http", "url": "https://geomacro.live/api/mcp" } } }
+\`\`\`
+- **Discovery & Verification**: [OpenAPI Spec](https://geomacro.live/openapi.json) | [Glama](https://glama.ai/mcp/connectors/io.github.blocknine0/geomacro) | [x402scan](https://www.x402scan.com/recipient/0x95ba71d21c41bda8bba9533f96d25f793e4137b5/resources) | [Ed25519 Public Key](https://geomacro.live/v1/risk-stream/commercial-public-key)
+
+## For Small Enterprises: Custom Monthly Packs
+Test a live Risk Gate check free at https://geomacro.live/risk-gate, or start with self-serve packs ($15 / $30 / $60) at https://geomacro.live/pricing. Need custom countries, domains, or cadence? Email **contact@geomacro.live** to design a custom monthly pack around your exact workflow.
 `;
-  return { title, body };
+  return { title, body, extraTag: angle.tag };
 }
 
 function buildTweetText(finds) {
@@ -269,6 +296,8 @@ async function run() {
             `${BASE_URL}/intelligence`,
             `${BASE_URL}/pricing`,
             `${BASE_URL}/llms.txt`,
+            `${BASE_URL}/openapi.json`,
+            `${BASE_URL}/.well-known/mcp/server-card.json`,
           ],
         }),
       });
@@ -286,7 +315,7 @@ async function run() {
               title: article.title,
               published: true,
               body_markdown: article.body,
-              tags: ["ai", "fintech", "mcp", "geopolitics"],
+              tags: ["ai", "fintech", "mcp", article.extraTag || "geopolitics"],
               canonical_url: `${BASE_URL}/intelligence`,
             },
           }),
