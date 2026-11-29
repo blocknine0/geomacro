@@ -75,7 +75,9 @@ curl -sS "https://geomacro.live/v1/risk-stream/commercial-public-key"
 GeoMacro operates on one governed intelligence foundation. Website, MCP, API, and x402 payment rails are delivery layers around the same intelligence state.
 
 ```text
-Structured intelligence state
+Real-world evidence and data
+  -> Normalize, classify and preserve provenance
+  -> Structured intelligence state
   +-- Ask Geomacro - Live
   +-- Country Risk Object - Private Pilot --+
   +-- Corridor Risk Object - Private Pilot -+-> Risk Gate - Private Pilot
