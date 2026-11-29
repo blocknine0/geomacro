@@ -5,6 +5,7 @@ const DRY_RUN = process.argv.includes("--dry-run") || process.env.AUTO_GTM_DRY_R
 const BASE_URL = "https://geomacro.live";
 const INDEXNOW_KEY = "e8a4f2c9b1d7403e8f6a5c2d9b4e1a70";
 const TODAY = new Date().toISOString().slice(0, 10);
+const MERCHANT_WALLET = "0x95ba71d21c41bda8bba9533f96d25f793e4137b5";
 
 async function fetchJson(url, options = {}) {
   const res = await fetch(url, {
@@ -25,6 +26,115 @@ async function fetchJson(url, options = {}) {
   return { ok: res.ok, status: res.status, data };
 }
 
+async function fetchUsdcBalance(rpcUrl, tokenAddress, wallet) {
+  try {
+    const padded = wallet.toLowerCase().replace(/^0x/, "").padStart(64, "0");
+    const callData = `0x70a08231${padded}`;
+    const res = await fetchJson(rpcUrl, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "eth_call",
+        params: [{ to: tokenAddress, data: callData }, "latest"],
+      }),
+    });
+    const hex = res.data?.result;
+    if (!hex || typeof hex !== "string" || !hex.startsWith("0x")) return null;
+    const atomic = BigInt(hex);
+    return (Number(atomic) / 1e6).toFixed(2);
+  } catch {
+    return null;
+  }
+}
+
+async function fetchCloudflareTraffic() {
+  const token = process.env.CLOUDFLARE_API_TOKEN;
+  const zoneId = process.env.CLOUDFLARE_ZONE_ID;
+  if (!token || !zoneId) return null;
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const query = `query($zoneTag: String!, $since: Date!, $until: Date!) {
+    viewer {
+      zones(filter: { zoneTag: $zoneTag }) {
+        httpRequests1dGroups(limit: 2, filter: { date_geq: $since, date_leq: $until }, orderBy: [date_DESC]) {
+          dimensions { date }
+          sum { requests pageViews }
+          uniq { uniques }
+        }
+      }
+    }
+  }`;
+  const res = await fetchJson("https://api.cloudflare.com/client/v4/graphql", {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${token}`,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({ query, variables: { zoneTag: zoneId, since, until: TODAY } }),
+  });
+  const groups = res.data?.data?.viewer?.zones?.[0]?.httpRequests1dGroups;
+  return Array.isArray(groups) ? groups : null;
+}
+
+async function queryD1(sql) {
+  const token = process.env.CLOUDFLARE_API_TOKEN;
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const dbId = process.env.D1_DATABASE_ID;
+  if (!token || !accountId || !dbId) return null;
+  const res = await fetchJson(
+    `https://api.cloudflare.com/client/v4/accounts/${accountId}/d1/database/${dbId}/query`,
+    {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ sql }),
+    },
+  );
+  if (!res.ok || !res.data?.success) return null;
+  return res.data?.result?.[0]?.results || [];
+}
+
+async function collectRevenueAndTraffic() {
+  const [baseBal, polyBal, cfTraffic, payPerCallRows, predgeRows] = await Promise.all([
+    fetchUsdcBalance("https://mainnet.base.org", "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", MERCHANT_WALLET),
+    fetchUsdcBalance("https://polygon-rpc.com", "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", MERCHANT_WALLET),
+    fetchCloudflareTraffic(),
+    queryD1(`SELECT
+      COUNT(*) AS total_calls,
+      COALESCE(SUM(CAST(amount_atomic AS REAL)), 0) / 1000000.0 AS total_usdc,
+      SUM(CASE WHEN occurred_at >= datetime('now', '-1 day') THEN 1 ELSE 0 END) AS calls_24h,
+      COALESCE(SUM(CASE WHEN occurred_at >= datetime('now', '-1 day') THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS usdc_24h
+      FROM usdc_pay_per_call_receipts`),
+    queryD1(`SELECT COUNT(*) AS total_calls FROM predge_paid_risk_gate_usage_ledger`),
+  ]);
+
+  const lines = ["### Traffic & Revenue Telemetry"];
+  if (cfTraffic && cfTraffic.length > 0) {
+    for (const g of cfTraffic) {
+      lines.push(`- Cloudflare (${g.dimensions?.date}): **${g.uniq?.uniques ?? 0}** unique visitors, **${g.sum?.pageViews ?? 0}** pageviews, **${g.sum?.requests ?? 0}** total requests`);
+    }
+  } else {
+    lines.push("- Cloudflare traffic: skipped (missing `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ZONE_ID` or no data)");
+  }
+
+  if (payPerCallRows && payPerCallRows[0]) {
+    const r = payPerCallRows[0];
+    lines.push(`- x402 Pay-Per-Call USDC (24h): **${r.calls_24h ?? 0}** paid calls (**$${Number(r.usdc_24h ?? 0).toFixed(2)} USDC**) | All-time: **${r.total_calls ?? 0}** calls (**$${Number(r.total_usdc ?? 0).toFixed(2)} USDC**)`);
+  } else {
+    lines.push("- D1 x402 revenue: skipped or table empty");
+  }
+
+  if (predgeRows && predgeRows[0]) {
+    lines.push(`- Predge Paid Risk Gate total ledger calls: **${predgeRows[0].total_calls ?? 0}**`);
+  }
+
+  lines.push(`- Merchant Wallet On-Chain USDC: Base **$${baseBal ?? "n/a"}** | Polygon **$${polyBal ?? "n/a"}**`);
+  return lines;
+}
+
 function selectQualityFinds(payload) {
   const cards = Array.isArray(payload?.cards) ? payload.cards : [];
   const clean = cards.filter((c) => {
@@ -40,7 +150,7 @@ function formatFindBullet(item) {
   const headline = String(item.headline || "Verified risk observation").replace(/\s+/g, " ").trim();
   const why = String(item.why_it_matters || "").replace(/^WHY IT MATTERS\s*[—-]\s*/i, "").replace(/\s+/g, " ").trim().slice(0, 180);
   const tag = countries ? `[${domain} | ${countries}]` : `[${domain}]`;
-  return why ? `- **${tag}** ${headline} — ${why}` : `- **${tag}** ${headline}`;
+  return why ? `- **${tag}** ${headline} - ${why}` : `- **${tag}** ${headline}`;
 }
 
 function buildDevtoArticle(finds) {
@@ -94,9 +204,10 @@ async function oauth1Header({ method, url, consumerId, consumerCred, tokenId, to
 async function run() {
   const summaryLines = [`## GeoMacro Auto-GTM Run (${TODAY})`, `Dry run: \`${DRY_RUN}\``];
 
-  const [findsRes, keyRes] = await Promise.all([
+  const [findsRes, keyRes, telemetryLines] = await Promise.all([
     fetchJson(`${BASE_URL}/api/v1/finds`),
     fetchJson(`${BASE_URL}/v1/risk-stream/commercial-public-key`),
+    collectRevenueAndTraffic(),
   ]);
 
   if (!findsRes.ok) {
@@ -108,82 +219,81 @@ async function run() {
 
   if (finds.length === 0) {
     summaryLines.push("- Fail-closed: 0 high-signal finds available, skipping external publishing.");
-    console.log(summaryLines.join("\n"));
-    return;
-  }
-
-  const article = buildDevtoArticle(finds);
-  const tweetText = buildTweetText(finds);
-
-  if (DRY_RUN) {
-    summaryLines.push(`- [DRY RUN] Dev.to title: \`${article.title}\``);
-    summaryLines.push(`- [DRY RUN] X post (${tweetText.length} chars): \`${tweetText.replace(/\n/g, " ")}\``);
   } else {
-    const indexRes = await fetchJson("https://api.indexnow.org/indexnow", {
-      method: "POST",
-      headers: { "content-type": "application/json; charset=utf-8" },
-      body: JSON.stringify({
-        host: "geomacro.live",
-        key: INDEXNOW_KEY,
-        keyLocation: `${BASE_URL}/${INDEXNOW_KEY}.txt`,
-        urlList: [
-          `${BASE_URL}/`,
-          `${BASE_URL}/risk-gate`,
-          `${BASE_URL}/intelligence`,
-          `${BASE_URL}/pricing`,
-          `${BASE_URL}/llms.txt`,
-        ],
-      }),
-    });
-    summaryLines.push(`- IndexNow ping: **HTTP ${indexRes.status}**`);
+    const article = buildDevtoArticle(finds);
+    const tweetText = buildTweetText(finds);
 
-    if (process.env.DEVTO_API_KEY) {
-      const devtoRes = await fetchJson("https://dev.to/api/articles", {
+    if (DRY_RUN) {
+      summaryLines.push(`- [DRY RUN] Dev.to title: \`${article.title}\``);
+      summaryLines.push(`- [DRY RUN] X post (${tweetText.length} chars): \`${tweetText.replace(/\n/g, " ")}\``);
+    } else {
+      const indexRes = await fetchJson("https://api.indexnow.org/indexnow", {
         method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "api-key": process.env.DEVTO_API_KEY,
-        },
+        headers: { "content-type": "application/json; charset=utf-8" },
         body: JSON.stringify({
-          article: {
-            title: article.title,
-            published: true,
-            body_markdown: article.body,
-            tags: ["ai", "fintech", "mcp", "geopolitics"],
-            canonical_url: `${BASE_URL}/intelligence`,
-          },
+          host: "geomacro.live",
+          key: INDEXNOW_KEY,
+          keyLocation: `${BASE_URL}/${INDEXNOW_KEY}.txt`,
+          urlList: [
+            `${BASE_URL}/`,
+            `${BASE_URL}/risk-gate`,
+            `${BASE_URL}/intelligence`,
+            `${BASE_URL}/pricing`,
+            `${BASE_URL}/llms.txt`,
+          ],
         }),
       });
-      summaryLines.push(`- Dev.to publish: **HTTP ${devtoRes.status}** ${devtoRes.data?.url || ""}`);
-    } else {
-      summaryLines.push("- Dev.to publish: skipped (`DEVTO_API_KEY` not configured)");
-    }
+      summaryLines.push(`- IndexNow ping: **HTTP ${indexRes.status}**`);
 
-    const xCreds = [process.env.X_API_KEY, process.env.X_API_SECRET, process.env.X_ACCESS_TOKEN, process.env.X_ACCESS_SECRET];
-    if (xCreds.every(Boolean)) {
-      const xUrl = "https://api.x.com/2/tweets";
-      const auth = await oauth1Header({
-        method: "POST",
-        url: xUrl,
-        consumerId: xCreds[0],
-        consumerCred: xCreds[1],
-        tokenId: xCreds[2],
-        tokenCred: xCreds[3],
-      });
-      const xRes = await fetchJson(xUrl, {
-        method: "POST",
-        headers: {
-          authorization: auth,
-          "content-type": "application/json",
-        },
-        body: JSON.stringify({ text: tweetText }),
-      });
-      summaryLines.push(`- X post: **HTTP ${xRes.status}** ${xRes.data?.data?.id || ""}`);
-    } else {
-      summaryLines.push("- X post: skipped (`X_API_*` secrets not configured)");
+      if (process.env.DEVTO_API_KEY) {
+        const devtoRes = await fetchJson("https://dev.to/api/articles", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            "api-key": process.env.DEVTO_API_KEY,
+          },
+          body: JSON.stringify({
+            article: {
+              title: article.title,
+              published: true,
+              body_markdown: article.body,
+              tags: ["ai", "fintech", "mcp", "geopolitics"],
+              canonical_url: `${BASE_URL}/intelligence`,
+            },
+          }),
+        });
+        summaryLines.push(`- Dev.to publish: **HTTP ${devtoRes.status}** ${devtoRes.data?.url || ""}`);
+      } else {
+        summaryLines.push("- Dev.to publish: skipped (`DEVTO_API_KEY` not configured)");
+      }
+
+      const xCreds = [process.env.X_API_KEY, process.env.X_API_SECRET, process.env.X_ACCESS_TOKEN, process.env.X_ACCESS_SECRET];
+      if (xCreds.every(Boolean)) {
+        const xUrl = "https://api.x.com/2/tweets";
+        const auth = await oauth1Header({
+          method: "POST",
+          url: xUrl,
+          consumerId: xCreds[0],
+          consumerCred: xCreds[1],
+          tokenId: xCreds[2],
+          tokenCred: xCreds[3],
+        });
+        const xRes = await fetchJson(xUrl, {
+          method: "POST",
+          headers: {
+            authorization: auth,
+            "content-type": "application/json",
+          },
+          body: JSON.stringify({ text: tweetText }),
+        });
+        summaryLines.push(`- X post: **HTTP ${xRes.status}** ${xRes.data?.data?.id || ""}`);
+      } else {
+        summaryLines.push("- X post: skipped (`X_API_*` secrets not configured)");
+      }
     }
   }
 
+  summaryLines.push("", ...telemetryLines);
   const output = summaryLines.join("\n");
   console.log(output);
   if (process.env.GITHUB_STEP_SUMMARY) {
