@@ -262,7 +262,7 @@ export async function handleUsdcPayPerCall(
       status: 402,
       headers: {
         ...HEADERS,
-        "PAYMENT-REQUIRED": Buffer.from(JSON.stringify(x402Body), "utf8").toString("base64"),
+        "PAYMENT-REQUIRED": Buffer.from(JSON.stringify({ x402Version: 1, accepts: accepts.map(({ outputSchema: _o, ...rest }) => rest) }), "utf8").toString("base64"),
       },
     });
   }
