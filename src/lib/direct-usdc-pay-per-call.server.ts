@@ -34,6 +34,17 @@ export const MAINNET_USDC_PAY_PER_CALL_CHAINS = Object.freeze({
     fallbackRpcUrls: ["https://rpc.blockdaemon.mainnet.arc.io", "https://rpc.mainnet.arc.io"],
     freeFacilitator: null,
   }),
+  xlayer: Object.freeze({
+    id: "xlayer" as const,
+    name: "X Layer",
+    chainId: 196,
+    caip2: "eip155:196" as const,
+    asset: "0x779ded0c9e1022225f8e0630b35a9b54be713736" as const,
+    alternateAssets: ["0x74b7F16337b8972027F6196A17a631aC6dE26d22"] as const,
+    rpcUrl: "https://rpc.xlayer.tech",
+    fallbackRpcUrls: ["https://xlayerrpc.okx.com"],
+    freeFacilitator: "https://web3.okx.com/api/v6/pay/x402",
+  }),
 } as const);
 
 export type MainnetUsdcChainId = keyof typeof MAINNET_USDC_PAY_PER_CALL_CHAINS;
@@ -58,18 +69,7 @@ async function jsonRpc<T>(
     headers: { "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
     signal: AbortSignal.timeout(7000),
-    xlayer: Object.freeze({
-    id: "xlayer" as const,
-    name: "X Layer",
-    chainId: 196,
-    caip2: "eip155:196" as const,
-    asset: "0x779ded0c9e1022225f8e0630b35a9b54be713736" as const,
-    alternateAssets: ["0x74b7F16337b8972027F6196A17a631aC6dE26d22"] as const,
-    rpcUrl: "https://rpc.xlayer.tech",
-    fallbackRpcUrls: ["https://xlayerrpc.okx.com"],
-    freeFacilitator: "https://web3.okx.com/api/v6/pay/x402",
-  }),
-});
+  });
   if ((res.status >= 300 && res.status < 400) || res.type === "opaqueredirect" || res.redirected) throw new Error("UPSTREAM_REDIRECT_REJECTED");
   if (!res.ok) throw new Error(`RPC_HTTP_${res.status}`);
   const data = (await res.json()) as { result?: T; error?: { message?: string } };
