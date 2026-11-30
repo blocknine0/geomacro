@@ -792,3 +792,24 @@ export function paymentPayloadEchoesBazaar(paymentPayload: Record<string, unknow
       "bazaar" in (extensions as Record<string, unknown>),
   );
 }
+
+export async function settleRiskGateWithCoinbaseCdp(
+  paymentPayload: Record<string, unknown>,
+  paymentRequirements: Record<string, unknown>,
+) {
+  const verify = (await facilitator.verify(
+    paymentPayload as Parameters<typeof facilitator.verify>[0],
+    paymentRequirements as Parameters<typeof facilitator.verify>[1],
+  )) as CoinbaseVerifyResult;
+  if (!verify.isValid) {
+    return { ok: false as const, error: verify.invalidReason || "CDP_VERIFY_FAILED" };
+  }
+  const settle = (await facilitator.settle(
+    paymentPayload as Parameters<typeof facilitator.settle>[0],
+    paymentRequirements as Parameters<typeof facilitator.settle>[1],
+  )) as CoinbaseSettleResult;
+  if (!settle.success || !settle.transaction) {
+    return { ok: false as const, error: settle.errorReason || "CDP_SETTLE_FAILED" };
+  }
+  return { ok: true as const, verify, settle };
+}
