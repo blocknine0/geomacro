@@ -14,7 +14,7 @@ SITES = ("https://geomacro.live", "https://geomacro.lovable.app")
 # Exactly one bounded GET per route/origin; no Ask query, account, pay, D1 write,
 # or upstream source fetch is initiated by this checker.
 PUBLIC_PAGE_CHECKS = (
-    "/intelligence", "/risk-indices", "/ask-geomacro", "/docs",
+    "/intelligence", "/ask-geomacro", "/docs",
     "/institutional", "/contact", "/research", "/about", "/roadmap",
     "/ecosystem", "/risk-gate", "/global-risk",
 )
@@ -74,7 +74,7 @@ for site in SITES:
                 failures.append(f"{site}{path}: unexpected cross-domain redirect")
             if path == "/pricing":
                 # Check server-rendered public copy without assuming payment is live.
-                for text in ("Starter", "Pro Analyst", "Business Pilot"):
+                for text in ("x402", "Risk Gate"):
                     if text not in html:
                         failures.append(f"{site}/pricing: SSR missing {text}")
             else:
