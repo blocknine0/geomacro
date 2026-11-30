@@ -373,7 +373,7 @@ async function run() {
               published: true,
               body_markdown: article.body,
               tags: ["ai", "fintech", "mcp", article.extraTag || "geopolitics"],
-              canonical_url: `${BASE_URL}/intelligence`,
+              canonical_url: `${BASE_URL}/intelligence?brief=${TODAY}`,
             },
           }),
         });
