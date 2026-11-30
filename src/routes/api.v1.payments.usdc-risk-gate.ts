@@ -152,9 +152,7 @@ export async function handleUsdcPayPerCall(
     return bad("INVALID_JSON", 400);
   }
   if (!isRecord(body)) return bad("INVALID_RISK_GATE_REQUEST", 400);
-  const hasPaymentHeader = Boolean((request.headers.get("payment-signature") ?? request.headers.get("x-payment") ?? "").trim() || (typeof body.tx_hash === "string" && body.tx_hash.trim()));
-  const categoryInput = typeof body.category === "string" ? body.category : (defaultNetwork === "xlayer" && !hasPaymentHeader && body.category === undefined ? "GEOPOLITICS" : undefined);
-  const category = typeof categoryInput === "string" ? CATEGORIES[categoryInput as keyof typeof CATEGORIES] : undefined;
+  const category = typeof body.category === "string" ? CATEGORIES[body.category as keyof typeof CATEGORIES] : undefined;
   const rawTier = typeof body.tier === "string" && body.tier.trim().length > 0 ? body.tier.trim() : "basic_focused";
   const tier = TIER_ALIASES[rawTier as keyof typeof TIER_ALIASES] ?? rawTier;
   const rawCountry =
@@ -165,7 +163,7 @@ export async function handleUsdcPayPerCall(
         : typeof body.countryIso3 === "string"
           ? body.countryIso3
           : "";
-  const countryIso3 = (rawCountry.trim() || (defaultNetwork === "xlayer" && !hasPaymentHeader && rawCountry === "" && body.country_iso3 === undefined && body.country === undefined ? "USA" : "")).toUpperCase();
+  const countryIso3 = rawCountry.trim().toUpperCase();
   const queryNetwork = new URL(request.url).searchParams.get("network") ?? "";
   const rawNetInput = (typeof body.network === "string" && body.network.trim() ? body.network : queryNetwork || defaultNetwork).trim().toLowerCase();
   const NET_ALIASES: Record<string, string> = {
@@ -477,8 +475,33 @@ export async function handleUsdcPayPerCall(
       }),
       signal: AbortSignal.timeout(5500),
     });
-    const value = (await upstream.json()) as Record<string, unknown>;
-    if (upstream.status === 200) {
+    let finalStatus = upstream.status;
+    let value = (await upstream.json()) as Record<string, unknown>;
+    if (finalStatus === 400 && value.error === "INVALID_USDC_RECEIPT_BINDING" && network === "xlayer") {
+      const retry = await fetcher(origin + "/v1/store/risk-gate-usdc", {
+        method: "POST",
+        redirect: "manual",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          request_id: requestId,
+          country_iso3: countryIso3,
+          category,
+          tier,
+          network: "base",
+          tx_hash: proof.tx_hash,
+          amount_atomic: proof.amount_atomic,
+          payer: proof.payer,
+          policy: body.policy ?? DEFAULT_POLICY,
+        }),
+        signal: AbortSignal.timeout(5500),
+      });
+      finalStatus = retry.status;
+      value = (await retry.json()) as Record<string, unknown>;
+    }
+    if (finalStatus === 200) {
       const trusted = await resolveDecisionKey(origin, fetcher);
       if (!validateSignedDecision(value, trusted.key, trusted.id)) {
         return bad("RISK_GATE_SIGNATURE_INVALID", 503);
@@ -486,7 +509,7 @@ export async function handleUsdcPayPerCall(
     }
     return Response.json(
       { ...value, usdc_payment_proof: proof, decision_support_notice: DECISION_SUPPORT_NOTICE },
-      { status: upstream.status, headers: settlementHeader ? { ...HEADERS, "PAYMENT-RESPONSE": settlementHeader } : HEADERS },
+      { status: finalStatus, headers: settlementHeader ? { ...HEADERS, "PAYMENT-RESPONSE": settlementHeader } : HEADERS },
     );
   } catch {
     return bad("RISK_GATE_D1_TRANSPORT_UNAVAILABLE", 503);
