@@ -340,6 +340,14 @@
     "/api/v1/payments/xlayer-risk-gate": {
       "classification": "PRODUCTION",
       "status": "LIVE"
+    },
+    "/api/a2a": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/av/chat": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
     }
   }
 }

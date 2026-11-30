@@ -86,6 +86,8 @@ import { Route as ApiV1PaymentsPreflightRouteImport } from './routes/api.v1.paym
 import { Route as ApiV1PaymentsUsdcPackActivateRouteImport } from './routes/api.v1.payments.usdc-pack-activate'
 import { Route as ApiV1PaymentsUsdcRiskGateRouteImport } from './routes/api.v1.payments.usdc-risk-gate'
 import { Route as ApiV1PaymentsXlayerRiskGateRouteImport } from './routes/api.v1.payments.xlayer-risk-gate'
+import { Route as AvChatRouteImport } from './routes/av.chat'
+import { Route as ApiA2aRouteImport } from './routes/api.a2a'
 import { Route as ApiX402CircleIntelligenceRouteImport } from './routes/api.x402.circle_.intelligence'
 import { Route as ApiX402NeverminedIntelligenceRouteImport } from './routes/api.x402.nevermined_.intelligence'
 import { Route as ApiX402RiskAvailabilityRouteImport } from './routes/api.x402.risk_.availability'
@@ -493,6 +495,18 @@ const ApiV1PaymentsXlayerRiskGateRoute =
     path: '/api/v1/payments/xlayer-risk-gate',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AvChatRoute =
+  AvChatRouteImport.update({
+    id: '/av/chat',
+    path: '/av/chat',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiA2aRoute =
+  ApiA2aRouteImport.update({
+    id: '/api/a2a',
+    path: '/api/a2a',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiX402CircleIntelligenceRoute =
   ApiX402CircleIntelligenceRouteImport.update({
     id: '/api/x402/circle_/intelligence',
@@ -619,6 +633,8 @@ export interface FileRoutesByFullPath {
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
   '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
   '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
+  '/av/chat': typeof AvChatRoute
+  '/api/a2a': typeof ApiA2aRoute
   '/api/x402/circle/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk/availability': typeof ApiX402RiskAvailabilityRoute
@@ -706,6 +722,8 @@ export interface FileRoutesByTo {
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
   '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
   '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
+  '/av/chat': typeof AvChatRoute
+  '/api/a2a': typeof ApiA2aRoute
   '/api/x402/circle/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk/availability': typeof ApiX402RiskAvailabilityRoute
@@ -794,6 +812,8 @@ export interface FileRoutesById {
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
   '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
   '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
+  '/av/chat': typeof AvChatRoute
+  '/api/a2a': typeof ApiA2aRoute
   '/api/x402/circle_/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined_/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk_/availability': typeof ApiX402RiskAvailabilityRoute
@@ -883,6 +903,8 @@ export interface FileRouteTypes {
     | '/api/v1/payments/usdc-pack-activate'
     | '/api/v1/payments/usdc-risk-gate'
     | '/api/v1/payments/xlayer-risk-gate'
+    | '/av/chat'
+    | '/api/a2a'
     | '/api/x402/circle/intelligence'
     | '/api/x402/nevermined/intelligence'
     | '/api/x402/risk/availability'
@@ -970,6 +992,8 @@ export interface FileRouteTypes {
     | '/api/v1/payments/usdc-pack-activate'
     | '/api/v1/payments/usdc-risk-gate'
     | '/api/v1/payments/xlayer-risk-gate'
+    | '/av/chat'
+    | '/api/a2a'
     | '/api/x402/circle/intelligence'
     | '/api/x402/nevermined/intelligence'
     | '/api/x402/risk/availability'
@@ -1057,6 +1081,8 @@ export interface FileRouteTypes {
     | '/api/v1/payments/usdc-pack-activate'
     | '/api/v1/payments/usdc-risk-gate'
     | '/api/v1/payments/xlayer-risk-gate'
+    | '/av/chat'
+    | '/api/a2a'
     | '/api/x402/circle_/intelligence'
     | '/api/x402/nevermined_/intelligence'
     | '/api/x402/risk_/availability'
@@ -1145,6 +1171,8 @@ export interface RootRouteChildren {
   ApiV1PaymentsUsdcPackActivateRoute: typeof ApiV1PaymentsUsdcPackActivateRoute
   ApiV1PaymentsUsdcRiskGateRoute: typeof ApiV1PaymentsUsdcRiskGateRoute
   ApiV1PaymentsXlayerRiskGateRoute: typeof ApiV1PaymentsXlayerRiskGateRoute
+  AvChatRoute: typeof AvChatRoute
+  ApiA2aRoute: typeof ApiA2aRoute
   ApiX402CircleIntelligenceRoute: typeof ApiX402CircleIntelligenceRoute
   ApiX402NeverminedIntelligenceRoute: typeof ApiX402NeverminedIntelligenceRoute
   ApiX402RiskAvailabilityRoute: typeof ApiX402RiskAvailabilityRoute
@@ -1696,6 +1724,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PaymentsXlayerRiskGateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/av/chat': {
+      id: '/av/chat'
+      path: '/av/chat'
+      fullPath: '/av/chat'
+      preLoaderRoute: typeof AvChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/a2a': {
+      id: '/api/a2a'
+      path: '/api/a2a'
+      fullPath: '/api/a2a'
+      preLoaderRoute: typeof ApiA2aRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/x402/circle_/intelligence': {
       id: '/api/x402/circle_/intelligence'
       path: '/api/x402/circle/intelligence'
@@ -1836,6 +1878,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1PaymentsUsdcPackActivateRoute: ApiV1PaymentsUsdcPackActivateRoute,
   ApiV1PaymentsUsdcRiskGateRoute: ApiV1PaymentsUsdcRiskGateRoute,
   ApiV1PaymentsXlayerRiskGateRoute: ApiV1PaymentsXlayerRiskGateRoute,
+  AvChatRoute: AvChatRoute,
+  ApiA2aRoute: ApiA2aRoute,
   ApiX402CircleIntelligenceRoute: ApiX402CircleIntelligenceRoute,
   ApiX402NeverminedIntelligenceRoute: ApiX402NeverminedIntelligenceRoute,
   ApiX402RiskAvailabilityRoute: ApiX402RiskAvailabilityRoute,
