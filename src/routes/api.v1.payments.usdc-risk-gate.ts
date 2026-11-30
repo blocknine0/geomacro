@@ -1,4 +1,4 @@
-import { createHash, createPublicKey, verify as edVerify } from "node:crypto";
+import { createHash, createHmac, createPublicKey, verify as edVerify } from "node:crypto";
 import { createFileRoute } from "@tanstack/react-router";
 import { canonicalRiskObjectJson } from "../lib/risk-object-signing.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
@@ -21,6 +21,8 @@ const HEADERS = {
 const CATEGORIES = {
   GEOPOLITICS: "geopolitics",
   geopolitics: "geopolitics",
+  MACRO: "macro_fx",
+  macro: "macro_fx",
   MACRO_FX: "macro_fx",
   "macro-fx": "macro_fx",
   macro_fx: "macro_fx",
@@ -148,12 +150,31 @@ export async function handleUsdcPayPerCall(
   }
   if (!isRecord(body)) return bad("INVALID_RISK_GATE_REQUEST", 400);
   const category = typeof body.category === "string" ? CATEGORIES[body.category as keyof typeof CATEGORIES] : undefined;
-  const tier =
-    typeof body.tier === "string"
-      ? TIER_ALIASES[body.tier as keyof typeof TIER_ALIASES] ?? body.tier
-      : undefined;
-  const countryIso3 = typeof body.country_iso3 === "string" ? body.country_iso3.trim().toUpperCase() : "";
-  const networkRaw = typeof body.network === "string" ? body.network.trim().toLowerCase() : "base";
+  const rawTier = typeof body.tier === "string" && body.tier.trim().length > 0 ? body.tier.trim() : "basic_focused";
+  const tier = TIER_ALIASES[rawTier as keyof typeof TIER_ALIASES] ?? rawTier;
+  const rawCountry =
+    typeof body.country_iso3 === "string"
+      ? body.country_iso3
+      : typeof body.country === "string"
+        ? body.country
+        : typeof body.countryIso3 === "string"
+          ? body.countryIso3
+          : "";
+  const countryIso3 = rawCountry.trim().toUpperCase();
+  const queryNetwork = new URL(request.url).searchParams.get("network") ?? "";
+  const rawNetInput = (typeof body.network === "string" && body.network.trim() ? body.network : queryNetwork || "base").trim().toLowerCase();
+  const NET_ALIASES: Record<string, string> = {
+    "eip155:196": "xlayer",
+    "196": "xlayer",
+    "x-layer": "xlayer",
+    "eip155:8453": "base",
+    "8453": "base",
+    "eip155:137": "polygon",
+    "137": "polygon",
+    "eip155:5042": "arc",
+    "5042": "arc",
+  };
+  const networkRaw = NET_ALIASES[rawNetInput] ?? rawNetInput;
   if (
     !category ||
     !/^[A-Z]{3}$/.test(countryIso3) ||
@@ -161,7 +182,15 @@ export async function handleUsdcPayPerCall(
     !TIERS.has(tier) ||
     !Object.hasOwn(MAINNET_USDC_PAY_PER_CALL_CHAINS, networkRaw)
   ) {
-    return bad("INVALID_RISK_GATE_REQUEST", 400);
+    return Response.json(
+      {
+        ok: false,
+        error: "INVALID_RISK_GATE_REQUEST",
+        message: "Provide country_iso3 (3-letter ISO code, alias: country), category (GEOPOLITICS | MACRO_FX | CRITICAL_MINERALS), optional tier (BASIC | STANDARD | COMPLEX, default BASIC), and optional network (base | polygon | arc | xlayer).",
+        example: { country_iso3: "IND", category: "GEOPOLITICS", tier: "BASIC", network: "xlayer" },
+      },
+      { status: 400, headers: HEADERS }
+    );
   }
   const network = networkRaw as MainnetUsdcChainId;
   const chain = MAINNET_USDC_PAY_PER_CALL_CHAINS[network];
@@ -230,14 +259,31 @@ export async function handleUsdcPayPerCall(
             bodyType: "json",
             bodyFields: {
               country_iso3: { type: "string", required: true, description: "3-letter ISO country code (e.g. IND, USA)" },
-              category: { type: "string", required: true, enum: ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"] },
+              category: { type: "string", required: true, enum: ["GEOPOLITICS", "MACRO_FX", "MACRO", "CRITICAL_MINERALS"] },
               tier: { type: "string", required: true, enum: ["BASIC", "STANDARD", "COMPLEX"] },
-              network: { type: "string", required: false, enum: ["base", "polygon", "arc"] },
+              network: { type: "string", required: false, enum: ["base", "polygon", "arc", "xlayer"] },
             },
           },
         },
-        extra: { name: "USD Coin", version: "2" },
+        extra: chain.id === "xlayer" ? { name: "USD₮0", version: "1" } : { name: "USD Coin", version: "2" },
       },
+      ...(chain.id === "xlayer"
+        ? [
+            {
+              scheme: "exact",
+              network: chain.caip2,
+              maxAmountRequired: price.atomic,
+              amount: price.atomic,
+              resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+              description: `GeoMacro ${tier} Risk Gate for ${countryIso3} (${category})`,
+              mimeType: "application/json",
+              payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
+              maxTimeoutSeconds: 300,
+              asset: "0x74b7F16337b8972027F6196A17a631aC6dE26d22",
+              extra: { name: "USD Coin", version: "2" },
+            },
+          ]
+        : []),
     ];
     const x402Body = {
       ok: false,
@@ -299,37 +345,91 @@ export async function handleUsdcPayPerCall(
         ...paymentRequirements,
         network: reqVer === 1 && chain.id === "base" ? "base" : chain.caip2,
       };
-      const verifyRes = await fetcher(chain.freeFacilitator + "/verify", {
-        method: "POST",
-        redirect: "manual",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ x402Version: reqVer, paymentPayload, paymentRequirements: reqForFacilitator }),
-        signal: AbortSignal.timeout(8000),
-      });
-      const verifyJson = (await verifyRes.json()) as { isValid?: boolean; invalidReason?: string; payer?: string };
-      if (!verifyRes.ok || !verifyJson.isValid) {
-        return bad(verifyJson.invalidReason || "X402_VERIFY_FAILED", 402);
+      if (chain.id === "xlayer") {
+        const okxKey = String(process.env.OKX_API_KEY ?? "").trim();
+        const okxSecret = String(process.env.OKX_SECRET_KEY ?? "").trim();
+        const okxPass = String(process.env.OKX_PASSPHRASE ?? "").trim();
+        if (!okxKey || !okxSecret || !okxPass) {
+          return bad("OKX_FACILITATOR_CREDENTIALS_MISSING", 503);
+        }
+        const acceptedAsset = String((paymentPayload as { accepted?: { asset?: string } })?.accepted?.asset ?? "").trim();
+        const isXlayerUsdc = acceptedAsset.toLowerCase() === "0x74b7f16337b8972027f6196a17a631ac6de26d22";
+        const okxReq = {
+          ...reqForFacilitator,
+          asset: isXlayerUsdc ? "0x74b7F16337b8972027F6196A17a631aC6dE26d22" : chain.asset,
+          extra: isXlayerUsdc ? { name: "USD Coin", version: "2" } : { name: "USD₮0", version: "1" },
+        };
+        const callOkx = async (subPath: "/verify" | "/settle", timeoutMs: number) => {
+          const fullPath = "/api/v6/pay/x402" + subPath;
+          const bodyStr = JSON.stringify({ x402Version: reqVer, paymentPayload, paymentRequirements: okxReq });
+          const ts = new Date().toISOString();
+          const sign = createHmac("sha256", okxSecret).update(ts + "POST" + fullPath + bodyStr).digest("base64");
+          const res = await fetcher("https://web3.okx.com" + fullPath, {
+            method: "POST",
+            redirect: "manual",
+            headers: {
+              "content-type": "application/json",
+              "OK-ACCESS-KEY": okxKey,
+              "OK-ACCESS-SIGN": sign,
+              "OK-ACCESS-PASSPHRASE": okxPass,
+              "OK-ACCESS-TIMESTAMP": ts,
+            },
+            body: bodyStr,
+            signal: AbortSignal.timeout(timeoutMs),
+          });
+          return { res, json: (await res.json()) as { code?: string; msg?: string; data?: Record<string, unknown> } };
+        };
+        const v = await callOkx("/verify", 8000);
+        if (!v.res.ok || v.json.code !== "0" || v.json.data?.isValid !== true) {
+          return bad(String(v.json.data?.invalidReason || v.json.msg || "OKX_X402_VERIFY_FAILED"), 402);
+        }
+        const s = await callOkx("/settle", 12000);
+        const txHashOut = String(s.json.data?.transaction || s.json.data?.txHash || "");
+        if (!s.res.ok || s.json.code !== "0" || (!s.json.data?.success && !txHashOut)) {
+          return bad(String(s.json.data?.errorReason || s.json.msg || "OKX_X402_SETTLE_FAILED"), 402);
+        }
+        settlementHeader = Buffer.from(JSON.stringify(s.json.data ?? s.json), "utf8").toString("base64");
+        proof = {
+          network,
+          tx_hash: txHashOut || "okx_x402_settled",
+          payer: String(s.json.data?.payer || v.json.data?.payer || "0x0000000000000000000000000000000000000000"),
+          amount_atomic: price.atomic,
+          amount_usdc: price.usdc,
+          settled_via: chain.freeFacilitator,
+        };
+      } else {
+        const verifyRes = await fetcher(chain.freeFacilitator + "/verify", {
+          method: "POST",
+          redirect: "manual",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ x402Version: reqVer, paymentPayload, paymentRequirements: reqForFacilitator }),
+          signal: AbortSignal.timeout(8000),
+        });
+        const verifyJson = (await verifyRes.json()) as { isValid?: boolean; invalidReason?: string; payer?: string };
+        if (!verifyRes.ok || !verifyJson.isValid) {
+          return bad(verifyJson.invalidReason || "X402_VERIFY_FAILED", 402);
+        }
+        const settleRes = await fetcher(chain.freeFacilitator + "/settle", {
+          method: "POST",
+          redirect: "manual",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ x402Version: reqVer, paymentPayload, paymentRequirements: reqForFacilitator }),
+          signal: AbortSignal.timeout(12000),
+        });
+        const settleJson = (await settleRes.json()) as { success?: boolean; transaction?: string; payer?: string; errorReason?: string };
+        if (!settleRes.ok || !settleJson.success || !settleJson.transaction) {
+          return bad(settleJson.errorReason || "X402_SETTLE_FAILED", 402);
+        }
+        settlementHeader = Buffer.from(JSON.stringify(settleJson), "utf8").toString("base64");
+        proof = {
+          network,
+          tx_hash: settleJson.transaction,
+          payer: settleJson.payer || verifyJson.payer || "0x0000000000000000000000000000000000000000",
+          amount_atomic: price.atomic,
+          amount_usdc: price.usdc,
+          settled_via: chain.freeFacilitator,
+        };
       }
-      const settleRes = await fetcher(chain.freeFacilitator + "/settle", {
-        method: "POST",
-        redirect: "manual",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ x402Version: reqVer, paymentPayload, paymentRequirements: reqForFacilitator }),
-        signal: AbortSignal.timeout(12000),
-      });
-      const settleJson = (await settleRes.json()) as { success?: boolean; transaction?: string; payer?: string; errorReason?: string };
-      if (!settleRes.ok || !settleJson.success || !settleJson.transaction) {
-        return bad(settleJson.errorReason || "X402_SETTLE_FAILED", 402);
-      }
-      settlementHeader = Buffer.from(JSON.stringify(settleJson), "utf8").toString("base64");
-      proof = {
-        network,
-        tx_hash: settleJson.transaction,
-        payer: settleJson.payer || verifyJson.payer || "0x0000000000000000000000000000000000000000",
-        amount_atomic: price.atomic,
-        amount_usdc: price.usdc,
-        settled_via: chain.freeFacilitator,
-      };
     } catch (err) {
       return bad(err instanceof Error ? err.message : "X402_SETTLEMENT_ERROR", 402);
     }
