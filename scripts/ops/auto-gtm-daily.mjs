@@ -276,9 +276,21 @@ Test a live Risk Gate check free at https://geomacro.live/risk-gate, or start wi
 
 function buildTweetText(finds) {
   const first = finds[0];
-  const domain = String(first?.domain || "GLOBAL").toUpperCase();
-  const headline = String(first?.headline || "Live global risk signals updated").replace(/\s+/g, " ").trim().slice(0, 130);
-  return `GeoMacro Risk Brief (${TODAY}) [${domain}]: ${headline}\n\nVerify before your agent executes ($0.15 USDC on Base, Polygon, Arc): https://geomacro.live/risk-gate`;
+  const rawDomain = String(first?.domain || "GLOBAL").toLowerCase();
+  const domain = rawDomain === "rare_earth" ? "CRITICAL_MINERALS" : rawDomain.toUpperCase();
+  let headline = String(first?.headline || "Live global risk signals updated").replace(/\s+/g, " ").trim();
+  headline = headline.replace(/^actor not verified:\s*/i, "").slice(0, 125);
+  return `GeoMacro Risk Brief (${TODAY}) [${domain}]: ${headline}\n\nVerify before your agent or bot executes ($0.15 USDC on Base, Polygon, Arc): https://geomacro.live/risk-gate`;
+}
+
+function buildSecondTweetText() {
+  const dayIndex = Math.floor(Date.now() / 86400000) % BUYER_ANGLES.length;
+  const variants = [
+    "Cross-border treasury & FX teams: screen corridor & sanctions shocks before payouts run. Free explorer + $0.15 x402 USDC calls + Custom Monthly Packs: https://geomacro.live/risk-gate",
+    "Supply-chain & critical-minerals teams: pair 1950-2025 mineral baselines with a live pre-execution Risk Gate (Ed25519 signed). Try free: https://geomacro.live/risk-gate",
+    "Algo traders & MCP devs: wire GeoMacro into your bot in 10s via POST https://geomacro.live/api/mcp (13 tools) or x402 USDC on Base, Polygon & Arc: https://geomacro.live/pricing",
+  ];
+  return variants[dayIndex] || variants[0];
 }
 
 async function oauth1Header({ method, url, consumerId, consumerCred, tokenId, tokenCred }) {
@@ -322,6 +334,7 @@ async function run() {
   } else {
     const article = buildDevtoArticle(finds);
     const tweetText = buildTweetText(finds);
+    const secondTweet = buildSecondTweetText();
 
     if (DRY_RUN) {
       summaryLines.push(`- [DRY RUN] Dev.to title: \`${article.title}\``);
@@ -393,6 +406,7 @@ async function run() {
         summaryLines.push("- X post: skipped (`X_API_*` secrets not configured)");
       }
     }
+    summaryLines.push("", "### Ready-to-Copy X Posts (@GeomacroLive)", "**Post 1 (Daily Signal):**", "```text", tweetText, "```", "**Post 2 (Target Buyer Angle):**", "```text", secondTweet, "```");
   }
 
   summaryLines.push("", ...telemetryLines, "", ...leadLines);
