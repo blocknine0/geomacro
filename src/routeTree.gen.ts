@@ -38,6 +38,7 @@ import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as TameionRouteImport } from './routes/tameion'
 import { Route as TestnetAccessRouteImport } from './routes/testnet-access'
 import { Route as TestnetConsoleRouteImport } from './routes/testnet-console'
+import { Route as ApiA2aRouteImport } from './routes/api.a2a'
 import { Route as ApiEarlyWarningRouteImport } from './routes/api.early-warning'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
 import { Route as ApiMcpRouteImport } from './routes/api.mcp'
@@ -46,6 +47,7 @@ import { Route as ApiResearchRiskGateRouteImport } from './routes/api.research-r
 import { Route as ApiRiskGateRouteImport } from './routes/api.risk-gate'
 import { Route as ApiRiskGateReadinessRouteImport } from './routes/api.risk-gate-readiness'
 import { Route as ApiRiskObjectKeysRouteImport } from './routes/api.risk-object-keys'
+import { Route as AvChatRouteImport } from './routes/av.chat'
 import { Route as DocsSlugRouteImport } from './routes/docs_.$slug'
 import { Route as DocsGriArchitectureRouteImport } from './routes/docs_.gri-architecture'
 import { Route as EventEventIdRouteImport } from './routes/event.$eventId'
@@ -240,6 +242,11 @@ const TestnetConsoleRoute = TestnetConsoleRouteImport.update({
   path: '/testnet-console',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiA2aRoute = ApiA2aRouteImport.update({
+  id: '/api/a2a',
+  path: '/api/a2a',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiEarlyWarningRoute = ApiEarlyWarningRouteImport.update({
   id: '/api/early-warning',
   path: '/api/early-warning',
@@ -278,6 +285,11 @@ const ApiRiskGateReadinessRoute = ApiRiskGateReadinessRouteImport.update({
 const ApiRiskObjectKeysRoute = ApiRiskObjectKeysRouteImport.update({
   id: '/api/risk-object-keys',
   path: '/api/risk-object-keys',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvChatRoute = AvChatRouteImport.update({
+  id: '/av/chat',
+  path: '/av/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsSlugRoute = DocsSlugRouteImport.update({
@@ -571,6 +583,7 @@ export interface FileRoutesByFullPath {
   '/tameion': typeof TameionRoute
   '/testnet-access': typeof TestnetAccessRoute
   '/testnet-console': typeof TestnetConsoleRoute
+  '/api/a2a': typeof ApiA2aRoute
   '/api/early-warning': typeof ApiEarlyWarningRoute
   '/api/health': typeof ApiHealthRoute
   '/api/mcp': typeof ApiMcpRoute
@@ -579,6 +592,7 @@ export interface FileRoutesByFullPath {
   '/api/risk-gate': typeof ApiRiskGateRoute
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
+  '/av/chat': typeof AvChatRoute
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
@@ -658,6 +672,7 @@ export interface FileRoutesByTo {
   '/tameion': typeof TameionRoute
   '/testnet-access': typeof TestnetAccessRoute
   '/testnet-console': typeof TestnetConsoleRoute
+  '/api/a2a': typeof ApiA2aRoute
   '/api/early-warning': typeof ApiEarlyWarningRoute
   '/api/health': typeof ApiHealthRoute
   '/api/mcp': typeof ApiMcpRoute
@@ -666,6 +681,7 @@ export interface FileRoutesByTo {
   '/api/risk-gate': typeof ApiRiskGateRoute
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
+  '/av/chat': typeof AvChatRoute
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
@@ -746,6 +762,7 @@ export interface FileRoutesById {
   '/tameion': typeof TameionRoute
   '/testnet-access': typeof TestnetAccessRoute
   '/testnet-console': typeof TestnetConsoleRoute
+  '/api/a2a': typeof ApiA2aRoute
   '/api/early-warning': typeof ApiEarlyWarningRoute
   '/api/health': typeof ApiHealthRoute
   '/api/mcp': typeof ApiMcpRoute
@@ -754,6 +771,7 @@ export interface FileRoutesById {
   '/api/risk-gate': typeof ApiRiskGateRoute
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
+  '/av/chat': typeof AvChatRoute
   '/docs_/$slug': typeof DocsSlugRoute
   '/docs_/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
@@ -835,6 +853,7 @@ export interface FileRouteTypes {
     | '/tameion'
     | '/testnet-access'
     | '/testnet-console'
+    | '/api/a2a'
     | '/api/early-warning'
     | '/api/health'
     | '/api/mcp'
@@ -843,6 +862,7 @@ export interface FileRouteTypes {
     | '/api/risk-gate'
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
+    | '/av/chat'
     | '/docs/$slug'
     | '/docs/gri-architecture'
     | '/event/$eventId'
@@ -922,6 +942,7 @@ export interface FileRouteTypes {
     | '/tameion'
     | '/testnet-access'
     | '/testnet-console'
+    | '/api/a2a'
     | '/api/early-warning'
     | '/api/health'
     | '/api/mcp'
@@ -930,6 +951,7 @@ export interface FileRouteTypes {
     | '/api/risk-gate'
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
+    | '/av/chat'
     | '/docs/$slug'
     | '/docs/gri-architecture'
     | '/event/$eventId'
@@ -1009,6 +1031,7 @@ export interface FileRouteTypes {
     | '/tameion'
     | '/testnet-access'
     | '/testnet-console'
+    | '/api/a2a'
     | '/api/early-warning'
     | '/api/health'
     | '/api/mcp'
@@ -1017,6 +1040,7 @@ export interface FileRouteTypes {
     | '/api/risk-gate'
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
+    | '/av/chat'
     | '/docs_/$slug'
     | '/docs_/gri-architecture'
     | '/event/$eventId'
@@ -1097,6 +1121,7 @@ export interface RootRouteChildren {
   TameionRoute: typeof TameionRoute
   TestnetAccessRoute: typeof TestnetAccessRoute
   TestnetConsoleRoute: typeof TestnetConsoleRoute
+  ApiA2aRoute: typeof ApiA2aRoute
   ApiEarlyWarningRoute: typeof ApiEarlyWarningRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiMcpRoute: typeof ApiMcpRoute
@@ -1105,6 +1130,7 @@ export interface RootRouteChildren {
   ApiRiskGateRoute: typeof ApiRiskGateRoute
   ApiRiskGateReadinessRoute: typeof ApiRiskGateReadinessRoute
   ApiRiskObjectKeysRoute: typeof ApiRiskObjectKeysRoute
+  AvChatRoute: typeof AvChatRoute
   DocsSlugRoute: typeof DocsSlugRoute
   DocsGriArchitectureRoute: typeof DocsGriArchitectureRoute
   EventEventIdRoute: typeof EventEventIdRoute
@@ -1360,6 +1386,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestnetConsoleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/a2a': {
+      id: '/api/a2a'
+      path: '/api/a2a'
+      fullPath: '/api/a2a'
+      preLoaderRoute: typeof ApiA2aRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/early-warning': {
       id: '/api/early-warning'
       path: '/api/early-warning'
@@ -1414,6 +1447,13 @@ declare module '@tanstack/react-router' {
       path: '/api/risk-object-keys'
       fullPath: '/api/risk-object-keys'
       preLoaderRoute: typeof ApiRiskObjectKeysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/av/chat': {
+      id: '/av/chat'
+      path: '/av/chat'
+      fullPath: '/av/chat'
+      preLoaderRoute: typeof AvChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs_/$slug': {
@@ -1785,6 +1825,7 @@ const rootRouteChildren: RootRouteChildren = {
   TameionRoute: TameionRoute,
   TestnetAccessRoute: TestnetAccessRoute,
   TestnetConsoleRoute: TestnetConsoleRoute,
+  ApiA2aRoute: ApiA2aRoute,
   ApiEarlyWarningRoute: ApiEarlyWarningRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiMcpRoute: ApiMcpRoute,
@@ -1793,6 +1834,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiRiskGateRoute: ApiRiskGateRoute,
   ApiRiskGateReadinessRoute: ApiRiskGateReadinessRoute,
   ApiRiskObjectKeysRoute: ApiRiskObjectKeysRoute,
+  AvChatRoute: AvChatRoute,
   DocsSlugRoute: DocsSlugRoute,
   DocsGriArchitectureRoute: DocsGriArchitectureRoute,
   EventEventIdRoute: EventEventIdRoute,
