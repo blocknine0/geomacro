@@ -38,6 +38,6 @@ describe("three-category API pricing presentation", () => {
     const html = renderToStaticMarkup(createElement(CategoryApiPricing));
     expect(html).toContain("category: geopolitics | macro-fx | critical-minerals");
     expect(html).toContain("country_iso3");
-    expect(html).toContain("payment activation remains separately gated");
+    expect(html).toContain("with live x402 v2 settlement on Base, Polygon, Arc, and X Layer.");
   });
 });
