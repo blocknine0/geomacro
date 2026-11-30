@@ -122,6 +122,76 @@ export async function handleUsdcPayPerCall(
 ): Promise<Response> {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: HEADERS });
   if (request.method === "GET") {
+    const reqUrl = new URL(request.url);
+    if (reqUrl.searchParams.get("info") === "1") {
+      return Response.json(
+        {
+          ok: true,
+          schema: "geomacro.free-usdc-pay-per-call.v1",
+          environment: "mainnet_only",
+          recipient: GEOMACRO_MAINNET_USDC_RECIPIENT,
+          pricing_usdc: {
+            basic_focused: PRICE_BY_TIER.basic_focused.usdc,
+            standard: PRICE_BY_TIER.standard.usdc,
+            complex_full: PRICE_BY_TIER.complex_full.usdc,
+          },
+          networks: defaultNetwork === "xlayer"
+            ? [MAINNET_USDC_PAY_PER_CALL_CHAINS.xlayer, ...Object.values(MAINNET_USDC_PAY_PER_CALL_CHAINS).filter((c) => c.id !== "xlayer")]
+            : Object.values(MAINNET_USDC_PAY_PER_CALL_CHAINS),
+          decision_support_notice: DECISION_SUPPORT_NOTICE,
+        },
+        { status: 200, headers: HEADERS },
+      );
+    }
+    const qNetRaw = (reqUrl.searchParams.get("network") ?? defaultNetwork).trim().toLowerCase();
+    const getChain = Object.hasOwn(MAINNET_USDC_PAY_PER_CALL_CHAINS, qNetRaw)
+      ? MAINNET_USDC_PAY_PER_CALL_CHAINS[qNetRaw as MainnetUsdcChainId]
+      : MAINNET_USDC_PAY_PER_CALL_CHAINS[defaultNetwork];
+    const getPrice = PRICE_BY_TIER.basic_focused;
+    const getAccepts = [
+      {
+        scheme: "exact",
+        network: getChain.caip2,
+        maxAmountRequired: getPrice.atomic,
+        amount: getPrice.atomic,
+        resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+        description: "GeoMacro basic_focused Risk Gate (POST country_iso3, category, tier)",
+        mimeType: "application/json",
+        payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
+        maxTimeoutSeconds: 300,
+        asset: getChain.asset,
+        extra: getChain.id === "xlayer" ? { name: "USD₮0", version: "1" } : { name: "USD Coin", version: "2" },
+      },
+    ];
+    const getResource = {
+      url: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+      description: "GeoMacro basic_focused Risk Gate",
+      mimeType: "application/json",
+    };
+    return Response.json(
+      {
+        ok: false,
+        error: "PAYMENT_REQUIRED",
+        x402Version: 2,
+        resource: getResource,
+        accepts: getAccepts,
+        execution_authorized: false,
+        chargeable: false,
+        decision_support_notice: DECISION_SUPPORT_NOTICE,
+      },
+      {
+        status: 402,
+        headers: {
+          ...HEADERS,
+          "PAYMENT-REQUIRED": Buffer.from(
+            JSON.stringify({ x402Version: 2, resource: getResource, accepts: getAccepts }),
+            "utf8",
+          ).toString("base64"),
+        },
+      },
+    );
+  }
+  if (false) {
     return Response.json(
       {
         ok: true,
