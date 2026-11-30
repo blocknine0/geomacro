@@ -6,23 +6,10 @@ const ROOT = process.cwd();
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
 
 describe("public production coverage proof", () => {
-  it("publishes the exact current census while preserving the non-authorizing boundary", () => {
+  it("retires the stale Sep 2026 coverage banner from public routes", () => {
     const panel = read("src/components/production-coverage-proof.tsx");
-
-    expect(panel).toContain("const VERIFIED_COUNTRY_COUNT = 114");
-    expect(panel).toContain("const ENABLED_SOVEREIGN_DENOMINATOR = 194");
-    expect(panel).toContain("const FAIL_CLOSED_COUNTRY_COUNT = 80");
-    expect(panel).toContain("const QPSD_ACCEPTED_FISCAL_COUNT = 57");
-    expect(panel).toContain("const PPG_ACCEPTED_FISCAL_COUNT = 57");
-    expect(panel).toContain("114 sovereign countries passed the current four-module Risk Gate review census");
-    expect(panel).toContain("all 194 enabled sovereign countries");
-    expect(panel).toContain("80 remained fail-closed");
-    expect(panel).toContain("execution_authorized=false");
-    expect(panel).toContain("did not activate x402, real-money payments, Base mainnet or autonomous execution");
-    expect(panel).toContain("not an all-country product guarantee");
-    expect(panel).toContain("production SLA");
-    expect(panel).toContain("independent security audit");
-    expect(panel).toContain("mainnet-launch claim");
+    expect(panel).toContain("return null;");
+    expect(panel).not.toContain("16 SEP 2026");
   });
 
   it("keeps the detailed census on evidence-oriented routes and off the homepage", () => {

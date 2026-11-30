@@ -1695,5 +1695,13 @@
       "src/components/dual-rail-checkout.tsx"
     ],
     "exact_blob_lock": true
+  },
+  "approved_hide_stale_sep16_banner_20261130": {
+    "approval": "Founder approved retiring stale Sep 16 2026 / 114-194 coverage banner in production-coverage-proof.tsx on 2026-11-30.",
+    "approved_source_commit": "ec2a182af9698542f4c0d54494274035313e5715",
+    "approved_paths": [
+      "src/components/production-coverage-proof.tsx"
+    ],
+    "exact_blob_lock": true
   }
 }
