@@ -1,6 +1,7 @@
 import { createHash, createHmac, createPublicKey, randomUUID, verify as edVerify } from "node:crypto";
 import { createFileRoute } from "@tanstack/react-router";
 import { canonicalRiskObjectJson } from "../lib/risk-object-signing.server";
+import { settleRiskGateWithCoinbaseCdp } from "../lib/coinbase-x402.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
 import {
   GEOMACRO_MAINNET_USDC_RECIPIENT,
@@ -9,6 +10,39 @@ import {
   type MainnetUsdcChainId,
 } from "../lib/direct-usdc-pay-per-call.server";
 
+const RISK_GATE_BAZAAR_EXTENSION = {
+  bazaar: {
+    info: {
+      input: {
+        type: "http",
+        method: "POST",
+        bodyType: "json",
+        body: { country_iso3: "IND", category: "GEOPOLITICS", tier: "BASIC" },
+      },
+      output: {
+        type: "json",
+        example: { ok: true, decision: "CONTINUE", execution_authorized: false },
+      },
+    },
+    schema: {
+      $schema: "https://json-schema.org/draft/2020-12/schema",
+      type: "object",
+      properties: {
+        input: {
+          type: "object",
+          properties: {
+            country_iso3: { type: "string" },
+            category: { type: "string", enum: ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"] },
+            tier: { type: "string", enum: ["BASIC", "STANDARD", "COMPLEX"] },
+          },
+          required: ["country_iso3", "category"],
+          additionalProperties: false,
+        },
+      },
+      required: ["input"],
+    },
+  },
+};
 const FALLBACK = "https://geomacro-control-plane.daspallab202391.workers.dev";
 const HEADERS = {
   "Cache-Control": "private, no-store",
@@ -184,7 +218,7 @@ export async function handleUsdcPayPerCall(
         headers: {
           ...HEADERS,
           "PAYMENT-REQUIRED": Buffer.from(
-            JSON.stringify({ x402Version: 2, resource: getResource, accepts: getAccepts }),
+            JSON.stringify({ x402Version: 2, resource: getResource, accepts: getAccepts, ...(getChain.id === "base" ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}) }),
             "utf8",
           ).toString("base64"),
         },
@@ -386,7 +420,7 @@ export async function handleUsdcPayPerCall(
       status: 402,
       headers: {
         ...HEADERS,
-        "PAYMENT-REQUIRED": Buffer.from(JSON.stringify({ x402Version: 2, resource: x402Body.resource, accepts: accepts.map(({ outputSchema: _o, ...rest }) => rest) }), "utf8").toString("base64"),
+        "PAYMENT-REQUIRED": Buffer.from(JSON.stringify({ x402Version: 2, resource: x402Body.resource, accepts: accepts.map(({ outputSchema: _o, ...rest }) => rest), ...(chain.id === "base" ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}) }), "utf8").toString("base64"),
       },
     });
   }
@@ -484,6 +518,25 @@ export async function handleUsdcPayPerCall(
           amount_atomic: price.atomic,
           amount_usdc: price.usdc,
           settled_via: chain.freeFacilitator,
+        };
+      } else if (chain.id === "base" && process.env.CDP_API_KEY_ID && process.env.CDP_API_KEY_SECRET) {
+        const cdpReq = {
+          ...reqForFacilitator,
+          ...(reqVer === 2 ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}),
+        };
+        const cdpOut = await settleRiskGateWithCoinbaseCdp(paymentPayload as Record<string, unknown>, cdpReq);
+        if (!cdpOut.ok) {
+          return bad(cdpOut.error, 402);
+        }
+        const { extensionResponses: _ext, ...buyerSettle } = cdpOut.settle;
+        settlementHeader = Buffer.from(JSON.stringify(buyerSettle), "utf8").toString("base64");
+        proof = {
+          network,
+          tx_hash: cdpOut.settle.transaction!,
+          payer: cdpOut.settle.payer || cdpOut.verify.payer || "0x0000000000000000000000000000000000000000",
+          amount_atomic: price.atomic,
+          amount_usdc: price.usdc,
+          settled_via: "https://api.cdp.coinbase.com/platform/v2/x402",
         };
       } else {
         const verifyRes = await fetcher(chain.freeFacilitator + "/verify", {
