@@ -8,7 +8,7 @@ import {verifyHot50SignedGroReadbacks} from "./risk-stream-autonomous-hot50.mjs"
 const headers={"Cache-Control":"private,no-store","X-Content-Type-Options":"nosniff",
  "Vary":"Authorization"};
 const json=(body,status)=>Response.json(body,{status,headers});
-const VALID_NETWORKS=new Set(["base","polygon","arc"]);
+const VALID_NETWORKS=new Set(["base","polygon","arc","xlayer"]);
 const TX_RE=/^0x[0-9a-fA-F]{64}$/;
 
 function validLedgerAuth(request,env){
