@@ -118,6 +118,7 @@ function validateSignedDecision(value: Record<string, unknown>, keySpki: string,
 export async function handleUsdcPayPerCall(
   request: Request,
   fetcher: typeof fetchWithoutRedirect = fetchWithoutRedirect,
+  defaultNetwork: MainnetUsdcChainId = "base",
 ): Promise<Response> {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: HEADERS });
   if (request.method === "GET") {
@@ -132,7 +133,9 @@ export async function handleUsdcPayPerCall(
           standard: PRICE_BY_TIER.standard.usdc,
           complex_full: PRICE_BY_TIER.complex_full.usdc,
         },
-        networks: Object.values(MAINNET_USDC_PAY_PER_CALL_CHAINS),
+        networks: defaultNetwork === "xlayer"
+          ? [MAINNET_USDC_PAY_PER_CALL_CHAINS.xlayer, ...Object.values(MAINNET_USDC_PAY_PER_CALL_CHAINS).filter((c) => c.id !== "xlayer")]
+          : Object.values(MAINNET_USDC_PAY_PER_CALL_CHAINS),
         decision_support_notice: DECISION_SUPPORT_NOTICE,
       },
       { status: 200, headers: HEADERS },
@@ -149,7 +152,9 @@ export async function handleUsdcPayPerCall(
     return bad("INVALID_JSON", 400);
   }
   if (!isRecord(body)) return bad("INVALID_RISK_GATE_REQUEST", 400);
-  const category = typeof body.category === "string" ? CATEGORIES[body.category as keyof typeof CATEGORIES] : undefined;
+  const hasPaymentHeader = Boolean((request.headers.get("payment-signature") ?? request.headers.get("x-payment") ?? "").trim() || (typeof body.tx_hash === "string" && body.tx_hash.trim()));
+  const categoryInput = typeof body.category === "string" ? body.category : (defaultNetwork === "xlayer" && !hasPaymentHeader && body.category === undefined ? "GEOPOLITICS" : undefined);
+  const category = typeof categoryInput === "string" ? CATEGORIES[categoryInput as keyof typeof CATEGORIES] : undefined;
   const rawTier = typeof body.tier === "string" && body.tier.trim().length > 0 ? body.tier.trim() : "basic_focused";
   const tier = TIER_ALIASES[rawTier as keyof typeof TIER_ALIASES] ?? rawTier;
   const rawCountry =
@@ -160,9 +165,9 @@ export async function handleUsdcPayPerCall(
         : typeof body.countryIso3 === "string"
           ? body.countryIso3
           : "";
-  const countryIso3 = rawCountry.trim().toUpperCase();
+  const countryIso3 = (rawCountry.trim() || (defaultNetwork === "xlayer" && !hasPaymentHeader && rawCountry === "" && body.country_iso3 === undefined && body.country === undefined ? "USA" : "")).toUpperCase();
   const queryNetwork = new URL(request.url).searchParams.get("network") ?? "";
-  const rawNetInput = (typeof body.network === "string" && body.network.trim() ? body.network : queryNetwork || "base").trim().toLowerCase();
+  const rawNetInput = (typeof body.network === "string" && body.network.trim() ? body.network : queryNetwork || defaultNetwork).trim().toLowerCase();
   const NET_ALIASES: Record<string, string> = {
     "eip155:196": "xlayer",
     "196": "xlayer",
