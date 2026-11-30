@@ -108,8 +108,8 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Cryptographically signed, derived Risk Gate intelligence with Ed25519 GRO provenance and verified
           commercial redistribution and AI-agent usage rights. Built for direct API consumers, AI agents,
-          and enterprise partner access. Base USDC x402 and prepaid-credit access are shown as locked previews;
-          no payment or credit debit is activated here.
+          and enterprise partner access. Pay-per-call x402 v2 USDC ($0.15-$0.30 on Base, Polygon, and Arc) is live at
+          /api/v1/payments/usdc-risk-gate, or email contact@geomacro.live for custom monthly packs.
         </p>
       </aside>
     </section>

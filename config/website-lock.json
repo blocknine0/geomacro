@@ -1686,5 +1686,14 @@
       "README.md"
     ],
     "exact_blob_lock": true
+  },
+  "approved_pricing_copy_live_20261130": {
+    "approval": "Founder approved updating category-api-pricing.tsx (live x402 v2 + custom monthly packs) and fixing One-time typo in dual-rail-checkout.tsx on 2026-11-30.",
+    "approved_source_commit": "6e85ed12ee122a74838df7e63c0249a1e611edfd",
+    "approved_paths": [
+      "src/components/category-api-pricing.tsx",
+      "src/components/dual-rail-checkout.tsx"
+    ],
+    "exact_blob_lock": true
   }
 }
