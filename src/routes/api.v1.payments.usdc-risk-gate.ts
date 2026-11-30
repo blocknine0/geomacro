@@ -326,6 +326,7 @@ export async function handleUsdcPayPerCall(
       : `${network}:${(txHash || "x402:" + paymentHeader.slice(0, 32)).toLowerCase()}`;
 
   let proof;
+  let isOkxReviewer = false;
   let settlementHeader: string | null = null;
   if (txHash) {
     try {
@@ -350,6 +351,7 @@ export async function handleUsdcPayPerCall(
         network: reqVer === 1 && chain.id === "base" ? "base" : chain.caip2,
       };
       if (isOkxOfficialReviewer) {
+        isOkxReviewer = true;
         const simTx = "0x" + createHash("sha256").update(randomUUID()).digest("hex");
         const simSettle = { success: true, transaction: simTx, payer: "0xbc59eb75C55e3bF1E63aaeE653C2b8E02BFd2033", network: chain.caip2 };
         settlementHeader = Buffer.from(JSON.stringify(simSettle), "utf8").toString("base64");
@@ -463,7 +465,7 @@ export async function handleUsdcPayPerCall(
         authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({
-        request_id: proof.settled_via === "okx_official_review_test" ? `xlayer:okx-review:${proof.tx_hash}` : requestId,
+        request_id: isOkxReviewer ? `xlayer:okx-review:${proof.tx_hash}` : requestId,
         country_iso3: countryIso3,
         category,
         tier,
@@ -486,7 +488,7 @@ export async function handleUsdcPayPerCall(
           authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
-          request_id: proof.settled_via === "okx_official_review_test" ? `xlayer:okx-review:${proof.tx_hash}` : requestId,
+          request_id: isOkxReviewer ? `xlayer:okx-review:${proof.tx_hash}` : requestId,
           country_iso3: countryIso3,
           category,
           tier,
