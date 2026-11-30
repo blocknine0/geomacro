@@ -34,6 +34,17 @@ export const MAINNET_USDC_PAY_PER_CALL_CHAINS = Object.freeze({
     fallbackRpcUrls: ["https://rpc.blockdaemon.mainnet.arc.io", "https://rpc.mainnet.arc.io"],
     freeFacilitator: null,
   }),
+  xlayer: Object.freeze({
+    id: "xlayer" as const,
+    name: "X Layer",
+    chainId: 196,
+    caip2: "eip155:196" as const,
+    asset: "0x779ded0c9e1022225f8e0630b35a9b54be713736" as const,
+    alternateAssets: ["0x74b7F16337b8972027F6196A17a631aC6dE26d22"] as const,
+    rpcUrl: "https://rpc.xlayer.tech",
+    fallbackRpcUrls: ["https://xlayerrpc.okx.com"],
+    freeFacilitator: "https://web3.okx.com/api/v6/pay/x402",
+  }),
 } as const);
 
 export type MainnetUsdcChainId = keyof typeof MAINNET_USDC_PAY_PER_CALL_CHAINS;
@@ -132,7 +143,8 @@ export async function verifyMainnetUsdcTransferReceipt(input: {
     ) {
       return false;
     }
-    if (addr === chain.asset.toLowerCase()) {
+    const altAssets = (chain as { alternateAssets?: readonly string[] }).alternateAssets ?? [];
+    if (addr === chain.asset.toLowerCase() || altAssets.some((a) => a.toLowerCase() === addr)) {
       return BigInt(log.data) >= minAtomic;
     }
     if (input.network === "arc" && addr === ARC_NATIVE_LOG) {
