@@ -37,7 +37,7 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
       <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
         One canonical Risk Gate endpoint serves all three categories. Select the evidence tier and pass
         <code className="mx-1">category</code> and <code>country_iso3</code> in the request. The credit equivalents use
-        the published conversion of 1 credit = $0.01 USD; payments remain locked in this preview.
+        the published conversion of 1 credit = $0.01 USD, settled live via x402 v2 or prepaid USDC packs.
       </p>
       <div className="mt-5 overflow-x-auto rounded-xl border border-border">
         <table className="w-full min-w-[300px] text-left text-sm">
@@ -99,7 +99,7 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
         <p>
           Direct API and AI-agent consumers receive derived intelligence with Ed25519-signed GRO provenance
           and verified commercial redistribution rights. Every delivery remains subject to evidence, rights,
-          signature and entitlement checks; payment activation remains separately gated.
+          signature and entitlement checks, with live x402 v2 settlement on Base, Polygon, Arc, and X Layer.
         </p>
         <p>There is no category surcharge. The same tier price applies across all three categories.</p>
       </div>
