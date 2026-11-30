@@ -487,6 +487,12 @@ const ApiV1PaymentsUsdcRiskGateRoute =
     path: '/api/v1/payments/usdc-risk-gate',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiV1PaymentsXlayerRiskGateRoute =
+  ApiV1PaymentsXlayerRiskGateRouteImport.update({
+    id: '/api/v1/payments/xlayer-risk-gate',
+    path: '/api/v1/payments/xlayer-risk-gate',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiX402CircleIntelligenceRoute =
   ApiX402CircleIntelligenceRouteImport.update({
     id: '/api/x402/circle_/intelligence',
@@ -699,6 +705,7 @@ export interface FileRoutesByTo {
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
   '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
+  '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
   '/api/x402/circle/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk/availability': typeof ApiX402RiskAvailabilityRoute
@@ -786,6 +793,7 @@ export interface FileRoutesById {
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
   '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
+  '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
   '/api/x402/circle_/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined_/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk_/availability': typeof ApiX402RiskAvailabilityRoute
@@ -874,6 +882,7 @@ export interface FileRouteTypes {
     | '/api/v1/payments/preflight'
     | '/api/v1/payments/usdc-pack-activate'
     | '/api/v1/payments/usdc-risk-gate'
+    | '/api/v1/payments/xlayer-risk-gate'
     | '/api/x402/circle/intelligence'
     | '/api/x402/nevermined/intelligence'
     | '/api/x402/risk/availability'
@@ -960,6 +969,7 @@ export interface FileRouteTypes {
     | '/api/v1/payments/preflight'
     | '/api/v1/payments/usdc-pack-activate'
     | '/api/v1/payments/usdc-risk-gate'
+    | '/api/v1/payments/xlayer-risk-gate'
     | '/api/x402/circle/intelligence'
     | '/api/x402/nevermined/intelligence'
     | '/api/x402/risk/availability'
@@ -1046,6 +1056,7 @@ export interface FileRouteTypes {
     | '/api/v1/payments/preflight'
     | '/api/v1/payments/usdc-pack-activate'
     | '/api/v1/payments/usdc-risk-gate'
+    | '/api/v1/payments/xlayer-risk-gate'
     | '/api/x402/circle_/intelligence'
     | '/api/x402/nevermined_/intelligence'
     | '/api/x402/risk_/availability'
@@ -1676,6 +1687,13 @@ declare module '@tanstack/react-router' {
       path: '/api/v1/payments/usdc-risk-gate'
       fullPath: '/api/v1/payments/usdc-risk-gate'
       preLoaderRoute: typeof ApiV1PaymentsUsdcRiskGateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/payments/xlayer-risk-gate': {
+      id: '/api/v1/payments/xlayer-risk-gate'
+      path: '/api/v1/payments/xlayer-risk-gate'
+      fullPath: '/api/v1/payments/xlayer-risk-gate'
+      preLoaderRoute: typeof ApiV1PaymentsXlayerRiskGateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/x402/circle_/intelligence': {
