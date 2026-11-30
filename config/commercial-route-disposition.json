@@ -336,6 +336,10 @@
     "/api/v1/payments/usdc-pack-activate": {
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
+    },
+    "/api/v1/payments/xlayer-risk-gate": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
     }
   }
 }

@@ -85,6 +85,7 @@ import { Route as ApiV1PaymentsPaypalRouteImport } from './routes/api.v1.payment
 import { Route as ApiV1PaymentsPreflightRouteImport } from './routes/api.v1.payments.preflight'
 import { Route as ApiV1PaymentsUsdcPackActivateRouteImport } from './routes/api.v1.payments.usdc-pack-activate'
 import { Route as ApiV1PaymentsUsdcRiskGateRouteImport } from './routes/api.v1.payments.usdc-risk-gate'
+import { Route as ApiV1PaymentsXlayerRiskGateRouteImport } from './routes/api.v1.payments.xlayer-risk-gate'
 import { Route as ApiX402CircleIntelligenceRouteImport } from './routes/api.x402.circle_.intelligence'
 import { Route as ApiX402NeverminedIntelligenceRouteImport } from './routes/api.x402.nevermined_.intelligence'
 import { Route as ApiX402RiskAvailabilityRouteImport } from './routes/api.x402.risk_.availability'
@@ -611,6 +612,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
   '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
+  '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
   '/api/x402/circle/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk/availability': typeof ApiX402RiskAvailabilityRoute
@@ -1131,6 +1133,7 @@ export interface RootRouteChildren {
   ApiV1PaymentsPreflightRoute: typeof ApiV1PaymentsPreflightRoute
   ApiV1PaymentsUsdcPackActivateRoute: typeof ApiV1PaymentsUsdcPackActivateRoute
   ApiV1PaymentsUsdcRiskGateRoute: typeof ApiV1PaymentsUsdcRiskGateRoute
+  ApiV1PaymentsXlayerRiskGateRoute: typeof ApiV1PaymentsXlayerRiskGateRoute
   ApiX402CircleIntelligenceRoute: typeof ApiX402CircleIntelligenceRoute
   ApiX402NeverminedIntelligenceRoute: typeof ApiX402NeverminedIntelligenceRoute
   ApiX402RiskAvailabilityRoute: typeof ApiX402RiskAvailabilityRoute
@@ -1814,6 +1817,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1PaymentsPreflightRoute: ApiV1PaymentsPreflightRoute,
   ApiV1PaymentsUsdcPackActivateRoute: ApiV1PaymentsUsdcPackActivateRoute,
   ApiV1PaymentsUsdcRiskGateRoute: ApiV1PaymentsUsdcRiskGateRoute,
+  ApiV1PaymentsXlayerRiskGateRoute: ApiV1PaymentsXlayerRiskGateRoute,
   ApiX402CircleIntelligenceRoute: ApiX402CircleIntelligenceRoute,
   ApiX402NeverminedIntelligenceRoute: ApiX402NeverminedIntelligenceRoute,
   ApiX402RiskAvailabilityRoute: ApiX402RiskAvailabilityRoute,
