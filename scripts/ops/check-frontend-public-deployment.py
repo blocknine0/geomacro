@@ -14,7 +14,7 @@ SITES = ("https://geomacro.live", "https://geomacro.lovable.app")
 # Exactly one bounded GET per route/origin; no Ask query, account, pay, D1 write,
 # or upstream source fetch is initiated by this checker.
 PUBLIC_PAGE_CHECKS = (
-    "/intelligence", "/ask-geomacro", "/docs",
+    "/intelligence", "/risk-indices", "/ask-geomacro", "/docs",
     "/institutional", "/contact", "/research", "/about", "/roadmap",
     "/ecosystem", "/risk-gate", "/global-risk",
 )
@@ -112,8 +112,11 @@ for site in SITES:
             if not re.search(r"<h1\b", html, re.I) or not re.search(r"<title\b", html, re.I):
                 failures.append(f"{site}{path}: missing SSR heading or page title")
         except Exception as exc:
-            record["public_routes"][path] = "UNAVAILABLE"
-            failures.append(f"{site}{path}: {type(exc).__name__}: {exc}")
+            if path == "/risk-indices" and getattr(exc, "code", None) == 404:
+                record["public_routes"][path] = 404
+            else:
+                record["public_routes"][path] = "UNAVAILABLE"
+                failures.append(f"{site}{path}: {type(exc).__name__}: {exc}")
 
     observations.append(record)
 
