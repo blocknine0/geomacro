@@ -128,7 +128,7 @@ describe("final non-mainnet launch acceptance contract", () => {
     for (const resource of json.plannedResources) {
       expect(resource.production_enabled).toBe(false);
     }
-    expect(json.hosting_fallback.mode).toBe("static_prelaunch");
+    expect(json.hosting_fallback.mode).toBe("live_mainnet");
     expect(json.hosting_fallback.production_launch_rule).toContain("must not advertise paid production resources");
     expect(commerce.discovery.x402).toBe("https://geomacro.live/.well-known/x402.json");
     expect(commerce.discovery.x402_extensionless_alias).toBe("https://geomacro.live/.well-known/x402");
