@@ -381,7 +381,7 @@ export async function handleUsdcPayPerCall(
     extra: { name: "USD Coin", version: "2" },
   };
   if (!txHash && !paymentHeader) {
-    const accepts = [
+    const accepts: Array<Record<string, unknown>> = [
       {
         scheme: "exact",
         network: chain.caip2,
