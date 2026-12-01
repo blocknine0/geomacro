@@ -684,8 +684,89 @@ export async function handleUsdcPayPerCall(
         return bad("RISK_GATE_SIGNATURE_INVALID", 503);
       }
     }
+    let enrichedValue: Record<string, unknown> = value;
+    if (finalStatus === 200) {
+      const eventLimit = tier === "complex_full" ? 8 : tier === "standard" ? 5 : 3;
+      const findsDomain = category === "macro_fx" ? "macro" : category === "critical_minerals" ? "rare_earth" : "geopolitics";
+      let recentDerivedEvents: Array<Record<string, unknown>> = [];
+      try {
+        const findsRes = await fetcher("https://geomacro.live/api/v1/finds", {
+          method: "GET",
+          redirect: "manual",
+          headers: { accept: "application/json" },
+          signal: AbortSignal.timeout(1500),
+        });
+        if (findsRes.ok) {
+          const findsJson = (await findsRes.json()) as { cards?: Array<Record<string, unknown>> };
+          const cards = Array.isArray(findsJson?.cards) ? findsJson.cards : [];
+          const domainCards = cards.filter((c) => String(c?.domain ?? "") === findsDomain);
+          const countryCards = domainCards.filter((c) => {
+            const hay = `${String(c?.headline ?? "")} ${String(c?.what_changed ?? "")}`.toUpperCase();
+            return hay.includes(`(${countryIso3})`) || hay.includes(` ${countryIso3} `);
+          });
+          const picked = [
+            ...countryCards.map((c) => ({ c, scope: "country" })),
+            ...domainCards.filter((c) => !countryCards.includes(c)).map((c) => ({ c, scope: "global_domain" })),
+          ].slice(0, eventLimit);
+          recentDerivedEvents = picked.map(({ c, scope }) => ({
+            observed_at: c.published_at ?? null,
+            domain: c.domain ?? findsDomain,
+            scope,
+            headline: c.headline ?? null,
+            what_changed: c.what_changed ?? null,
+            why_it_matters: c.why_it_matters ?? null,
+          }));
+        }
+      } catch {}
+      const domainTriggers: Record<string, string[]> = {
+        geopolitics: [
+          `Track official sanctions, export-control, and maritime/border advisories for ${countryIso3}`,
+          "Escalate or hedge if severity crosses 55 (REDUCE_LIMIT) or 75 (PAUSE)",
+        ],
+        macro_fx: [
+          `Track central-bank rate guidance, capital-control notices, and sovereign FX liquidity for ${countryIso3}`,
+          "Re-price spread/leverage limits if severity crosses 55 (REDUCE_LIMIT) or 75 (PAUSE)",
+        ],
+        critical_minerals: [
+          `Track export quotas, mining/refining permits, and chokepoint shipping disruptions for ${countryIso3}`,
+          "Tighten procurement/inventory buffers if severity crosses 55 (REDUCE_LIMIT) or 75 (PAUSE)",
+        ],
+      };
+      const tierScope =
+        tier === "complex_full"
+          ? "COMPLEX ($0.30): full multi-factor attribution, up to 8 derived events, 7d rollup check, and mitigation policy"
+          : tier === "standard"
+            ? "STANDARD ($0.20): multi-source corroborated risk context, up to 5 derived events, and domain watch triggers"
+            : "BASIC ($0.15): focused pre-execution risk gate verdict, up to 3 derived events, and policy cap";
+      const rgObj = isRecord(value.risk_gate) ? value.risk_gate : {};
+      const existingBrief = isRecord(value.analyst_brief) ? value.analyst_brief : {};
+      const tierDeliverables = {
+        tier,
+        price_usdc: price.usdc,
+        included_signals:
+          tier === "complex_full"
+            ? ["verdict", "ed25519_signature", "driver_weights", "counterfactual_blockers", "recent_derived_events_8"]
+            : tier === "standard"
+              ? ["verdict", "ed25519_signature", "driver_weights", "domain_watch_triggers", "recent_derived_events_5"]
+              : ["verdict", "ed25519_signature", "primary_driver", "policy_mitigation_cap", "recent_derived_events_3"],
+        distinct_observations_72h: rgObj.observation_count ?? null,
+        corroborating_sources_count: rgObj.corroboration_sources_count ?? 0,
+      };
+      enrichedValue = {
+        ...value,
+        tier_deliverables: tierDeliverables,
+        analyst_brief: {
+          ...existingBrief,
+          tier_scope: tierScope,
+          recent_derived_events: recentDerivedEvents,
+          watch_triggers: domainTriggers[category] ?? domainTriggers.geopolitics,
+          raw_source_redacted: true,
+          licensed_source_text_included: false,
+        },
+      };
+    }
     return Response.json(
-      { ...value, usdc_payment_proof: proof, decision_support_notice: DECISION_SUPPORT_NOTICE },
+      { ...enrichedValue, usdc_payment_proof: proof, decision_support_notice: DECISION_SUPPORT_NOTICE },
       { status: finalStatus, headers: settlementHeader ? { ...HEADERS, "PAYMENT-RESPONSE": settlementHeader } : HEADERS },
     );
   } catch {
