@@ -27,7 +27,40 @@ async function signedGroForStoreUsdc(db,env,subject,now){
  return row?verifyHotGRO(row,env,subject,now):null;
 }
 const STREAM_CATEGORY=Object.freeze({geopolitics:"GEOPOLITICS",macro:"MACRO_FX",
- critical_minerals:"CRITICAL_MINERALS"});
+ macro_fx:"MACRO_FX",critical_minerals:"CRITICAL_MINERALS",rare_earth:"CRITICAL_MINERALS"});
+const URL_RE=/(?:https?:\/\/|www\.)\S+/gi;
+function sanitizeDerivedText(v,maxLen=500){
+ if(typeof v!=="string")return null;
+ const t=v.replace(URL_RE,"").replace(/\s+/g," ").trim();
+ return t.length>=15?(t.length>maxLen?t.slice(0,maxLen-3).trimEnd()+"...":t):null;
+}
+async function recentDerivedEventsForStoreUsdc(db,subject,category,tier,now){
+ const streamCat=STREAM_CATEGORY[category];
+ if(subject.type!=="country"||!streamCat||!db?.prepare)return [];
+ const limit=tier==="complex_full"?8:tier==="standard"?5:3;
+ try{
+  const {results=[]}=await db.prepare(
+   "SELECT payload_json,created_at FROM risk_stream_signed_gro "+
+   "WHERE country_iso3=? AND category=? AND created_at>=? AND created_at<=? "+
+   "ORDER BY created_at DESC LIMIT ?"
+  ).bind(subject.id,streamCat,new Date(now-72*3600000).toISOString(),new Date(now).toISOString(),limit).all();
+  const out=[];
+  for(const r of results){
+   try{
+    const pl=JSON.parse(r.payload_json);
+    const what=sanitizeDerivedText(pl?.what_happened,420);
+    const brief=pl?.eligible_derived_score?.analyst_brief;
+    const mech=sanitizeDerivedText(brief?.risk_mechanism,260);
+    const down=sanitizeDerivedText(brief?.downstream_effects,260);
+    const why=mech&&down?`${mech} ${down}`:(mech||down||sanitizeDerivedText(pl?.why_it_matters,420));
+    if(what){
+     out.push({observed_at:r.created_at,category:streamCat,what_changed:what,...(why?{why_it_matters:why}:{})});
+    }
+   }catch{}
+  }
+  return out;
+ }catch{return [];}
+}
 async function currentStreamGroForStoreUsdc(db,env,subject,category,now){
  if(subject.type!=="country"||!STREAM_CATEGORY[category])return null;
  const active=await db.prepare("SELECT gro_id,country_iso3,category,event_fingerprint,"+
@@ -79,13 +112,15 @@ export async function storeRiskGateUsdcD1(request,env,now=Date.now()){
 let facts,decision,streamGro=null,legacyGro=null;
  try{
   facts=await readProgressiveFacts(env.DB,parsed.subject,now,parsed.category);
-  const [foundStreamGro,foundLegacyGro,history]=await Promise.all([
-   currentStreamGroForStoreUsdc(env.DB,env,parsed.subject,parsed.category,now),
-   parsed.tier==="complex_full"?signedGroForStoreUsdc(env.DB,env,parsed.subject,now):Promise.resolve(null),
-   parsed.tier==="complex_full"?sevenDayRollupIsReady(env,parsed.subject,now):Promise.resolve(false)
-  ]);
+  const [foundStreamGro,foundLegacyGro,history,recentDerivedEvents]=await Promise.all([
+    currentStreamGroForStoreUsdc(env.DB,env,parsed.subject,parsed.category,now),
+    parsed.tier==="complex_full"?signedGroForStoreUsdc(env.DB,env,parsed.subject,now):Promise.resolve(null),
+    parsed.tier==="complex_full"?sevenDayRollupIsReady(env,parsed.subject,now):Promise.resolve(false),
+    recentDerivedEventsForStoreUsdc(env.DB,parsed.subject,parsed.category,parsed.tier,now)
+   ]);
   streamGro=foundStreamGro;
-  legacyGro=foundLegacyGro;
+   legacyGro=foundLegacyGro;
+   var derivedEvents=recentDerivedEvents;
   const streamCorroborated=Number(streamGro?.payload?.evidence_and_confidence?.corroborated_originals??0)>=2;
   const effectiveFacts=streamCorroborated&&!facts.standard_ready
    ?{...facts,standard_ready:true,corroboration_sources_count:Math.max(2,Number(facts.corroboration_sources_count??0))}
@@ -97,12 +132,50 @@ let facts,decision,streamGro=null,legacyGro=null;
  const chargeable=decision.tierReady===true;
  const chargeCents=chargeable?STORE_RISK_GATE_PRICE_CENTS[parsed.tier]:0;
  const groScore=streamGro?.payload?.eligible_derived_score;
- const analystBrief=groScore?.analyst_brief??{
-  risk_mechanism:"Elevated "+parsed.category+" event density in "+parsed.subject.id+" ("+decision.result.observation_count+" recent observations; primary driver: "+decision.result.primary_driver+").",
-  watch_triggers:["Monitor official central bank, customs, and sanctions notices for "+parsed.subject.id,"Re-check if score crosses 55 (REDUCE_LIMIT) or 75 (PAUSE)"],
-  raw_source_redacted:true,
-  licensed_source_text_included:false
- };
+ const domainTriggers={
+   geopolitics:[
+    "Track official sanctions, export-control, and maritime/border advisories for "+parsed.subject.id,
+    "Escalate or hedge if severity crosses 55 (REDUCE_LIMIT) or 75 (PAUSE)"
+   ],
+   macro_fx:[
+    "Track central-bank rate guidance, capital-control notices, and sovereign FX liquidity for "+parsed.subject.id,
+    "Re-price spread/leverage limits if severity crosses 55 (REDUCE_LIMIT) or 75 (PAUSE)"
+   ],
+   critical_minerals:[
+    "Track export quotas, mining/refining permits, and chokepoint shipping disruptions for "+parsed.subject.id,
+    "Tighten procurement/inventory buffers if severity crosses 55 (REDUCE_LIMIT) or 75 (PAUSE)"
+   ]
+  };
+  const domainKey=decision.result.affected_domain||"geopolitics";
+  const tierScope=parsed.tier==="complex_full"
+   ?"COMPLEX ($0.30): full multi-factor attribution, up to 8 derived events, 7d rollup check, and mitigation policy"
+   :parsed.tier==="standard"
+    ?"STANDARD ($0.20): multi-source corroborated risk context, up to 5 derived events, and domain watch triggers"
+    :"BASIC ($0.15): focused pre-execution risk gate verdict, up to 3 derived events, and policy cap";
+  const tierDeliverables={
+   tier:parsed.tier,
+   price_usdc:(STORE_RISK_GATE_PRICE_CENTS[parsed.tier]/100).toFixed(2),
+   latest_evidence_at:facts.latest_event_clock??null,
+   distinct_observations_72h:decision.result.observation_count,
+   corroborated_events_72h:Number(facts.corroborated_events??0),
+   corroborating_sources_count:decision.result.corroboration_sources_count,
+   ...(parsed.tier==="complex_full"?{seven_day_rollup_ready:Boolean(history),legacy_gro_attached:Boolean(legacyGro?.object_id)}:{})
+  };
+  const recentEventsList=Array.isArray(derivedEvents)?derivedEvents:[];
+  const analystBrief=groScore?.analyst_brief?{
+   ...groScore.analyst_brief,
+   tier_scope:tierScope,
+   tier_deliverables:tierDeliverables,
+   recent_derived_events:recentEventsList
+  }:{
+   tier_scope:tierScope,
+   risk_mechanism:parsed.subject.id+" "+domainKey+" pre-execution gate scored "+decision.result.severity_score+"/100 ("+decision.result.risk.label+") from "+decision.result.observation_count+" distinct 72h observations (primary driver: "+decision.result.primary_driver+", corroborating sources: "+decision.result.corroboration_sources_count+").",
+   tier_deliverables:tierDeliverables,
+   recent_derived_events:recentEventsList,
+   watch_triggers:domainTriggers[domainKey]||domainTriggers.geopolitics,
+   raw_source_redacted:true,
+   licensed_source_text_included:false
+  };
  const decisionGuidance={
   summary:decision.result.recommended_action+" | score "+decision.result.severity_score+"/100 ("+decision.result.risk.label+") | driver: "+decision.result.primary_driver,
   exposure_cap_ratio:decision.result.suggested_mitigation.exposure_cap_ratio,
