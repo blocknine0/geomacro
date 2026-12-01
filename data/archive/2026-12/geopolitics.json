@@ -2,8 +2,46 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-01T19:14:18.319Z",
+  "updated_at": "2026-12-01T23:13:54.360Z",
   "signals": [
+    {
+      "id": "geopolitics-63e24ba3",
+      "category": "geopolitics",
+      "title": "Geomacro finds General Assembly: adopted Resolutions Urging Action to Peacefully Settle Question of Palestine, Demanding Israel Withdraw from Occupied Syrian Golan · Palestinian territories",
+      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
+      "what_changed": "General Assembly adopted Resolutions Urging Action to Peacefully Settle Question of Palestine, Demanding Israel Withdraw from Occupied Syrian Golan. Country or region mentioned: Palestinian territories.",
+      "geography": "Palestinian territories",
+      "development_type": "official update",
+      "topic": "foreign policy",
+      "published_at": "2026-12-01T23:01:39.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-ce5e450c",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom: launched new military command centre to boost homeland defence · United Kingdom",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "United Kingdom launched new military command centre to boost homeland defence. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "geopolitical security",
+      "published_at": "2026-12-01T22:30:06.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-55826ed6",
       "category": "geopolitics",
