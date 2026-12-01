@@ -219,6 +219,7 @@ const approvedPricing = [
   config.approved_readme_mermaid_20261130,
   config.approved_pricing_copy_live_20261130,
   config.approved_hide_stale_sep16_banner_20261130,
+  config.approved_institutional_live_copy_20261201,
 ];
 // Each explicit founder approval is limited to EXACT committed blob content,
 // not a wildcard route or a mutable baseline. Future UI changes require a
