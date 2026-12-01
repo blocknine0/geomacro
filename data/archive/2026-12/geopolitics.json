@@ -2,8 +2,25 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-01T10:14:15.519Z",
+  "updated_at": "2026-12-01T19:14:18.319Z",
   "signals": [
+    {
+      "id": "geopolitics-55826ed6",
+      "category": "geopolitics",
+      "title": "Geomacro finds UN's Türk: urged accountability for Israel ‘crimes against humanity’ · Israel",
+      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
+      "what_changed": "UN's Türk urged accountability for Israel ‘crimes against humanity’. Country or region mentioned: Israel.",
+      "geography": "Israel",
+      "development_type": "official update",
+      "topic": "foreign policy",
+      "published_at": "2026-12-01T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-d1717f03",
       "category": "geopolitics",
