@@ -30,7 +30,16 @@ const SOURCES=Object.freeze({
   issuer_country:"CAN",issuer:"Natural Resources Canada",format:"atom"},
   {url:"https://news.gov.bc.ca/ministries/mining-and-critical-minerals/feed",
   host:"news.gov.bc.ca",path:/^\/releases\/20\d{2}[A-Z]{2,6}\d{4}-\d{6}$/u,
-  issuer_country:"CAN",issuer_level:"PROVINCIAL",issuer:"Province of British Columbia"}],
+  issuer_country:"CAN",issuer_level:"PROVINCIAL",issuer:"Province of British Columbia"},
+  {url:"https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+  host:"www.gov.uk",path:/^\/government\/(?:news|publications|speeches)\/[a-z0-9-]+$/u,
+  issuer_country:"GBR",issuer:"UK Department for Business and Trade",format:"atom"},
+  {url:"https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero.atom",
+  host:"www.gov.uk",path:/^\/government\/(?:news|publications|speeches)\/[a-z0-9-]+$/u,
+  issuer_country:"GBR",issuer:"UK Department for Energy Security and Net Zero",format:"atom"},
+  {url:"https://www.energy.gov/rss.xml",
+  host:"www.energy.gov",path:/^\/[a-z0-9/-]+$/u,
+  issuer_country:"USA",issuer:"US Department of Energy"}],
 });
 const resultError=x=>({status:x,items:[],checked:1});
 const capped=async(url,fetchImpl)=>{
