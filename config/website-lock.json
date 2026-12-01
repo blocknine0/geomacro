@@ -1706,7 +1706,7 @@
   },
   "approved_institutional_live_copy_20261201": {
     "approval": "Founder approved updating /institutional x402 live copy and carrying forward agent.json and category-api-pricing.test.tsx on 2026-12-01.",
-    "approved_source_commit": "2182449758dd74d52b23d25d5eec7bfa4b581462",
+    "approved_source_commit": "ddb96feebb96dd670f330d258f27f5e909637a9d",
     "approved_paths": [
       "public/.well-known/agent.json",
       "src/components/category-api-pricing.test.tsx",
