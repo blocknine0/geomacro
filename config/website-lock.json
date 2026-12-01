@@ -1713,5 +1713,14 @@
       "src/routes/institutional.tsx"
     ],
     "exact_blob_lock": true
+  },
+  "approved_x402_live_discovery_20261201": {
+    "approval": "Founder approved updating /.well-known/x402 and /.well-known/x402.json to live mainnet discovery on 2026-12-01.",
+    "approved_source_commit": "ff053d5ea8fcf1f912dd1ef6dd51ede4d4ac34b4",
+    "approved_paths": [
+      "public/.well-known/x402",
+      "public/.well-known/x402.json"
+    ],
+    "exact_blob_lock": true
   }
 }

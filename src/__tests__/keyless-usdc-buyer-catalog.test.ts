@@ -35,9 +35,9 @@ describe("keyless merchant x402 buyer catalog is exact-price and no-funds",()=>{
   expect(catalog.guardrails.revenues_verified_by_catalog).toBe(false);
   expect(catalog.routes.no_charge_availability.method).toBe("POST");
   expect(catalog.routes.paid_candidate.method).toBe("POST");
-  expect(manifest.status).toBe("prelaunch");
-  expect(manifest.productionFundsAuthorized).toBe(false);
-  expect(manifest.resources).toEqual([]);
+  expect(manifest.status).toBe("live");
+  expect(manifest.productionFundsAuthorized).toBe(true);
+  expect(manifest.resources.length).toBeGreaterThanOrEqual(2);
  });
  it("protects published website lock and creates backend-only public endpoint",()=>{
   const route=readFileSync("src/routes/api.v1.pricing.ts","utf8");

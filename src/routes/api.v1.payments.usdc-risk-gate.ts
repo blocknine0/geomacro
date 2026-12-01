@@ -196,6 +196,24 @@ export async function handleUsdcPayPerCall(
         asset: getChain.asset,
         extra: getChain.id === "xlayer" ? { name: "USD₮0", version: "1" } : { name: "USD Coin", version: "2" },
       },
+      ...(!reqUrl.searchParams.has("network") && defaultNetwork === "base"
+        ? (["polygon", "arc"] as const).map((n) => {
+            const c = MAINNET_USDC_PAY_PER_CALL_CHAINS[n];
+            return {
+              scheme: "exact",
+              network: c.caip2,
+              maxAmountRequired: getPrice.atomic,
+              amount: getPrice.atomic,
+              resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+              description: "GeoMacro basic_focused Risk Gate (POST country_iso3, category, tier)",
+              mimeType: "application/json",
+              payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
+              maxTimeoutSeconds: 300,
+              asset: c.asset,
+              extra: { name: "USD Coin", version: "2" },
+            };
+          })
+        : []),
     ];
     const getResource = {
       url: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
@@ -363,7 +381,7 @@ export async function handleUsdcPayPerCall(
     extra: { name: "USD Coin", version: "2" },
   };
   if (!txHash && !paymentHeader) {
-    const accepts = [
+    const accepts: Array<Record<string, unknown>> = [
       {
         scheme: "exact",
         network: chain.caip2,
@@ -390,6 +408,24 @@ export async function handleUsdcPayPerCall(
         },
         extra: chain.id === "xlayer" ? { name: "USD₮0", version: "1" } : { name: "USD Coin", version: "2" },
       },
+      ...(defaultNetwork === "base" && !body.network && !queryNetwork
+        ? (["polygon", "arc"] as const).map((n) => {
+            const c = MAINNET_USDC_PAY_PER_CALL_CHAINS[n];
+            return {
+              scheme: "exact",
+              network: c.caip2,
+              maxAmountRequired: price.atomic,
+              amount: price.atomic,
+              resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+              description: `GeoMacro ${tier} Risk Gate for ${countryIso3} (${category})`,
+              mimeType: "application/json",
+              payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
+              maxTimeoutSeconds: 300,
+              asset: c.asset,
+              extra: { name: "USD Coin", version: "2" },
+            };
+          })
+        : []),
       ...(chain.id === "xlayer"
         ? [
             {
