@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-11-30T23:44:41.847Z",
+  "generated_at": "2026-12-01T04:12:13.566Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,25 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-dd5c4189",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council: extended Al-Shabaab Sanctions Measures concerning Somalia, Renews Panel of Experts’ Mandate, Adopting Resolution 2839 (2026) · Somalia",
+      "why_it_matters": "Official sanctions-related developments can affect settlement, trade routing and cross-border exposure. The direction and enforceability of any change still need case-specific review.",
+      "what_changed": "Security Council extended Al-Shabaab Sanctions Measures concerning Somalia, Renews Panel of Experts’ Mandate, Adopting Resolution 2839 (2026). Country or region mentioned: Somalia.",
+      "geography": "Somalia",
+      "development_type": "trade restriction",
+      "topic": "sanctions and trade restrictions",
+      "published_at": "2026-12-01T00:23:31.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "macro-6e1ab892",
       "category": "macro",
@@ -368,23 +387,6 @@
       "sources_credited": [
         "Contains public sector information licensed under the Open Government Licence v3.0."
       ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-791050dc",
-      "category": "geopolitics",
-      "title": "Geomacro finds Funding: cut raise risks of trafficking and exploitation for refugee children",
-      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
-      "what_changed": "Funding cut raise risks of trafficking and exploitation for refugee children.",
-      "geography": null,
-      "development_type": "funding",
-      "topic": "geopolitical security",
-      "published_at": "2026-11-16T12:00:00.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null

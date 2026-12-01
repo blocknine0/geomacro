@@ -1,0 +1,27 @@
+{
+  "schema": "geomacro.permanent-derived-news-archive-month.v1",
+  "month": "2026-12",
+  "category": "geopolitics",
+  "updated_at": "2026-12-01T04:12:13.566Z",
+  "signals": [
+    {
+      "id": "geopolitics-dd5c4189",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council: extended Al-Shabaab Sanctions Measures concerning Somalia, Renews Panel of Experts’ Mandate, Adopting Resolution 2839 (2026) · Somalia",
+      "why_it_matters": "Official sanctions-related developments can affect settlement, trade routing and cross-border exposure. The direction and enforceability of any change still need case-specific review.",
+      "what_changed": "Security Council extended Al-Shabaab Sanctions Measures concerning Somalia, Renews Panel of Experts’ Mandate, Adopting Resolution 2839 (2026). Country or region mentioned: Somalia.",
+      "geography": "Somalia",
+      "development_type": "trade restriction",
+      "topic": "sanctions and trade restrictions",
+      "published_at": "2026-12-01T00:23:31.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    }
+  ]
+}
