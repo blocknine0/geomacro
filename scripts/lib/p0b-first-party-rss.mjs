@@ -8,7 +8,11 @@ import {officialItemNativePublicationMs} from "./official-native-item-publicatio
 import {p0bProjectEvidenceBounded} from "./p0b-event-grounded-projection.mjs";
 const SOURCES=Object.freeze({
  geopolitics:[{url:"https://news.un.org/feed/subscribe/en/news/all/rss.xml",host:"news.un.org",
-  path:/^\/en\/story\/20\d{2}\/\d{1,2}\/[a-z0-9-]+$/u}],
+  path:/^\/en\/story\/20\d{2}\/\d{1,2}\/[a-z0-9-]+$/u},
+  {url:"https://www.wto.org/library/rss/latest_news_e.xml",host:"www.wto.org",
+   path:/^\/english\/news_e\/[a-z0-9_/-]+\.htm$/u,issuer:"World Trade Organization"},
+  {url:"https://ec.europa.eu/commission/presscorner/api/rss?language=en",host:"ec.europa.eu",
+   path:/^\/commission\/presscorner\/detail\/en\/[a-z0-9_/-]+$/iu,issuer:"European Commission"}],
  macro:[{url:"https://www.federalreserve.gov/feeds/press_monetary.xml",host:"www.federalreserve.gov",
   path:/^\/newsevents\/pressreleases\/monetary20\d{6}[a-z]?\.htm$/u,
   issuer_country:"USA",issuer:"Federal Reserve Board"},
@@ -24,7 +28,9 @@ const SOURCES=Object.freeze({
   // publisher-native dated news release.
   {url:"https://www.bls.gov/feed/eci.rss",host:"www.bls.gov",
    path:/^\/news\.release\/(?:eci\.nr\d|archives\/eci_\d{8})\.htm$/u,
-   issuer_country:"USA",issuer:"US Bureau of Labor Statistics"}],
+   issuer_country:"USA",issuer:"US Bureau of Labor Statistics"},
+  {url:"https://www.worldbank.org/en/news/all?format=rss",host:"www.worldbank.org",
+   path:/^\/en\/news\/[a-z0-9_/-]+$/u,issuer:"World Bank"}],
  rare_earth:[{url:"https://api.io.canada.ca/io-server/gc/news/en/v2?dept=naturalresourcescanada&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=Natural%20Resources%20Canada",
   host:"www.canada.ca",path:/^\/en\/natural-resources-canada\/news\/20\d{2}\/\d{2}\/[a-z0-9-]+\.html$/u,
   issuer_country:"CAN",issuer:"Natural Resources Canada",format:"atom"},
