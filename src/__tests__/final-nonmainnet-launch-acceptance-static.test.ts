@@ -129,7 +129,7 @@ describe("final non-mainnet launch acceptance contract", () => {
       expect(resource.production_enabled).toBe(false);
     }
     expect(json.hosting_fallback.mode).toBe("live_mainnet");
-    expect(json.hosting_fallback.production_launch_rule).toContain("must not advertise paid production resources");
+    expect(json.hosting_fallback.production_launch_rule).toContain("Live x402 v2 mainnet endpoints");
     expect(commerce.discovery.x402).toBe("https://geomacro.live/.well-known/x402.json");
     expect(commerce.discovery.x402_extensionless_alias).toBe("https://geomacro.live/.well-known/x402");
     expect(marketplace.canonical_x402_discovery).toBe("https://geomacro.live/.well-known/x402.json");
