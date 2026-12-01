@@ -249,14 +249,35 @@ export async function handleUsdcPayPerCall(
   if ((request.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase() !== "application/json") {
     return bad("UNSUPPORTED_MEDIA_TYPE", 415);
   }
+  const paymentHeader = (
+    request.headers.get("payment-signature") ??
+    request.headers.get("x-payment") ??
+    ""
+  ).trim();
+  const rawBodyText = await request.text();
   let body: unknown;
-  try {
-    body = JSON.parse(await request.text());
-  } catch {
-    return bad("INVALID_JSON", 400);
+  if (!rawBodyText.trim() && !paymentHeader && defaultNetwork !== "xlayer") {
+    body = {};
+  } else {
+    try {
+      body = JSON.parse(rawBodyText);
+    } catch {
+      return bad("INVALID_JSON", 400);
+    }
   }
   if (!isRecord(body)) return bad("INVALID_RISK_GATE_REQUEST", 400);
-  const category = typeof body.category === "string" ? CATEGORIES[body.category as keyof typeof CATEGORIES] : undefined;
+  const txHash = typeof body.tx_hash === "string" ? body.tx_hash.trim() : "";
+  const isUnpaidDiscoveryProbe =
+    defaultNetwork !== "xlayer" &&
+    !paymentHeader &&
+    !txHash &&
+    body.mode !== "prepare" &&
+    Object.keys(body).length === 0;
+  const category = isUnpaidDiscoveryProbe
+    ? "geopolitics"
+    : typeof body.category === "string"
+      ? CATEGORIES[body.category as keyof typeof CATEGORIES]
+      : undefined;
   const rawTier = typeof body.tier === "string" && body.tier.trim().length > 0 ? body.tier.trim() : "basic_focused";
   const tier = TIER_ALIASES[rawTier as keyof typeof TIER_ALIASES] ?? rawTier;
   const rawCountry =
@@ -267,7 +288,7 @@ export async function handleUsdcPayPerCall(
         : typeof body.countryIso3 === "string"
           ? body.countryIso3
           : "";
-  const countryIso3 = rawCountry.trim().toUpperCase();
+  const countryIso3 = isUnpaidDiscoveryProbe ? "IND" : rawCountry.trim().toUpperCase();
   const queryNetwork = new URL(request.url).searchParams.get("network") ?? "";
   const rawNetInput = (typeof body.network === "string" && body.network.trim() ? body.network : queryNetwork || defaultNetwork).trim().toLowerCase();
   const NET_ALIASES: Record<string, string> = {
@@ -327,12 +348,7 @@ export async function handleUsdcPayPerCall(
     );
   }
 
-  const paymentHeader = (
-    request.headers.get("payment-signature") ??
-    request.headers.get("x-payment") ??
-    ""
-  ).trim();
-  const txHash = typeof body.tx_hash === "string" ? body.tx_hash.trim() : "";
+
   const paymentRequirements = {
     scheme: "exact" as const,
     network: chain.caip2,
