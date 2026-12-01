@@ -4685,6 +4685,80 @@
           }
         }
       }
+    },
+    "/api/v1/payments/usdc-risk-gate": {
+      "get": {
+        "summary": "Keyless x402 v2 Risk Gate challenge (Base, Polygon, Arc)",
+        "operationId": "getKeylessUsdcRiskGateChallenge",
+        "security": [],
+        "responses": {
+          "402": {
+            "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base (eip155:8453), Polygon (eip155:137), and Arc (eip155:5042) USDC accepts[]."
+          }
+        }
+      },
+      "post": {
+        "summary": "Keyless x402 v2 Risk Gate (Base, Polygon, Arc USDC) + mode=prepare preflight",
+        "operationId": "postKeylessUsdcRiskGate",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeylessRiskGateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed Risk Gate decision (with PAYMENT-SIGNATURE) or free REQUEST_SHAPE_VALID_NO_CHARGE quote (when mode='prepare').",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeylessRiskGateDecision"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, and Arc USDC options ($0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX)."
+          }
+        }
+      }
+    },
+    "/api/v1/payments/xlayer-risk-gate": {
+      "post": {
+        "summary": "Keyless x402 v2 Risk Gate on X Layer (eip155:196 USDt0 & USDC) + mode=prepare preflight",
+        "operationId": "postKeylessXlayerRiskGate",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeylessRiskGateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed Risk Gate decision (with PAYMENT-SIGNATURE) or free REQUEST_SHAPE_VALID_NO_CHARGE quote (when mode='prepare').",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeylessRiskGateDecision"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required on X Layer (eip155:196, USDt0 & USDC)."
+          }
+        }
+      }
     }
   },
   "x-geomacro": {
@@ -5367,6 +5441,113 @@
           }
         },
         "additionalProperties": true
+      },
+      "KeylessRiskGateRequest": {
+        "type": "object",
+        "required": [
+          "country_iso3",
+          "category"
+        ],
+        "properties": {
+          "country_iso3": {
+            "type": "string",
+            "description": "3-letter ISO-3 country code (aliases: country, countryIso3)."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "GEOPOLITICS",
+              "MACRO_FX",
+              "MACRO",
+              "CRITICAL_MINERALS"
+            ]
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "BASIC",
+              "STANDARD",
+              "COMPLEX"
+            ],
+            "default": "BASIC"
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "base",
+              "polygon",
+              "arc",
+              "xlayer",
+              "eip155:8453",
+              "eip155:137",
+              "eip155:5042",
+              "eip155:196"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "prepare"
+            ],
+            "description": "Optional. Pass 'prepare' for a free HTTP 200 REQUEST_SHAPE_VALID_NO_CHARGE preflight quote without payment."
+          }
+        }
+      },
+      "KeylessRiskGateDecision": {
+        "type": "object",
+        "required": [
+          "ok",
+          "schema",
+          "risk_gate",
+          "decision_signed_payload",
+          "decision_signature_scheme",
+          "decision_signature_key_id",
+          "decision_payload_sha256",
+          "decision_signature_b64",
+          "execution_authorized"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "schema": {
+            "type": "string",
+            "const": "geomacro.progressive-risk-gate-decision.v1"
+          },
+          "risk_gate": {
+            "type": "object"
+          },
+          "tier_deliverables": {
+            "type": "object"
+          },
+          "analyst_brief": {
+            "type": "object"
+          },
+          "decision_signed_payload": {
+            "type": "object",
+            "description": "Canonical sorted-key JSON object signed by Ed25519."
+          },
+          "decision_signature_scheme": {
+            "type": "string",
+            "const": "Ed25519"
+          },
+          "decision_signature_key_id": {
+            "type": "string"
+          },
+          "decision_payload_sha256": {
+            "type": "string"
+          },
+          "decision_signature_b64": {
+            "type": "string"
+          },
+          "usdc_payment_proof": {
+            "type": "object"
+          },
+          "execution_authorized": {
+            "type": "boolean",
+            "const": false
+          }
+        }
       }
     },
     "securitySchemes": {
