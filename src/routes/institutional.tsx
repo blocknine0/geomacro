@@ -55,6 +55,6 @@ function InstitutionalPage() {
       note={
         "Commercial scope, volume and delivery terms are agreed before activation. Contact contact@geomacro.live with your workflow."
       }
-    ><details className="mt-8 border-t border-border pt-4"><summary className="cursor-pointer text-sm font-medium">Pilot delivery scope</summary><p className="mt-3 text-sm leading-7 text-muted-foreground">Signed Risk Objects and Risk Gate direct x402 pay-per-call access are live on mainnet (Base, Polygon, Arc, and X Layer). Broader institutional volume, custom SLAs, and dedicated feeds are scoped and agreed before commercial delivery.</p></details></EditorialPage>
+    ><details className="mt-8 border-t border-border pt-4"><summary className="cursor-pointer text-sm font-medium">Pilot delivery scope</summary><p className="mt-3 text-sm leading-7 text-muted-foreground">Signed Risk Objects and Risk Gate direct x402 pay-per-call access are live on mainnet (Base, Polygon, Arc, and X Layer). Broader institutional volume, custom SLAs, and dedicated feeds are available separately. Scope, service terms and access are agreed before commercial delivery.</p></details></EditorialPage>
   );
 }
