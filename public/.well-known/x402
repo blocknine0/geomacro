@@ -2,14 +2,54 @@
   "x402Version": 2,
   "name": "GeoMacro Global Risk Intelligence",
   "description": "Machine-readable geopolitical, macroeconomic and critical-mineral risk intelligence for software and AI agents.",
-  "status": "prelaunch",
-  "productionFundsAuthorized": false,
+  "status": "live",
+  "productionFundsAuthorized": true,
   "categories": [
     "GEOPOLITICS",
     "MACRO",
     "CRITICAL_MINERALS"
   ],
-  "resources": [],
+  "resources": [
+    {
+      "resource": "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+      "method": "POST",
+      "product": "geomacro_risk_gate_x402_v2",
+      "networks": [
+        "eip155:8453",
+        "eip155:137",
+        "eip155:5042"
+      ],
+      "asset": "USDC",
+      "pricing_usdc": {
+        "BASIC": "0.15",
+        "STANDARD": "0.20",
+        "COMPLEX": "0.30"
+      },
+      "keyless": true,
+      "production_enabled": true,
+      "description": "Keyless x402 v2 pre-execution Risk Gate across 195+ countries (Geopolitics, Macro/FX, Critical Minerals). Ed25519-signed; fails closed at $0 on thin evidence."
+    },
+    {
+      "resource": "https://geomacro.live/api/v1/payments/xlayer-risk-gate",
+      "method": "POST",
+      "product": "geomacro_risk_gate_xlayer_v2",
+      "networks": [
+        "eip155:196"
+      ],
+      "assets": [
+        "USDt0",
+        "USDC"
+      ],
+      "pricing_usdc": {
+        "BASIC": "0.15",
+        "STANDARD": "0.20",
+        "COMPLEX": "0.30"
+      },
+      "keyless": true,
+      "production_enabled": true,
+      "description": "Keyless x402 v2 pre-execution Risk Gate on OKX X Layer (eip155:196) settled in USDt0 or USDC."
+    }
+  ],
   "freeResources": [
     {
       "resource": "https://geomacro.live/api/x402/risk/availability",
@@ -55,10 +95,11 @@
     "a2a_agent_card": "https://geomacro.live/.well-known/agent-card.json",
     "a2a_interface": "https://geomacro.live/api/a2a",
     "a2a_protocol_binding": "HTTP+JSON",
-    "openapi": "https://geomacro.live/openapi-x402.json",
+    "openapi": "https://geomacro.live/openapi.json",
     "commerce": "https://geomacro.live/.well-known/geomacro-commerce.json",
     "agent": "https://geomacro.live/.well-known/geomacro-agent.json",
-    "llms": "https://geomacro.live/llms.txt"
+    "llms": "https://geomacro.live/llms.txt",
+    "openapi_x402": "https://geomacro.live/openapi-x402.json"
   },
   "boundaries": {
     "deliverability_before_payment": true,
@@ -69,8 +110,8 @@
     "raw_private_warehouse_delivery": false
   },
   "hosting_fallback": {
-    "mode": "static_prelaunch",
+    "mode": "live_mainnet",
     "reason": "The current public host serves static well-known resources reliably while runtime server-route support is deployment-dependent.",
-    "production_launch_rule": "This fallback must not advertise paid production resources until live provider configuration, paid E2E acceptance and explicit owner authorization are verified."
+    "production_launch_rule": "Live x402 v2 mainnet endpoints are active at /api/v1/payments/usdc-risk-gate (Base, Polygon, Arc) and /api/v1/payments/xlayer-risk-gate (X Layer)."
   }
 }

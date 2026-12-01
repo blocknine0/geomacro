@@ -157,9 +157,9 @@ describe("production x402 readiness", () => {
     const fallback = JSON.parse(read("public/.well-known/x402"));
     const fallbackJson = JSON.parse(read("public/.well-known/x402.json"));
     expect(fallbackJson).toEqual(fallback);
-    expect(fallback.status).toBe("prelaunch");
-    expect(fallback.resources).toEqual([]);
-    expect(fallback.productionFundsAuthorized).toBe(false);
+    expect(fallback.status).toBe("live");
+    expect(fallback.resources.length).toBeGreaterThanOrEqual(2);
+    expect(fallback.productionFundsAuthorized).toBe(true);
     expect(fallback.plannedResources.every((r: any) => r.production_enabled === false)).toBe(true);
   });
 });

@@ -118,9 +118,9 @@ describe("final non-mainnet launch acceptance contract", () => {
 
     expect(extensionless).toEqual(json);
     expect(json.x402Version).toBe(2);
-    expect(json.status).toBe("prelaunch");
-    expect(json.productionFundsAuthorized).toBe(false);
-    expect(json.resources).toEqual([]);
+    expect(json.status).toBe("live");
+    expect(json.productionFundsAuthorized).toBe(true);
+    expect(json.resources.length).toBeGreaterThanOrEqual(2);
     expect(json.boundaries.execution_authorized).toBe(false);
     expect(json.boundaries.wallet_custody).toBe(false);
     expect(json.boundaries.transaction_signing).toBe(false);
