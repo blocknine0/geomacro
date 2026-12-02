@@ -60,8 +60,7 @@ describe("Geomacro Finds commercial homepage presentation", () => {
     expect(home).toContain("Explore Risk Gate");
     expect(home).toContain("Follow the risks that affect your work.");
     expect(home).not.toContain("Not another raw-data feed.");
-    expect(home).toContain("Monthly Risk Gate Packs start at $15: choose $15, $30, or $60");
-    expect(home).toContain("Mainnet USDC pay-per-call on Arc, Base, and Polygon");
+    expect(home).toContain("Prepaid Risk Gate packs and direct pay-per-call USDC access on Arc, Base, and Polygon are available on our pricing page.");
     expect(home).not.toContain("Monthly plans from $9");
   });
 
