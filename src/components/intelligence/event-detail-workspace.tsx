@@ -121,13 +121,8 @@ export function EventDetailWorkspace({
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
                   Get the actionable risk score, 7-day movement, affected corridors and assets, market-impact analysis, and 24–72h watch triggers with Ed25519 proof, an agent_decision, and an analyst_brief.
                 </p>
-                <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                  <Tier name="BASIC" price="$0.15" />
-                  <Tier name="STANDARD" price="$0.20" />
-                  <Tier name="COMPLEX" price="$0.30" />
-                </div>
                 <Button asChild className="mt-6">
-                  <Link to="/risk-gate">Unlock Signed Risk Gate ($0.15–$0.30) →</Link>
+                  <Link to="/pricing">Unlock Signed Risk Gate → View Pricing</Link>
                 </Button>
               </div>
             </div>

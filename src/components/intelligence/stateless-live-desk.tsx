@@ -95,7 +95,7 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
           </dl>
           <span className="mt-3 inline-flex rounded-full border border-border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-muted-foreground">ACTION POSTURE · {takeaways.posture}</span>
           <a href="/pricing" className="mt-4 flex min-h-11 items-center justify-center rounded-lg bg-primary px-3 py-2 text-center text-xs font-semibold leading-5 text-primary-foreground">
-            Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON ($0.15 · $0.20 · $0.30) → Store &amp; API
+            Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing
           </a>
         </div>
         <time className="mt-4 block text-[11px] text-muted-foreground" dateTime={signal.published_at}>{formatInstant(signal.published_at)}</time>
@@ -356,7 +356,7 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
           A source-neutral briefing across Geopolitics, Macro/FX and Critical Minerals. Public findings are observations; delivered Risk Gates require sufficient evidence.
         </p>
         <p className="mt-3 rounded-lg border border-border/70 bg-card/40 px-3 py-2 text-xs leading-5 text-muted-foreground">
-          Ed25519 Cryptographically Signed · Zero Copyrighted Republishing · Pay-Per-Call from $0.15/check ($0 on Insufficient Evidence)
+          Ed25519 Cryptographically Signed · Zero Copyrighted Republishing · Pay-Per-Call USDC ($0 on Insufficient Evidence)
         </p>
         <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <Clock3 className="h-4 w-4" aria-hidden />
@@ -366,7 +366,7 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
 
       <section aria-label="Risk Gate API pricing" className="mt-5 rounded-xl border border-primary/20 bg-primary/5 p-4">
         <a href="/pricing" className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 py-2 text-center text-sm font-semibold text-primary-foreground">
-          Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON ($0.15 · $0.20 · $0.30) → Store &amp; API
+          Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing
         </a>
       </section>
 

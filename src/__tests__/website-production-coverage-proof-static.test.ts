@@ -28,7 +28,7 @@ describe("public production coverage proof", () => {
   it("keeps Intelligence cards concrete and points each card and the feed header to Store & API", () => {
     const desk = read("src/components/intelligence/stateless-live-desk.tsx");
     const macro = read("src/components/intelligence/macro-fastlane-panel.tsx");
-    const cta = "Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON ($0.15 · $0.20 · $0.30) → Store &amp; API";
+    const cta = "Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing";
 
     expect(desk.match(new RegExp(cta.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gu"))?.length).toBe(2);
     expect(desk).toContain('href="/pricing"');
