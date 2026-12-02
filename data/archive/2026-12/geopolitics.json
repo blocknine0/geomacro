@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-02T03:14:25.680Z",
+  "updated_at": "2026-12-02T11:03:24.319Z",
   "signals": [
     {
       "id": "geopolitics-3bd915ff",
@@ -2235,6 +2235,23 @@
       "geography": "Israel",
       "development_type": "official update",
       "topic": "foreign policy",
+      "published_at": "2026-12-01T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-5984b3b9",
+      "category": "geopolitics",
+      "title": "Geomacro finds Guterres: condemned West Bank church attacks, first Ebola vaccine trial doses given, Yemen water crisis · Palestinian territories",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "Guterres condemned West Bank church attacks, first Ebola vaccine trial doses given, Yemen water crisis. Country or region mentioned: Palestinian territories.",
+      "geography": "Palestinian territories",
+      "development_type": "official update",
+      "topic": "geopolitical security",
       "published_at": "2026-12-01T12:00:00.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
