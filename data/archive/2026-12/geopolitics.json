@@ -2,8 +2,44 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-02T11:03:24.319Z",
+  "updated_at": "2026-12-02T16:11:53.688Z",
   "signals": [
+    {
+      "id": "geopolitics-508e470d",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning The latest escalation is compounding an already dire humanitarian crisis in Yemen · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning The latest escalation is compounding an already dire humanitarian crisis in Yemen. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-02T15:51:23.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-5884b226",
+      "category": "geopolitics",
+      "title": "Geomacro finds UNICEF: urged greater protection for children as violence ramps up · Myanmar",
+      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
+      "what_changed": "UNICEF urged greater protection for children as violence ramps up. Country or region mentioned: Myanmar.",
+      "geography": "Myanmar",
+      "development_type": "official update",
+      "topic": "foreign policy",
+      "published_at": "2026-12-02T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-3bd915ff",
       "category": "geopolitics",
