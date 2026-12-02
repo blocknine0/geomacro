@@ -751,7 +751,7 @@
       "/time_travel/bookmark"
     ],
     "country-source-gap-audit.yml": [
-      "cron: \"15 6 * * 1\"",
+      "cron: \"15 2 * * *\"",
       "workflow_dispatch:"
     ],
     "deploy-web-production-staging.yml": [
