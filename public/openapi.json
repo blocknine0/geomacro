@@ -8,7 +8,8 @@
       "name": "GeoMacro",
       "email": "contact@geomacro.live",
       "url": "https://geomacro.live"
-    }
+    },
+    "x-guidance": "Returns an Ed25519-signed, fail-closed Pre-Execution Risk Gate verdict across 100+ countries (GEOPOLITICS, MACRO_FX, CRITICAL_MINERALS). Input: ISO3 country_iso3, category, and tier. Output: risk score, advisory verdict (execution_authorized=false), watch triggers, and recent derived events. Call before executing cross-border payments, treasury transfers, or DeFi trades."
   },
   "servers": [
     {

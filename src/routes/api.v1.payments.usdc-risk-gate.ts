@@ -784,7 +784,7 @@ export const Route = createFileRoute("/api/v1/payments/usdc-risk-gate")({
           country_iso3: u.searchParams.get("country_iso3") || "IND",
           category: u.searchParams.get("category") || "GEOPOLITICS",
           tier: u.searchParams.get("tier") || "BASIC",
-          network: u.searchParams.get("network") || "base",
+          ...(u.searchParams.get("network") ? { network: u.searchParams.get("network") } : {}),
         };
         const headers = new Headers(request.headers);
         headers.set("content-type", "application/json");
