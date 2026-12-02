@@ -3,7 +3,13 @@
   "info": {
     "title": "GEOMACRO Official APIs and AI Agent v1",
     "version": "1.0.0-prelaunch",
-    "description": "One canonical intelligence engine; free-derived Finds and machine discovery are not commercially signed GROs. All payable operations remain fail-closed and priced by the approved canonical capability catalog."
+    "description": "One canonical intelligence engine; free-derived Finds and machine discovery are not commercially signed GROs. All payable operations remain fail-closed and priced by the approved canonical capability catalog.",
+    "x-guidance": "Returns an Ed25519-signed, fail-closed Pre-Execution Risk Gate verdict across 100+ countries (GEOPOLITICS, MACRO_FX, CRITICAL_MINERALS). Input: ISO3 country_iso3, category, and tier. Output: risk score, advisory verdict (execution_authorized=false), watch triggers, and recent derived events. Call before executing cross-border payments, treasury transfers, or DeFi trades.",
+    "contact": {
+      "name": "GeoMacro",
+      "email": "contact@geomacro.live",
+      "url": "https://geomacro.live"
+    }
   },
   "servers": [
     {
