@@ -222,6 +222,7 @@ const approvedPricing = [
   config.approved_institutional_live_copy_20261201,
   config.approved_centralize_pricing_redirect_20261202,
   config.approved_x402_live_discovery_20261201,
+  config.approved_erc8004_registration_20261202,
 ];
 // Each explicit founder approval is limited to EXACT committed blob content,
 // not a wildcard route or a mutable baseline. Future UI changes require a
