@@ -55,7 +55,7 @@ function RiskGatePage() {
               <Button asChild size="lg" variant="outline" className="h-12 px-6"><Link to="/intelligence">See live intelligence</Link></Button>
             </div>
             <p className="mt-5 max-w-3xl text-xs leading-5 text-muted-foreground">
-              Pay-per-call ($0.15-$0.30 USDC on Arc, Base, and Polygon) and prepaid USDC packs ($15/$30/$60) are available on <Link to="/pricing" hash="payment-checkout" className="underline underline-offset-2">Pricing &amp; Checkout</Link>. API endpoint: <code className="font-mono">POST /api/v1/payments/usdc-risk-gate</code>. Decision support only; execution_authorized: false.
+              Pay-per-call USDC (Arc, Base, and Polygon) and prepaid USDC packs are available on <Link to="/pricing" hash="payment-checkout" className="underline underline-offset-2">Pricing &amp; Checkout</Link>. API endpoint: <code className="font-mono">POST /api/v1/payments/usdc-risk-gate</code>. Decision support only; execution_authorized: false.
             </p>
           </div>
 

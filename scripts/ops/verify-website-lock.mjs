@@ -220,6 +220,7 @@ const approvedPricing = [
   config.approved_pricing_copy_live_20261130,
   config.approved_hide_stale_sep16_banner_20261130,
   config.approved_institutional_live_copy_20261201,
+  config.approved_centralize_pricing_redirect_20261202,
   config.approved_x402_live_discovery_20261201,
 ];
 // Each explicit founder approval is limited to EXACT committed blob content,

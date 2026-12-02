@@ -1722,5 +1722,18 @@
       "public/.well-known/x402.json"
     ],
     "exact_blob_lock": true
+  },
+  "approved_centralize_pricing_redirect_20261202": {
+    "approval": "Founder approved centralizing detailed Risk Gate and pack pricing on /pricing and redirecting other pages on 2026-12-02.",
+    "approved_source_commit": "4a8d510689bfcb76b52cc2a10cd91d1abfc0c5d1",
+    "approved_paths": [
+      "src/components/home/commercial-home.tsx",
+      "src/components/intelligence/card.tsx",
+      "src/components/intelligence/event-detail-workspace.tsx",
+      "src/components/intelligence/stateless-live-desk.tsx",
+      "src/routes/intelligence.tsx",
+      "src/routes/risk-gate.tsx"
+    ],
+    "exact_blob_lock": true
   }
 }

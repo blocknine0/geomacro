@@ -45,8 +45,8 @@ export function EventIntelCard({
           <span className="font-medium text-foreground">Locked intelligence:</span>{" "}
           Action Posture · 0–100 Score &amp; 7d Delta · Corridors &amp; Affected Assets · 24–72h Watch Triggers
         </p>
-        <Link to="/risk-gate" className="mt-3 inline-flex text-xs font-semibold text-primary transition hover:underline">
-          Unlock Signed Risk Gate ($0.15–$0.30) →
+        <Link to="/pricing" className="mt-3 inline-flex text-xs font-semibold text-primary transition hover:underline">
+          Unlock Signed Risk Gate → View Pricing
         </Link>
       </div>
     </article>
