@@ -1665,7 +1665,7 @@
   },
   "approved_openapi_json_20261129": {
     "approval": "Founder approved public/openapi.json with 200 output schema on 2026-11-29.",
-    "approved_source_commit": "2024737dfefc3c720ab5a6d0dec0cf835609803a",
+    "approved_source_commit": "6f9668d90b73b7075400a188ba8a4b444e6caaf8",
     "approved_paths": [
       "public/openapi.json"
     ],
