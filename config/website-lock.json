@@ -1390,7 +1390,7 @@
     "paid_and_checkout_acceptance_gates_remain_required": true
   },
   "approved_intelligence_risk_gate_conversion_20261116": {
-    "approval": "Owner explicitly requested the institutional /intelligence hero, source-neutral Risk \u2192 Effect \u2192 Price Impact preview, tier conversion strip and resolution of the named intelligence freshness/browser health failures on 2026-11-16.",
+    "approval": "Owner explicitly requested the institutional /intelligence hero, source-neutral Risk → Effect → Price Impact preview, tier conversion strip and resolution of the named intelligence freshness/browser health failures on 2026-11-16.",
     "purpose": "Improve only the Intelligence route and desk presentation. Preserve unscored public evidence semantics, source attribution, no copyrighted-source republishing, disabled paid execution, and the independent Global Risk presentation lock.",
     "approved_source_commit": "21f7253d9b46ec51f4ec5521d6db8ca9bb3738c9",
     "approved_paths": [
@@ -1733,6 +1733,14 @@
       "src/components/intelligence/stateless-live-desk.tsx",
       "src/routes/intelligence.tsx",
       "src/routes/risk-gate.tsx"
+    ],
+    "exact_blob_lock": true
+  },
+  "approved_erc8004_registration_20261202": {
+    "approval": "Founder approved adding ERC-8004 /.well-known/agent-registration.json and logo in public/ on 2026-12-02.",
+    "approved_paths": [
+      "public/.well-known/agent-registration.json",
+      "public/geomacro-logo.jpg"
     ],
     "exact_blob_lock": true
   }
