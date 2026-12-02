@@ -4,7 +4,8 @@ import { resignExpiredRiskStreamGro } from "../../workers/control-plane/src/risk
 const CATEGORIES = ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"];
 const PER_CATEGORY_LIMIT = Number(process.env.GRO_RESIGN_LIMIT_PER_CAT || 60);
 const CONCURRENCY = Number(process.env.GRO_RESIGN_CONCURRENCY || 8);
-const WINDOW_MS = 75 * 3600_000;
+// Same-day (24h) window: today's Risk Gate stays active today and expires next day.
+const WINDOW_MS = 24 * 3600_000;
 
 const accountId = process.env.CLOUDFLARE_ACCOUNT_ID || "";
 const apiToken = process.env.CLOUDFLARE_API_TOKEN || "";
@@ -117,7 +118,7 @@ async function main() {
   }
   const now = Date.now();
   const nowIso = new Date(now).toISOString();
-  const minExpIso = new Date(now - WINDOW_MS).toISOString();
+  const minCreatedIso = new Date(now - WINDOW_MS).toISOString();
   const DB = makeD1Adapter();
   const env = {
     DB,
@@ -125,16 +126,16 @@ async function main() {
     RISK_STREAM_GRO_VERIFY_SPKI_B64: process.env.RISK_STREAM_GRO_VERIFY_SPKI_B64,
   };
 
-  const summary = { started_at: nowIso, per_category: {} };
+  const summary = { started_at: nowIso, window_hours: 24, per_category: {} };
 
   for (const cat of CATEGORIES) {
     const candidates = await d1Query(
       `SELECT gro_id, country_iso3, category, event_fingerprint, payload_json, payload_sha256, signature_b64, expires_at
        FROM risk_stream_signed_gro
-       WHERE category = ? AND expires_at <= ? AND expires_at >= ?
+       WHERE category = ? AND expires_at <= ? AND created_at >= ?
        ORDER BY CASE WHEN country_iso3 = 'USA' THEN 0 ELSE 1 END, expires_at DESC
        LIMIT ?`,
-      [cat, nowIso, minExpIso, PER_CATEGORY_LIMIT],
+      [cat, nowIso, minCreatedIso, PER_CATEGORY_LIMIT],
     );
 
     const outcomes = await runPool(candidates, CONCURRENCY, (row) =>
