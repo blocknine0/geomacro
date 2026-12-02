@@ -82,14 +82,14 @@ export async function verifyHot50SignedGroReadbacks(rows,env,now=Date.now()){
      p.subject?.type!=="COUNTRY"||p.subject.id!==row.country_iso3||
      p.category!==row.category||p.event_fingerprint!==row.event_fingerprint||
      p.expires_at!==row.expires_at||
-     !Array.isArray(originalIds)||originalIds.length!==2||
+     !Array.isArray(originalIds)||originalIds.length<2||
      originalIds.some(x=>!HEX64.test(x))||
      originalIds[0]>=originalIds[1]||
      (standardGroId!==row.gro_id&&resignedGroId!==row.gro_id)||
      p.customer_delivery_authorized!==false||p.charged!==false||
      p.execution_authorized!==false||p.certified_risk_index!==false||
-     p.evidence_and_confidence?.corroborated_originals!==2||
-     p.evidence_and_confidence?.independent_parent_entities!==2||
+     Number(p.evidence_and_confidence?.corroborated_originals??0)<2||
+     Number(p.evidence_and_confidence?.independent_parent_entities??0)<2||
      p.evidence_and_confidence?.source_rights_and_origins!=="DUAL_MACHINE_ATTESTED"||
      p.evidence_and_confidence?.raw_sources_not_republished!==true||
      !Number.isFinite(Date.parse(p.generated_at))||

@@ -43,8 +43,8 @@ export async function resignExpiredRiskStreamGro(env,groId,{now=Date.now(),row:k
  if(payload?.schema!=="geomacro.event-stream-gro.v1"||
     payload.customer_delivery_authorized!==false||payload.charged!==false||
     payload.execution_authorized!==false||payload.certified_risk_index!==false||
-    payload.evidence_and_confidence?.corroborated_originals!==2||
-    payload.evidence_and_confidence?.independent_parent_entities!==2||
+    Number(payload.evidence_and_confidence?.corroborated_originals??0)<2||
+    Number(payload.evidence_and_confidence?.independent_parent_entities??0)<2||
     payload.evidence_and_confidence?.source_rights_and_origins!=="DUAL_MACHINE_ATTESTED"||
     payload.evidence_and_confidence?.raw_source_redacted!==true||
     payload.evidence_and_confidence?.raw_sources_not_republished!==true||
@@ -55,7 +55,7 @@ export async function resignExpiredRiskStreamGro(env,groId,{now=Date.now(),row:k
     payload.subject?.type!=="COUNTRY"||payload.subject.id!==old.country_iso3||
     payload.category!==old.category||payload.event_fingerprint!==old.event_fingerprint||
     !HEX.test(old.event_fingerprint??"")||!Array.isArray(payload.source_originals)||
-    payload.source_originals.length!==2||payload.source_originals.some(x=>!HEX.test(x)))
+    payload.source_originals.length<2||payload.source_originals.some(x=>!HEX.test(x)))
   fail("INTERNAL_PAYLOAD_POLICY_INVALID");
 
  const evidence=await env.DB.prepare("SELECT e.observation_id,e.country_iso3,e.category,"+
