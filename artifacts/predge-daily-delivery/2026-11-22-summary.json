@@ -1,0 +1,32 @@
+{
+  "day_utc": "2026-11-22",
+  "created_total": 0,
+  "sent_to_predge_total": 0,
+  "delivered_total": 0,
+  "failed_total": 0,
+  "tier_breakdown": {
+    "BASIC": {
+      "created": 0,
+      "sent_to_predge": 0,
+      "delivered": 0,
+      "failed": 0,
+      "expected_geomacro_net_usd": 0
+    },
+    "STANDARD": {
+      "created": 0,
+      "sent_to_predge": 0,
+      "delivered": 0,
+      "failed": 0,
+      "expected_geomacro_net_usd": 0
+    },
+    "COMPLEX": {
+      "created": 0,
+      "sent_to_predge": 0,
+      "delivered": 0,
+      "failed": 0,
+      "expected_geomacro_net_usd": 0
+    }
+  },
+  "created_by_country_category": {},
+  "expected_geomacro_net_usd": 0
+}
