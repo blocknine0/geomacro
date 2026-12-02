@@ -155,6 +155,7 @@ export async function handleUsdcPayPerCall(
   defaultNetwork: MainnetUsdcChainId = "base",
 ): Promise<Response> {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: HEADERS });
+  const resourceUrl = defaultNetwork === "xlayer" ? "https://geomacro.live/api/v1/payments/xlayer-risk-gate" : "https://geomacro.live/api/v1/payments/usdc-risk-gate";
   if (request.method === "GET") {
     const reqUrl = new URL(request.url);
     if (reqUrl.searchParams.get("info") === "1") {
@@ -188,7 +189,7 @@ export async function handleUsdcPayPerCall(
         network: getChain.caip2,
         maxAmountRequired: getPrice.atomic,
         amount: getPrice.atomic,
-        resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+        resource: resourceUrl,
         description: "GeoMacro basic_focused Risk Gate (POST country_iso3, category, tier)",
         mimeType: "application/json",
         payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
@@ -204,7 +205,7 @@ export async function handleUsdcPayPerCall(
               network: c.caip2,
               maxAmountRequired: getPrice.atomic,
               amount: getPrice.atomic,
-              resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+              resource: resourceUrl,
               description: "GeoMacro basic_focused Risk Gate (POST country_iso3, category, tier)",
               mimeType: "application/json",
               payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
@@ -214,9 +215,26 @@ export async function handleUsdcPayPerCall(
             };
           })
         : []),
+      ...(getChain.id === "xlayer"
+        ? [
+            {
+              scheme: "exact",
+              network: getChain.caip2,
+              maxAmountRequired: getPrice.atomic,
+              amount: getPrice.atomic,
+              resource: resourceUrl,
+              description: "GeoMacro basic_focused Risk Gate (POST country_iso3, category, tier)",
+              mimeType: "application/json",
+              payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
+              maxTimeoutSeconds: 300,
+              asset: "0x74b7F16337b8972027F6196A17a631aC6dE26d22",
+              extra: { name: "USD Coin", version: "2" },
+            },
+          ]
+        : []),
     ];
     const getResource = {
-      url: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+      url: resourceUrl,
       description: "GeoMacro basic_focused Risk Gate",
       mimeType: "application/json",
     };
@@ -372,7 +390,7 @@ export async function handleUsdcPayPerCall(
     network: chain.caip2,
     maxAmountRequired: price.atomic,
     amount: price.atomic,
-    resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+    resource: resourceUrl,
     description: `GeoMacro ${tier} Risk Gate for ${countryIso3} (${category})`,
     mimeType: "application/json",
     payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
@@ -387,7 +405,7 @@ export async function handleUsdcPayPerCall(
         network: chain.caip2,
         maxAmountRequired: price.atomic,
         amount: price.atomic,
-        resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+        resource: resourceUrl,
         description: `GeoMacro ${tier} Risk Gate for ${countryIso3} (${category})`,
         mimeType: "application/json",
         payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
@@ -416,7 +434,7 @@ export async function handleUsdcPayPerCall(
               network: c.caip2,
               maxAmountRequired: price.atomic,
               amount: price.atomic,
-              resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+              resource: resourceUrl,
               description: `GeoMacro ${tier} Risk Gate for ${countryIso3} (${category})`,
               mimeType: "application/json",
               payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
@@ -433,7 +451,7 @@ export async function handleUsdcPayPerCall(
               network: chain.caip2,
               maxAmountRequired: price.atomic,
               amount: price.atomic,
-              resource: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+              resource: resourceUrl,
               description: `GeoMacro ${tier} Risk Gate for ${countryIso3} (${category})`,
               mimeType: "application/json",
               payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
@@ -449,7 +467,7 @@ export async function handleUsdcPayPerCall(
       error: "PAYMENT_REQUIRED",
       x402Version: 2,
       resource: {
-        url: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+        url: resourceUrl,
         description: `GeoMacro ${tier} Risk Gate for ${countryIso3} (${category})`,
         mimeType: "application/json",
       },
