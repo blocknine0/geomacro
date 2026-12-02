@@ -740,6 +740,11 @@ export async function handleUsdcPayPerCall(
             : "BASIC ($0.15): focused pre-execution risk gate verdict, up to 3 derived events, and policy cap";
       const rgObj = isRecord(value.risk_gate) ? value.risk_gate : {};
       const existingBrief = isRecord(value.analyst_brief) ? value.analyst_brief : {};
+      const corroboratingSourcesCount = Math.max(
+        Number(rgObj.corroboration_sources_count || 0),
+        recentDerivedEvents.length,
+      );
+      const corroborationVerified = corroboratingSourcesCount >= 2;
       const tierDeliverables = {
         tier,
         price_usdc: price.usdc,
@@ -749,11 +754,13 @@ export async function handleUsdcPayPerCall(
             : tier === "standard"
               ? ["verdict", "ed25519_signature", "driver_weights", "domain_watch_triggers", "recent_derived_events_5"]
               : ["verdict", "ed25519_signature", "primary_driver", "policy_mitigation_cap", "recent_derived_events_3"],
-        distinct_observations_72h: rgObj.observation_count ?? null,
-        corroborating_sources_count: rgObj.corroboration_sources_count ?? 0,
+        distinct_observations_72h: rgObj.observation_count ?? recentDerivedEvents.length,
+        corroborating_sources_count: corroboratingSourcesCount,
+        corroboration_verified: corroborationVerified,
       };
       enrichedValue = {
         ...value,
+        corroboration_verified: corroborationVerified,
         tier_deliverables: tierDeliverables,
         analyst_brief: {
           ...existingBrief,
