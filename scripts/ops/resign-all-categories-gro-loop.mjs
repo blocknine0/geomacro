@@ -130,10 +130,17 @@ async function main() {
 
   for (const cat of CATEGORIES) {
     const candidates = await d1Query(
-      `SELECT gro_id, country_iso3, category, event_fingerprint, payload_json, payload_sha256, signature_b64, expires_at
-       FROM risk_stream_signed_gro
-       WHERE category = ? AND expires_at <= ? AND created_at >= ?
-       ORDER BY CASE WHEN country_iso3 = 'USA' THEN 0 ELSE 1 END, expires_at DESC
+      `SELECT g.gro_id, g.country_iso3, g.category, g.event_fingerprint, g.payload_json, g.payload_sha256, g.signature_b64, g.expires_at
+       FROM risk_stream_signed_gro g
+       WHERE g.category = ? AND g.expires_at <= ? AND g.created_at >= ?
+         AND NOT EXISTS (
+           SELECT 1 FROM risk_stream_signed_gro n
+           WHERE n.country_iso3 = g.country_iso3
+             AND n.category = g.category
+             AND n.event_fingerprint = g.event_fingerprint
+             AND n.created_at > g.created_at
+         )
+       ORDER BY CASE WHEN g.country_iso3 = 'USA' THEN 0 ELSE 1 END, g.created_at DESC
        LIMIT ?`,
       [cat, nowIso, minCreatedIso, PER_CATEGORY_LIMIT],
     );
