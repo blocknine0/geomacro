@@ -1,0 +1,37 @@
+name: Fast 3-Category GRO Resign Loop
+
+on:
+  schedule:
+    - cron: "15 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geomacro-fast-3cat-gro-resign
+  cancel-in-progress: false
+
+jobs:
+  resign-3cat:
+    if: github.repository == 'blocknine0/geomacro' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: production
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      RISK_STREAM_GRO_SIGN_PKCS8_B64: ${{ secrets.RISK_STREAM_GRO_SIGN_PKCS8_B64 }}
+      RISK_STREAM_GRO_VERIFY_SPKI_B64: ${{ secrets.RISK_STREAM_GRO_VERIFY_SPKI_B64 }}
+      GRO_RESIGN_LIMIT_PER_CAT: "60"
+      GRO_RESIGN_CONCURRENCY: "8"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd7f7d6820020
+        with:
+          node-version: "22"
+      - run: node --check scripts/ops/resign-all-categories-gro-loop.mjs
+      - run: node scripts/ops/resign-all-categories-gro-loop.mjs
