@@ -906,6 +906,1122 @@
         "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
       },
       "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_failover_chn_geopolitics_un_security_council_docs_rss",
+      "publisher_root_domain": "docs.un.org",
+      "parent_media_entity": "docs_un_org_private_hot50_failover_c",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.un.org/en/about-us/terms-of-use",
+        "terms_url": "https://www.un.org/en/about-us/terms-of-use",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "United Nations official public information feed; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_failover_chn_macro_bis_rss_media_releases",
+      "publisher_root_domain": "bis.org",
+      "parent_media_entity": "bis_org_private_hot50_failover_c",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://bis.org/",
+        "terms_url": "https://bis.org/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_priority_ind_rbi_press",
+      "publisher_root_domain": "rbi.org.in",
+      "parent_media_entity": "rbi_org_in_private_priority_ind_rbi",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://rbi.org.in/",
+        "terms_url": "https://rbi.org.in/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_ru_cbr_en_news",
+      "publisher_root_domain": "cbr.ru",
+      "parent_media_entity": "cbr_ru_private_expansion_ru_cbr",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://cbr.ru/",
+        "terms_url": "https://cbr.ru/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_ru_cbr_en_press",
+      "publisher_root_domain": "cbr.ru",
+      "parent_media_entity": "cbr_ru_private_expansion_ru_cbr",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://cbr.ru/",
+        "terms_url": "https://cbr.ru/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_ru_cbr_ru_press",
+      "publisher_root_domain": "cbr.ru",
+      "parent_media_entity": "cbr_ru_private_expansion_ru_cbr",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://cbr.ru/",
+        "terms_url": "https://cbr.ru/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_boe",
+      "publisher_root_domain": "bankofengland.co.uk",
+      "parent_media_entity": "bankofengland_co_uk_private_boe",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://bankofengland.co.uk/",
+        "terms_url": "https://bankofengland.co.uk/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_uk_dbt_atom",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_expansion_uk_dbt",
+      "source_role": "TRADE_CUSTOMS",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_uk_fcdo_atom",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_expansion_uk_fcd",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_repo8_gbr_export_finance_original",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_repo8_gbr_export",
+      "source_role": "TRADE_CUSTOMS",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_repo8_gbr_transport_original",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_repo8_gbr_transp",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_bc_minerals_global",
+      "publisher_root_domain": "news.gov.bc.ca",
+      "parent_media_entity": "news_gov_bc_ca_private_bc_minerals_glob",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://news.gov.bc.ca/",
+        "terms_url": "https://news.gov.bc.ca/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_boc_press_global",
+      "publisher_root_domain": "bankofcanada.ca",
+      "parent_media_entity": "bankofcanada_ca_private_boc_press_global",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://bankofcanada.ca/",
+        "terms_url": "https://bankofcanada.ca/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_che_snb_monetary",
+      "publisher_root_domain": "snb.ch",
+      "parent_media_entity": "snb_ch_private_expansion_che_sn",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://snb.ch/",
+        "terms_url": "https://snb.ch/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_che_snb_press",
+      "publisher_root_domain": "snb.ch",
+      "parent_media_entity": "snb_ch_private_expansion_che_sn",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://snb.ch/",
+        "terms_url": "https://snb.ch/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_nor_norges_press",
+      "publisher_root_domain": "norges-bank.no",
+      "parent_media_entity": "norges_bank_no_private_expansion_nor_no",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://norges-bank.no/",
+        "terms_url": "https://norges-bank.no/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_swe_riksbank_press",
+      "publisher_root_domain": "riksbank.se",
+      "parent_media_entity": "riksbank_se_private_expansion_swe_ri",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://riksbank.se/",
+        "terms_url": "https://riksbank.se/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_za_sars_news",
+      "publisher_root_domain": "sars.gov.za",
+      "parent_media_entity": "sars_gov_za_private_expansion_za_sar",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://sars.gov.za/",
+        "terms_url": "https://sars.gov.za/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_sa_news",
+      "publisher_root_domain": "sanews.gov.za",
+      "parent_media_entity": "sanews_gov_za_private_sa_news",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://sanews.gov.za/",
+        "terms_url": "https://sanews.gov.za/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_sa_stats",
+      "publisher_root_domain": "statssa.gov.za",
+      "parent_media_entity": "statssa_gov_za_private_sa_stats",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://statssa.gov.za/",
+        "terms_url": "https://statssa.gov.za/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_sarb",
+      "publisher_root_domain": "resbank.co.za",
+      "parent_media_entity": "resbank_co_za_private_sarb",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://resbank.co.za/",
+        "terms_url": "https://resbank.co.za/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_replacement_5d1622ab75741102d3d2",
+      "publisher_root_domain": "bankofcanada.ca",
+      "parent_media_entity": "bankofcanada_ca_private_replacement_5d16",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://bankofcanada.ca/",
+        "terms_url": "https://bankofcanada.ca/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_backup_expansion_ind_tax_press",
+      "publisher_root_domain": "pib.gov.in",
+      "parent_media_entity": "pib_gov_in_private_hot50_backup_exp",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://pib.gov.in/",
+        "terms_url": "https://pib.gov.in/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_un_middle_east",
+      "publisher_root_domain": "news.un.org",
+      "parent_media_entity": "news_un_org_private_un_middle_east",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.un.org/en/about-us/terms-of-use",
+        "terms_url": "https://www.un.org/en/about-us/terms-of-use",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "United Nations official public information feed; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "un_news_security_original_rss_review",
+      "publisher_root_domain": "news.un.org",
+      "parent_media_entity": "news_un_org_un_news_security_origina",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.un.org/en/about-us/terms-of-use",
+        "terms_url": "https://www.un.org/en/about-us/terms-of-use",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "United Nations official public information feed; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "wto_trade_policy_global",
+      "publisher_root_domain": "wto.org",
+      "parent_media_entity": "wto_org_wto_trade_policy_global",
+      "source_role": "TRADE_CUSTOMS",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://wto.org/",
+        "terms_url": "https://wto.org/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_uk_hmt_ogl_official_atom",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_hot50_uk_hmt_ogl",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_uk_desnz_ogl_minerals_atom",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_hot50_uk_desnz_o",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_uk_mod_ogl_security_atom",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_hot50_uk_mod_ogl",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_uk_cabinet_ogl_security_atom",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_hot50_uk_cabinet",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_uk_obr_ogl_macro_atom",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_hot50_uk_obr_ogl",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_geo_continuity_un_headquarters_press",
+      "publisher_root_domain": "press.un.org",
+      "parent_media_entity": "press_un_org_private_geo_continuity_u",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.un.org/en/about-us/terms-of-use",
+        "terms_url": "https://www.un.org/en/about-us/terms-of-use",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "United Nations official public information feed; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_geo_continuity_uk_financial_sanctions",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_geo_continuity_u",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_geo_continuity_uk_trade_sanctions",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_geo_continuity_u",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_macro_minerals_continuity_uk_hmrc",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_macro_minerals_c",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_macro_minerals_continuity_uk_dwp",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_macro_minerals_c",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_macro_minerals_continuity_uk_cma",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_macro_minerals_c",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_macro_minerals_continuity_uk_bist",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_macro_minerals_c",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_macro_minerals_continuity_uk_ukri",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_macro_minerals_c",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_macro_minerals_continuity_bra_bcb_focus",
+      "publisher_root_domain": "bcb.gov.br",
+      "parent_media_entity": "bcb_gov_br_private_macro_minerals_c",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://bcb.gov.br/",
+        "terms_url": "https://bcb.gov.br/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_first_party_uk_home_office",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_hot50_first_part",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_first_party_uk_ons",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_hot50_first_part",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_first_party_uk_trade_remedies",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_hot50_first_part",
+      "source_role": "TRADE_CUSTOMS",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_first_party_uk_mining_remediation",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "gov_uk_private_hot50_first_part",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK Open Government Licence v3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_un_europe",
+      "publisher_root_domain": "news.un.org",
+      "parent_media_entity": "news_un_org_private_un_europe",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.un.org/en/about-us/terms-of-use",
+        "terms_url": "https://www.un.org/en/about-us/terms-of-use",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "United Nations official public information feed; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "kenya_central_bank_macro",
+      "publisher_root_domain": "centralbank.go.ke",
+      "parent_media_entity": "centralbank_go_ke_kenya_central_bank_macro",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://centralbank.go.ke/",
+        "terms_url": "https://centralbank.go.ke/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_un_americas",
+      "publisher_root_domain": "news.un.org",
+      "parent_media_entity": "news_un_org_private_un_americas",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.un.org/en/about-us/terms-of-use",
+        "terms_url": "https://www.un.org/en/about-us/terms-of-use",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "United Nations official public information feed; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_un_africa",
+      "publisher_root_domain": "news.un.org",
+      "parent_media_entity": "news_un_org_private_un_africa",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.un.org/en/about-us/terms-of-use",
+        "terms_url": "https://www.un.org/en/about-us/terms-of-use",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "United Nations official public information feed; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_pg_mra_rss_candidate",
+      "publisher_root_domain": "mra.gov.pg",
+      "parent_media_entity": "mra_gov_pg_private_expansion_pg_mra",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://mra.gov.pg/",
+        "terms_url": "https://mra.gov.pg/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_fj_rbf_press_candidate",
+      "publisher_root_domain": "rbf.gov.fj",
+      "parent_media_entity": "rbf_gov_fj_private_expansion_fj_rbf",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://rbf.gov.fj/",
+        "terms_url": "https://rbf.gov.fj/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_gy_mnr_rss_candidate",
+      "publisher_root_domain": "ggmc.gov.gy",
+      "parent_media_entity": "ggmc_gov_gy_private_expansion_gy_mnr",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://ggmc.gov.gy/",
+        "terms_url": "https://ggmc.gov.gy/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_gap_bhs_bahamaspress",
+      "publisher_root_domain": "opm.gov.bs",
+      "parent_media_entity": "opm_gov_bs_private_gap_bhs_bahamasp",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://opm.gov.bs/",
+        "terms_url": "https://opm.gov.bs/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_bw_bankofbotswana_fx",
+      "publisher_root_domain": "bankofbotswana.bw",
+      "parent_media_entity": "bankofbotswana_bw_private_expansion_bw_ban",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://bankofbotswana.bw/",
+        "terms_url": "https://bankofbotswana.bw/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_bw_bankofbotswana_news",
+      "publisher_root_domain": "bankofbotswana.bw",
+      "parent_media_entity": "bankofbotswana_bw_private_expansion_bw_ban",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://bankofbotswana.bw/",
+        "terms_url": "https://bankofbotswana.bw/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_bw_bankofbotswana_press",
+      "publisher_root_domain": "bankofbotswana.bw",
+      "parent_media_entity": "bankofbotswana_bw_private_expansion_bw_ban",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://bankofbotswana.bw/",
+        "terms_url": "https://bankofbotswana.bw/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_local_candidate_gh_bank",
+      "publisher_root_domain": "bog.gov.gh",
+      "parent_media_entity": "bog_gov_gh_private_local_candidate",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://bog.gov.gh/",
+        "terms_url": "https://bog.gov.gh/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hub_bis_central_bank_speeches",
+      "publisher_root_domain": "bis.org",
+      "parent_media_entity": "bis_org_private_hub_bis_central",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://bis.org/",
+        "terms_url": "https://bis.org/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hub_un_global_news",
+      "publisher_root_domain": "news.un.org",
+      "parent_media_entity": "news_un_org_private_hub_un_global_ne",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.un.org/en/about-us/terms-of-use",
+        "terms_url": "https://www.un.org/en/about-us/terms-of-use",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "United Nations official public information feed; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_priority_bis_research",
+      "publisher_root_domain": "bis.org",
+      "parent_media_entity": "bis_org_private_priority_bis_res",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://bis.org/",
+        "terms_url": "https://bis.org/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_gaplane_kna_supplement",
+      "publisher_root_domain": "sknis.gov.kn",
+      "parent_media_entity": "sknis_gov_kn_private_gaplane_kna_supp",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://sknis.gov.kn/",
+        "terms_url": "https://sknis.gov.kn/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_gaplane_rwa_33",
+      "publisher_root_domain": "projectmanagement.risa.gov.rw",
+      "parent_media_entity": "projectmanagement_risa_gov_rw_private_gaplane_rwa_33",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://projectmanagement.risa.gov.rw/",
+        "terms_url": "https://projectmanagement.risa.gov.rw/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_gaplane_tuv_original_candidate",
+      "publisher_root_domain": "finance.gov.tv",
+      "parent_media_entity": "finance_gov_tv_private_gaplane_tuv_orig",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://finance.gov.tv/",
+        "terms_url": "https://finance.gov.tv/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
+      },
+      "rights_expire_at": "2027-11-14"
     }
   ]
 }
