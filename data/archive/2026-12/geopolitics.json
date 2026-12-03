@@ -2,8 +2,25 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-03T13:18:35.632Z",
+  "updated_at": "2026-12-03T15:27:18.499Z",
   "signals": [
+    {
+      "id": "geopolitics-e287c9fb",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Nations: condemned drone strike on humanitarian guesthouse in Sudan · Sudan",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "United Nations condemned drone strike on humanitarian guesthouse in Sudan. Country or region mentioned: Sudan.",
+      "geography": "Sudan",
+      "development_type": "official update",
+      "topic": "geopolitical security",
+      "published_at": "2026-12-03T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-4a8975dd",
       "category": "geopolitics",
