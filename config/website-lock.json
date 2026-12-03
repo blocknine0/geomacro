@@ -1744,5 +1744,15 @@
     ],
     "exact_blob_lock": true,
     "approved_source_commit": "f5d2f54ea86806f5c2afb133bb48eb0f26c14c7d"
+  },
+  "approved_risk_gate_4chain_live_20261203": {
+    "approval": "Founder approved aligning /risk-gate, /pricing, and openapi-x402.json to live 4-chain x402 status (Base, Polygon, Arc, X Layer) on 2026-12-03.",
+    "approved_source_commit": "8ccea551f97e7666cd20012a7aab8704ea2d4971",
+    "approved_paths": [
+      "src/routes/risk-gate.tsx",
+      "src/routes/pricing.tsx",
+      "public/openapi-x402.json"
+    ],
+    "exact_blob_lock": true
   }
 }

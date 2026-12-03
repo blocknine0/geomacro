@@ -42,7 +42,7 @@ function RiskGatePage() {
           <div>
             <div className="flex flex-wrap gap-2">
               <Badge variant="outline" className="border-emerald-400/40 bg-emerald-400/5 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300">MAINNET USDC LIVE</Badge>
-              <span className="self-center text-xs text-muted-foreground">Mainnet USDC access is live (Arc, Base & Polygon)</span>
+              <span className="self-center text-xs text-muted-foreground">Mainnet USDC access is live (Base, Polygon, Arc & X Layer USDt0)</span>
             </div>
             <h1 className="mt-5 text-[clamp(2.8rem,6vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.05em]">
               Put a risk check between context and action.
@@ -55,7 +55,7 @@ function RiskGatePage() {
               <Button asChild size="lg" variant="outline" className="h-12 px-6"><Link to="/intelligence">See live intelligence</Link></Button>
             </div>
             <p className="mt-5 max-w-3xl text-xs leading-5 text-muted-foreground">
-              Pay-per-call USDC (Arc, Base, and Polygon) and prepaid USDC packs are available on <Link to="/pricing" hash="payment-checkout" className="underline underline-offset-2">Pricing &amp; Checkout</Link>. API endpoint: <code className="font-mono">POST /api/v1/payments/usdc-risk-gate</code>. Decision support only; execution_authorized: false.
+              Pay-per-call USDC/USDt0 (Base, Polygon, Arc, and X Layer) and prepaid USDC packs are available on <Link to="/pricing" hash="payment-checkout" className="underline underline-offset-2">Pricing &amp; Checkout</Link>. API endpoints: <code className="font-mono">POST /api/v1/payments/usdc-risk-gate</code> and <code className="font-mono">POST /api/v1/payments/xlayer-risk-gate</code>. Decision support only; execution_authorized: false.
             </p>
           </div>
 

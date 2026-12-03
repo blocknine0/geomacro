@@ -147,7 +147,7 @@ export function officialGeomacroAgentOpenApi(){
  });
  return {
   openapi:"3.1.0",
-  info:{title:"GEOMACRO Official APIs and AI Agent v1",version:"1.0.0-prelaunch",
+  info:{title:"GEOMACRO Official APIs and AI Agent v1",version:"1.0.0",
    description:"One canonical intelligence engine; free-derived Finds and machine discovery are not commercially signed GROs. All payable operations remain fail-closed and priced by the approved canonical capability catalog."},
   servers:[{url:"https://geomacro.live"}],
   paths:{

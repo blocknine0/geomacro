@@ -104,7 +104,7 @@ function PricingPage() {
               ))}
             </div>
             <p className="mt-6 rounded-lg bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">
-              Pay with native USDC on Arc, Base, or Polygon. Verified transfers fund your Risk Gate credit balance.
+              Pay with native USDC/USDt0 on Base, Polygon, Arc, or X Layer. Verified transfers fund your Risk Gate credit balance.
             </p>
           </div>
         </div>

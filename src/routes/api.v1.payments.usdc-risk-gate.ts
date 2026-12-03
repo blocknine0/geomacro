@@ -215,6 +215,36 @@ export async function handleUsdcPayPerCall(
             };
           })
         : []),
+      ...(!reqUrl.searchParams.has("network") && defaultNetwork === "base"
+        ? [
+            {
+              scheme: "exact",
+              network: MAINNET_USDC_PAY_PER_CALL_CHAINS.xlayer.caip2,
+              maxAmountRequired: getPrice.atomic,
+              amount: getPrice.atomic,
+              resource: "https://geomacro.live/api/v1/payments/xlayer-risk-gate",
+              description: "GeoMacro basic_focused Risk Gate on X Layer (POST country_iso3, category, tier)",
+              mimeType: "application/json",
+              payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
+              maxTimeoutSeconds: 300,
+              asset: MAINNET_USDC_PAY_PER_CALL_CHAINS.xlayer.asset,
+              extra: { name: "USD₮0", version: "1" },
+            },
+            {
+              scheme: "exact",
+              network: MAINNET_USDC_PAY_PER_CALL_CHAINS.xlayer.caip2,
+              maxAmountRequired: getPrice.atomic,
+              amount: getPrice.atomic,
+              resource: "https://geomacro.live/api/v1/payments/xlayer-risk-gate",
+              description: "GeoMacro basic_focused Risk Gate on X Layer USDC (POST country_iso3, category, tier)",
+              mimeType: "application/json",
+              payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
+              maxTimeoutSeconds: 300,
+              asset: "0x74b7F16337b8972027F6196A17a631aC6dE26d22",
+              extra: { name: "USD Coin", version: "2" },
+            },
+          ]
+        : []),
       ...(getChain.id === "xlayer"
         ? [
             {
