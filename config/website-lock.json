@@ -1747,7 +1747,7 @@
   },
   "approved_risk_gate_4chain_live_20261203": {
     "approval": "Founder approved aligning /risk-gate, /pricing, and openapi-x402.json to live 4-chain x402 status (Base, Polygon, Arc, X Layer) on 2026-12-03.",
-    "approved_source_commit": "8f0b0181c5edee9c5df83efd98e722b7f1837719",
+    "approved_source_commit": "8ccea551f97e7666cd20012a7aab8704ea2d4971",
     "approved_paths": [
       "src/routes/risk-gate.tsx",
       "src/routes/pricing.tsx",
