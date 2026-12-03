@@ -84,7 +84,7 @@ jobs:
           if [ -z "$PREVIOUS" ] && [ -f config/country-source-gap-discovery.latest.json ]; then PREVIOUS='--previous config/country-source-gap-discovery.latest.json'; fi
           node scripts/ops/discover-missing-country-sources.mjs \
             --risk-stream-sources artifacts/country-source/risk-stream-sources.json \
-            --probe --probe-limit 24 ${PREVIOUS} \
+            --probe --probe-limit 100 ${PREVIOUS} \
             --out artifacts/country-source/country-source-gap-discovery.latest.json
       - name: Prepare health-verified rights sync within Paid D1 headroom
         id: healthy-sync

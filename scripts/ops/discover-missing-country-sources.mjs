@@ -12,7 +12,7 @@ function parseArgs(argv){
  for(let i=0;i<argv.length;i++){
   const arg=argv[i];
   if(arg==="--probe")out.probe=true;
-  else if(arg==="--probe-limit"){const n=Number(argv[++i]);if(!Number.isInteger(n)||n<1||n>24)fail("PROBE_LIMIT_INVALID");out.probeLimit=n;}
+  else if(arg==="--probe-limit"){const n=Number(argv[++i]);if(!Number.isInteger(n)||n<1||n>150)fail("PROBE_LIMIT_INVALID");out.probeLimit=n;}
   else if(arg==="--risk-stream-sources"){out.riskSources=argv[++i];if(!out.riskSources)fail("RISK_SNAPSHOT_REQUIRED");}
   else if(arg==="--previous"){out.previous=argv[++i];if(!out.previous)fail("PREVIOUS_PATH_REQUIRED");}
   else if(arg==="--out"){out.output=argv[++i];if(!out.output)fail("OUTPUT_PATH_REQUIRED");}
@@ -75,12 +75,14 @@ async function probeJsonSource(source,{fetchImpl=fetch,now=new Date()}={}){
  }catch(error){return {...base,status:"SOURCE_UNAVAILABLE",
   failure_reason:String(error?.message)==="SIZE_LIMIT"?"BODY_OVER_192KB":"NETWORK_TLS_TIMEOUT_OR_REDIRECT"};}
 }
-async function probeCandidateRotation(sources,now,fetchImpl,max,previousProbes=[],hot50=[]){
- if(!Number.isInteger(max)||max<1||max>24)fail("PROBE_LIMIT_INVALID");
+async function probeCandidateRotation(sources,now,fetchImpl,max,previousProbes=[],hot50=[],approvedIds=new Set()){
+ if(!Number.isInteger(max)||max<1||max>150)fail("PROBE_LIMIT_INVALID");
  const supported=sources.filter(s=>s.format==="json"||["rss","atom","rdf","xml"].includes(s.format));
  const prior=new Map(previousProbes.filter(p=>p&&typeof p.source_id==="string").map(p=>[p.source_id,p]));
  const hot=new Set(hot50);
  supported.sort((a,b)=>{
+  const aApp=approvedIds.has(a.source_id)?0:1,bApp=approvedIds.has(b.source_id)?0:1;
+  if(aApp!==bApp)return aApp-bApp;
   const aHot=hot.has(a.publisher_country_iso3)?0:1,bHot=hot.has(b.publisher_country_iso3)?0:1;
   if(aHot!==bHot)return aHot-bHot;
   const at=Date.parse(prior.get(a.source_id)?.attempted_at??"");
@@ -90,7 +92,7 @@ async function probeCandidateRotation(sources,now,fetchImpl,max,previousProbes=[
   return ageA-ageB||a.source_id.localeCompare(b.source_id);
  });
  const selected=supported.slice(0,max),results=new Array(selected.length);let index=0;
- await Promise.all(Array.from({length:Math.min(3,selected.length)},async()=>{
+ await Promise.all(Array.from({length:Math.min(8,selected.length)},async()=>{
   while(index<selected.length){
    const i=index++,source=selected[i];
    results[i]=source.format==="json"?
@@ -120,8 +122,9 @@ export async function discoverMissingCountrySources({riskStreamSources,previousP
  }
  const allProbes=new Map((previousProbes??[]).filter(p=>p&&typeof p.source_id==="string")
   .map(p=>[p.source_id,p]));
+ const approvedIds=new Set(rightsEntries.filter(e=>e?.status==="APPROVED").map(e=>e.source_id));
  const probes=probe?await probeCandidateRotation(sources,now,fetchImpl,probeLimit,
-  [...allProbes.values()],hot50):[];
+  [...allProbes.values()],hot50,approvedIds):[];
  for(const p of probes)allProbes.set(p.source_id,p);
  return {report:buildCountrySourceGapReport({countries,hot50,sourceCatalog:sources,
   riskStreamSources,probes:[...allProbes.values()],rightsEntries,now:now.getTime()}),
