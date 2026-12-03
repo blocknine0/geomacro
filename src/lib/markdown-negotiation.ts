@@ -175,7 +175,7 @@ export function withAgentLinkHeaders(response: Response, request: Request): Resp
 
 
 export const AUTH_MD_CONTENT = [
-  "# GeoMacro Authentication & Agent Access Guide",
+  "# auth.md - GeoMacro Agent Authentication & x402 Access",
   "",
   "GeoMacro is an autonomous, agent-native pre-execution Risk Gate API. **No user account, password, or OAuth login is required** for pay-per-call API access.",
   "",
