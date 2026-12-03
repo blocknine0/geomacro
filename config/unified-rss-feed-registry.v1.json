@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 43,
+  "feed_count": 176,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -339,6 +339,1203 @@
       "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
       "source_type": "official",
       "credibility_score": 0.982,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_us_usgs_minerals_news",
+      "url": "https://www.usgs.gov/news/minerals/feed",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_fed_monetary",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_mesh_federal_reserve",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_mesh_sec",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_mesh_white_house",
+      "url": "https://www.whitehouse.gov/briefings-statements/feed/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_mesh_white_house_actions",
+      "url": "https://www.whitehouse.gov/presidential-actions/feed/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_us_bls",
+      "url": "https://www.bls.gov/feed/bls_latest.rss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_unified_fallback_rus_rareearth_doe_critical_materials",
+      "url": "https://www.energy.gov/rss/energygov/2193718",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_can_gac_statements",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?atomtitle=Global+Affairs+Canada+statements&dept=departmentofforeignaffairstradeanddevelopment&format=atom&orderBy=desc&pick=50&publishedDate%3E=2015-01-01&sort=publishedDate&type=statements",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_can_gac_newsreleases",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?atomtitle=Global+Affairs+Canada+news+releases&dept=departmentofforeignaffairstradeanddevelopment&format=atom&orderBy=desc&pick=50&publishedDate%3E=2015-01-01&sort=publishedDate&type=newsreleases",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_nrcan_atom",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=naturalresourcescanada&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=Natural%20Resources%20Canada",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_statcan_business_atom",
+      "url": "https://www150.statcan.gc.ca/n1/rss/dai-quo/33-eng.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_statcan_trade_atom",
+      "url": "https://www150.statcan.gc.ca/n1/rss/dai-quo/12-eng.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_rba",
+      "url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_backup_repo8_us_bea_release",
+      "url": "https://apps.bea.gov/rss/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_backup_repo8_us_bls_release",
+      "url": "https://www.bls.gov/feed/news_release/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_backup_expansion_au_industry_news",
+      "url": "https://www.minister.industry.gov.au/feed/t-ayres/rss.xml",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_backup_expansion_australian_mining",
+      "url": "https://www.minister.industry.gov.au/feed/t-ayres/rss.xml",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "eu_sanctions_guidance_official_rss_review",
+      "url": "https://finance.ec.europa.eu/node/1296/rss_en",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_eurostat_economy_atom",
+      "url": "https://ec.europa.eu/eurostat/en/search?_estatsearchportlet_WAR_estatsearchportlet_collection=CAT_PREREL&_estatsearchportlet_WAR_estatsearchportlet_theme=PER_ECOFIN&p_p_id=estatsearchportlet_WAR_estatsearchportlet&p_p_lifecycle=2&p_p_mode=view&p_p_resource_id=atom&p_p_state=maximized",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_eurostat_trade_atom",
+      "url": "https://ec.europa.eu/eurostat/en/search?_estatsearchportlet_WAR_estatsearchportlet_collection=CAT_PREREL&_estatsearchportlet_WAR_estatsearchportlet_theme=PER_EXTTRA&p_p_id=estatsearchportlet_WAR_estatsearchportlet&p_p_lifecycle=2&p_p_mode=view&p_p_resource_id=atom&p_p_state=maximized",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_geo_continuity_eu_council_press",
+      "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "ecb_press_original_rss_review",
+      "url": "https://data-api.ecb.europa.eu/service",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "ecb_statistical_press_official_rss_review",
+      "url": "https://data-api.ecb.europa.eu/service",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "eu_official_featured_news_minerals_private_rss_review",
+      "url": "https://european-union.europa.eu/node/309/rss_en",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_repo_c7c9ce118fc22277a6c9",
+      "url": "https://ec.europa.eu/commission/presscorner/api/rss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hub_ofac_federal_register_notices",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=foreign-assets-control-office",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_failover_chn_geopolitics_un_security_council_docs_rss",
+      "url": "https://docs.un.org/rss/scdocs.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_failover_chn_macro_bis_rss_media_releases",
+      "url": "https://www.bis.org/doclist/all_pressrels.rss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_priority_ind_rbi_press",
+      "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_ru_cbr_en_news",
+      "url": "https://www.cbr.ru/rss/EngRssNews",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_ru_cbr_en_press",
+      "url": "https://www.cbr.ru/rss/EngRssPress",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_ru_cbr_ru_press",
+      "url": "https://www.cbr.ru/rss/RssPress",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_boe",
+      "url": "https://www.bankofengland.co.uk/rss/news",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_uk_dbt_atom",
+      "url": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_uk_fcdo_atom",
+      "url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_repo8_gbr_export_finance_original",
+      "url": "https://www.gov.uk/government/organisations/uk-export-finance.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_repo8_gbr_transport_original",
+      "url": "https://www.gov.uk/government/organisations/department-for-transport.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_bc_minerals_global",
+      "url": "https://news.gov.bc.ca/ministries/mining-and-critical-minerals/feed",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_boc_press_global",
+      "url": "https://www.bankofcanada.ca/content_type/press-releases/feed/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_che_snb_monetary",
+      "url": "https://www.snb.ch/public/rss/en/mopo",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_che_snb_press",
+      "url": "https://www.snb.ch/public/rss/en/pressrel",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_nor_norges_press",
+      "url": "https://www.norges-bank.no/en/rss-feeds/Press-releases---Norges-Bank/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_swe_riksbank_press",
+      "url": "https://www.riksbank.se/sv/rss/pressmeddelanden/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_za_sars_news",
+      "url": "https://www.sars.gov.za/feed/?post_type=latest_news",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_sa_news",
+      "url": "https://www.sanews.gov.za/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_sa_stats",
+      "url": "https://www.statssa.gov.za/?feed=rss2",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_sarb",
+      "url": "https://www.resbank.co.za/bin/sarb/solr/publications/rss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_replacement_5d1622ab75741102d3d2",
+      "url": "https://www.bankofcanada.ca/content_type/press/feed/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_backup_expansion_ind_tax_press",
+      "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_un_middle_east",
+      "url": "https://news.un.org/feed/subscribe/en/news/region/middle-east/feed/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "un_news_security_original_rss_review",
+      "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "wto_trade_policy_global",
+      "url": "https://www.wto.org/library/rss/latest_news_e.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_uk_hmt_ogl_official_atom",
+      "url": "https://www.gov.uk/government/organisations/hm-treasury.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_uk_desnz_ogl_minerals_atom",
+      "url": "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero.atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_uk_mod_ogl_security_atom",
+      "url": "https://www.gov.uk/government/organisations/ministry-of-defence.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_uk_cabinet_ogl_security_atom",
+      "url": "https://www.gov.uk/government/organisations/cabinet-office.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_uk_obr_ogl_macro_atom",
+      "url": "https://www.gov.uk/government/organisations/office-for-budget-responsibility.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_geo_continuity_un_headquarters_press",
+      "url": "https://press.un.org/en/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_geo_continuity_uk_financial_sanctions",
+      "url": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_geo_continuity_uk_trade_sanctions",
+      "url": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_macro_minerals_continuity_uk_hmrc",
+      "url": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_macro_minerals_continuity_uk_dwp",
+      "url": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_macro_minerals_continuity_uk_cma",
+      "url": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_macro_minerals_continuity_uk_bist",
+      "url": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_macro_minerals_continuity_uk_ukri",
+      "url": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_macro_minerals_continuity_bra_bcb_focus",
+      "url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/focus",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_first_party_uk_home_office",
+      "url": "https://www.gov.uk/government/organisations/home-office.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_first_party_uk_ons",
+      "url": "https://www.gov.uk/government/organisations/office-for-national-statistics.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_first_party_uk_trade_remedies",
+      "url": "https://www.gov.uk/government/organisations/trade-remedies-authority.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_first_party_uk_mining_remediation",
+      "url": "https://www.gov.uk/government/organisations/mining-remediation-authority.atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_un_europe",
+      "url": "https://news.un.org/feed/subscribe/en/news/region/europe/feed/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "kenya_central_bank_macro",
+      "url": "https://www.centralbank.go.ke/feed/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_un_americas",
+      "url": "https://news.un.org/feed/subscribe/en/news/region/americas/feed/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_un_africa",
+      "url": "https://news.un.org/feed/subscribe/en/news/region/africa/feed/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_pg_mra_rss_candidate",
+      "url": "https://mra.gov.pg/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_fj_rbf_press_candidate",
+      "url": "https://www.rbf.gov.fj/category/press/feed/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_gy_mnr_rss_candidate",
+      "url": "https://mnr.gov.gy/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_gap_bhs_bahamaspress",
+      "url": "https://bahamaspress.com/feed/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_bw_bankofbotswana_fx",
+      "url": "https://www.bankofbotswana.bw/rss/exchanges",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_bw_bankofbotswana_news",
+      "url": "https://www.bankofbotswana.bw/rss/latest_news",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_bw_bankofbotswana_press",
+      "url": "https://www.bankofbotswana.bw/rss/press_releases",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_local_candidate_gh_bank",
+      "url": "https://www.bog.gov.gh/feed/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hub_bis_central_bank_speeches",
+      "url": "https://www.bis.org/doclist/cbspeeches.rss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hub_un_global_news",
+      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_priority_bis_research",
+      "url": "https://www.bis.org/doclist/bis_fsi_publs.rss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_gaplane_kna_supplement",
+      "url": "https://sknis.gov.kn/feed/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_gaplane_rwa_33",
+      "url": "https://projectmanagement.risa.gov.rw/news.atom",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_gaplane_tuv_original_candidate",
+      "url": "https://finance.gov.tv/feed/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_th_mdes_news",
+      "url": "https://mdes.go.th/news/rss/3",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_backup_expansion_kr_msit_press",
+      "url": "https://www.msit.go.kr/user/rss/rss.do?bbsSeqNo=94",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_mesh_who",
+      "url": "https://www.who.int/rss-feeds/news-english.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "ecb_public",
+      "url": "https://data-api.ecb.europa.eu/service",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_bis_press_global",
+      "url": "https://www.bis.org/doclist/all_pressrels.rss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_ecb_all",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_ecb_statistical_press_official_rss_review",
+      "url": "https://www.ecb.europa.eu/rss/statpress.html",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_eu_official_featured_news_minerals_private_rss_review",
+      "url": "https://european-union.europa.eu/node/309/rss_en",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_eu_sanctions_guidance_official_rss_review",
+      "url": "https://finance.ec.europa.eu/node/1296/rss_en",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_au_industry_news",
+      "url": "https://www.industry.gov.au/news.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_australian_mining",
+      "url": "https://www.australianmining.com.au/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_ind_tax_press",
+      "url": "https://wm.incometaxindia.gov.in/press-release-rss-feed/-/asset_publisher/bxhj/rss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_kr_msit_press",
+      "url": "https://www.msit.go.kr/user/rss/rss.do?bbsSeqNo=94",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_lka_cbsl_monthly_indicators",
+      "url": "https://www.cbsl.gov.lk/en/statistics/economic-indicators/meirss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_lka_cbsl_mpr",
+      "url": "https://www.cbsl.gov.lk/en/press/press-releases/mprrss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_lka_cbsl_weekly_indicators",
+      "url": "https://www.cbsl.gov.lk/en/statistics/economic-indicators/weirss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_ng_fmino_rss",
+      "url": "https://fmino.gov.ng/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_ph_pna_news",
+      "url": "https://www.pna.gov.ph/latest.rss",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_ukr_presidential_official_original",
+      "url": "https://www.president.gov.ua/en/rss/news/all.rss",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_wto_trade_news",
+      "url": "https://www.wto.org/library/rss/latest_news_e.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_za_dsti_news",
+      "url": "https://www.dsti.gov.za/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_gap_ukr_cabinet",
+      "url": "https://www.kmu.gov.ua/api/rss",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_kenya_bank",
+      "url": "https://www.centralbank.go.ke/feed/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_official_ind_pib_press_reg1",
+      "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_official_ind_pib_press_reg17",
+      "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=17",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_official_ind_pib_press_reg20",
+      "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=20",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_official_ind_pib_press_reg22",
+      "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=22",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_official_ind_pib_press_reg3",
+      "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_official_ind_pib_press_reg5",
+      "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=5",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_official_ind_pib_press_reg6",
+      "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=6",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_official_nonrss_nru_bulletin",
+      "url": "https://www.nauru.gov.nr/government-information-office/naoero-bulletin.aspx",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_repo8_can_boc_release",
+      "url": "https://www.bankofcanada.ca/feeds/media-releases/",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_repo8_us_bea_release",
+      "url": "https://www.bea.gov/rss/news_releases.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_repo8_us_bls_release",
+      "url": "https://www.bls.gov/feed/news_release/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_repo8_world_bank_release",
+      "url": "https://www.worldbank.org/en/news/rss",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_un_news_security_original_rss_review",
+      "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_us_doe_minerals_global",
+      "url": "https://www.energy.gov/rss/energygov/2193718",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_bls_public",
+      "url": "https://api.bls.gov/publicAPI/v2",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_hot50_failover_rus_geopolitics_un_geneva_press_rss",
+      "url": "https://www.ungeneva.org/news-media/press-releases-list/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_expansion_uk_bgs_news",
+      "url": "https://www.bgs.ac.uk/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_boj_press_global",
+      "url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+      "source_type": "official",
+      "credibility_score": 0.95,
+      "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_brazil_all",
+      "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_brazil_economy",
+      "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "private_brazil_world",
+      "url": "https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml",
+      "source_type": "verified_media",
+      "credibility_score": 0.95,
       "risk_category": "conflict",
       "risk_stream_item_licensed": true,
       "risk_stream_standard_item_license_candidate": true
