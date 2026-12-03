@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GEOMACRO Official APIs and AI Agent v1",
-    "version": "1.0.0-prelaunch",
+    "version": "1.0.0",
     "description": "One canonical intelligence engine; free-derived Finds and machine discovery are not commercially signed GROs. All payable operations remain fail-closed and priced by the approved canonical capability catalog.",
     "x-guidance": "Returns an Ed25519-signed, fail-closed Pre-Execution Risk Gate verdict across 100+ countries (GEOPOLITICS, MACRO_FX, CRITICAL_MINERALS). Input: ISO3 country_iso3, category, and tier. Output: risk score, advisory verdict (execution_authorized=false), watch triggers, and recent derived events. Call before executing cross-border payments, treasury transfers, or DeFi trades.",
     "contact": {
@@ -1947,7 +1947,7 @@
                   }
                 },
                 "paid_structured_answer": {
-                  "summary": "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Risk Gate is Coming Soon; no raw news, direct execution or unsupported paid charge.",
+                  "summary": "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Keyless x402 v2 Risk Gate is live across Base, Polygon, Arc, and X Layer; no raw news, direct execution or unsupported paid charge.",
                   "value": {
                     "tool": "paid_structured_answer",
                     "arguments": {
