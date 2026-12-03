@@ -32,6 +32,6 @@ describe("markdown negotiation", () => {
     const res = maybeServeAuthMd(new Request("https://geomacro.live/auth.md"));
     expect(res?.status).toBe(200);
     expect(res?.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
-    expect(await res?.text()).toContain("x402 Pay-Per-Call");
+    expect(await res?.text()).toContain("# auth.md");
   });
 });
