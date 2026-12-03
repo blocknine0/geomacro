@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { htmlToMarkdown, wantsMarkdownResponse } from "./markdown-negotiation";
+import { htmlToMarkdown, wantsMarkdownResponse, withAgentLinkHeaders } from "./markdown-negotiation";
 
 describe("markdown negotiation", () => {
   it("detects Accept: text/markdown on page routes and skips API/well-known", () => {
@@ -18,5 +18,13 @@ describe("markdown negotiation", () => {
     expect(md).toContain("[Pricing](/pricing) & Docs.");
     expect(md).not.toContain("alert(1)");
     expect(md).not.toContain(".x{}");
+  });
+
+  it("adds RFC 8288 Link headers on page responses and skips API routes", () => {
+    const pageRes = withAgentLinkHeaders(new Response("ok", { status: 200 }), new Request("https://geomacro.live/"));
+    expect(pageRes.headers.get("link")).toContain('</openapi-x402.json>; rel="service-desc"');
+    expect(pageRes.headers.get("link")).toContain('</auth.md>; rel="service-meta"');
+    const apiRes = withAgentLinkHeaders(new Response("{}", { status: 402 }), new Request("https://geomacro.live/api/v1/payments/usdc-risk-gate"));
+    expect(apiRes.headers.get("link")).toBeNull();
   });
 });

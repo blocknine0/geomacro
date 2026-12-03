@@ -2,7 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { buildMarkdownResponse, wantsMarkdownResponse } from "./lib/markdown-negotiation";
+import { buildMarkdownResponse, wantsMarkdownResponse, withAgentLinkHeaders } from "./lib/markdown-negotiation";
 import { secureServerResponse } from "./lib/security-headers";
 
 type ServerEntry = {
@@ -58,9 +58,9 @@ export default {
       const normalized = await normalizeCatastrophicSsrResponse(response);
       if (wantsMd && normalized.status === 200 && (normalized.headers.get("content-type") ?? "").includes("text/html")) {
         const html = await normalized.text();
-        return secureServerResponse(buildMarkdownResponse(html, request.method, normalized.headers), request.url);
+        return secureServerResponse(withAgentLinkHeaders(buildMarkdownResponse(html, request.method, normalized.headers), request), request.url);
       }
-      return secureServerResponse(normalized, request.url);
+      return secureServerResponse(withAgentLinkHeaders(normalized, request), request.url);
     } catch (error) {
       console.error(error);
       const response = new Response(renderErrorPage(), {

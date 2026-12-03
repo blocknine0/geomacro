@@ -147,3 +147,28 @@ export function buildMarkdownResponse(html: string, method: string, originalHead
     headers,
   });
 }
+
+
+const AGENT_LINK_HEADER = [
+  '</openapi-x402.json>; rel="service-desc"; type="application/vnd.oai.openapi+json"',
+  '</.well-known/x402>; rel="payment"; type="application/json"',
+  '</.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"',
+  '</.well-known/agent-registration.json>; rel="agent-registration"; type="application/json"',
+  '</auth.md>; rel="service-meta"; type="text/markdown"',
+].join(", ");
+
+export function withAgentLinkHeaders(response: Response, request: Request): Response {
+  if (request.method !== "GET" && request.method !== "HEAD") return response;
+  const { pathname } = new URL(request.url);
+  if (SKIP_PREFIXES.some((p) => pathname.startsWith(p)) || STATIC_EXT.test(pathname)) return response;
+  if (response.status >= 400) return response;
+  const headers = new Headers(response.headers);
+  if (!headers.has("link")) {
+    headers.set("link", AGENT_LINK_HEADER);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
