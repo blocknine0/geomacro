@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "rare_earth",
-  "updated_at": "2026-12-03T11:02:43.744Z",
+  "updated_at": "2026-12-03T13:18:35.632Z",
   "signals": [
     {
       "id": "rare_earth-1134046f",
@@ -1219,6 +1219,25 @@
       "observed_release_count": 1,
       "sources_credited": [],
       "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-0bdb2698",
+      "category": "rare_earth",
+      "title": "Geomacro finds Parliamentary Secretary Claude Guay to: delivered remarks at significant mining fleet agreement signing ceremony",
+      "why_it_matters": "Extractive-sector updates can affect long-run supply expectations, but an announcement is not proof of operating capacity or delivered output.",
+      "what_changed": "Parliamentary Secretary Claude Guay to delivered remarks at significant mining fleet agreement signing ceremony.",
+      "geography": null,
+      "development_type": "agreement",
+      "topic": "mineral exploration and production",
+      "published_at": "2026-12-02",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Natural Resources Canada"
+      ],
+      "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
     },

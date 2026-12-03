@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-03T11:02:43.744Z",
+  "checked_at": "2026-12-03T13:18:35.632Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -15,10 +15,10 @@
   "item_count": 600,
   "counts": {
     "geopolitics": 328,
-    "macro": 197,
-    "rare_earth": 75
+    "macro": 196,
+    "rare_earth": 76
   },
-  "source_native_ids_sha256": "b0c439e142a7a3e6932a99a058a112c062ee492467199e3bb3453e96a5fa1ef0",
+  "source_native_ids_sha256": "fc86adf73b815d9002be67f4d7fb1bb5d1b8583de7edadf983d97e0681afaeb4",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -8277,6 +8277,25 @@
       "severity": null
     },
     {
+      "id": "rare_earth-0bdb2698",
+      "category": "rare_earth",
+      "title": "Geomacro finds Parliamentary Secretary Claude Guay to: delivered remarks at significant mining fleet agreement signing ceremony",
+      "why_it_matters": "Extractive-sector updates can affect long-run supply expectations, but an announcement is not proof of operating capacity or delivered output.",
+      "what_changed": "Parliamentary Secretary Claude Guay to delivered remarks at significant mining fleet agreement signing ceremony.",
+      "geography": null,
+      "development_type": "agreement",
+      "topic": "mineral exploration and production",
+      "published_at": "2026-12-02",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Natural Resources Canada"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
       "id": "macro-b80d3ef9",
       "category": "macro",
       "title": "GeoMacro Macro/FX Brief · Inflation And Prices — South Korea (KOR)",
@@ -12583,27 +12602,6 @@
       "event_action": "Reported Increase",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-01T06:00:00.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-1cf76e80",
-      "category": "macro",
-      "title": "GeoMacro Macro/FX Brief · Inflation And Prices — Brazil (BRA)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by national statistical and fiscal authorities, affecting inflation and prices in Brazil; direction is easing (easing or restoration pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: easing inflation and prices pressure in Brazil → Downstream effect: local funding, settlement and import costs may shift → Price impact channel: BRL/USD and Brazil sovereign spreads. Action Posture: CONTINUE.",
-      "topic": "inflation and prices",
-      "geography": "Brazil",
-      "country_iso3": "BRA",
-      "corridor": null,
-      "event_direction": "easing",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-01T05:56:00.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
