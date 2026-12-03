@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { htmlToMarkdown, wantsMarkdownResponse, withAgentLinkHeaders } from "./markdown-negotiation";
+import { htmlToMarkdown, maybeServeAuthMd, wantsMarkdownResponse, withAgentLinkHeaders } from "./markdown-negotiation";
 
 describe("markdown negotiation", () => {
   it("detects Accept: text/markdown on page routes and skips API/well-known", () => {
@@ -26,5 +26,12 @@ describe("markdown negotiation", () => {
     expect(pageRes.headers.get("link")).toContain('</auth.md>; rel="service-meta"');
     const apiRes = withAgentLinkHeaders(new Response("{}", { status: 402 }), new Request("https://geomacro.live/api/v1/payments/usdc-risk-gate"));
     expect(apiRes.headers.get("link")).toBeNull();
+  });
+
+  it("serves /auth.md with text/markdown", async () => {
+    const res = maybeServeAuthMd(new Request("https://geomacro.live/auth.md"));
+    expect(res?.status).toBe(200);
+    expect(res?.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
+    expect(await res?.text()).toContain("x402 Pay-Per-Call");
   });
 });
