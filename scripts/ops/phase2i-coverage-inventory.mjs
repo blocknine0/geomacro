@@ -73,7 +73,7 @@ export function gatherSources(countries,catalogues){
  return [...byId.values()].sort((a,b)=>a.source_id.localeCompare(b.source_id));
 }
 export function parseFeed(xml,format,now=new Date()){
- if(typeof xml!=="string"||xml.length>192*1024||/<!DOCTYPE|<!ENTITY/iu.test(xml)||
+ if(typeof xml!=="string"||xml.length>512*1024||/<!DOCTYPE|<!ENTITY/iu.test(xml)||
     !["rss","atom","rdf","xml"].includes(format))return {ok:false,reason:"UNSUPPORTED_FORMAT"};
  const rss=/<rss(?:\s|>)/iu.test(xml),atom=/<feed(?:\s|>)/iu.test(xml);
  const rdf=/<rdf:RDF(?:\s|>)/iu.test(xml);
@@ -82,7 +82,7 @@ export function parseFeed(xml,format,now=new Date()){
  let last=null,lastNative=null,recent=0,native=0;
  for(const item of items){
   const match=(rss||rdf?/<(?:pubDate|dc:date)[^>]*>([\s\S]*?)<\/(?:pubDate|dc:date)>/iu:
-    /<published[^>]*>([\s\S]*?)<\/published>/iu).exec(item[1]);
+    /<(?:published|updated|dc:date)[^>]*>([\s\S]*?)<\/(?:published|updated|dc:date)>/iu).exec(item[1]);
   const raw=match?.[1]?.trim();
   if(!raw||raw.length>100)continue;
   const ms=Date.parse(raw);
@@ -95,11 +95,11 @@ export function parseFeed(xml,format,now=new Date()){
   last_source_native_publication_time:lastNative};
 }
 async function limitedBody(resp){
- if(Number(resp.headers.get("content-length"))>192*1024)throw Error("SIZE_LIMIT");
+ if(Number(resp.headers.get("content-length"))>512*1024)throw Error("SIZE_LIMIT");
  const reader=resp.body?.getReader();if(!reader)throw Error("BODY_MISSING");
  let size=0,chunks=[];
  try{while(true){const {done,value}=await reader.read();if(done)break;
-   size+=value.byteLength;if(size>192*1024)throw Error("SIZE_LIMIT");chunks.push(value);}}
+   size+=value.byteLength;if(size>512*1024)throw Error("SIZE_LIMIT");chunks.push(value);}}
  finally{await reader.cancel().catch(()=>{});}
  const out=new Uint8Array(size);let offset=0;
  for(const c of chunks){out.set(c,offset);offset+=c.length;}
@@ -132,7 +132,7 @@ export async function probeSource(source,{fetchImpl=fetch,now=new Date()}={}){
    observed_feed_items:parsed.item_count,recent_native_dated_items:parsed.recent_native_dated_items,
    failure_reason:parsed.native_dated_items===0?"NATIVE_PUBLICATION_CLOCK_MISSING":null};
  }catch(e){return {...base,status:String(e?.message)==="SIZE_LIMIT"?"UNSUPPORTED_FORMAT":"SOURCE_UNAVAILABLE",
-   failure_reason:String(e?.message)==="SIZE_LIMIT"?"BODY_OVER_192KB":"NETWORK_TLS_TIMEOUT_OR_REDIRECT"};}
+   failure_reason:String(e?.message)==="SIZE_LIMIT"?"BODY_OVER_512KB":"NETWORK_TLS_TIMEOUT_OR_REDIRECT"};}
 }
 export async function probeRotation(sources,now=new Date(),fetchImpl=fetch,max=18){
  if(max<1||max>24)fail("BOUNDED_REQUEST_CAP");

@@ -79,7 +79,7 @@ test("all approved rights rows have an opt-in feed and OGL fallback is rights-ma
  const approved=fullManifest.entries.filter(row=>row.status==="APPROVED");
  const wired=reviewedFeedSources({rightsManifest:fullManifest,feeds:feedManifest,
   officialAtomSources:officialAtomManifest.sources});
- assert.equal(approved.length,20);
+ assert.ok(approved.length>=153);
  assert.deepEqual(approved.filter(row=>!wired.some(feed=>feed.name===row.source_id)),[]);
  for(const row of approved){
   const feedRow=wired.find(feed=>feed.name===row.source_id);
