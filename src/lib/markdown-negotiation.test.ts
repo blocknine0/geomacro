@@ -1,0 +1,22 @@
+import { describe, expect, it } from "vitest";
+import { htmlToMarkdown, wantsMarkdownResponse } from "./markdown-negotiation";
+
+describe("markdown negotiation", () => {
+  it("detects Accept: text/markdown on page routes and skips API/well-known", () => {
+    expect(wantsMarkdownResponse(new Request("https://geomacro.live/", { headers: { accept: "text/markdown" } }))).toBe(true);
+    expect(wantsMarkdownResponse(new Request("https://geomacro.live/risk-gate", { headers: { accept: "text/markdown, text/html;q=0.9" } }))).toBe(true);
+    expect(wantsMarkdownResponse(new Request("https://geomacro.live/", { headers: { accept: "text/html" } }))).toBe(false);
+    expect(wantsMarkdownResponse(new Request("https://geomacro.live/api/v1/payments/usdc-risk-gate", { headers: { accept: "text/markdown" } }))).toBe(false);
+    expect(wantsMarkdownResponse(new Request("https://geomacro.live/.well-known/x402", { headers: { accept: "text/markdown" } }))).toBe(false);
+  });
+
+  it("converts HTML to clean Markdown and strips scripts/styles", () => {
+    const html = `<html><head><title>GeoMacro</title><style>.x{}</style></head><body><main><h1>Risk Gate</h1><p>Pay via <a href="/pricing">Pricing</a> &amp; Docs.</p><script>alert(1)</script></main></body></html>`;
+    const md = htmlToMarkdown(html);
+    expect(md).toContain("# GeoMacro");
+    expect(md).toContain("# Risk Gate");
+    expect(md).toContain("[Pricing](/pricing) & Docs.");
+    expect(md).not.toContain("alert(1)");
+    expect(md).not.toContain(".x{}");
+  });
+});

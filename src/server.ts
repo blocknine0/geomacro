@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { buildMarkdownResponse, wantsMarkdownResponse } from "./lib/markdown-negotiation";
 import { secureServerResponse } from "./lib/security-headers";
 
 type ServerEntry = {
@@ -42,8 +43,23 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
+      const wantsMd = wantsMarkdownResponse(request);
+      const upstreamReq = wantsMd
+        ? new Request(request.url, {
+            method: "GET",
+            headers: (() => {
+              const h = new Headers(request.headers);
+              h.set("accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
+              return h;
+            })(),
+          })
+        : request;
+      const response = await handler.fetch(upstreamReq, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
+      if (wantsMd && normalized.status === 200 && (normalized.headers.get("content-type") ?? "").includes("text/html")) {
+        const html = await normalized.text();
+        return secureServerResponse(buildMarkdownResponse(html, request.method, normalized.headers), request.url);
+      }
       return secureServerResponse(normalized, request.url);
     } catch (error) {
       console.error(error);
