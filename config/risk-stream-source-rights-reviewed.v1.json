@@ -2706,6 +2706,114 @@
         "notes": "Official government, central bank, or multilateral institutional feed; derived-only risk gate output with raw text redacted."
       },
       "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_failover_rus_geopolitics_un_geneva_press_rss",
+      "publisher_root_domain": "ungeneva.org",
+      "parent_media_entity": "ungeneva_org_private_hot50_failover_r",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.un.org/en/about-us/terms-of-use",
+        "terms_url": "https://www.ungeneva.org/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "United Nations Office at Geneva official public feed; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_uk_bgs_news",
+      "publisher_root_domain": "bgs.ac.uk",
+      "parent_media_entity": "bgs_ac_uk_private_expansion_uk_bgs",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.bgs.ac.uk/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "British Geological Survey official minerals feed (UK OGL); derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_boj_press_global",
+      "publisher_root_domain": "boj.or.jp",
+      "parent_media_entity": "boj_or_jp_private_boj_press_global",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.boj.or.jp/en/about/site/index.htm",
+        "terms_url": "https://www.boj.or.jp/en/about/site/index.htm",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Bank of Japan official monetary/FX public feed; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_brazil_all",
+      "publisher_root_domain": "agenciabrasil.ebc.com.br",
+      "parent_media_entity": "agenciabrasil_ebc_com_br_private_brazil_all",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://agenciabrasil.ebc.com.br/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Agencia Brasil (EBC) public news agency content licensed under CC-BY 3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_brazil_economy",
+      "publisher_root_domain": "agenciabrasil.ebc.com.br",
+      "parent_media_entity": "agenciabrasil_ebc_com_br_private_brazil_economy",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://agenciabrasil.ebc.com.br/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Agencia Brasil (EBC) public news agency content licensed under CC-BY 3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_brazil_world",
+      "publisher_root_domain": "agenciabrasil.ebc.com.br",
+      "parent_media_entity": "agenciabrasil_ebc_com_br_private_brazil_world",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://agenciabrasil.ebc.com.br/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Agencia Brasil (EBC) public news agency content licensed under CC-BY 3.0; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
     }
   ]
 }
