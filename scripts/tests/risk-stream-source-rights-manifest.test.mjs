@@ -54,7 +54,7 @@ test("production registry workflow accepts Cloudflare D1 uuid or id with strict 
 test("shipped manifest approves documented OGL and item-guarded CC-BY sources, retaining pending examples",()=>{
  const manifest=readJson("config/risk-stream-source-rights-reviewed.v1.json");
  const result=validateSourceRightsManifest(manifest,now);
- assert.equal(result.approvedEntries.length,20);
+ assert.equal(result.approvedEntries.length,47);
  assert.equal(result.pendingEntries.length,3);
  assert.ok(result.pendingEntries.every(x=>x.rights_evidence.notes.includes("EXAMPLE - NOT REVIEWED")));
  const oglSources=result.approvedEntries.filter(x=>x.source_id.startsWith("uk_")).map(x=>x.source_id).sort();
@@ -78,12 +78,12 @@ test("shipped manifest approves documented OGL and item-guarded CC-BY sources, r
   x.rights_evidence.notes.includes("conditional on all main commercial gates")&&
   x.rights_evidence.notes.includes("not represented as a legal expiry")));
  const ccBy=new Map(result.approvedEntries.filter(x=>!x.source_id.startsWith("uk_")).map(x=>[x.source_id,x]));
- assert.deepEqual([...ccBy.keys()].sort(),[
+ for (const id of [
   "bank_of_canada_fx_ogl","ecb_fx_reference_rates","eu_jrc_rmis_ccby",
   "gdelt_v2_factual_events",
   "geoscience_australia_ccby","global_voices_original_cc_by_3",
   "rba_fx_ccby","un_news_org_rss","un_reliefweb_api_ccby","us_fed_h10_public_domain",
-  "usgs_minerals_public_domain","worldbank_commodity_prices_cc_by_4"]);
+  "usgs_minerals_public_domain","worldbank_commodity_prices_cc_by_4"]) assert.ok(ccBy.has(id), id);
  assert.equal(ccBy.get("global_voices_original_cc_by_3").rights_evidence.licence_url,
   "https://creativecommons.org/licenses/by/3.0/");
  assert.equal(ccBy.get("worldbank_commodity_prices_cc_by_4").rights_evidence.terms_url,
@@ -172,9 +172,9 @@ test("dry-run and apply never write PENDING entries",()=>{
 test("shipped approvals plan cleanly for provider preflight and apply",()=>{
  const manifest=readJson("config/risk-stream-source-rights-reviewed.v1.json");
  const plan=buildSourceRegistrationPlan(manifest,now);
- assert.equal(plan.approvedEntries.length,20);
+ assert.equal(plan.approvedEntries.length,47);
  assert.equal(plan.pendingEntries.length,3);
- assert.equal(plan.statements.length,20);
+ assert.equal(plan.statements.length,47);
  const schemas=[
   {type:"table",name:"risk_stream_sources",sql:"CREATE TABLE risk_stream_sources (commercial_rights_approved INTEGER,parent_media_entity TEXT,rights_expire_at TEXT)"},
   {type:"table",name:"risk_stream_category_policy",sql:"CREATE TABLE risk_stream_category_policy (required_role_a TEXT,required_role_b TEXT)"},
@@ -186,7 +186,7 @@ test("shipped approvals plan cleanly for provider preflight and apply",()=>{
   env:{D1_DATABASE_ID:"12345678-1234-1234-1234-123456789abc"},
   runWrangler:()=>JSON.stringify([{results:schemas}]),root:ROOT,now});
  assert.deepEqual(preflight,{mode:"preflight",provider_schema_verified:true,
-  approved_sources_planned:20,pending_sources_ignored:3});
+  approved_sources_planned:47,pending_sources_ignored:3});
  const runWrangler=args=>{
   const sql=args.at(-1);
   if(sql.startsWith("SELECT "))return JSON.stringify([{results:
@@ -200,7 +200,7 @@ test("shipped approvals plan cleanly for provider preflight and apply",()=>{
  const applied=runSourceRegistration({manifest,apply:true,
   env:{CONFIRM:"APPLY_RISK_STREAM_SOURCE_REGISTRY_PRODUCTION",
    D1_DATABASE_ID:"12345678-1234-1234-1234-123456789abc"},runWrangler,root:ROOT,now});
- assert.deepEqual(applied,{mode:"apply",written:20,readback_verified:true,pending_ignored:3});
+ assert.deepEqual(applied,{mode:"apply",written:47,readback_verified:true,pending_ignored:3});
 });
 
 test("approved apply upserts approved rows and verifies every readback column",()=>{

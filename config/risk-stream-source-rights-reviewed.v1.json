@@ -420,6 +420,492 @@
         "notes": "Restrict collection to factual metadata and derived analysis. Do not republish original article text, headlines, or summaries."
       },
       "rights_expire_at": "2027-11-20"
+    },
+    {
+      "source_id": "private_expansion_us_usgs_minerals_news",
+      "publisher_root_domain": "usgs.gov",
+      "parent_media_entity": "us_usgs",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "terms_url": "https://www.usa.gov/government-copyright",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_fed_monetary",
+      "publisher_root_domain": "federalreserve.gov",
+      "parent_media_entity": "us_federal_reserve",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "terms_url": "https://www.usa.gov/government-copyright",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_mesh_federal_reserve",
+      "publisher_root_domain": "federalreserve.gov",
+      "parent_media_entity": "us_federal_reserve",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "terms_url": "https://www.usa.gov/government-copyright",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_mesh_sec",
+      "publisher_root_domain": "sec.gov",
+      "parent_media_entity": "us_sec",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "terms_url": "https://www.usa.gov/government-copyright",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_mesh_white_house",
+      "publisher_root_domain": "whitehouse.gov",
+      "parent_media_entity": "us_white_house",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "terms_url": "https://www.usa.gov/government-copyright",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_mesh_white_house_actions",
+      "publisher_root_domain": "whitehouse.gov",
+      "parent_media_entity": "us_white_house",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "terms_url": "https://www.usa.gov/government-copyright",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_us_bls",
+      "publisher_root_domain": "bls.gov",
+      "parent_media_entity": "us_bls",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "terms_url": "https://www.usa.gov/government-copyright",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_unified_fallback_rus_rareearth_doe_critical_materials",
+      "publisher_root_domain": "energy.gov",
+      "parent_media_entity": "us_doe",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "terms_url": "https://www.usa.gov/government-copyright",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_can_gac_statements",
+      "publisher_root_domain": "api.io.canada.ca",
+      "parent_media_entity": "ca_gac",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "terms_url": "https://www.canada.ca/en/transparency/terms.html",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Open Government Licence - Canada; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_can_gac_newsreleases",
+      "publisher_root_domain": "api.io.canada.ca",
+      "parent_media_entity": "ca_gac",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "terms_url": "https://www.canada.ca/en/transparency/terms.html",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Open Government Licence - Canada; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_nrcan_atom",
+      "publisher_root_domain": "api.io.canada.ca",
+      "parent_media_entity": "ca_nrcan",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "terms_url": "https://www.canada.ca/en/transparency/terms.html",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Open Government Licence - Canada; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_statcan_business_atom",
+      "publisher_root_domain": "www150.statcan.gc.ca",
+      "parent_media_entity": "ca_statcan",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "terms_url": "https://www.canada.ca/en/transparency/terms.html",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Open Government Licence - Canada; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_statcan_trade_atom",
+      "publisher_root_domain": "www150.statcan.gc.ca",
+      "parent_media_entity": "ca_statcan",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "terms_url": "https://www.canada.ca/en/transparency/terms.html",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Open Government Licence - Canada; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_rba",
+      "publisher_root_domain": "rba.gov.au",
+      "parent_media_entity": "au_rba",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "terms_url": "https://rba.gov.au/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Australian Government / RBA open attribution license (CC-BY 4.0); derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_backup_repo8_us_bea_release",
+      "publisher_root_domain": "apps.bea.gov",
+      "parent_media_entity": "us_bea",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "terms_url": "https://www.usa.gov/government-copyright",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_backup_repo8_us_bls_release",
+      "publisher_root_domain": "bls.gov",
+      "parent_media_entity": "us_bls",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "terms_url": "https://www.usa.gov/government-copyright",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_backup_expansion_au_industry_news",
+      "publisher_root_domain": "minister.industry.gov.au",
+      "parent_media_entity": "au_industry_ministry",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "terms_url": "https://minister.industry.gov.au/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Australian Government / RBA open attribution license (CC-BY 4.0); derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hot50_backup_expansion_australian_mining",
+      "publisher_root_domain": "minister.industry.gov.au",
+      "parent_media_entity": "au_industry_ministry",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "terms_url": "https://minister.industry.gov.au/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Australian Government / RBA open attribution license (CC-BY 4.0); derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "eu_sanctions_guidance_official_rss_review",
+      "publisher_root_domain": "finance.ec.europa.eu",
+      "parent_media_entity": "eu_commission_sanctions",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://commission.europa.eu/legal-notice_en",
+        "terms_url": "https://european-union.europa.eu/legal-notice_en",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "EU / ECB official public reuse notice; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_eurostat_economy_atom",
+      "publisher_root_domain": "ec.europa.eu",
+      "parent_media_entity": "eu_eurostat",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://commission.europa.eu/legal-notice_en",
+        "terms_url": "https://european-union.europa.eu/legal-notice_en",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "EU / ECB official public reuse notice; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_expansion_eurostat_trade_atom",
+      "publisher_root_domain": "ec.europa.eu",
+      "parent_media_entity": "eu_eurostat",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://commission.europa.eu/legal-notice_en",
+        "terms_url": "https://european-union.europa.eu/legal-notice_en",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "EU / ECB official public reuse notice; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_geo_continuity_eu_council_press",
+      "publisher_root_domain": "consilium.europa.eu",
+      "parent_media_entity": "eu_council",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://commission.europa.eu/legal-notice_en",
+        "terms_url": "https://european-union.europa.eu/legal-notice_en",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "EU / ECB official public reuse notice; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "ecb_press_original_rss_review",
+      "publisher_root_domain": "ecb.europa.eu",
+      "parent_media_entity": "ecb_official",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://commission.europa.eu/legal-notice_en",
+        "terms_url": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "EU / ECB official public reuse notice; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "ecb_statistical_press_official_rss_review",
+      "publisher_root_domain": "ecb.europa.eu",
+      "parent_media_entity": "ecb_official",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://commission.europa.eu/legal-notice_en",
+        "terms_url": "https://www.ecb.europa.eu/home/disclaimer/html/index.en.html",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "EU / ECB official public reuse notice; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "eu_official_featured_news_minerals_private_rss_review",
+      "publisher_root_domain": "european-union.europa.eu",
+      "parent_media_entity": "eu_official_news",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://commission.europa.eu/legal-notice_en",
+        "terms_url": "https://european-union.europa.eu/legal-notice_en",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "EU / ECB official public reuse notice; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_repo_c7c9ce118fc22277a6c9",
+      "publisher_root_domain": "ec.europa.eu",
+      "parent_media_entity": "eu_official_news",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://commission.europa.eu/legal-notice_en",
+        "terms_url": "https://european-union.europa.eu/legal-notice_en",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "EU / ECB official public reuse notice; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_hub_ofac_federal_register_notices",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_ofac_federal_register",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "terms_url": "https://www.usa.gov/government-copyright",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "U.S. federal government work in the public domain under 17 U.S.C. 105; derived-only risk gate output with attribution."
+      },
+      "rights_expire_at": "2027-11-14"
     }
   ]
 }
