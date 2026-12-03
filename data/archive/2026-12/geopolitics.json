@@ -2,8 +2,27 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-03T18:15:13.356Z",
+  "updated_at": "2026-12-03T19:33:21.465Z",
   "signals": [
+    {
+      "id": "geopolitics-86686e29",
+      "category": "geopolitics",
+      "title": "Geomacro finds Secretary-General Strongly: condemned Suspected Drone Strike Impacting Humanitarian Guesthouse in South Darfur",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "Secretary-General Strongly condemned Suspected Drone Strike Impacting Humanitarian Guesthouse in South Darfur.",
+      "geography": null,
+      "development_type": "official update",
+      "topic": "geopolitical security",
+      "published_at": "2026-12-03T18:52:19.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-43b373a7",
       "category": "geopolitics",

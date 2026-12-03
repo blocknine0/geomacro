@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-03T18:55:22.449Z",
+  "checked_at": "2026-12-03T19:33:21.465Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -18,7 +18,7 @@
     "macro": 195,
     "rare_earth": 78
   },
-  "source_native_ids_sha256": "2a198ddc36303d14b2abd835ec7dd15d834a0d6b44b8587fde7089d999b09fac",
+  "source_native_ids_sha256": "b1f599cfe8c6d14d94f86658e25558c562f13d59f2593e0e8b6bf676eb82856c",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,25 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "geopolitics-86686e29",
+      "category": "geopolitics",
+      "title": "Geomacro finds Secretary-General Strongly: condemned Suspected Drone Strike Impacting Humanitarian Guesthouse in South Darfur",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "Secretary-General Strongly condemned Suspected Drone Strike Impacting Humanitarian Guesthouse in South Darfur.",
+      "geography": null,
+      "development_type": "official update",
+      "topic": "geopolitical security",
+      "published_at": "2026-12-03T18:52:19.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-43b373a7",
       "category": "geopolitics",
@@ -12575,27 +12594,6 @@
       "event_action": "Reported Increase",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-01T07:11:07.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-aa97f0c6",
-      "category": "geopolitics",
-      "title": "GeoMacro Geopolitics Brief · Sanctions And Trade Restrictions — Somalia (SOM)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported exposure to supply constraints by public authorities and security actors, affecting sanctions and trade restrictions in Somalia; direction is tightening (tightening or disruption pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: tightening sanctions and trade restrictions pressure in Somalia → Downstream effect: routing, transit continuity and insurance costs may shift → Price impact channel: regional freight and war-risk insurance rates. Action Posture: REDUCE_LIMIT.",
-      "topic": "sanctions and trade restrictions",
-      "geography": "Somalia",
-      "country_iso3": "SOM",
-      "corridor": null,
-      "event_direction": "tightening",
-      "event_action": "Reported Exposure to Supply Constraints",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-01T07:07:39.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
