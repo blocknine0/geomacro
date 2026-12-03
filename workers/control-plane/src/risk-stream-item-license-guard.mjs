@@ -79,7 +79,12 @@ export function validateRiskStreamItemLicense(item,sourceRights,{sourceUrl,sourc
    family==="UN_NEWS_TERMS"&&licenseUrl===UN_NEWS_TERMS&&item.terms_url===UN_NEWS_TERMS&&
     sourceDomain==="news.un.org"&&item.publisher_owned_content_only===false&&
     item.item_license_marker==="UN News factual metadata only; no article text republished"&&
-    isUnNewsFactsPayload(rawPayload,item.item_url);
+    isUnNewsFactsPayload(rawPayload,item.item_url)||
+   family==="OFFICIAL_FACTUAL_METADATA"&&typeof licenseUrl==="string"&&
+    licenseUrl.startsWith("https://")&&!licenseUrl.includes("example.invalid")&&
+    item.publisher_owned_content_only===false&&
+    item.item_license_marker==="Official institutional factual metadata only; no article text republished"&&
+    isOfficialFactualMetadataPayload(rawPayload,item.item_url,licenseUrl);
  if(!valid)fail("LICENSE_FAMILY_UNVERIFIED");
  return Object.freeze({...item});
 }
@@ -146,6 +151,17 @@ function isUnNewsFactsPayload(rawPayload,itemUrl){
   "record_id","published_at","country_iso3","category","event_type","item_url"]);
  return value?.schema==="geomacro.un-news.factual-record.v1"&&exactFactualObject(value,allowed,
   "UN News factual metadata only; no article text republished",UN_NEWS_TERMS)&&
+  value.item_url===itemUrl&&typeof value.record_id==="string"&&value.record_id.length>0&&
+  typeof value.published_at==="string"&&/^[A-Z]{3}$/u.test(value.country_iso3??"")&&
+  ["GEOPOLITICS","MACRO_FX","CRITICAL_MINERALS"].includes(value.category)&&
+  /^[a-z][a-z0-9_]{2,79}$/u.test(value.event_type??"");
+}
+
+function isOfficialFactualMetadataPayload(rawPayload,itemUrl,licenseUrl){
+ const value=parseObject(rawPayload),allowed=new Set(["schema","license_notice_url","license_marker",
+  "record_id","published_at","country_iso3","category","event_type","item_url"]);
+ return value?.schema==="geomacro.official.factual-record.v1"&&exactFactualObject(value,allowed,
+  "Official institutional factual metadata only; no article text republished",licenseUrl)&&
   value.item_url===itemUrl&&typeof value.record_id==="string"&&value.record_id.length>0&&
   typeof value.published_at==="string"&&/^[A-Z]{3}$/u.test(value.country_iso3??"")&&
   ["GEOPOLITICS","MACRO_FX","CRITICAL_MINERALS"].includes(value.category)&&

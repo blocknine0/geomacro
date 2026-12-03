@@ -503,6 +503,7 @@ function licenseIdFromRights(rights){
  if(url==="https://www.bankofcanada.ca/terms/")return "BANK_OF_CANADA_OGL";
  if(url==="https://www.rba.gov.au/copyright/")return "RBA_CC_BY_4";
  if(url==="https://www.un.org/en/about-us/terms-of-use")return "UN_NEWS_TERMS";
+ if(rights?.status==="APPROVED"&&url.startsWith("https://")&&!url.includes("example.invalid"))return "OFFICIAL_FACTUAL_METADATA";
  return null;
 }
 function publisherOwnedForLicense(licenseId){
@@ -530,6 +531,7 @@ function normalizedEntryCandidates(entry,feed,rights,page,feedOrigin="RSS"){
  const gdeltFacts=entry.gdelt_facts;
  const referenceFx=["BANK_OF_CANADA_OGL","RBA_CC_BY_4"].includes(licenseId)&&Boolean(entry.reference_statistic);
  const unNews=licenseId==="UN_NEWS_TERMS";
+ const officialFacts=licenseId==="OFFICIAL_FACTUAL_METADATA";
  if(referenceFx&&(!Number.isFinite(Number(entry.reference_statistic.value))||
   !entry.reference_statistic.reference_currency||!entry.reference_statistic.counter_currency))return [];
  const evidence=licenseId==="ECB_REFERENCE_STATISTICS"?
@@ -539,7 +541,8 @@ function normalizedEntryCandidates(entry,feed,rights,page,feedOrigin="RSS"){
    {marker:"GDELT factual event metadata only"}:licenseId==="BANK_OF_CANADA_OGL"&&referenceFx?
    {marker:"Bank of Canada factual FX observation only"}:licenseId==="RBA_CC_BY_4"&&referenceFx?
    {marker:"Reserve Bank of Australia factual FX observation only"}:unNews?
-   {marker:"UN News factual metadata only; no article text republished"}:htmlLicenseEvidence(page,rights,sourceUrl.href);
+   {marker:"UN News factual metadata only; no article text republished"}:officialFacts?
+   {marker:"Official institutional factual metadata only; no article text republished"}:htmlLicenseEvidence(page,rights,sourceUrl.href);
  if(!evidence)return [];
  const itemRights=String(entry.rights_markers??"");
  if(/non[- ]commercial|not for commercial use|all rights reserved|third[- ]party|third party|restricted|no derivatives|\bcc[- ]?by[- ]?nc\b/iu.test(itemRights))return [];
@@ -593,6 +596,10 @@ function normalizedEntryCandidates(entry,feed,rights,page,feedOrigin="RSS"){
    unNews?JSON.stringify({schema:"geomacro.un-news.factual-record.v1",
     license_notice_url:rights.rights_evidence.licence_url,license_marker:evidence.marker,
     record_id:String(entry.id),published_at,country_iso3,category,event_type:eventType,
+    item_url:sourceUrl.href}):
+   officialFacts?JSON.stringify({schema:"geomacro.official.factual-record.v1",
+    license_notice_url:rights.rights_evidence.licence_url,license_marker:evidence.marker,
+    record_id:String(entry.id).slice(0,256),published_at,country_iso3,category,event_type:eventType,
     item_url:sourceUrl.href}):
    rights.source_id==="global_voices_original_cc_by_3"?JSON.stringify({
     schema:"geomacro.global-voices.factual-record.v1",
