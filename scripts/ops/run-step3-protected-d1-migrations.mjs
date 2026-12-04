@@ -198,7 +198,7 @@ export function parseStep3WranglerQuery(raw,{maxRows=60}={}){
 }
 function q(config,sql,{maxRows=60}={}){
  return withStep3ReadOnlyQueryRetry(()=>parseStep3WranglerQuery(wrangler(config,[
-  "d1","execute","DB","--remote","--json","--command",sql]),{maxRows}));
+  "d1","execute","DB","--remote","--json","--command",sql]),{maxRows}),{backoffMs:[2000,2000]});
 }
 function writeD1Sql(config,sql){
  let data;
