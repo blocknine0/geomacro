@@ -27,8 +27,8 @@ export async function readGeoMacroNewsSeverityRiskIndices(fetchImpl=fetchWithout
     delivery?.source_event_facts_independently_verified!==false||
     !Number.isFinite(Date.parse(delivery.source_checked_at??""))||
     !/^[a-f0-9]{64}$/.test(delivery.source_payload_sha256??"")||
-    data?.source_snapshot?.checked_at!==delivery.source_checked_at||
-    data?.source_snapshot?.payload_sha256!==delivery.source_payload_sha256||
+    (doc?.source_snapshot??data?.source_snapshot)?.checked_at!==delivery.source_checked_at||
+    (doc?.source_snapshot??data?.source_snapshot)?.payload_sha256!==delivery.source_payload_sha256||
     keyInfo?.ok!==true||keyInfo.scheme!=="Ed25519"||keyInfo.key_id!==delivery.signature_key_id||
     response.headers.get("x-geomacro-signing-key-id")!==delivery.signature_key_id||
     response.headers.get("x-geomacro-signature")!==delivery.signature_b64||
