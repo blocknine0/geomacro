@@ -234,7 +234,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           <section id="gm-agent-x402-panel" role="tabpanel" aria-labelledby="gm-agent-x402-tab" hidden={rail!=="agent_x402"} className="mt-5 space-y-4">
             <h3 className="font-semibold">AI Agents Free Pay-Per-Call USDC</h3>
             <p className="text-sm leading-6 text-muted-foreground">Agent payments use the existing free pay-per-call USDC route on Base Mainnet. Pack checkout and per-call settlement are separate.</p>
-            <p className="text-sm">Risk Gate tiers: BASIC $0.15, STANDARD $0.20, COMPLEX $0.30 per eligible delivery.</p>
+            <p className="text-sm">Risk Gate tiers: FOCUSED $0.05, STANDARD $0.15, COMPLEX $0.25 per eligible delivery.</p>
             <a href="/api/v1/payments/usdc-risk-gate" className="break-all font-mono text-sm text-primary underline">/api/v1/payments/usdc-risk-gate</a>
             <p className="text-xs leading-5 text-muted-foreground">Risk Gate responses remain subject to evidence, signature, and execution-authorization checks.</p>
             <span className="text-xs text-muted-foreground">Base payment discovery: {GEOMACRO_AGENT_MICROPAYMENT.network}</span>

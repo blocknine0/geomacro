@@ -21,9 +21,9 @@
       ],
       "asset": "USDC",
       "pricing_usdc": {
-        "BASIC": "0.15",
-        "STANDARD": "0.20",
-        "COMPLEX": "0.30"
+        "FOCUSED": "0.05",
+        "STANDARD": "0.15",
+        "COMPLEX": "0.25"
       },
       "keyless": true,
       "production_enabled": true,
@@ -41,9 +41,9 @@
         "USDC"
       ],
       "pricing_usdc": {
-        "BASIC": "0.15",
-        "STANDARD": "0.20",
-        "COMPLEX": "0.30"
+        "FOCUSED": "0.05",
+        "STANDARD": "0.15",
+        "COMPLEX": "0.25"
       },
       "keyless": true,
       "production_enabled": true,

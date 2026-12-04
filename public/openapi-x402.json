@@ -4729,7 +4729,7 @@
             }
           },
           "402": {
-            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, and Arc USDC options ($0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX)."
+            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, and Arc USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX)."
           }
         }
       }
@@ -5110,7 +5110,7 @@
             "capability": "risk_gate_bundle",
             "variant": "existing_proof_preflight",
             "amount_usdc": "0.15",
-            "amount_atomic": "150000",
+            "amount_atomic": "50000",
             "currency": "USDC",
             "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
             "included_signed_object_charge": "INCLUDED_NO_DOUBLE_CHARGE"
@@ -5120,7 +5120,7 @@
             "capability": "risk_gate_bundle",
             "variant": "standard",
             "amount_usdc": "0.20",
-            "amount_atomic": "200000",
+            "amount_atomic": "150000",
             "currency": "USDC",
             "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
             "included_signed_object_charge": "INCLUDED_NO_DOUBLE_CHARGE"
@@ -5130,7 +5130,7 @@
             "capability": "risk_gate_bundle",
             "variant": "complex_multi_source",
             "amount_usdc": "0.30",
-            "amount_atomic": "300000",
+            "amount_atomic": "250000",
             "currency": "USDC",
             "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
             "included_signed_object_charge": "INCLUDED_NO_DOUBLE_CHARGE"
