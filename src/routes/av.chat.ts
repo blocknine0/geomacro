@@ -32,7 +32,7 @@ export const Route = createFileRoute("/av/chat")({
           {
             ok: true,
             status: "acknowledged",
-            reply: "GeoMacro Risk Gate is live 24/7 via keyless x402 v2 ($0.15-$0.30 USDC/USDt0). Call POST https://geomacro.live/api/v1/payments/usdc-risk-gate (Base/Polygon/Arc) or https://geomacro.live/api/v1/payments/xlayer-risk-gate (X Layer) with {country_iso3, category, tier}.",
+            reply: "GeoMacro Risk Gate is live 24/7 via keyless x402 v2 ($0.05-$0.25 USDC/USDt0). Call POST https://geomacro.live/api/v1/payments/usdc-risk-gate (Base/Polygon/Arc) or https://geomacro.live/api/v1/payments/xlayer-risk-gate (X Layer) with {country_iso3, category, tier}.",
           },
           { status: 200, headers: HEADERS },
         ),

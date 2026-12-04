@@ -24,7 +24,7 @@ describe("founder low-barrier public new-sale pricing",()=>{
    expect(x.credit_pack_checkout_status).toBe("NOT_YET_VERIFIED");
    expect(x.payment_authorized).toBe(false);
    expect(GEOMACRO_AGENT_MICROPAYMENT.minimum_usdc).toBe("0.02");
-   expect(GEOMACRO_AGENT_MICROPAYMENT.maximum_usdc).toBe("0.30");
+   expect(GEOMACRO_AGENT_MICROPAYMENT.maximum_usdc).toBe("0.25");
    for(const row of x.capabilities)for(const v of row.variants){
      expect(Number(v.price_usdc)).toBeGreaterThanOrEqual(0.02);
      expect(Number(v.price_usdc)).toBeLessThanOrEqual(row.capability==="risk_gate_bundle"?0.30:0.05);

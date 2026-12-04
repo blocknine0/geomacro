@@ -16,7 +16,7 @@ const A2A_INFO = {
   execution_authorized: false,
   x402_pay_per_call: {
     no_account_required: true,
-    pricing_usdc: { BASIC: "0.15", STANDARD: "0.20", COMPLEX: "0.30", insufficient_evidence: "0" },
+    pricing_usdc: { FOCUSED: "0.05", STANDARD: "0.15", COMPLEX: "0.25", insufficient_evidence: "0" },
     endpoints: {
       base_polygon_arc: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
       xlayer: "https://geomacro.live/api/v1/payments/xlayer-risk-gate",
