@@ -189,6 +189,8 @@ let facts,decision,streamGro=null,legacyGro=null;
  };
  const payload={schema:"geomacro.progressive-risk-gate-decision.v1",
   issuer:"Geomacro",commercial_signatory:"Geomacro",
+  copyright_owner:"Geomacro",
+  copyright_notice:"(c) 2026 Geomacro (geomacro.live). All rights reserved on derived Risk Gate output; no third-party article text included.",
   source_origin_agnostic_commercial_seal:true,request_id:parsed.request_id,
   source_gro_id:streamGro?.gro_id??legacyGro?.object_id??null,
   risk_gate:decision.result,analyst_brief:analystBrief,decision_guidance:decisionGuidance,
