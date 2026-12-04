@@ -2,7 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { buildMarkdownResponse, maybeServeAuthMd, wantsMarkdownResponse, withAgentLinkHeaders } from "./lib/markdown-negotiation";
+import { buildMarkdownResponse, maybeServeAgentSkills, maybeServeAuthMd, wantsMarkdownResponse, withAgentLinkHeaders } from "./lib/markdown-negotiation";
 import { secureServerResponse } from "./lib/security-headers";
 
 type ServerEntry = {
@@ -44,6 +44,8 @@ export default {
     try {
       const authMd = maybeServeAuthMd(request);
       if (authMd) return secureServerResponse(authMd, request.url);
+      const skillsRes = await maybeServeAgentSkills(request);
+      if (skillsRes) return secureServerResponse(skillsRes, request.url);
       const handler = await getServerEntry();
       const wantsMd = wantsMarkdownResponse(request);
       const upstreamReq = wantsMd

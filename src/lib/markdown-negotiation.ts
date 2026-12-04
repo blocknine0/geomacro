@@ -155,6 +155,7 @@ const AGENT_LINK_HEADER = [
   '</.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"',
   '</.well-known/agent-registration.json>; rel="agent-registration"; type="application/json"',
   '</auth.md>; rel="service-meta"; type="text/markdown"',
+  '</.well-known/agent-skills/index.json>; rel="agent-skills"',
 ].join(", ");
 
 export function withAgentLinkHeaders(response: Response, request: Request): Response {
@@ -219,4 +220,71 @@ export function maybeServeAuthMd(request: Request): Response | null {
       "link": AGENT_LINK_HEADER,
     },
   });
+}
+
+
+export const GEOMACRO_SKILL_MD = [
+  "---",
+  "name: geomacro-risk-gate",
+  "description: Query signed geopolitical, macroeconomic/FX, and critical-minerals pre-execution risk gates via x402 pay-per-call USDC/USDt0 settlement.",
+  "---",
+  "# GeoMacro Risk Gate Skill",
+  "",
+  "Use GeoMacro before executing cross-border treasury, trade, or commodity actions across 100+ countries.",
+  "",
+  "## Endpoints",
+  "- Base / Polygon / Arc (USDC): `GET https://geomacro.live/api/v1/payments/usdc-risk-gate`",
+  "- X Layer (USDt0 / USDC): `GET https://geomacro.live/api/v1/payments/xlayer-risk-gate`",
+  "- MCP Server (13 tools): `https://geomacro.live/api/mcp`",
+  "- OpenAPI Spec: `https://geomacro.live/openapi-x402.json`",
+  "",
+  "## Pricing",
+  "- BASIC: `$0.15` (15 credits)",
+  "- STANDARD: `$0.20` (20 credits)",
+  "- COMPLEX: `$0.30` (30 credits)",
+  "- Insufficient evidence: `$0`",
+  "",
+].join("\n");
+
+async function sha256Hex(text: string): Promise<string> {
+  const bytes = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export async function maybeServeAgentSkills(request: Request): Promise<Response | null> {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const { pathname } = new URL(request.url);
+  if (pathname === "/.well-known/agent-skills/geomacro-risk-gate/SKILL.md") {
+    return new Response(request.method === "HEAD" ? null : GEOMACRO_SKILL_MD, {
+      status: 200,
+      headers: {
+        "content-type": "text/markdown; charset=utf-8",
+        "cache-control": "public, max-age=300",
+      },
+    });
+  }
+  if (pathname === "/.well-known/agent-skills/index.json") {
+    const digest = await sha256Hex(GEOMACRO_SKILL_MD);
+    const body = JSON.stringify({
+      $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+      skills: [
+        {
+          name: "geomacro-risk-gate",
+          type: "skill-md",
+          description: "Query signed geopolitical, macroeconomic/FX, and critical-minerals pre-execution risk gates via x402 pay-per-call USDC/USDt0 settlement.",
+          url: "/.well-known/agent-skills/geomacro-risk-gate/SKILL.md",
+          digest: `sha256:${digest}`,
+        },
+      ],
+    }, null, 2) + "\n";
+    return new Response(request.method === "HEAD" ? null : body, {
+      status: 200,
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=300",
+      },
+    });
+  }
+  return null;
 }

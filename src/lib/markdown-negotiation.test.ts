@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { htmlToMarkdown, maybeServeAuthMd, wantsMarkdownResponse, withAgentLinkHeaders } from "./markdown-negotiation";
+import { htmlToMarkdown, maybeServeAgentSkills, maybeServeAuthMd, wantsMarkdownResponse, withAgentLinkHeaders } from "./markdown-negotiation";
 
 describe("markdown negotiation", () => {
   it("detects Accept: text/markdown on page routes and skips API/well-known", () => {
@@ -33,5 +33,15 @@ describe("markdown negotiation", () => {
     expect(res?.status).toBe(200);
     expect(res?.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
     expect(await res?.text()).toContain("# auth.md");
+  });
+
+  it("serves /.well-known/agent-skills/index.json and SKILL.md with valid sha256 digest", async () => {
+    const idxRes = await maybeServeAgentSkills(new Request("https://geomacro.live/.well-known/agent-skills/index.json"));
+    expect(idxRes?.status).toBe(200);
+    const json = await idxRes?.json() as { skills: Array<{ name: string; digest: string; url: string }> };
+    expect(json.skills[0].name).toBe("geomacro-risk-gate");
+    expect(json.skills[0].digest).toMatch(/^sha256:[0-9a-f]{64}$/u);
+    const skillRes = await maybeServeAgentSkills(new Request("https://geomacro.live/.well-known/agent-skills/geomacro-risk-gate/SKILL.md"));
+    expect(skillRes?.status).toBe(200);
   });
 });
