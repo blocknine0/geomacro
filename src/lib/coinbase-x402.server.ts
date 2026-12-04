@@ -242,7 +242,7 @@ const riskInputExample = {
 const riskInputSchema = {
   type: "object",
   properties: {
-    tier: { type: "string", enum: ["BASIC", "STANDARD", "COMPLEX"], description: "Risk Gate tier: $0.15, $0.20, or $0.30 USDC on Mainnet." },
+    tier: { type: "string", enum: ["BASIC", "STANDARD", "COMPLEX"], description: "Risk Gate tier: $0.05 (FOCUSED/BASIC), $0.15 (STANDARD), or $0.25 (COMPLEX) USDC on Mainnet." },
     network: { type: "string", enum: [COINBASE_X402_MAINNET_NETWORK, COINBASE_X402_POLYGON_MAINNET_NETWORK, COINBASE_X402_ARC_MAINNET_NETWORK], description: "Mainnet network used for payment settlement." },
     subject: {
       oneOf: [

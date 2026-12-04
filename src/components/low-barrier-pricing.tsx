@@ -37,7 +37,7 @@ export function LowBarrierPricing({
         <h2 className="mt-2 text-2xl font-semibold tracking-tight">Choose a balance for your Risk Gate workload.</h2>
         <p className="mt-3 text-sm text-muted-foreground">
           Each pack is a monthly purchase amount, not an expiring subscription. 1 credit = $0.01 USD;
-          eligible Risk Gate deliveries cost 15 BASIC, 20 STANDARD, or 30 COMPLEX credits across all three categories.
+          eligible Risk Gate deliveries cost 5 FOCUSED, 15 STANDARD, or 25 COMPLEX credits across all three categories.
           Select a pack to open the live mainnet USDC payment options. Credits are added after the transfer is verified.
         </p>
         <div className="mt-5 grid gap-4 md:grid-cols-3">

@@ -86,7 +86,7 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
       </div>
       {showPrices && (
         <p className="mt-4 text-sm font-medium" data-prepaid-credit-costs="15,20,30">
-          Tier-weighted credit equivalents: Focused (FOCUSED) 5 credits ($0.05), Standard 5 credits ($0.15),
+          Tier-weighted credit equivalents: Focused (FOCUSED) 5 credits ($0.05), Standard 15 credits ($0.15),
           Complex multi-source (COMPLEX) 25 credits ($0.25). 1 credit = $0.01 USD.
         </p>
       )}

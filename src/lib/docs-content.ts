@@ -34,9 +34,9 @@ export const DOCS_CURRENT_OVERVIEW = {
     { name: "COMPLEX", price: "$0.25" },
   ],
   monthlyPacks: [
-    { name: "Small", price: "$15/mo", credits: "1,500 credits" },
-    { name: "Standard", price: "$30/mo", credits: "3,000 credits" },
-    { name: "Best", price: "$60/mo", credits: "6,000 credits" },
+    { name: "Small", price: "$15/mo", credits: "1,800 credits (+20% bonus)" },
+    { name: "Standard", price: "$30/mo", credits: "4,000 credits (+33% bonus)" },
+    { name: "Best", price: "$60/mo", credits: "9,000 credits (+50% bonus)" },
   ],
   creditValue: "1 credit = $0.01 USD",
   rollover: "Unused credits roll over and never expire.",
