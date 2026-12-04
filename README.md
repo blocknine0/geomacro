@@ -41,7 +41,7 @@ Compatible with **Claude, Cursor, VS Code, and Cline**:
 ```
 
 ### 2. Call the x402 v2 USDC Risk Gate
-Pay per call in USDC (`$0.15` BASIC / `$0.20` STANDARD / `$0.30` COMPLEX) across **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, and **Arc (`eip155:5042`)**:
+Pay per call in USDC (`$0.05` FOCUSED / `$0.15` STANDARD / `$0.25` COMPLEX) across **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, and **Arc (`eip155:5042`)**:
 
 ```bash
 curl -sS "https://geomacro.live/api/v1/payments/usdc-risk-gate?country=IND&category=GEOPOLITICS&tier=BASIC&network=base"
@@ -64,7 +64,7 @@ curl -sS "https://geomacro.live/v1/risk-stream/commercial-public-key"
 ## Pricing & Custom Enterprise Monthly Packs
 
 * **Free Public Explorer:** Test live country and corridor checks at [geomacro.live/risk-gate](https://geomacro.live/risk-gate).
-* **Pay-Per-Call (x402 v2 USDC):** `$0.15` BASIC · `$0.20` STANDARD · `$0.30` COMPLEX (`$0` on insufficient evidence).
+* **Pay-Per-Call (x402 v2 USDC):** `$0.05` FOCUSED · `$0.15` STANDARD · `$0.25` COMPLEX (`$0` on insufficient evidence).
 * **Prepaid Team Packs:** `$15` / `$30` / `$60` at [geomacro.live/pricing](https://geomacro.live/pricing).
 * **Custom Monthly Packs:** Need specific target countries, domains, or custom update cadence? Email **contact@geomacro.live** to design a monthly pack tailored to your workflow.
 
