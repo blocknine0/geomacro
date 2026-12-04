@@ -2,7 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-import { buildMarkdownResponse, maybeServeAgentSkills, maybeServeAuthMd, wantsMarkdownResponse, withAgentLinkHeaders } from "./lib/markdown-negotiation";
+import { buildMarkdownResponse, maybeServeAgentSkills, maybeServeAuthMd, syncPublishedListingResponse, wantsMarkdownResponse, withAgentLinkHeaders } from "./lib/markdown-negotiation";
 import { secureServerResponse } from "./lib/security-headers";
 
 type ServerEntry = {
@@ -59,7 +59,7 @@ export default {
           })
         : request;
       const response = await handler.fetch(upstreamReq, env, ctx);
-      const normalized = await normalizeCatastrophicSsrResponse(response);
+      const normalized = await syncPublishedListingResponse(request, await normalizeCatastrophicSsrResponse(response));
       if (wantsMd && normalized.status === 200 && (normalized.headers.get("content-type") ?? "").includes("text/html")) {
         const html = await normalized.text();
         return secureServerResponse(withAgentLinkHeaders(buildMarkdownResponse(html, request.method, normalized.headers), request), request.url);

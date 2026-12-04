@@ -65,11 +65,11 @@ const CATEGORIES = {
   critical_minerals: "critical_minerals",
 } as const;
 const TIERS = new Set(["basic_focused", "standard", "complex_full"]);
-const TIER_ALIASES = { BASIC: "basic_focused", STANDARD: "standard", COMPLEX: "complex_full" } as const;
+const TIER_ALIASES = { FOCUSED: "basic_focused", BASIC: "basic_focused", STANDARD: "standard", COMPLEX: "complex_full" } as const;
 const PRICE_BY_TIER = {
-  basic_focused: { usdc: "0.15", atomic: "150000" },
-  standard: { usdc: "0.20", atomic: "200000" },
-  complex_full: { usdc: "0.30", atomic: "300000" },
+  basic_focused: { usdc: "0.05", atomic: "50000" },
+  standard: { usdc: "0.15", atomic: "150000" },
+  complex_full: { usdc: "0.25", atomic: "250000" },
 } as const;
 const DEFAULT_POLICY = {
   policy_id: "geomacro-direct-risk-gate-default",

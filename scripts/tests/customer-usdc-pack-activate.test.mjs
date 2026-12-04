@@ -94,10 +94,10 @@ test('checkout stays off unless the complete acceptance gate is enabled',async()
 test('verified transfer atomically funds one grant and rejects network transaction replay',async()=>{
  const f=fixture();await f.ready();
  const response=await f.request({action:'activate',network:'base',sku:'risk-gate-small',tx_hash:TX,session_token:f.session});
- const body=await response.json();assert.equal(response.status,200,JSON.stringify(body));assert.equal(body.payment_funded,true);assert.equal(body.credits_funded,1500);
+ const body=await response.json();assert.equal(response.status,200,JSON.stringify(body));assert.equal(body.payment_funded,true);assert.equal(body.credits_funded,1800);
  assert.equal(f.sql.prepare('SELECT COUNT(*) AS n FROM customer_payment_receipts').get().n,1);
  assert.equal(f.sql.prepare('SELECT COUNT(*) AS n FROM customer_entitlement_grants').get().n,1);
- assert.equal(f.sql.prepare('SELECT delta_credits AS n FROM credit_ledger').get().n,1500);
+ assert.equal(f.sql.prepare('SELECT delta_credits AS n FROM credit_ledger').get().n,1800);
  assert.equal(f.sql.prepare('SELECT COUNT(*) AS n FROM customer_usdc_pack_transfers').get().n,1);
  f.env.GEOMACRO_CUSTOMER_SSR_TOKEN='isolated-customer-ssr-token-'.padEnd(64,'s');
  f.env.CONTROL_PLANE_TOKEN='separate-control-plane-operator-token';

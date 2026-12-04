@@ -5,9 +5,9 @@ import {verifyMainnetUsdcTransferReceipt, type MainnetUsdcChainId} from "../lib/
 const FALLBACK="https://geomacro-control-plane.daspallab202391.workers.dev";
 const HEADERS={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"} as const;
 const PACKS=Object.freeze({
- "risk-gate-small":{amountUsd:15,credits:1500,amountAtomic:"15000000"},
- "risk-gate-standard":{amountUsd:30,credits:3000,amountAtomic:"30000000"},
- "risk-gate-best":{amountUsd:60,credits:6000,amountAtomic:"60000000"},
+ "risk-gate-small":{amountUsd:15,credits:1800,amountAtomic:"15000000"},
+ "risk-gate-standard":{amountUsd:30,credits:4000,amountAtomic:"30000000"},
+ "risk-gate-best":{amountUsd:60,credits:9000,amountAtomic:"60000000"},
 });
 const NETWORKS=new Set<MainnetUsdcChainId>(["base","polygon","arc"]);
 type Json=Record<string,unknown>;

@@ -194,9 +194,9 @@ export const AUTH_MD_CONTENT = [
   "",
   "## Scopes & Pricing Tiers",
   "",
-  "- `BASIC` (`$0.15` / `15` credits): Rapid country/category pulse and baseline signal check.",
-  "- `STANDARD` (`$0.20` / `20` credits): Signed GeoMacro Risk Object (`GRO`) with `corroboration_verified` status.",
-  "- `COMPLEX` (`$0.30` / `30` credits): Extended multi-corridor / complex risk assessment.",
+  "- `FOCUSED` (`$0.05` / `5` credits): Rapid country/category pulse and baseline signal check.",
+  "- `STANDARD` (`$0.15` / `15` credits): Signed GeoMacro Risk Object (`GRO`) with `corroboration_verified` status.",
+  "- `COMPLEX` (`$0.25` / `25` credits): Extended multi-corridor / complex risk assessment.",
   "- **Insufficient evidence**: `$0` (no charge when evidence is insufficient).",
   "",
   "## Discovery Endpoints",
@@ -239,10 +239,11 @@ export const GEOMACRO_SKILL_MD = [
   "- OpenAPI Spec: `https://geomacro.live/openapi-x402.json`",
   "",
   "## Pricing",
-  "- BASIC: `$0.15` (15 credits)",
-  "- STANDARD: `$0.20` (20 credits)",
-  "- COMPLEX: `$0.30` (30 credits)",
+  "- FOCUSED: `$0.05` (5 credits)",
+  "- STANDARD: `$0.15` (15 credits)",
+  "- COMPLEX: `$0.25` (25 credits)",
   "- Insufficient evidence: `$0`",
+  "- Monthly Packs: Starter `$15` (`$18` credit, +20%), Growth `$30` (`$40` credit, +33%, 25% renew rollover), Scale `$60` (`$90` credit, +50%, 25% renew rollover); unified credit pool, `resale_permitted: false`, `execution_authorized: false`, copyright Geomacro.",
   "",
 ].join("\n");
 
@@ -287,4 +288,68 @@ export async function maybeServeAgentSkills(request: Request): Promise<Response 
     });
   }
   return null;
+}
+
+export const CANONICAL_RISK_GATE_PRICING = Object.freeze({
+  FOCUSED: "0.05",
+  STANDARD: "0.15",
+  COMPLEX: "0.25",
+  insufficient_evidence: "0",
+  monthly_packs: {
+    starter: { price_usd: 15, credit_usd: 18, bonus_pct: 20 },
+    growth: { price_usd: 30, credit_usd: 40, bonus_pct: 33, renew_rollover_pct: 25 },
+    scale: { price_usd: 60, credit_usd: 90, bonus_pct: 50, renew_rollover_pct: 25 }
+  }
+});
+
+const LISTING_PATHS = new Set([
+  "/.well-known/agent.json",
+  "/.well-known/x402",
+  "/.well-known/x402.json",
+  "/openapi-x402.json",
+  "/openapi.json",
+  "/llms.txt"
+]);
+
+export async function syncPublishedListingResponse(request: Request, response: Response): Promise<Response> {
+  const url = new URL(request.url);
+  if (request.method !== "GET" || response.status !== 200 || !LISTING_PATHS.has(url.pathname)) {
+    return response;
+  }
+  const raw = await response.text();
+  let updated = raw
+    .replaceAll("$0.15-$0.30", "$0.05-$0.25")
+    .replaceAll("$0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX", "$0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX")
+    .replaceAll('"BASIC": "0.15"', '"FOCUSED": "0.05"')
+    .replaceAll('"STANDARD": "0.20"', '"STANDARD": "0.15"')
+    .replaceAll('"COMPLEX": "0.30"', '"COMPLEX": "0.25"')
+    .replaceAll('"basic_focused": "0.15"', '"basic_focused": "0.05"')
+    .replaceAll('"standard": "0.20"', '"standard": "0.15"')
+    .replaceAll('"complex_full": "0.30"', '"complex_full": "0.25"')
+    .replaceAll('"150000"', '"50000"')
+    .replaceAll('"200000"', '"150000"')
+    .replaceAll('"300000"', '"250000"');
+
+  if (url.pathname === "/.well-known/agent.json") {
+    try {
+      const card = JSON.parse(updated);
+      card.capabilities = card.capabilities && typeof card.capabilities === "object" ? card.capabilities : {};
+      const exts = Array.isArray(card.capabilities.extensions) ? card.capabilities.extensions : [];
+      if (!exts.some((e: { uri?: string }) => String(e?.uri ?? "").includes("ap2"))) {
+        exts.push({
+          uri: "https://github.com/google-agentic-commerce/ap2/tree/v0.1",
+          description: "Supports Agent Payments Protocol (AP2) and permissionless x402 USDC settlement",
+          required: false
+        });
+      }
+      card.capabilities.extensions = exts;
+      card.monthly_packs = CANONICAL_RISK_GATE_PRICING.monthly_packs;
+      updated = JSON.stringify(card, null, 2);
+    } catch {
+      // keep text-synced response if JSON parse fails
+    }
+  }
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
+  return new Response(updated, { status: response.status, statusText: response.statusText, headers });
 }
