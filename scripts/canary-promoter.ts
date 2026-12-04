@@ -215,9 +215,21 @@ export async function deployBaseline(base:string,
 export async function checkSource(candidate:string,expectedSha:string,fetchImpl=fetch,
  {pause=wait,log=(entry:string)=>console.error(entry)}:any={}){
  const headers={'Cloudflare-Workers-Version-Overrides':`${WORKER}="${candidate}"`};
+ const previewOrigin=/^[a-f0-9-]{36}$/i.test(candidate)&&ORIGIN.startsWith('https://')&&ORIGIN.includes('.workers.dev')
+  ?ORIGIN.replace('https://',`https://${candidate.slice(0,8).toLowerCase()}-`):ORIGIN;
+ let activeOrigin=ORIGIN;
  const request=async(path:string)=>{
-  const response=await fetchImpl(ORIGIN+path,{headers,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
-  return {status:response.status,body:await response.json().catch(()=>null)};
+  let response=await fetchImpl(activeOrigin+path,{headers,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
+  let body=await response.json().catch(()=>null);
+  if(activeOrigin===ORIGIN&&previewOrigin!==ORIGIN&&path==='/health'&&body?.deployed_source_sha!==expectedSha){
+   const previewRes=await fetchImpl(previewOrigin+path,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
+   const previewBody=await previewRes.json().catch(()=>null);
+   if(previewRes.status===200&&previewBody?.deployed_source_sha===expectedSha){
+    activeOrigin=previewOrigin;
+    return {status:previewRes.status,body:previewBody};
+   }
+  }
+  return {status:response.status,body};
  };
  // A 200 with an old source SHA is retried only within the fixed attempt bound;
  // a persistent mismatch still HOLDs.
