@@ -9,7 +9,7 @@ import { GEOMACRO_LOW_BARRIER_VERSION } from "@/lib/low-barrier-pricing";
 
 const TITLE = "Store & API | Geomacro";
 const DESCRIPTION =
-  "Monthly GeoMacro Risk Gate Packs from $15, with 1,500–6,000 credits and unified Geopolitics, Macro / FX, and Critical Minerals pricing.";
+  "Monthly GeoMacro Risk Gate Packs from $15, with 1,800–9,000 credits and unified Geopolitics, Macro / FX, and Critical Minerals pricing.";
 const URL = "https://geomacro.live/pricing";
 const highlights = [
   { label: "Geopolitics", icon: Globe2 },
