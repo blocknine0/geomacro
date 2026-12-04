@@ -2814,6 +2814,78 @@
         "notes": "Agencia Brasil (EBC) public news agency content licensed under CC-BY 3.0; derived-only risk gate output with attribution."
       },
       "rights_expire_at": "2027-11-14"
+    },
+    {
+      "source_id": "private_mineral_zaf_dmpr_media",
+      "publisher_root_domain": "dmpr.gov.za",
+      "parent_media_entity": "dmpr_gov_za_private_mineral_zaf_dmpr_media",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.dmpr.gov.za/",
+        "terms_url": "https://www.dmpr.gov.za/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "owner_reviewed_official_rss",
+        "notes": "South Africa Department of Mineral and Petroleum Resources official RSS; derived-only risk gate output."
+      },
+      "rights_expire_at": "2027-12-31"
+    },
+    {
+      "source_id": "official_jpn_boj_whatsnew_rss",
+      "publisher_root_domain": "boj.or.jp",
+      "parent_media_entity": "boj_or_jp_official_jpn_boj_whatsnew_rss",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.boj.or.jp/en/about/site/index.htm",
+        "terms_url": "https://www.boj.or.jp/en/about/site/index.htm",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "owner_reviewed_official_rss",
+        "notes": "Bank of Japan official English RSS feed; derived-only risk gate output."
+      },
+      "rights_expire_at": "2027-12-31"
+    },
+    {
+      "source_id": "official_nld_dnb_news_rss",
+      "publisher_root_domain": "dnb.nl",
+      "parent_media_entity": "dnb_nl_official_nld_dnb_news_rss",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.dnb.nl/en/",
+        "terms_url": "https://www.dnb.nl/en/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "owner_reviewed_official_rss",
+        "notes": "De Nederlandsche Bank official RSS feed; derived-only risk gate output."
+      },
+      "rights_expire_at": "2027-12-31"
+    },
+    {
+      "source_id": "official_pol_nbp_fx_rss",
+      "publisher_root_domain": "nbp.pl",
+      "parent_media_entity": "rss_nbp_pl_official_pol_nbp_fx_rss",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nbp.pl/",
+        "terms_url": "https://www.nbp.pl/",
+        "reviewed_at": "2026-11-14T17:17:00.000Z",
+        "reviewer": "owner_reviewed_official_rss",
+        "notes": "Narodowy Bank Polski official FX rates XML feed; derived-only risk gate output."
+      },
+      "rights_expire_at": "2027-12-31"
     }
   ]
 }
