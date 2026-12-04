@@ -1,3 +1,4 @@
+import {buildDomainAnalystOutput} from "./domain-risk-analysts.mjs";
 import {mergeSignalTelemetryIntoFacts,readUnifiedSignalTelemetry} from "./signal-only-risk-gate.mjs";
 import {generateProgressiveRiskGateDecision,readProgressiveFacts,
  signProgressiveDecision,sevenDayRollupIsReady} from "./progressive-risk-gate.mjs";
@@ -167,20 +168,29 @@ let facts,decision,streamGro=null,legacyGro=null;
    ...(parsed.tier==="complex_full"?{seven_day_rollup_ready:Boolean(history),legacy_gro_attached:Boolean(legacyGro?.object_id)}:{})
   };
   const recentEventsList=Array.isArray(derivedEvents)?derivedEvents:[];
+  const domainAnalyst=buildDomainAnalystOutput({
+   subject:parsed.subject,
+   domainKey,
+   decision,
+   signalOnlyTelemetry,
+   tierScope,
+   tierDeliverables,
+   recentDerivedEvents:recentEventsList
+  });
   const analystBrief=groScore?.analyst_brief?{
+   ...domainAnalyst,
    ...groScore.analyst_brief,
+   analyst_persona:domainAnalyst.analyst_persona,
+   primary_market_impact_gate:domainAnalyst.primary_market_impact_gate,
+   active_sub_gates:domainAnalyst.active_sub_gates,
+   country_structural_exposure:domainAnalyst.country_structural_exposure,
+   transmission_channels:domainAnalyst.transmission_channels,
+   hedge_and_execution_playbook:domainAnalyst.hedge_and_execution_playbook,
+   threshold_proximity:domainAnalyst.threshold_proximity,
    tier_scope:tierScope,
    tier_deliverables:tierDeliverables,
    recent_derived_events:recentEventsList
-  }:{
-   tier_scope:tierScope,
-   risk_mechanism:parsed.subject.id+" "+domainKey+" pre-execution gate scored "+decision.result.severity_score+"/100 ("+decision.result.risk.label+") from "+decision.result.observation_count+" distinct 72h observations (primary driver: "+decision.result.primary_driver+", corroborating sources: "+decision.result.corroboration_sources_count+").",
-   tier_deliverables:tierDeliverables,
-   recent_derived_events:recentEventsList,
-   watch_triggers:domainTriggers[domainKey]||domainTriggers.geopolitics,
-   raw_source_redacted:true,
-   licensed_source_text_included:false
-  };
+  }:domainAnalyst;
  const decisionGuidance={
   summary:decision.result.recommended_action+" | score "+decision.result.severity_score+"/100 ("+decision.result.risk.label+") | driver: "+decision.result.primary_driver,
   exposure_cap_ratio:decision.result.suggested_mitigation.exposure_cap_ratio,
