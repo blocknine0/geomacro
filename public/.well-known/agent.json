@@ -62,7 +62,17 @@
         "critical-minerals",
         "risk-gate",
         "treasury",
-        "payments"
+        "payments",
+        "pre-execution-risk-gate",
+        "x402",
+        "x402-v2",
+        "ap2",
+        "usdc",
+        "ed25519-signed",
+        "fail-closed",
+        "cross-border-payments",
+        "treasury-compliance",
+        "erc-8004"
       ],
       "examples": [
         "Assess India before a treasury payment.",
@@ -94,7 +104,12 @@
         "corridor-risk",
         "security",
         "sanctions",
-        "hot-topics"
+        "hot-topics",
+        "geopolitical-risk",
+        "export-controls",
+        "conflict-risk",
+        "supply-chain-risk",
+        "100-plus-countries"
       ],
       "examples": [
         "Assess current geopolitical risk for a supported country."
@@ -126,7 +141,12 @@
         "sovereign-risk",
         "monetary",
         "fiscal",
-        "banking"
+        "banking",
+        "macro-fx",
+        "central-bank-policy",
+        "inflation-risk",
+        "currency-risk",
+        "cross-border-settlement"
       ],
       "examples": [
         "Assess macro and FX vulnerability for a supported country."
@@ -157,7 +177,13 @@
         "supply-chain",
         "commodities",
         "geoeconomics",
-        "corridor-risk"
+        "corridor-risk",
+        "critical-minerals",
+        "rare-earths",
+        "lithium",
+        "cobalt",
+        "copper",
+        "export-restrictions"
       ],
       "examples": [
         "Assess critical-mineral supply risk affecting a supported country or corridor."

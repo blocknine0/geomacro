@@ -5,7 +5,29 @@
     "version": "1.0.0",
     "description": "Explainable pre-execution Risk Gate and global risk intelligence across Geopolitics, Macro / FX, and Critical Minerals. Returns Ed25519-signed advisory verdicts (execution_authorized=false).",
     "websiteUrl": "https://geomacro.live/risk-gate",
-    "registryId": "io.github.blocknine0/geomacro"
+    "registryId": "io.github.blocknine0/geomacro",
+    "keywords": [
+      "pre-execution-risk-gate",
+      "geopolitical-risk",
+      "macro-fx",
+      "critical-minerals",
+      "x402",
+      "usdc-micropayments",
+      "ed25519-signed",
+      "fail-closed",
+      "sanctions-screening",
+      "treasury-compliance",
+      "supply-chain-risk",
+      "cross-border-payments",
+      "100-plus-countries",
+      "base",
+      "polygon",
+      "arc",
+      "xlayer",
+      "erc-8004",
+      "a2a",
+      "mcp"
+    ]
   },
   "transport": {
     "type": "streamable-http",
@@ -22,7 +44,12 @@
     "payment": {
       "protocol": "x402",
       "endpoint": "https://geomacro.live/api/v1/payments/usdc-risk-gate",
-      "networks": ["eip155:8453", "eip155:137", "eip155:5042"],
+      "networks": [
+        "eip155:8453",
+        "eip155:137",
+        "eip155:5042",
+        "eip155:196"
+      ],
       "pricingUrl": "https://geomacro.live/pricing"
     }
   }
