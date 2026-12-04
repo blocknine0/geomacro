@@ -15,7 +15,7 @@ Geomacro turns real-world geopolitical, macroeconomic and strategic-resource dev
 - Risk API: LIVE (Structured intelligence and signed Risk Objects)
 - Risk Gate: LIVE (Free explorer at https://geomacro.live/risk-gate; MCP at https://geomacro.live/api/mcp)
 - Signed country and directional-corridor Risk Objects: LIVE (Ed25519 signed; execution_authorized=false)
-- Paid agent / x402 access: LIVE ($0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX USDC on Base, Polygon, and Arc via https://geomacro.live/api/v1/payments/usdc-risk-gate)
+- Paid agent / x402 access: LIVE ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX USDC on Base, Polygon, and Arc via https://geomacro.live/api/v1/payments/usdc-risk-gate)
 
 The public Risk Indices page has been retired. Historical GRI proofs are internal audit references, not a live customer-facing product.
 

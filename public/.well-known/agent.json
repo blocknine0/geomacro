@@ -1,6 +1,6 @@
 {
   "name": "Geomacro Agent",
-  "description": "24/7 geopolitical, macroeconomic and critical-mineral risk intelligence for AI agents. Supports keyless x402 v2 pay-per-call ($0.15-$0.30 USDC/USDt0 on Base, Polygon, Arc, and X Layer) with zero account required, plus authenticated A2A.",
+  "description": "24/7 geopolitical, macroeconomic and critical-mineral risk intelligence for AI agents. Supports keyless x402 v2 pay-per-call ($0.05-$0.25 USDC/USDt0 on Base, Polygon, Arc, and X Layer) with zero account required, plus authenticated A2A.",
   "supportedInterfaces": [
     {
       "url": "https://geomacro.live/api/a2a",
@@ -17,7 +17,14 @@
   "capabilities": {
     "streaming": false,
     "pushNotifications": true,
-    "extendedAgentCard": true
+    "extendedAgentCard": true,
+    "extensions": [
+      {
+        "uri": "https://github.com/google-agentic-commerce/ap2/tree/v0.1",
+        "description": "Supports Agent Payments Protocol (AP2) and permissionless x402 USDC settlement",
+        "required": false
+      }
+    ]
   },
   "securitySchemes": {
     "geomacroBearer": {
@@ -176,9 +183,9 @@
   "x402_pay_per_call": {
     "no_account_required": true,
     "pricing_usdc": {
-      "BASIC": "0.15",
-      "STANDARD": "0.20",
-      "COMPLEX": "0.30",
+      "FOCUSED": "0.05",
+      "STANDARD": "0.15",
+      "COMPLEX": "0.25",
       "insufficient_evidence": "0"
     },
     "endpoints": {
@@ -191,5 +198,24 @@
       "eip155:5042",
       "eip155:196"
     ]
+  },
+  "monthly_packs": {
+    "starter": {
+      "price_usd": 15,
+      "credit_usd": 18,
+      "bonus_pct": 20
+    },
+    "growth": {
+      "price_usd": 30,
+      "credit_usd": 40,
+      "bonus_pct": 33,
+      "renew_rollover_pct": 25
+    },
+    "scale": {
+      "price_usd": 60,
+      "credit_usd": 90,
+      "bonus_pct": 50,
+      "renew_rollover_pct": 25
+    }
   }
 }

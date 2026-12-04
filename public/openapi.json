@@ -148,7 +148,7 @@
       },
       "post": {
         "operationId": "evaluateUsdcRiskGatePost",
-        "summary": "Pay-per-call USDC Risk Gate via x402 ($0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX)",
+        "summary": "Pay-per-call USDC Risk Gate via x402 ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX)",
         "x-payment-info": {
           "protocols": [
             "x402"

@@ -1,7 +1,7 @@
 {
   "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "name": "GeoMacro Global Risk Gate",
-  "description": "Explainable, fail-closed Pre-Execution Risk Gate API across 100+ countries (Geopolitics, Macro/FX, Critical Minerals) via x402 USDC and USDt0 ($0.15 BASIC, $0.20 STANDARD, $0.30 COMPLEX).",
+  "description": "Explainable, fail-closed Pre-Execution Risk Gate API across 100+ countries (Geopolitics, Macro/FX, Critical Minerals) via x402 USDC and USDt0 ($0.05 FOCUSED, $0.15 STANDARD, $0.25 COMPLEX).",
   "image": "https://geomacro.live/geomacro-logo.jpg",
   "x402Support": true,
   "active": true,

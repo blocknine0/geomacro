@@ -3,9 +3,9 @@ import { GEOMACRO_LOW_BARRIER_VERSION } from "@/lib/low-barrier-pricing";
 import { LockedDualRailCheckout, type CheckoutSelection } from "@/components/dual-rail-checkout";
 
 const RISK_GATE_PACKS = [
-  { id: "risk-gate-small", name: "Small", priceUsd: 15, credits: 1_500, basic: 100, standard: 75, complex: 50 },
-  { id: "risk-gate-standard", name: "Standard", priceUsd: 30, credits: 3_000, basic: 200, standard: 150, complex: 100, popular: true },
-  { id: "risk-gate-best", name: "Best", priceUsd: 60, credits: 6_000, basic: 400, standard: 300, complex: 200 },
+  { id: "risk-gate-small", name: "Small", priceUsd: 15, credits: 1_800, basic: 120, standard: 90, complex: 60 },
+  { id: "risk-gate-standard", name: "Standard", priceUsd: 30, credits: 4_000, basic: 266, standard: 200, complex: 133, popular: true },
+  { id: "risk-gate-best", name: "Best", priceUsd: 60, credits: 9_000, basic: 600, standard: 450, complex: 300 },
 ] as const;
 
 /** Read-only catalog plus selectable dual-rail checkout preview; no money is accepted. */
@@ -52,7 +52,7 @@ export function LowBarrierPricing({
                 <span className="text-sm text-muted-foreground"> USD / month</span>
               </p>
               <p className="mt-2 font-medium">{pack.credits.toLocaleString("en-US")} credits</p>
-              <p className="mt-2 text-xs text-muted-foreground">Up to {pack.basic} BASIC · {pack.standard} STANDARD · {pack.complex} COMPLEX calls</p>
+              <p className="mt-2 text-xs text-muted-foreground">Up to {pack.basic} FOCUSED · {pack.standard} STANDARD · {pack.complex} COMPLEX calls</p>
               <ul className="mt-4 flex-1 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
                 <li>Unused credits never expire; your balance rolls over month to month.</li>
                 <li>Same Risk Gate access for GEOPOLITICS, MACRO_FX, and CRITICAL_MINERALS.</li>
@@ -72,7 +72,7 @@ export function LowBarrierPricing({
         <aside className="mt-9 rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:p-6" aria-label="Risk Gate recharge and agent fallback">
           <h3 className="text-base font-semibold">Keep your Risk Gate workflow ready</h3>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Agent integrations can use direct mainnet USDC pay-per-call for eligible $0.15 / $0.20 / $0.30 deliveries on Arc, Base, or Polygon.
+            Agent integrations can use direct mainnet USDC pay-per-call for eligible $0.05 / $0.15 / $0.25 deliveries on Arc, Base, or Polygon.
             Insufficient evidence costs $0. Risk Gate provides decision support only and never authorizes or submits customer transactions.
           </p>
         </aside>

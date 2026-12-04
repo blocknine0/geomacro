@@ -49,7 +49,7 @@ describe("commercial access is explained sitewide", () => {
     expect(notice).toContain("GET https://geomacro.live/v1/risk-stream/commercial-public-key");
     expect(notice).toContain("No account needed");
     expect(notice).toContain("Base (8453), Polygon PoS (137), and Arc (5042)");
-    expect(notice).toContain("$0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX");
+    expect(notice).toContain("$0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX");
     expect(notice).toContain("Insufficient evidence costs $0");
     expect(notice).toContain("live Arc, Base, or Polygon checkout");
     expect(pricing).toContain("Building for a team?");
