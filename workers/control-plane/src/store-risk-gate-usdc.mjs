@@ -1,3 +1,4 @@
+import {mergeSignalTelemetryIntoFacts,readUnifiedSignalTelemetry} from "./signal-only-risk-gate.mjs";
 import {generateProgressiveRiskGateDecision,readProgressiveFacts,
  signProgressiveDecision,sevenDayRollupIsReady} from "./progressive-risk-gate.mjs";
 import {parseRequest,verifyHotGRO} from "./predge-risk-gate-d1.mjs";
@@ -112,21 +113,24 @@ export async function storeRiskGateUsdcD1(request,env,now=Date.now()){
 let facts,decision,streamGro=null,legacyGro=null;
  try{
   facts=await readProgressiveFacts(env.DB,parsed.subject,now,parsed.category);
-  const [foundStreamGro,foundLegacyGro,history,recentDerivedEvents]=await Promise.all([
+  const [foundStreamGro,foundLegacyGro,history,recentDerivedEvents,signalTelemetry]=await Promise.all([
     currentStreamGroForStoreUsdc(env.DB,env,parsed.subject,parsed.category,now),
     parsed.tier==="complex_full"?signedGroForStoreUsdc(env.DB,env,parsed.subject,now):Promise.resolve(null),
     parsed.tier==="complex_full"?sevenDayRollupIsReady(env,parsed.subject,now):Promise.resolve(false),
-    recentDerivedEventsForStoreUsdc(env.DB,parsed.subject,parsed.category,parsed.tier,now)
+    recentDerivedEventsForStoreUsdc(env.DB,parsed.subject,parsed.category,parsed.tier,now),
+    readUnifiedSignalTelemetry(env.DB,parsed.subject,parsed.category,now)
    ]);
   streamGro=foundStreamGro;
    legacyGro=foundLegacyGro;
    var derivedEvents=recentDerivedEvents;
   const streamCorroborated=Number(streamGro?.payload?.evidence_and_confidence?.corroborated_originals??0)>=2;
-  const effectiveFacts=streamCorroborated&&!facts.standard_ready
+  const baseFacts=streamCorroborated&&!facts.standard_ready
    ?{...facts,standard_ready:true,corroboration_sources_count:Math.max(2,Number(facts.corroboration_sources_count??0))}
    :facts;
+  const effectiveFacts=mergeSignalTelemetryIntoFacts(baseFacts,signalTelemetry);
+  var signalOnlyTelemetry=effectiveFacts.signal_only_telemetry;
   decision=generateProgressiveRiskGateDecision(parsed,effectiveFacts,parsed.tier,
-   Boolean(legacyGro||streamGro),history,now,Boolean(streamGro));
+   Boolean(legacyGro||streamGro||effectiveFacts.complex_signal_ready),history,now,Boolean(streamGro||effectiveFacts.complex_signal_ready));
  }catch{return json({ok:false,error:"RISK_GATE_FACTS_UNAVAILABLE"},503);}
 
  const chargeable=decision.tierReady===true;
@@ -159,6 +163,7 @@ let facts,decision,streamGro=null,legacyGro=null;
    distinct_observations_72h:decision.result.observation_count,
    corroborated_events_72h:Number(facts.corroborated_events??0),
    corroborating_sources_count:decision.result.corroboration_sources_count,
+   signal_only_telemetry:signalOnlyTelemetry,
    ...(parsed.tier==="complex_full"?{seven_day_rollup_ready:Boolean(history),legacy_gro_attached:Boolean(legacyGro?.object_id)}:{})
   };
   const recentEventsList=Array.isArray(derivedEvents)?derivedEvents:[];
