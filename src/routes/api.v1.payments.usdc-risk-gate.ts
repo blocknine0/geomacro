@@ -807,10 +807,10 @@ export async function handleUsdcPayPerCall(
       };
       const tierScope =
         tier === "complex_full"
-          ? "COMPLEX ($0.30): full multi-factor attribution, up to 8 derived events, 7d rollup check, and mitigation policy"
+          ? "COMPLEX ($0.25): full multi-factor attribution, up to 8 derived events, 7d rollup check, and mitigation policy"
           : tier === "standard"
-            ? "STANDARD ($0.20): multi-source corroborated risk context, up to 5 derived events, and domain watch triggers"
-            : "BASIC ($0.15): focused pre-execution risk gate verdict, up to 3 derived events, and policy cap";
+            ? "STANDARD ($0.15): multi-source corroborated risk context, up to 5 derived events, and domain watch triggers"
+            : "FOCUSED ($0.05): focused pre-execution risk gate verdict, up to 3 derived events, and policy cap";
       const rgObj = isRecord(value.risk_gate) ? value.risk_gate : {};
       const existingBrief = isRecord(value.analyst_brief) ? value.analyst_brief : {};
       const corroboratingSourcesCount = Math.max(

@@ -86,8 +86,8 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
       </div>
       {showPrices && (
         <p className="mt-4 text-sm font-medium" data-prepaid-credit-costs="15,20,30">
-          Tier-weighted credit equivalents: Focused (BASIC) 15 credits ($0.15), Standard 20 credits ($0.20),
-          Complex multi-source (COMPLEX) 30 credits ($0.30). 1 credit = $0.01 USD.
+          Tier-weighted credit equivalents: Focused (FOCUSED) 5 credits ($0.05), Standard 15 credits ($0.15),
+          Complex multi-source (COMPLEX) 25 credits ($0.25). 1 credit = $0.01 USD.
         </p>
       )}
       <div className="mt-4 space-y-2 text-xs leading-5 text-muted-foreground">
@@ -108,7 +108,7 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           Cryptographically signed, derived Risk Gate intelligence with Ed25519 GRO provenance and verified
           commercial redistribution and AI-agent usage rights. Built for direct API consumers, AI agents,
-          and enterprise partner access. Pay-per-call x402 v2 USDC ($0.15-$0.30 on Base, Polygon, and Arc) is live at
+          and enterprise partner access. Pay-per-call x402 v2 USDC ($0.05-$0.25 on Base, Polygon, and Arc) is live at
           /api/v1/payments/usdc-risk-gate, or email contact@geomacro.live for custom monthly packs.
         </p>
       </aside>

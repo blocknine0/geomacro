@@ -29,9 +29,9 @@ export const DOCS_CURRENT_OVERVIEW = {
     "In about 10 seconds, GeoMacro turns verified primary evidence into a signed Risk Gate decision across Geopolitics, Macro / FX, and Critical Minerals.",
   categories: ["Geopolitics", "Macro / FX", "Critical Minerals"],
   perCallTiers: [
-    { name: "BASIC", price: "$0.15" },
-    { name: "STANDARD", price: "$0.20" },
-    { name: "COMPLEX", price: "$0.30" },
+    { name: "FOCUSED", price: "$0.05" },
+    { name: "STANDARD", price: "$0.15" },
+    { name: "COMPLEX", price: "$0.25" },
   ],
   monthlyPacks: [
     { name: "Small", price: "$15/mo", credits: "1,500 credits" },
