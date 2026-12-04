@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-04T09:44:10.268Z",
+  "checked_at": "2026-12-04T10:05:57.262Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -15,10 +15,10 @@
   "item_count": 600,
   "counts": {
     "geopolitics": 283,
-    "macro": 231,
-    "rare_earth": 86
+    "macro": 230,
+    "rare_earth": 87
   },
-  "source_native_ids_sha256": "fcdbd7b192db30da92d3282d16351446ebd4aeb18740043ff3fa811b39ecf34b",
+  "source_native_ids_sha256": "f5efbc131a167f228414e8946a1abec0498b80f524652a19eef968816d5fb22c",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,27 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "rare_earth-05411373",
+      "category": "rare_earth",
+      "title": "GeoMacro Critical Minerals Brief · Cobalt & Battery-Grade Supply — China (CHN)",
+      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported supply or operations disruption by mineral regulators and supply-chain operators, affecting Cobalt & Battery-Grade Supply in China; direction is tightening (tightening or disruption pressure).",
+      "why_it_matters": "WHY IT MATTERS — Risk: tightening Cobalt & Battery-Grade Supply pressure in China → Downstream effect: processor access, conversion capacity and industrial input availability may shift → Price impact channel: battery-grade lithium benchmark and regional concentrate premiums. Action Posture: REDUCE_LIMIT.",
+      "topic": "Cobalt & Battery-Grade Supply",
+      "geography": "China",
+      "country_iso3": "CHN",
+      "corridor": null,
+      "event_direction": "tightening",
+      "event_action": "Reported Supply or Operations Disruption",
+      "development_type": "unverified OSINT feed observation",
+      "published_at": "2026-12-04T09:58:18.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "rare_earth-369fcfc2",
       "category": "rare_earth",
@@ -12593,27 +12614,6 @@
       "event_action": "Reported Update",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-02T17:36:24.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-b795b39b",
-      "category": "macro",
-      "title": "GeoMacro Macro/FX Brief · Inflation And Prices — San Marino (SMR)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by national statistical and fiscal authorities, affecting inflation and prices in San Marino; direction is easing (easing or restoration pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: easing inflation and prices pressure in San Marino → Downstream effect: local funding, settlement and import costs may shift → Price impact channel: the local currency versus USD and sovereign spreads. Action Posture: CONTINUE.",
-      "topic": "inflation and prices",
-      "geography": "San Marino",
-      "country_iso3": "SMR",
-      "corridor": null,
-      "event_direction": "easing",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-02T17:30:16.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
