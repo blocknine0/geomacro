@@ -140,6 +140,6 @@ GeoMacro is a live **Pre-Execution Risk Gate** and explainable global risk intel
 - **Live Pay-Per-Call USDC Risk Gate (No Account Needed)**:
   - Endpoint: `POST https://geomacro.live/api/v1/payments/usdc-risk-gate`
   - Supported Networks: Base (`eip155:8453`), Polygon PoS (`eip155:137`), Arc (`eip155:5042`)
-  - Tiers: `$0.15` BASIC, `$0.20` STANDARD, `$0.30` COMPLEX per eligible delivery (`$0` on insufficient evidence)
+  - Tiers: `$0.05` FOCUSED, `$0.15` STANDARD, `$0.25` COMPLEX per eligible delivery (`$0` on insufficient evidence)
   - Ed25519 Decision Key Discovery: `GET https://geomacro.live/v1/risk-stream/commercial-public-key`
-  - Human Prepaid Credit Packs: `$15` (1,500 credits), `$30` (3,000 credits), `$60` (6,000 credits) at https://geomacro.live/pricing
+  - Human Prepaid Credit Packs: `$15` (1,800 credits, +20%), `$30` (4,000 credits, +33%), `$60` (9,000 credits, +50%) at https://geomacro.live/pricing
