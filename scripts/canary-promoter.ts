@@ -219,15 +219,10 @@ export async function checkSource(candidate:string,expectedSha:string,fetchImpl=
   ?ORIGIN.replace('https://',`https://${candidate.slice(0,8).toLowerCase()}-`):ORIGIN;
  let activeOrigin=ORIGIN;
  const request=async(path:string)=>{
-  let response=await fetchImpl(activeOrigin+path,{headers,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
-  let body=await response.json().catch(()=>null);
-  if(activeOrigin===ORIGIN&&previewOrigin!==ORIGIN&&path==='/health'&&body?.deployed_source_sha!==expectedSha){
-   const previewRes=await fetchImpl(previewOrigin+path,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
-   const previewBody=await previewRes.json().catch(()=>null);
-   if(previewRes.status===200&&previewBody?.deployed_source_sha===expectedSha){
-    activeOrigin=previewOrigin;
-    return {status:previewRes.status,body:previewBody};
-   }
+  const response=await fetchImpl(activeOrigin+path,{headers,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
+  const body=await response.json().catch(()=>null);
+  if(activeOrigin===ORIGIN&&previewOrigin!==ORIGIN&&path==='/health'&&response.status===200&&body?.deployed_source_sha&&body.deployed_source_sha!==expectedSha){
+   activeOrigin=previewOrigin;
   }
   return {status:response.status,body};
  };
