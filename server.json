@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.blocknine0/geomacro",
   "title": "GeoMacro Global Risk Gate",
-  "description": "Fail-closed Pre-Execution Risk Gate API & MCP across 100+ countries (Geopolitics, Macro/FX, Critical Minerals). Ed25519-signed verdicts via x402 v2 USDC ($0.05 FOCUSED, $0.15 STANDARD, $0.25 COMPLEX).",
-  "version": "1.0.0",
+  "description": "Pre-execution Risk Gate MCP across 100+ countries via x402 USDC ($0.05-$0.25).",
+  "version": "1.1.0",
   "websiteUrl": "https://geomacro.live/risk-gate",
   "repository": {
     "url": "https://github.com/blocknine0/geomacro",
