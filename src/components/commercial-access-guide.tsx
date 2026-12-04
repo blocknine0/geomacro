@@ -87,7 +87,7 @@ export function CommercialAccessGuide() {
           ))}
         </div>
         <p className="mt-4 text-xs text-muted-foreground">
-          Direct pay-per-call needs no account: POST /api/v1/payments/usdc-risk-gate on Base (8453), Polygon PoS (137), or Arc (5042). Eligible deliveries cost $0.05 FOCUSED, $0.15 STANDARD, or $0.25 COMPLEX; insufficient evidence costs $0. Risk Gate is decision support only, with execution_authorized: false.
+          Direct pay-per-call needs no account: POST /api/v1/payments/usdc-risk-gate on Base (8453), Polygon PoS (137), or Arc (5042). Eligible deliveries cost $0.15 BASIC, $0.20 STANDARD, or $0.30 COMPLEX; insufficient evidence costs $0. Risk Gate is decision support only, with execution_authorized: false.
           {" "}<Link to="/pricing" className="text-primary hover:underline">Compare packs and agent access</Link>.
         </p>
       </div>

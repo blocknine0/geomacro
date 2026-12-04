@@ -72,7 +72,7 @@ export function LowBarrierPricing({
         <aside className="mt-9 rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:p-6" aria-label="Risk Gate recharge and agent fallback">
           <h3 className="text-base font-semibold">Keep your Risk Gate workflow ready</h3>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Agent integrations can use direct mainnet USDC pay-per-call for eligible $0.05 / $0.15 / $0.25 deliveries on Arc, Base, or Polygon.
+            Agent integrations can use direct mainnet USDC pay-per-call for eligible $0.15 / $0.20 / $0.30 deliveries on Arc, Base, or Polygon.
             Insufficient evidence costs $0. Risk Gate provides decision support only and never authorizes or submits customer transactions.
           </p>
         </aside>

@@ -313,13 +313,27 @@ const LISTING_PATHS = new Set([
 
 export async function syncPublishedListingResponse(request: Request, response: Response): Promise<Response> {
   const url = new URL(request.url);
-  if (request.method !== "GET" || response.status !== 200 || !LISTING_PATHS.has(url.pathname)) {
+  const ct = (response.headers.get("content-type") ?? "").toLowerCase();
+  const isHtml = ct.includes("text/html");
+  if (request.method !== "GET" || response.status !== 200 || (!LISTING_PATHS.has(url.pathname) && !isHtml)) {
     return response;
   }
   const raw = await response.text();
   let updated = raw
     .replaceAll("$0.15-$0.30", "$0.05-$0.25")
     .replaceAll("$0.15 BASIC / $0.20 STANDARD / $0.30 COMPLEX", "$0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX")
+    .replaceAll("$0.15 / $0.20 / $0.30", "$0.05 / $0.15 / $0.25")
+    .replaceAll("BASIC $0.15, STANDARD $0.20, COMPLEX $0.30", "FOCUSED $0.05, STANDARD $0.15, COMPLEX $0.25")
+    .replaceAll("$0.15 BASIC, $0.20 STANDARD, or $0.30 COMPLEX", "$0.05 FOCUSED, $0.15 STANDARD, or $0.25 COMPLEX")
+    .replaceAll("Focused · BASIC · 0.15 USDC / 15 credits", "Focused · FOCUSED · 0.05 USDC / 5 credits")
+    .replaceAll("Standard · 0.20 USDC / 20 credits", "Standard · 0.15 USDC / 15 credits")
+    .replaceAll("Complex multi-source · 0.30 USDC / 30 credits", "Complex multi-source · 0.25 USDC / 25 credits")
+    .replaceAll("Focused (BASIC) 15 credits ($0.15)", "Focused (FOCUSED) 5 credits ($0.05)")
+    .replaceAll("Standard 20 credits ($0.20)", "Standard 15 credits ($0.15)")
+    .replaceAll("Complex multi-source (COMPLEX) 30 credits ($0.30)", "Complex multi-source (COMPLEX) 25 credits ($0.25)")
+    .replaceAll("1,500 credits", "1,800 credits (+20% bonus)")
+    .replaceAll("3,000 credits", "4,000 credits (+33% bonus)")
+    .replaceAll("6,000 credits", "9,000 credits (+50% bonus)")
     .replaceAll('"BASIC": "0.15"', '"FOCUSED": "0.05"')
     .replaceAll('"STANDARD": "0.20"', '"STANDARD": "0.15"')
     .replaceAll('"COMPLEX": "0.30"', '"COMPLEX": "0.25"')

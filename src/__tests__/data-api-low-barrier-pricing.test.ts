@@ -51,7 +51,7 @@ describe("unified Store & API: one authoritative low-barrier pricing catalog", (
   it("quotes only approved evidence-gated Base USDC x402 variants", () => {
     expect(GEOMACRO_AGENT_MICROPAYMENT).toMatchObject({
       network: "eip155:8453", asset: "USDC",
-      minimum_usdc: "0.02", maximum_usdc: "0.30",
+      minimum_usdc: "0.02", maximum_usdc: "0.25",
     });
     expect(page).not.toContain("GEOMACRO_AGENT_MICROPAYMENT.minimum_usdc");
     expect(page).not.toContain("GEOMACRO_AGENT_MICROPAYMENT.maximum_usdc");
