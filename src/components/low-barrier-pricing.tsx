@@ -3,9 +3,9 @@ import { GEOMACRO_LOW_BARRIER_VERSION } from "@/lib/low-barrier-pricing";
 import { LockedDualRailCheckout, type CheckoutSelection } from "@/components/dual-rail-checkout";
 
 const RISK_GATE_PACKS = [
-  { id: "risk-gate-small", name: "Small", priceUsd: 15, credits: 1_800, basic: 120, standard: 90, complex: 60 },
-  { id: "risk-gate-standard", name: "Standard", priceUsd: 30, credits: 4_000, basic: 266, standard: 200, complex: 133, popular: true },
-  { id: "risk-gate-best", name: "Best", priceUsd: 60, credits: 9_000, basic: 600, standard: 450, complex: 300 },
+  { id: "risk-gate-small", name: "Small", priceUsd: 15, credits: 1_800, basic: 360, standard: 120, complex: 72 },
+  { id: "risk-gate-standard", name: "Standard", priceUsd: 30, credits: 4_000, basic: 800, standard: 266, complex: 160, popular: true },
+  { id: "risk-gate-best", name: "Best", priceUsd: 60, credits: 9_000, basic: 1_800, standard: 600, complex: 360 },
 ] as const;
 
 /** Read-only catalog plus selectable dual-rail checkout preview; no money is accepted. */
