@@ -22,9 +22,9 @@ describe("unified Store & API: one authoritative low-barrier pricing catalog", (
     expect(page).toContain("GEOMACRO_LOW_BARRIER_VERSION");
     expect(page).toContain("data-store-api-unified={GEOMACRO_LOW_BARRIER_VERSION}");
     expect(store).toContain('aria-label="Monthly Risk Gate packs"');
-    expect(store).toContain('id: "risk-gate-small", name: "Small", priceUsd: 15, credits: 1_800, basic: 120, standard: 90, complex: 60');
-    expect(store).toContain('id: "risk-gate-standard", name: "Standard", priceUsd: 30, credits: 4_000, basic: 266, standard: 200, complex: 133');
-    expect(store).toContain('id: "risk-gate-best", name: "Best", priceUsd: 60, credits: 9_000, basic: 600, standard: 450, complex: 300');
+    expect(store).toContain('id: "risk-gate-small", name: "Small", priceUsd: 15, credits: 1_800, basic: 360, standard: 120, complex: 72');
+    expect(store).toContain('id: "risk-gate-standard", name: "Standard", priceUsd: 30, credits: 4_000, basic: 800, standard: 266, complex: 160');
+    expect(store).toContain('id: "risk-gate-best", name: "Best", priceUsd: 60, credits: 9_000, basic: 1_800, standard: 600, complex: 360');
     expect(store).toContain("Unused credits never expire; your balance rolls over month to month.");
     expect(store).toContain("direct mainnet USDC pay-per-call");
     expect(store).toContain("on Arc, Base, or Polygon");
