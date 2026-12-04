@@ -3,7 +3,7 @@ import {mergeSignalTelemetryIntoFacts,readUnifiedSignalTelemetry} from "./signal
 import {generateProgressiveRiskGateDecision,readProgressiveFacts,
  signProgressiveDecision,sevenDayRollupIsReady} from "./progressive-risk-gate.mjs";
 import {parseRequest,verifyHotGRO} from "./predge-risk-gate-d1.mjs";
-import {STORE_RISK_GATE_PRICE_CENTS} from "./store-risk-gate.mjs";
+const STORE_RISK_GATE_PRICE_CENTS=Object.freeze({basic_focused:5,standard:15,complex_full:25});
 import {resignExpiredRiskStreamGro} from "./risk-stream-gro-resigner.mjs";
 import {verifyHot50SignedGroReadbacks} from "./risk-stream-autonomous-hot50.mjs";
 
@@ -153,10 +153,10 @@ let facts,decision,streamGro=null,legacyGro=null;
   };
   const domainKey=decision.result.affected_domain||"geopolitics";
   const tierScope=parsed.tier==="complex_full"
-   ?"COMPLEX ($0.30): full multi-factor attribution, up to 8 derived events, 7d rollup check, and mitigation policy"
+   ?"COMPLEX ($0.25): full multi-factor attribution, up to 8 derived events, 7d rollup check, and mitigation policy"
    :parsed.tier==="standard"
-    ?"STANDARD ($0.20): multi-source corroborated risk context, up to 5 derived events, and domain watch triggers"
-    :"BASIC ($0.15): focused pre-execution risk gate verdict, up to 3 derived events, and policy cap";
+    ?"STANDARD ($0.15): multi-source corroborated risk context, up to 5 derived events, and domain watch triggers"
+    :"FOCUSED ($0.05): focused pre-execution risk gate verdict, up to 3 derived events, and policy cap";
   const tierDeliverables={
    tier:parsed.tier,
    price_usdc:(STORE_RISK_GATE_PRICE_CENTS[parsed.tier]/100).toFixed(2),

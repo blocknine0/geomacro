@@ -28,7 +28,7 @@ test("3 separate analysts classify distinct market-impact sub-gates from live si
     subject: { id: "IRN" },
     domainKey: "geopolitics",
     decision: baseDecision,
-    signalOnlyTelemetry: { official_signals: 1, osint_signals: 2, media_signals: 3 },
+    tierDeliverables: { tier: "complex_full" }, signalOnlyTelemetry: { official_signals: 1, osint_signals: 2, media_signals: 3 },
     recentDerivedEvents: [{ driver: "strait of hormuz shipping blockade risk" }]
   });
   const fx = buildDomainAnalystOutput({
@@ -42,7 +42,7 @@ test("3 separate analysts classify distinct market-impact sub-gates from live si
     subject: { id: "COD" },
     domainKey: "critical_minerals",
     decision: baseDecision,
-    signalOnlyTelemetry: { official_signals: 1, osint_signals: 2, media_signals: 3 },
+    tierDeliverables: { tier: "complex_full" }, signalOnlyTelemetry: { official_signals: 1, osint_signals: 2, media_signals: 3 },
     recentDerivedEvents: [{ driver: "cobalt export quota customs restriction" }]
   });
 
@@ -53,5 +53,8 @@ test("3 separate analysts classify distinct market-impact sub-gates from live si
   assert.equal(cm.analyst_persona, "GEOMACRO_CRITICAL_MINERALS_ANALYST_V1");
   assert.equal(cm.primary_market_impact_gate, "EXPORT_QUOTA_BAN_AND_LICENSING");
   assert.equal(cm.sub_gate_from_live_signals, true);
+  assert.equal(cm.signal_velocity.regime, "ACCELERATING");
+  assert.ok(cm.affected_assets_and_corridors.length > 5);
+  assert.match(cm.confidence_rationale, /HIGH confidence/);
   assert.equal(cm.copyright_owner, "Geomacro");
 });

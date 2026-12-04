@@ -8,9 +8,9 @@ export const USDC_PACK_CHAINS=Object.freeze({
  arc:Object.freeze({chainId:5042,provider:'arc_usdc',token:'0x3600000000000000000000000000000000000000',rpc:'https://rpc.mainnet.arc.io'}),
 });
 export const USDC_PACK_CATALOG=Object.freeze({
- 'risk-gate-small':Object.freeze({sku:'risk-gate-small',tier:'risk_gate_pack_small',priceUsd:15,amountMinorUnits:1500,credits:1500}),
- 'risk-gate-standard':Object.freeze({sku:'risk-gate-standard',tier:'risk_gate_pack_standard',priceUsd:30,amountMinorUnits:3000,credits:3000}),
- 'risk-gate-best':Object.freeze({sku:'risk-gate-best',tier:'risk_gate_pack_best',priceUsd:60,amountMinorUnits:6000,credits:6000}),
+ 'risk-gate-small':Object.freeze({sku:'risk-gate-small',tier:'risk_gate_pack_small',priceUsd:15,amountMinorUnits:1500,credits:1800}),
+ 'risk-gate-standard':Object.freeze({sku:'risk-gate-standard',tier:'risk_gate_pack_standard',priceUsd:30,amountMinorUnits:3000,credits:4000}),
+ 'risk-gate-best':Object.freeze({sku:'risk-gate-best',tier:'risk_gate_pack_best',priceUsd:60,amountMinorUnits:6000,credits:9000}),
 });
 const TRANSFER_TOPIC='0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
 const TX=/^0x[0-9a-f]{64}$/;
