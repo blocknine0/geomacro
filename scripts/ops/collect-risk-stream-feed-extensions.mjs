@@ -151,7 +151,7 @@ export const SOURCE_COUNTRY={uk_fcdo_ogl_official_atom:"GBR",uk_obr_ogl_macro_at
  uk_mod_ogl_security_atom:"GBR",uk_cabinet_ogl_security_atom:"GBR",uk_bist_ogl_minerals_atom:"GBR",
  ecb_fx_reference_rates:"DEU",us_fed_h10_public_domain:"USA",usgs_minerals_public_domain:"USA",
  geoscience_australia_ccby:"AUS",eu_jrc_rmis_ccby:"BEL",
- bank_of_canada_fx_ogl:"CAN",rba_fx_ccby:"AUS",
+ bank_of_canada_fx_ogl:"CAN",official_pol_nbp_fx_rss:"POL",official_nld_dnb_news_rss:"NLD",official_jpn_boj_whatsnew_rss:"JPN",private_mineral_zaf_dmpr_media:"ZAF",rba_fx_ccby:"AUS",
  private_expansion_uk_bgs_news:"GBR",private_expansion_nrcan_atom:"CAN",
  private_expansion_australian_mining:"AUS",private_hot50_backup_expansion_australian_mining:"AUS",
  private_expansion_au_industry_news:"AUS",private_hot50_backup_expansion_au_industry_news:"AUS",
