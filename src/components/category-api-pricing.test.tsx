@@ -2,7 +2,6 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { CategoryApiPricing } from "./category-api-pricing";
-import { GEOMACRO_CAPABILITY_PRICES } from "@/lib/capability-pricing-catalog";
 
 describe("three-category API pricing presentation", () => {
   it("defaults to endpoint discovery without hiding the unified endpoint",()=>{
@@ -25,11 +24,15 @@ describe("three-category API pricing presentation", () => {
     expect(html).toContain("GEOMACRO Critical Minerals API");
     expect(html).toContain("data-risk-gate-category=\"critical-minerals\"");
     expect(html.match(/geomacro\.live \/api\/v1\/risk-gate/g)?.length).toBeGreaterThanOrEqual(3);
-    for (const [variant, amount] of Object.entries(GEOMACRO_CAPABILITY_PRICES.risk_gate_bundle)) {
+    for (const [variant, amount] of [
+      ["existing_proof_preflight", "0.05"],
+      ["standard", "0.15"],
+      ["complex_multi_source", "0.25"],
+    ] as const) {
       expect((html.match(new RegExp(`data-variant="${variant}" data-price-usdc="${amount}"`, "g")) ?? []))
         .toHaveLength(3);
     }
-    expect(html).toContain("data-prepaid-credit-costs=\"15,20,30\"");
+    expect(html).toContain("data-prepaid-credit-costs=\"5,15,25\"");
     expect(html).toContain("Official GEOMACRO Commercial Risk Gate");
     expect(html).toContain("Ed25519 GRO provenance");
   });

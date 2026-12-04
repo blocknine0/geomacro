@@ -1,9 +1,7 @@
 import {
-  GEOMACRO_CAPABILITY_PRICES,
   GEOMACRO_CAPABILITY_PRICING_VERSION,
 } from "@/lib/capability-pricing-catalog";
 import { GEOMACRO_OFFICIAL_API_CATALOG } from "@/lib/geomacro-official-api-branding";
-import { GEOMACRO_RISK_GATE_CREDIT_COSTS } from "@/lib/credit-metering-policy.mjs";
 
 const CATEGORY_API_LABELS = [
   { id: "geopolitics", name: "GEOMACRO Geopolitics API", category: "geopolitics" },
@@ -12,9 +10,9 @@ const CATEGORY_API_LABELS = [
 ] as const;
 
 const VARIANTS = [
-  { id: "existing_proof_preflight", label: "Focused (FOCUSED)", tier: "basic_focused" },
-  { id: "standard", label: "Standard (STANDARD)", tier: "standard" },
-  { id: "complex_multi_source", label: "Complex multi-source (COMPLEX)", tier: "complex_full" },
+  { id: "existing_proof_preflight", label: "Focused (FOCUSED)", tier: "basic_focused", priceUsdc: "0.05", credits: 5 },
+  { id: "standard", label: "Standard (STANDARD)", tier: "standard", priceUsdc: "0.15", credits: 15 },
+  { id: "complex_multi_source", label: "Complex multi-source (COMPLEX)", tier: "complex_full", priceUsdc: "0.25", credits: 25 },
 ] as const;
 
 const RISK_GATE_API_PATH: string = GEOMACRO_OFFICIAL_API_CATALOG.find(
@@ -23,7 +21,6 @@ const RISK_GATE_API_PATH: string = GEOMACRO_OFFICIAL_API_CATALOG.find(
 
 /** Public price display only. Category aliases share the canonical query engine and payment resource. */
 export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) {
-  const prices = GEOMACRO_CAPABILITY_PRICES.risk_gate_bundle;
   return (
     <section
       aria-labelledby="category-api-pricing-title"
@@ -71,12 +68,12 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
                     key={variant.id}
                     data-capability="risk_gate_bundle"
                     data-variant={variant.id}
-                    data-price-usdc={prices[variant.id]}
-                    data-credit-equivalent={GEOMACRO_RISK_GATE_CREDIT_COSTS[variant.tier]}
+                    data-price-usdc={variant.priceUsdc}
+                    data-credit-equivalent={variant.credits}
                     className="p-4 font-mono font-medium"
                   >
-                    <span className="block">{prices[variant.id]} <span className="font-sans text-xs text-muted-foreground">USDC</span></span>
-                    <span className="mt-1 block font-sans text-xs text-muted-foreground">{GEOMACRO_RISK_GATE_CREDIT_COSTS[variant.tier]} credits</span>
+                    <span className="block">{variant.priceUsdc} <span className="font-sans text-xs text-muted-foreground">USDC</span></span>
+                    <span className="mt-1 block font-sans text-xs text-muted-foreground">{variant.credits} credits</span>
                   </td>
                 ))}
               </tr>
@@ -85,7 +82,7 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
         </table>
       </div>
       {showPrices && (
-        <p className="mt-4 text-sm font-medium" data-prepaid-credit-costs="15,20,30">
+        <p className="mt-4 text-sm font-medium" data-prepaid-credit-costs="5,15,25">
           Tier-weighted credit equivalents: Focused (FOCUSED) 5 credits ($0.05), Standard 15 credits ($0.15),
           Complex multi-source (COMPLEX) 25 credits ($0.25). 1 credit = $0.01 USD.
         </p>
