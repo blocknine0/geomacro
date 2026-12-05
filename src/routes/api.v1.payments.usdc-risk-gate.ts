@@ -6,6 +6,7 @@ import { buildMacroFxPaidMatrix } from "../lib/paid-risk-gate-macro-matrix";
 import { buildCriticalMineralsPaidMatrix } from "../lib/paid-risk-gate-minerals-matrix";
 import { fetchPaidLiveMacroSnapshot, fetchPaidLiveRegulatoryNotices, fetchPaidLiveStateDeptAdvisory } from "../lib/paid-risk-gate-live-feeds.server";
 import { fetchPaidLiveGlobalNewsWire } from "../lib/paid-risk-gate-global-rss.server";
+import { computeNewsCatalystMetrics, buildLiveMetricsSummary } from "../lib/paid-risk-gate-metrics";
 import { settleRiskGateWithCoinbaseCdp } from "../lib/coinbase-x402.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
 import {
@@ -946,6 +947,30 @@ export async function handleUsdcPayPerCall(
                 : {}),
           ...(corridorMatrix ? { corridor_matrix: corridorMatrix } : {}),
           ...(liveGlobalWire ? { live_global_news_wire: liveGlobalWire } : {}),
+          ...(() => {
+            const geoM = category === "geopolitics" ? buildGeopoliticsPaidMatrix({ countryIso3, tier, decision: decisionStr }) : null;
+            const minM = category === "critical_minerals" ? buildCriticalMineralsPaidMatrix({ countryIso3, tier, decision: decisionStr }) : null;
+            const baseBps =
+              category === "geopolitics" ? ("war_risk_insurance_bps" in (geoM ?? {}) ? Number((geoM as { war_risk_insurance_bps?: number }).war_risk_insurance_bps ?? 10) : 10)
+              : category === "macro_fx" ? ("fx_volatility_30d_bps" in (macroMatrixEnriched ?? {}) ? Number((macroMatrixEnriched as { fx_volatility_30d_bps?: number }).fx_volatility_30d_bps ?? 70) : 70)
+              : ("supply_cost_pressure_bps" in (minM ?? {}) ? Number((minM as { supply_cost_pressure_bps?: number }).supply_cost_pressure_bps ?? 25) : 25);
+            const catalyst = computeNewsCatalystMetrics({
+              items: liveGlobalWire?.items ?? [],
+              countryMatchedCount: liveGlobalWire?.country_matched_count ?? 0,
+              baselineBps: baseBps,
+              advisoryLevel: liveAdvisory?.advisory_level ?? null,
+            });
+            const summary = buildLiveMetricsSummary({
+              category,
+              catalyst,
+              geopolitics: geoM,
+              advisoryLevel: liveAdvisory?.advisory_level ?? null,
+              regCount: liveReg?.latest_notices?.length,
+              macro: macroMatrixEnriched,
+              minerals: minM,
+            });
+            return { news_catalyst_metrics: catalyst, live_metrics_summary: summary };
+          })(),
           recent_derived_events: recentDerivedEvents,
           watch_triggers: domainTriggers[category] ?? domainTriggers.geopolitics,
           raw_source_redacted: true,
