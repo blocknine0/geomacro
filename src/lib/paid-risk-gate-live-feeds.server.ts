@@ -78,8 +78,12 @@ export async function fetchPaidLiveMacroSnapshot(input: {
       if (!res.ok) return null;
       const xml = await res.text();
       const dateMatch = xml.match(/time=['"](\d{4}-\d{2}-\d{2})['"]/u);
-      const usdMatch = xml.match(/currency=['"]USD['"]\s+rate=['"]([0-9.]+)['"]/u);
-      const usdPerEur = usdMatch ? Number(usdMatch[1]) : NaN;
+      const rates = new Map<string, number>();
+      for (const m of xml.matchAll(/currency=['"]([A-Z]{3})['"]\s+rate=['"]([0-9.]+)['"]/gu)) {
+        const v = Number(m[2]);
+        if (Number.isFinite(v) && v > 0) rates.set(m[1], v);
+      }
+      const usdPerEur = rates.get("USD") ?? NaN;
       if (!Number.isFinite(usdPerEur) || usdPerEur <= 0) return null;
       if (ccy === "EUR") {
         return {
@@ -89,8 +93,7 @@ export async function fetchPaidLiveMacroSnapshot(input: {
           fx_per_usd: Number((1 / usdPerEur).toFixed(4)),
         };
       }
-      const ccyMatch = xml.match(new RegExp(`currency=['"]${ccy}['"]\s+rate=['"]([0-9.]+)['"]`, "u"));
-      const ccyPerEur = ccyMatch ? Number(ccyMatch[1]) : NaN;
+      const ccyPerEur = rates.get(ccy) ?? NaN;
       if (!Number.isFinite(ccyPerEur) || ccyPerEur <= 0) return null;
       return {
         source: "ECB Daily Reference Rates",
