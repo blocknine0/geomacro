@@ -72,3 +72,40 @@ export function buildLiveMetricsSummary(input: {
   }
   return out;
 }
+
+export function buildTierPlaybookAndEscalation(input: {
+  countryIso3: string;
+  category: "geopolitics" | "macro_fx" | "critical_minerals";
+  tier: "basic_focused" | "standard" | "complex_full";
+  decision: string;
+  multiplier: number;
+  catalyst: ReturnType<typeof computeNewsCatalystMetrics>;
+  advisoryLevel?: number | null;
+}) {
+  const verdict = String(input.decision || "CONTINUE").toUpperCase();
+  const executive_verdict_summary = `${input.countryIso3} [${input.category.toUpperCase()}]: Risk Gate verdict ${verdict} (${input.multiplier}x exposure cap, live-adjusted risk ${input.catalyst.live_adjusted_cost_bps} bps, 24h news hits ${input.catalyst.catalyst_keyword_hits}).`;
+
+  if (input.tier !== "complex_full") {
+    return { executive_verdict_summary };
+  }
+
+  const isPause = verdict === "PAUSE" || input.multiplier === 0;
+  const isReduce = verdict === "REDUCE_LIMIT" || input.multiplier <= 0.5 || input.catalyst.news_risk_surcharge_bps >= 60 || (input.advisoryLevel ?? 0) >= 3;
+
+  return {
+    executive_verdict_summary,
+    executive_playbook: {
+      treasury_settlement_action: isPause ? "HOLD_SETTLEMENT_ESCALATE" : isReduce ? "HEDGE_FX_AND_CAP_EXPOSURE" : "SETTLE_NORMAL",
+      supply_chain_action: isPause ? "REROUTE_CORRIDOR_IMMEDIATELY" : isReduce ? "ADD_BUFFER_STOCK_AND_DUAL_SOURCE" : "STANDARD_INVENTORY",
+      algo_and_polymarket_posture: isPause ? "PULL_QUOTES_PAUSE" : isReduce ? "WIDEN_SPREAD_2X" : "KEEP_QUOTING",
+      recommended_buffer_days: isPause ? 14 : isReduce ? 7 : 2,
+      escalation_owner: isPause || isReduce ? "Head of Risk & Treasury" : "Automated Policy Gate",
+    },
+    escalation_thresholds: {
+      pause_if: ["OFAC_COMPREHENSIVE_SANCTIONS", "IMPORT_COVER_LT_3_MONTHS", "USDC_DEPEG_GE_50_BPS", "SEVERITY_GE_75"],
+      reduce_limit_if: ["NEWS_RISK_SURCHARGE_GE_60_BPS", "STATE_DEPT_ADVISORY_GE_3", "CRYPTO_ELEVATED_VOLATILITY", "SEVERITY_GE_55"],
+      current_news_surcharge_bps: input.catalyst.news_risk_surcharge_bps,
+      current_status: isPause ? "PAUSED_AT_THRESHOLD" : isReduce ? "ELEVATED_REDUCE_OR_APPROVAL" : "WITHIN_NORMAL_TOLERANCE",
+    },
+  };
+}
