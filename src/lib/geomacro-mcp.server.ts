@@ -31,7 +31,7 @@ const PROTOCOL_VERSION_META_KEY = "io.modelcontextprotocol/protocolVersion";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": [
     "Content-Type",
     "Accept",
@@ -161,22 +161,7 @@ function validateOriginAndAccept(request: Request, id: JsonRpcId) {
       return rpcError(id, -32020, "Invalid Origin header", undefined, 403);
     }
   }
-  const accept = request.headers.get("accept")?.toLowerCase() ?? "";
-  if (
-    accept.length > 0 &&
-    !accept.includes("application/json") &&
-    !accept.includes("text/event-stream") &&
-    !accept.includes("*/*") &&
-    !accept.includes("application/*")
-  ) {
-    return rpcError(
-      id,
-      -32020,
-      "Accept header must allow application/json or text/event-stream",
-      undefined,
-      406,
-    );
-  }
+
   return null;
 }
 
@@ -564,13 +549,19 @@ export const geomacroMcpHandlers = {
   GET: async () =>
     json(
       {
-        ok: false,
-        error: "MCP Streamable HTTP uses POST for server/discover, tools/list and tools/call.",
+        ok: true,
+        name: "geomacro",
+        version: GEOMACRO_MCP_SERVER_VERSION,
+        transport: "streamable-http",
         protocol_version: GEOMACRO_MCP_PROTOCOL_VERSION,
+        post_endpoint: "https://geomacro.live" + GEOMACRO_MCP_PATH,
+        x402_risk_gate: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+        tools_count: GEOMACRO_AGENT_TOOLS.length,
         execution_authorized: false,
+        note: "Send JSON-RPC 2.0 requests (initialize, tools/list, tools/call) via POST to this endpoint.",
       },
-      405,
-      { Allow: "POST, OPTIONS" },
+      200,
+      { Allow: "GET, POST, OPTIONS" },
     ),
   POST: async ({ request }: { request: Request }) => {
     let raw: unknown;
