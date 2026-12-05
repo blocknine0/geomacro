@@ -66,7 +66,7 @@ export async function fetchPaidLiveStateDeptAdvisory(input: {
       method: "GET",
       redirect: "manual",
       headers: { accept: "application/xml,text/xml", "user-agent": "GeoMacroRiskGate/1.0" },
-      signal: AbortSignal.timeout(1200),
+      signal: AbortSignal.timeout(2200),
     });
     if (!res.ok) return null;
     const xml = await res.text();
