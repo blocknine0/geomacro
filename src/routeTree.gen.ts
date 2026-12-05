@@ -86,6 +86,7 @@ import { Route as ApiV1IntelligenceProductsAvailabilityRouteImport } from './rou
 import { Route as ApiV1IntelligenceQueryRouteImport } from './routes/api.v1.intelligence.query'
 import { Route as ApiV1IntelligenceStructuredAnswerRouteImport } from './routes/api.v1.intelligence.structured-answer'
 import { Route as ApiV1PaymentsNetworksRouteImport } from './routes/api.v1.payments.networks'
+import { Route as ApiV1PaymentsPaddleWebhookRouteImport } from './routes/api.v1.payments.paddle-webhook'
 import { Route as ApiV1PaymentsPaypalRouteImport } from './routes/api.v1.payments.paypal'
 import { Route as ApiV1PaymentsPreflightRouteImport } from './routes/api.v1.payments.preflight'
 import { Route as ApiV1PaymentsUsdcPackActivateRouteImport } from './routes/api.v1.payments.usdc-pack-activate'
@@ -495,6 +496,12 @@ const ApiV1PaymentsNetworksRoute = ApiV1PaymentsNetworksRouteImport.update({
   path: '/api/v1/payments/networks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1PaymentsPaddleWebhookRoute =
+  ApiV1PaymentsPaddleWebhookRouteImport.update({
+    id: '/api/v1/payments/paddle-webhook',
+    path: '/api/v1/payments/paddle-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiV1PaymentsPaypalRoute = ApiV1PaymentsPaypalRouteImport.update({
   id: '/api/v1/payments/paypal',
   path: '/api/v1/payments/paypal',
@@ -649,6 +656,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/intelligence/query': typeof ApiV1IntelligenceQueryRoute
   '/api/v1/intelligence/structured-answer': typeof ApiV1IntelligenceStructuredAnswerRoute
   '/api/v1/payments/networks': typeof ApiV1PaymentsNetworksRoute
+  '/api/v1/payments/paddle-webhook': typeof ApiV1PaymentsPaddleWebhookRoute
   '/api/v1/payments/paypal': typeof ApiV1PaymentsPaypalRoute
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
@@ -741,6 +749,7 @@ export interface FileRoutesByTo {
   '/api/v1/intelligence/query': typeof ApiV1IntelligenceQueryRoute
   '/api/v1/intelligence/structured-answer': typeof ApiV1IntelligenceStructuredAnswerRoute
   '/api/v1/payments/networks': typeof ApiV1PaymentsNetworksRoute
+  '/api/v1/payments/paddle-webhook': typeof ApiV1PaymentsPaddleWebhookRoute
   '/api/v1/payments/paypal': typeof ApiV1PaymentsPaypalRoute
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
@@ -834,6 +843,7 @@ export interface FileRoutesById {
   '/api/v1/intelligence/query': typeof ApiV1IntelligenceQueryRoute
   '/api/v1/intelligence/structured-answer': typeof ApiV1IntelligenceStructuredAnswerRoute
   '/api/v1/payments/networks': typeof ApiV1PaymentsNetworksRoute
+  '/api/v1/payments/paddle-webhook': typeof ApiV1PaymentsPaddleWebhookRoute
   '/api/v1/payments/paypal': typeof ApiV1PaymentsPaypalRoute
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
@@ -928,6 +938,7 @@ export interface FileRouteTypes {
     | '/api/v1/intelligence/query'
     | '/api/v1/intelligence/structured-answer'
     | '/api/v1/payments/networks'
+    | '/api/v1/payments/paddle-webhook'
     | '/api/v1/payments/paypal'
     | '/api/v1/payments/preflight'
     | '/api/v1/payments/usdc-pack-activate'
@@ -1020,6 +1031,7 @@ export interface FileRouteTypes {
     | '/api/v1/intelligence/query'
     | '/api/v1/intelligence/structured-answer'
     | '/api/v1/payments/networks'
+    | '/api/v1/payments/paddle-webhook'
     | '/api/v1/payments/paypal'
     | '/api/v1/payments/preflight'
     | '/api/v1/payments/usdc-pack-activate'
@@ -1112,6 +1124,7 @@ export interface FileRouteTypes {
     | '/api/v1/intelligence/query'
     | '/api/v1/intelligence/structured-answer'
     | '/api/v1/payments/networks'
+    | '/api/v1/payments/paddle-webhook'
     | '/api/v1/payments/paypal'
     | '/api/v1/payments/preflight'
     | '/api/v1/payments/usdc-pack-activate'
@@ -1205,6 +1218,7 @@ export interface RootRouteChildren {
   ApiV1IntelligenceQueryRoute: typeof ApiV1IntelligenceQueryRoute
   ApiV1IntelligenceStructuredAnswerRoute: typeof ApiV1IntelligenceStructuredAnswerRoute
   ApiV1PaymentsNetworksRoute: typeof ApiV1PaymentsNetworksRoute
+  ApiV1PaymentsPaddleWebhookRoute: typeof ApiV1PaymentsPaddleWebhookRoute
   ApiV1PaymentsPaypalRoute: typeof ApiV1PaymentsPaypalRoute
   ApiV1PaymentsPreflightRoute: typeof ApiV1PaymentsPreflightRoute
   ApiV1PaymentsUsdcPackActivateRoute: typeof ApiV1PaymentsUsdcPackActivateRoute
@@ -1761,6 +1775,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PaymentsNetworksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/payments/paddle-webhook': {
+      id: '/api/v1/payments/paddle-webhook'
+      path: '/api/v1/payments/paddle-webhook'
+      fullPath: '/api/v1/payments/paddle-webhook'
+      preLoaderRoute: typeof ApiV1PaymentsPaddleWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/payments/paypal': {
       id: '/api/v1/payments/paypal'
       path: '/api/v1/payments/paypal'
@@ -1936,6 +1957,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1IntelligenceStructuredAnswerRoute:
     ApiV1IntelligenceStructuredAnswerRoute,
   ApiV1PaymentsNetworksRoute: ApiV1PaymentsNetworksRoute,
+  ApiV1PaymentsPaddleWebhookRoute: ApiV1PaymentsPaddleWebhookRoute,
   ApiV1PaymentsPaypalRoute: ApiV1PaymentsPaypalRoute,
   ApiV1PaymentsPreflightRoute: ApiV1PaymentsPreflightRoute,
   ApiV1PaymentsUsdcPackActivateRoute: ApiV1PaymentsUsdcPackActivateRoute,
