@@ -336,7 +336,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <Link to="/terms" className="whitespace-nowrap hover:text-foreground">Terms</Link>
                 <Link to="/privacy" className="whitespace-nowrap hover:text-foreground">Privacy</Link>
                 <Link to="/refund" className="whitespace-nowrap hover:text-foreground">Refund Policy</Link>
-                <Link to="/about" className="whitespace-nowrap hover:text-foreground">Trust</Link>
+                <Link to="/about" hash="privacy" className="whitespace-nowrap hover:text-foreground">Trust &amp; Data</Link>
               </nav>
             </div>
           </div>
