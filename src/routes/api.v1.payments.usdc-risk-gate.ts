@@ -4,6 +4,7 @@ import { canonicalRiskObjectJson } from "../lib/risk-object-signing.server";
 import { GLOBAL_COUNTRY_ALIASES, buildGeopoliticsPaidMatrix } from "../lib/paid-risk-gate-geopolitics-matrix";
 import { buildMacroFxPaidMatrix } from "../lib/paid-risk-gate-macro-matrix";
 import { buildCriticalMineralsPaidMatrix } from "../lib/paid-risk-gate-minerals-matrix";
+import { fetchPaidLiveMacroSnapshot } from "../lib/paid-risk-gate-live-feeds.server";
 import { settleRiskGateWithCoinbaseCdp } from "../lib/coinbase-x402.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
 import {
@@ -793,6 +794,28 @@ export async function handleUsdcPayPerCall(
             ? "STANDARD ($0.15): multi-source corroborated risk context, up to 5 derived events, and domain watch triggers"
             : "FOCUSED ($0.05): focused pre-execution risk gate verdict, up to 3 derived events, and policy cap";
       const rgObj = isRecord(value.risk_gate) ? value.risk_gate : {};
+      const macroBase = category === "macro_fx"
+        ? buildMacroFxPaidMatrix({ countryIso3, tier, decision: String(rgObj.decision ?? "CONTINUE") })
+        : null;
+      const liveMacro = category === "macro_fx" && tier !== "basic_focused" && macroBase
+        ? await fetchPaidLiveMacroSnapshot({ countryIso3, currency: macroBase.settlement_currency, fetcher })
+        : null;
+      const macroMatrixEnriched = macroBase
+        ? {
+            ...macroBase,
+            ...(liveMacro?.world_bank_wdi?.import_cover_months !== null && liveMacro?.world_bank_wdi?.import_cover_months !== undefined
+              ? {
+                  import_cover_alert_tier:
+                    liveMacro.world_bank_wdi.import_cover_months < 3
+                      ? "RESERVE_STRESS"
+                      : liveMacro.world_bank_wdi.import_cover_months < 5
+                        ? "WATCH"
+                        : "ADEQUATE",
+                }
+              : {}),
+            ...(liveMacro ? { live_macro_snapshot: liveMacro } : {}),
+          }
+        : null;
       const existingBrief = isRecord(value.analyst_brief) ? value.analyst_brief : {};
       const corroboratingSourcesCount = Math.max(
         Number(rgObj.corroboration_sources_count || 0),
@@ -827,13 +850,9 @@ export async function handleUsdcPayPerCall(
                   decision: String(rgObj.decision ?? "CONTINUE"),
                 }),
               }
-            : category === "macro_fx"
+            : category === "macro_fx" && macroMatrixEnriched
               ? {
-                  macro_fx_matrix: buildMacroFxPaidMatrix({
-                    countryIso3,
-                    tier,
-                    decision: String(rgObj.decision ?? "CONTINUE"),
-                  }),
+                  macro_fx_matrix: macroMatrixEnriched,
                 }
               : category === "critical_minerals"
                 ? {
