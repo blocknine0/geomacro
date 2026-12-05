@@ -6,7 +6,7 @@ import { buildMacroFxPaidMatrix } from "../lib/paid-risk-gate-macro-matrix";
 import { buildCriticalMineralsPaidMatrix } from "../lib/paid-risk-gate-minerals-matrix";
 import { fetchPaidLiveMacroSnapshot, fetchPaidLiveRegulatoryNotices, fetchPaidLiveStateDeptAdvisory } from "../lib/paid-risk-gate-live-feeds.server";
 import { fetchPaidLiveGlobalNewsWire } from "../lib/paid-risk-gate-global-rss.server";
-import { computeNewsCatalystMetrics, buildLiveMetricsSummary } from "../lib/paid-risk-gate-metrics";
+import { computeNewsCatalystMetrics, buildLiveMetricsSummary, buildTierPlaybookAndEscalation } from "../lib/paid-risk-gate-metrics";
 import { settleRiskGateWithCoinbaseCdp } from "../lib/coinbase-x402.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
 import {
@@ -803,9 +803,9 @@ export async function handleUsdcPayPerCall(
       };
       const tierScope =
         tier === "complex_full"
-          ? "COMPLEX ($0.25): full multi-factor attribution, up to 8 derived events, 7d rollup check, and mitigation policy"
+          ? "COMPLEX ($0.25): full institutional desk playbook, counterfactual escalation thresholds, all live official + 8 global RSS feeds, checklists, and Ed25519 proof"
           : tier === "standard"
-            ? "STANDARD ($0.15): multi-source corroborated risk context, up to 5 derived events, and domain watch triggers"
+            ? "STANDARD ($0.15): live World Bank/IMF/ECB/Treasury/Crypto/OFAC/StateDept feeds, 5 global RSS wires, news surcharge bps, and corridor matrix"
             : "FOCUSED ($0.05): focused pre-execution risk gate verdict, up to 3 derived events, and policy cap";
       const rgObj = isRecord(value.risk_gate) ? value.risk_gate : {};
       const decisionStr = String(rgObj.decision ?? "CONTINUE");
@@ -969,7 +969,20 @@ export async function handleUsdcPayPerCall(
               macro: macroMatrixEnriched,
               minerals: minM,
             });
-            return { news_catalyst_metrics: catalyst, live_metrics_summary: summary };
+            const mult =
+              category === "geopolitics" ? Number(geoM?.recommended_exposure_multiplier ?? 1)
+              : category === "macro_fx" ? Number(macroMatrixEnriched?.recommended_exposure_multiplier ?? 1)
+              : Number(minM?.recommended_exposure_multiplier ?? 1);
+            const playbook = buildTierPlaybookAndEscalation({
+              countryIso3,
+              category,
+              tier,
+              decision: decisionStr,
+              multiplier: mult,
+              catalyst,
+              advisoryLevel: liveAdvisory?.advisory_level ?? null,
+            });
+            return { news_catalyst_metrics: catalyst, live_metrics_summary: summary, ...playbook };
           })(),
           recent_derived_events: recentDerivedEvents,
           watch_triggers: domainTriggers[category] ?? domainTriggers.geopolitics,
