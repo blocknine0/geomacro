@@ -4,7 +4,7 @@ import { canonicalRiskObjectJson } from "../lib/risk-object-signing.server";
 import { GLOBAL_COUNTRY_ALIASES, buildGeopoliticsPaidMatrix } from "../lib/paid-risk-gate-geopolitics-matrix";
 import { buildMacroFxPaidMatrix } from "../lib/paid-risk-gate-macro-matrix";
 import { buildCriticalMineralsPaidMatrix } from "../lib/paid-risk-gate-minerals-matrix";
-import { fetchPaidLiveMacroSnapshot } from "../lib/paid-risk-gate-live-feeds.server";
+import { fetchPaidLiveMacroSnapshot, fetchPaidLiveRegulatoryNotices } from "../lib/paid-risk-gate-live-feeds.server";
 import { settleRiskGateWithCoinbaseCdp } from "../lib/coinbase-x402.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
 import {
@@ -800,6 +800,9 @@ export async function handleUsdcPayPerCall(
       const liveMacro = category === "macro_fx" && tier !== "basic_focused" && macroBase
         ? await fetchPaidLiveMacroSnapshot({ countryIso3, currency: macroBase.settlement_currency, fetcher })
         : null;
+      const liveReg = (category === "geopolitics" || category === "critical_minerals") && tier !== "basic_focused"
+        ? await fetchPaidLiveRegulatoryNotices({ fetcher })
+        : null;
       const macroMatrixEnriched = macroBase
         ? {
             ...macroBase,
@@ -844,11 +847,14 @@ export async function handleUsdcPayPerCall(
           tier_scope: tierScope,
           ...(category === "geopolitics"
             ? {
-                geopolitics_matrix: buildGeopoliticsPaidMatrix({
-                  countryIso3,
-                  tier,
-                  decision: String(rgObj.decision ?? "CONTINUE"),
-                }),
+                geopolitics_matrix: {
+                  ...buildGeopoliticsPaidMatrix({
+                    countryIso3,
+                    tier,
+                    decision: String(rgObj.decision ?? "CONTINUE"),
+                  }),
+                  ...(liveReg ? { live_regulatory_notices: liveReg } : {}),
+                },
               }
             : category === "macro_fx" && macroMatrixEnriched
               ? {
@@ -856,11 +862,14 @@ export async function handleUsdcPayPerCall(
                 }
               : category === "critical_minerals"
                 ? {
-                    critical_minerals_matrix: buildCriticalMineralsPaidMatrix({
-                      countryIso3,
-                      tier,
-                      decision: String(rgObj.decision ?? "CONTINUE"),
-                    }),
+                    critical_minerals_matrix: {
+                      ...buildCriticalMineralsPaidMatrix({
+                        countryIso3,
+                        tier,
+                        decision: String(rgObj.decision ?? "CONTINUE"),
+                      }),
+                      ...(liveReg ? { live_regulatory_notices: liveReg } : {}),
+                    },
                   }
                 : {}),
           recent_derived_events: recentDerivedEvents,
