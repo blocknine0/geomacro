@@ -110,6 +110,52 @@ export function CommercialHome() {
           ))}
         </div>
       </section>
+      <section className="gm-container py-12 sm:py-16" aria-label="Risk Gate features catalogue">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="gm-eyebrow">Risk Gate Catalogue · 110+ Countries</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight">What you get in every Risk Gate category.</h2>
+          </div>
+          <Link to="/pricing" hash="payment-checkout" className="gm-text-link">
+            View $0.05–$0.25 tiers &amp; packs <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+          <article className="rounded-2xl border border-border bg-card/40 p-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">01 · Geopolitics</p>
+            <h3 className="mt-2 text-lg font-semibold">Sanctions, Chokepoints &amp; Security</h3>
+            <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
+              <li>OFAC Sanctions &amp; BIS Export-Control tiers plus live US Federal Register notices</li>
+              <li>FATF AML status &amp; US State Dept 195-country Security Advisories (Level 1-4)</li>
+              <li>Maritime chokepoints (Red Sea, Hormuz, Malacca, Panama, Black Sea), transit delay days &amp; war-risk bps</li>
+              <li>Continental RSS news catalyst velocity &amp; live-adjusted risk surcharge bps</li>
+            </ul>
+          </article>
+          <article className="rounded-2xl border border-border bg-card/40 p-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">02 · Macro Economics &amp; FX</p>
+            <h3 className="mt-2 text-lg font-semibold">Liquidity, Reserves &amp; Crypto Peg</h3>
+            <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
+              <li>Live World Bank WDI (CPI inflation %, GDP growth %, Import Cover months)</li>
+              <li>Live IMF WEO (Govt Debt &amp; Current Account % GDP 2025/2026) &amp; US Treasury yields</li>
+              <li>ECB daily FX rates, Central Bank authorities &amp; FX repatriation delay windows</li>
+              <li>Live BTC/ETH/SOL volatility, USDC/USDT peg bps &amp; algo guardrail (<code className="font-mono">/api/v1/payments/crypto-macro-gate</code>)</li>
+            </ul>
+          </article>
+          <article className="rounded-2xl border border-border bg-card/40 p-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">03 · Critical Minerals</p>
+            <h3 className="mt-2 text-lg font-semibold">Supply Roles, HS Codes &amp; FEOC</h3>
+            <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
+              <li>Upstream producer vs. refiner role mapping across Lithium, Cobalt, Nickel, Copper &amp; Rare Earths</li>
+              <li>Machine-readable HS codes (2846, 2836, 2603, 7501) &amp; export quota/control flags</li>
+              <li>US IRA FEOC compliance classification &amp; supply lead-time delay bands</li>
+              <li>Supply cost pressure bps, BIS export notices &amp; procurement checklists</li>
+            </ul>
+          </article>
+        </div>
+        <div className="mt-5 rounded-xl border border-border/80 bg-muted/30 px-5 py-4 text-xs leading-6 text-muted-foreground">
+          <strong className="text-foreground">Included across all 3 categories:</strong> Bilateral Corridor Mode (<code className="font-mono">destination_country_iso3</code>), 26 continental &amp; maritime RSS wires, tier-specific playbooks (<code className="font-mono">$0.05 BASIC</code> · <code className="font-mono">$0.15 STANDARD</code> · <code className="font-mono">$0.25 COMPLEX</code>), counterfactual escalation thresholds, and Ed25519 cryptographic signatures (decision support only).
+        </div>
+      </section>
       <section className="border-y border-border bg-card/30">
         <div className="gm-container py-12 sm:py-16">
           <p className="gm-eyebrow">Your next step</p>
