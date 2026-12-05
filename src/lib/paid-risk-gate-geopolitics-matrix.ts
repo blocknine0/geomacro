@@ -167,7 +167,7 @@ const DIRECT_OFAC_COUNTRIES = new Set(
 
 export function buildGeopoliticsPaidMatrix(input: {
   countryIso3: string;
-  tier: "focused" | "standard" | "complex_full";
+  tier: "basic_focused" | "standard" | "complex_full";
   decision: string;
 }) {
   const iso = input.countryIso3.toUpperCase();
@@ -203,7 +203,7 @@ export function buildGeopoliticsPaidMatrix(input: {
     recommended_exposure_multiplier: multiplier,
   };
 
-  if (input.tier === "focused") {
+  if (input.tier === "basic_focused") {
     return base;
   }
 
