@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { GEOMACRO_USDC_NATIVE_RAILS } from "@/lib/usdc-native-rail-identities";
 import { encodeUsdcPackTransferCalldata, USDC_PACK_RECIPIENT } from "@/lib/usdc-pack-checkout";
-import { Bot, CreditCard, ShieldCheck, Wallet } from "lucide-react";
+import { Bot, ShieldCheck, Wallet } from "lucide-react";
 import { GEOMACRO_AGENT_MICROPAYMENT } from "@/lib/low-barrier-pricing";
 
 export type CheckoutSelection = {
@@ -15,47 +15,6 @@ export type CheckoutSelection = {
 type Eip1193Provider = { request(args:{method:string;params?:unknown[]|object}):Promise<unknown> };
 type WalletProvider = { name:string; rdns:string; provider:Eip1193Provider };
 
-const PADDLE_CLIENT_TOKEN = "live_bc29cf5436bfb399171c9cb128f";
-const PADDLE_PRICE_BY_PACK: Record<string, string> = {
-  "risk-gate-small": "pri_01m92h2amm45bb99s1sf99c822",
-  "risk-gate-standard": "pri_01m92h9arjy6bj44qgyvevbg7s",
-  "risk-gate-best": "pri_01m92hfjgm0eh099jabd3c0tb4",
-};
-type PaddleGlobal = {
-  Initialize?: (opts: { token: string }) => void;
-  Checkout?: { open: (opts: { items: Array<{ priceId: string; quantity: number }>; customer?: { email: string }; customData?: Record<string, string> }) => void };
-};
-let paddleInitialized = false;
-async function openPaddleCheckout(priceId: string, email: string, packId: string, credits: number) {
-  const win = window as unknown as { Paddle?: PaddleGlobal };
-  if (!win.Paddle) {
-    await new Promise<void>((resolve, reject) => {
-      const existing = document.querySelector('script[src="https://cdn.paddle.com/paddle/v2/paddle.js"]') as HTMLScriptElement | null;
-      if (existing) {
-        existing.addEventListener("load", () => resolve(), { once: true });
-        existing.addEventListener("error", () => reject(new Error("PADDLE_SCRIPT_LOAD_FAILED")), { once: true });
-        return;
-      }
-      const script = document.createElement("script");
-      script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
-      script.async = true;
-      script.onload = () => resolve();
-      script.onerror = () => reject(new Error("PADDLE_SCRIPT_LOAD_FAILED"));
-      document.head.appendChild(script);
-    });
-  }
-  if (!win.Paddle?.Initialize || !win.Paddle?.Checkout) throw new Error("PADDLE_UNAVAILABLE");
-  if (!paddleInitialized) {
-    win.Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN });
-    paddleInitialized = true;
-  }
-  win.Paddle.Checkout.open({
-    items: [{ priceId, quantity: 1 }],
-    customer: email.trim() ? { email: email.trim() } : undefined,
-    customData: { pack_id: packId, credits: String(credits) },
-  });
-}
-
 const RAILS={
   base:{...GEOMACRO_USDC_NATIVE_RAILS.base,chainName:"Base Mainnet",rpc:"https://mainnet.base.org",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18}},
   polygon:{...GEOMACRO_USDC_NATIVE_RAILS.polygon,chainName:"Polygon PoS Mainnet",rpc:"https://polygon-bor-rpc.publicnode.com",nativeCurrency:{name:"POL",symbol:"POL",decimals:18}},
@@ -68,7 +27,7 @@ function errorCode(value:unknown){return value instanceof Error?value.message:"R
 /** Mainnet-only, customer-authenticated USDC checkout. The server readiness
  * gate must pass before a send button or manual transfer instructions appear. */
 export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelection }) {
-  const [rail,setRail]=useState<"usdc"|"paddle"|"agent_x402">("usdc");
+  const [rail,setRail]=useState<"usdc"|"agent_x402">("usdc");
   const [network,setNetwork]=useState<Network>("base");
   const [wallets,setWallets]=useState<WalletProvider[]>([]);
   const [walletIndex,setWalletIndex]=useState(0);
@@ -211,44 +170,16 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           <a href="#plans" className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Change pack</a>
         </aside>
         <div className="rounded-xl border border-border bg-background p-4 sm:p-5">
-          <div role="tablist" aria-label="Payment method" className="grid grid-cols-1 gap-2 rounded-xl bg-muted p-1.5 sm:grid-cols-3">
-            <button id="gm-paddle-tab" type="button" role="tab" aria-controls="gm-paddle-panel" aria-selected={rail==="paddle"} tabIndex={rail==="paddle"?0:-1}
-              onClick={()=>setRail("paddle")} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${rail==="paddle"?"bg-background text-foreground shadow-sm":"text-muted-foreground hover:text-foreground"}`}>
-              <CreditCard className="h-4 w-4" aria-hidden/>Card / Apple Pay / UPI
-            </button>
+          <div role="tablist" aria-label="Payment method" className="grid grid-cols-1 gap-2 rounded-xl bg-muted p-1.5 sm:grid-cols-2">
             <button id="gm-usdc-tab" type="button" role="tab" aria-controls="gm-usdc-panel" aria-selected={rail==="usdc"} tabIndex={rail==="usdc"?0:-1}
               onClick={()=>setRail("usdc")} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${rail==="usdc"?"bg-background text-foreground shadow-sm":"text-muted-foreground hover:text-foreground"}`}>
               <Wallet className="h-4 w-4" aria-hidden/>Crypto USDC
             </button>
             <button id="gm-agent-x402-tab" type="button" role="tab" aria-controls="gm-agent-x402-panel" aria-selected={rail==="agent_x402"} tabIndex={rail==="agent_x402"?0:-1}
               onClick={()=>setRail("agent_x402")} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${rail==="agent_x402"?"bg-background text-foreground shadow-sm":"text-muted-foreground hover:text-foreground"}`}>
-              <Bot className="h-4 w-4" aria-hidden/>AI Agents x402
+              <Bot className="h-4 w-4" aria-hidden/>AI Agents Free Pay-Per-Call USDC
             </button>
           </div>
-          <section id="gm-paddle-panel" role="tabpanel" aria-labelledby="gm-paddle-tab" hidden={rail!=="paddle"} className="mt-5 space-y-4">
-            <div className="rounded-lg border border-border p-4 space-y-3">
-              <h3 className="font-semibold">Pay by Card, Apple Pay, Google Pay, iDEAL, Bancontact, or UPI</h3>
-              <p className="text-xs leading-5 text-muted-foreground">
-                Processed securely by Paddle (Merchant of Record). Sales tax or VAT is calculated automatically at checkout.
-              </p>
-              <label className="block text-sm">Email for receipt &amp; API key
-                <input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@company.com"
-                  className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2"/>
-              </label>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={()=>void safely(async()=>{
-                  const priceId = PADDLE_PRICE_BY_PACK[selection.id];
-                  if (!priceId) throw new Error("PADDLE_PRICE_NOT_CONFIGURED");
-                  await openPaddleCheckout(priceId, email, selection.id, selection.credits);
-                })}
-                className="w-full rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50"
-              >
-                Pay ${selection.amountUsd} USD ({selection.credits.toLocaleString("en-US")} credits)
-              </button>
-            </div>
-          </section>
           <section id="gm-usdc-panel" role="tabpanel" aria-labelledby="gm-usdc-tab" hidden={rail!=="usdc"} className="mt-5 space-y-4">
             <div>
               <label htmlFor="gm-usdc-network" className="block text-sm font-medium">Choose mainnet</label>

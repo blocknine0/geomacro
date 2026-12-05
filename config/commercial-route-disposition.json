@@ -360,10 +360,6 @@
     "/refund": {
       "classification": "PRODUCTION",
       "status": "LIVE"
-    },
-    "/api/v1/payments/paddle-webhook": {
-      "classification": "PRODUCTION",
-      "status": "CONTROLLED_PRELAUNCH"
     }
   }
 }
