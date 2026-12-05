@@ -4,7 +4,7 @@ import { canonicalRiskObjectJson } from "../lib/risk-object-signing.server";
 import { GLOBAL_COUNTRY_ALIASES, buildGeopoliticsPaidMatrix } from "../lib/paid-risk-gate-geopolitics-matrix";
 import { buildMacroFxPaidMatrix } from "../lib/paid-risk-gate-macro-matrix";
 import { buildCriticalMineralsPaidMatrix } from "../lib/paid-risk-gate-minerals-matrix";
-import { fetchPaidLiveMacroSnapshot, fetchPaidLiveRegulatoryNotices } from "../lib/paid-risk-gate-live-feeds.server";
+import { fetchPaidLiveMacroSnapshot, fetchPaidLiveRegulatoryNotices, fetchPaidLiveStateDeptAdvisory } from "../lib/paid-risk-gate-live-feeds.server";
 import { settleRiskGateWithCoinbaseCdp } from "../lib/coinbase-x402.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
 import {
@@ -800,9 +800,14 @@ export async function handleUsdcPayPerCall(
       const liveMacro = category === "macro_fx" && tier !== "basic_focused" && macroBase
         ? await fetchPaidLiveMacroSnapshot({ countryIso3, currency: macroBase.settlement_currency, fetcher })
         : null;
-      const liveReg = (category === "geopolitics" || category === "critical_minerals") && tier !== "basic_focused"
-        ? await fetchPaidLiveRegulatoryNotices({ fetcher })
-        : null;
+      const [liveReg, liveAdvisory] = tier !== "basic_focused" && (category === "geopolitics" || category === "critical_minerals")
+        ? await Promise.all([
+            fetchPaidLiveRegulatoryNotices({ fetcher }),
+            category === "geopolitics"
+              ? fetchPaidLiveStateDeptAdvisory({ countryAliases: GLOBAL_COUNTRY_ALIASES[countryIso3] ?? [countryIso3], fetcher })
+              : Promise.resolve(null),
+          ])
+        : [null, null];
       const macroMatrixEnriched = macroBase
         ? {
             ...macroBase,
@@ -854,6 +859,7 @@ export async function handleUsdcPayPerCall(
                     decision: String(rgObj.decision ?? "CONTINUE"),
                   }),
                   ...(liveReg ? { live_regulatory_notices: liveReg } : {}),
+                  ...(liveAdvisory ? { live_security_advisory: liveAdvisory } : {}),
                 },
               }
             : category === "macro_fx" && macroMatrixEnriched

@@ -21,6 +21,12 @@ export type LiveMacroFeedSnapshot = {
     current_account_pct_gdp_2025: number | null;
     current_account_pct_gdp_2026: number | null;
   } | null;
+  us_treasury_benchmark: {
+    source: string;
+    record_date: string | null;
+    treasury_bills_pct: number | null;
+    treasury_notes_pct: number | null;
+  } | null;
 };
 
 export type LiveRegulatoryNotice = {
@@ -29,6 +35,85 @@ export type LiveRegulatoryNotice = {
   title: string | null;
   html_url: string | null;
 };
+
+
+export async function fetchPaidLiveStateDeptAdvisory(input: {
+  countryAliases: readonly string[];
+  fetcher: typeof fetch;
+}): Promise<{
+  source: string;
+  advisory_level: number | null;
+  advisory_title: string | null;
+  published_at: string | null;
+} | null> {
+  try {
+    if (input.countryAliases.length === 0) return null;
+    const res = await input.fetcher("https://travel.state.gov/_res/rss/TAsTWs.xml", {
+      method: "GET",
+      redirect: "manual",
+      headers: { accept: "application/xml,text/xml", "user-agent": "GeoMacroRiskGate/1.0" },
+      signal: AbortSignal.timeout(1200),
+    });
+    if (!res.ok) return null;
+    const xml = await res.text();
+    const aliases = input.countryAliases.map((a) => a.toUpperCase());
+    for (const itemMatch of xml.matchAll(/<item>([\s\S]*?)<\/item>/gu)) {
+      const block = itemMatch[1];
+      const titleM = block.match(/<title>([\s\S]*?)<\/title>/u);
+      const title = titleM ? titleM[1].replace(/<!\[CDATA\[|\]\]>/gu, "").trim() : "";
+      if (!title) continue;
+      const upperTitle = title.toUpperCase();
+      if (!aliases.some((a) => upperTitle.startsWith(a) || upperTitle.includes(" " + a + " ") || upperTitle.includes(a + " -"))) {
+        continue;
+      }
+      const levelM = title.match(/Level\s+([1-4])/iu);
+      const dateM = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/u);
+      return {
+        source: "US Dept of State Travel & Security Advisories",
+        advisory_level: levelM ? Number(levelM[1]) : null,
+        advisory_title: title,
+        published_at: dateM ? dateM[1].trim() : null,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchUsTreasuryBenchmark(fetcher: typeof fetch) {
+  try {
+    const url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?sort=-record_date&page%5Bsize%5D=4";
+    const res = await fetcher(url, {
+      method: "GET",
+      redirect: "manual",
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(1200),
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { data?: Array<Record<string, unknown>> };
+    const rows = Array.isArray(body?.data) ? body.data : [];
+    if (rows.length === 0) return null;
+    let bills: number | null = null;
+    let notes: number | null = null;
+    let recordDate: string | null = null;
+    for (const r of rows) {
+      if (!recordDate && typeof r?.record_date === "string") recordDate = r.record_date;
+      const desc = String(r?.security_desc ?? "");
+      const rate = Number(r?.avg_interest_rate_amt);
+      if (desc === "Treasury Bills" && Number.isFinite(rate)) bills = rate;
+      if (desc === "Treasury Notes" && Number.isFinite(rate)) notes = rate;
+    }
+    return {
+      source: "US Treasury Fiscal Data API",
+      record_date: recordDate,
+      treasury_bills_pct: bills,
+      treasury_notes_pct: notes,
+    };
+  } catch {
+    return null;
+  }
+}
 
 export async function fetchPaidLiveRegulatoryNotices(input: {
   fetcher: typeof fetch;
@@ -177,8 +262,9 @@ export async function fetchPaidLiveMacroSnapshot(input: {
 
   const debtPromise = fetchImfSeries("GGXWDG_NGDP", isoUpper, input.fetcher);
   const caPromise = fetchImfSeries("BCA_NGDPD", isoUpper, input.fetcher);
+  const treasuryPromise = fetchUsTreasuryBenchmark(input.fetcher);
 
-  const [wdi, ecb, debt, ca] = await Promise.all([wdiPromise, ecbPromise, debtPromise, caPromise]);
+  const [wdi, ecb, debt, ca, us_treasury_benchmark] = await Promise.all([wdiPromise, ecbPromise, debtPromise, caPromise, treasuryPromise]);
   const imf_weo = debt || ca
     ? {
         source: "IMF DataMapper WEO",
@@ -188,5 +274,5 @@ export async function fetchPaidLiveMacroSnapshot(input: {
         current_account_pct_gdp_2026: ca?.y2026 ?? null,
       }
     : null;
-  return { world_bank_wdi: wdi, ecb_daily_fx: ecb, imf_weo };
+  return { world_bank_wdi: wdi, ecb_daily_fx: ecb, imf_weo, us_treasury_benchmark };
 }
