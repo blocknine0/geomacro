@@ -1757,7 +1757,7 @@
   },
   "approved_pricing_focused_packs_sync_20261204": {
     "approval": "Founder explicitly authorized FOCUSED ($0.05/$0.15/$0.25) pricing, bonus monthly packs (1,800/4,000/9,000 credits), and public discovery sync on 2026-12-04.",
-    "approved_source_commit": "43bcccc610e437e90a480face05083183658ec58",
+    "approved_source_commit": "607455d5448040862e76497b6d6887a066eeb1ab",
     "approved_paths": [
       "src/components/api-keys-notice.tsx",
       "src/components/capability-price-schedule.test.tsx",
