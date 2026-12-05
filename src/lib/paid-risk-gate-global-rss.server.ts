@@ -33,7 +33,6 @@ const CORE_FEEDS: Readonly<Record<"geopolitics" | "macro_fx" | "critical_mineral
 
 const CONTINENTAL_FEEDS: Readonly<Record<"ASIA" | "EU" | "AFRICA" | "AMER" | "MENA", readonly FeedSpec[]>> = {
   ASIA: [
-    { channel: "NHK World", url: "https://www3.nhk.or.jp/rss/news/cat0.xml" },
     { channel: "CNA World", url: "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311" },
     { channel: "Economic Times Markets", url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms" },
     { channel: "Yonhap News", url: "https://en.yna.co.kr/RSS/news.xml" },
