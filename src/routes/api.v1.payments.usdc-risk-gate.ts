@@ -5,6 +5,7 @@ import { GLOBAL_COUNTRY_ALIASES, buildGeopoliticsPaidMatrix } from "../lib/paid-
 import { buildMacroFxPaidMatrix } from "../lib/paid-risk-gate-macro-matrix";
 import { buildCriticalMineralsPaidMatrix } from "../lib/paid-risk-gate-minerals-matrix";
 import { fetchPaidLiveMacroSnapshot, fetchPaidLiveRegulatoryNotices, fetchPaidLiveStateDeptAdvisory } from "../lib/paid-risk-gate-live-feeds.server";
+import { fetchPaidLiveGlobalNewsWire } from "../lib/paid-risk-gate-global-rss.server";
 import { settleRiskGateWithCoinbaseCdp } from "../lib/coinbase-x402.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
 import {
@@ -807,6 +808,9 @@ export async function handleUsdcPayPerCall(
             : "FOCUSED ($0.05): focused pre-execution risk gate verdict, up to 3 derived events, and policy cap";
       const rgObj = isRecord(value.risk_gate) ? value.risk_gate : {};
       const decisionStr = String(rgObj.decision ?? "CONTINUE");
+      const liveGlobalWire = tier !== "basic_focused"
+        ? await fetchPaidLiveGlobalNewsWire({ category, countryIso3, fetcher, limit: eventLimit })
+        : null;
       const corridorMatrix = destinationIso3
         ? (() => {
             if (category === "geopolitics") {
@@ -941,6 +945,7 @@ export async function handleUsdcPayPerCall(
                   }
                 : {}),
           ...(corridorMatrix ? { corridor_matrix: corridorMatrix } : {}),
+          ...(liveGlobalWire ? { live_global_news_wire: liveGlobalWire } : {}),
           recent_derived_events: recentDerivedEvents,
           watch_triggers: domainTriggers[category] ?? domainTriggers.geopolitics,
           raw_source_redacted: true,
