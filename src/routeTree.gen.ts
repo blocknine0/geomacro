@@ -30,12 +30,15 @@ import { Route as OnchainRouteImport } from './routes/onchain'
 import { Route as PipelineRouteImport } from './routes/pipeline'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundRouteImport } from './routes/refund'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as RiskGateRouteImport } from './routes/risk-gate'
 import { Route as RiskIndicesRouteImport } from './routes/risk-indices'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as TameionRouteImport } from './routes/tameion'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TestnetAccessRouteImport } from './routes/testnet-access'
 import { Route as TestnetConsoleRouteImport } from './routes/testnet-console'
 import { Route as ApiA2aRouteImport } from './routes/api.a2a'
@@ -202,6 +205,16 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundRoute = RefundRouteImport.update({
+  id: '/refund',
+  path: '/refund',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
@@ -230,6 +243,11 @@ const RoadmapRoute = RoadmapRouteImport.update({
 const TameionRoute = TameionRouteImport.update({
   id: '/tameion',
   path: '/tameion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestnetAccessRoute = TestnetAccessRouteImport.update({
@@ -575,12 +593,15 @@ export interface FileRoutesByFullPath {
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund': typeof RefundRoute
   '/research': typeof ResearchRoute
   '/review': typeof ReviewRoute
   '/risk-gate': typeof RiskGateRoute
   '/risk-indices': typeof RiskIndicesRoute
   '/roadmap': typeof RoadmapRoute
   '/tameion': typeof TameionRoute
+  '/terms': typeof TermsRoute
   '/testnet-access': typeof TestnetAccessRoute
   '/testnet-console': typeof TestnetConsoleRoute
   '/api/a2a': typeof ApiA2aRoute
@@ -664,12 +685,15 @@ export interface FileRoutesByTo {
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund': typeof RefundRoute
   '/research': typeof ResearchRoute
   '/review': typeof ReviewRoute
   '/risk-gate': typeof RiskGateRoute
   '/risk-indices': typeof RiskIndicesRoute
   '/roadmap': typeof RoadmapRoute
   '/tameion': typeof TameionRoute
+  '/terms': typeof TermsRoute
   '/testnet-access': typeof TestnetAccessRoute
   '/testnet-console': typeof TestnetConsoleRoute
   '/api/a2a': typeof ApiA2aRoute
@@ -754,12 +778,15 @@ export interface FileRoutesById {
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund': typeof RefundRoute
   '/research': typeof ResearchRoute
   '/review': typeof ReviewRoute
   '/risk-gate': typeof RiskGateRoute
   '/risk-indices': typeof RiskIndicesRoute
   '/roadmap': typeof RoadmapRoute
   '/tameion': typeof TameionRoute
+  '/terms': typeof TermsRoute
   '/testnet-access': typeof TestnetAccessRoute
   '/testnet-console': typeof TestnetConsoleRoute
   '/api/a2a': typeof ApiA2aRoute
@@ -845,12 +872,15 @@ export interface FileRouteTypes {
     | '/pipeline'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
+    | '/refund'
     | '/research'
     | '/review'
     | '/risk-gate'
     | '/risk-indices'
     | '/roadmap'
     | '/tameion'
+    | '/terms'
     | '/testnet-access'
     | '/testnet-console'
     | '/api/a2a'
@@ -934,12 +964,15 @@ export interface FileRouteTypes {
     | '/pipeline'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
+    | '/refund'
     | '/research'
     | '/review'
     | '/risk-gate'
     | '/risk-indices'
     | '/roadmap'
     | '/tameion'
+    | '/terms'
     | '/testnet-access'
     | '/testnet-console'
     | '/api/a2a'
@@ -1023,12 +1056,15 @@ export interface FileRouteTypes {
     | '/pipeline'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
+    | '/refund'
     | '/research'
     | '/review'
     | '/risk-gate'
     | '/risk-indices'
     | '/roadmap'
     | '/tameion'
+    | '/terms'
     | '/testnet-access'
     | '/testnet-console'
     | '/api/a2a'
@@ -1113,12 +1149,15 @@ export interface RootRouteChildren {
   PipelineRoute: typeof PipelineRoute
   PortfolioRoute: typeof PortfolioRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RefundRoute: typeof RefundRoute
   ResearchRoute: typeof ResearchRoute
   ReviewRoute: typeof ReviewRoute
   RiskGateRoute: typeof RiskGateRoute
   RiskIndicesRoute: typeof RiskIndicesRoute
   RoadmapRoute: typeof RoadmapRoute
   TameionRoute: typeof TameionRoute
+  TermsRoute: typeof TermsRoute
   TestnetAccessRoute: typeof TestnetAccessRoute
   TestnetConsoleRoute: typeof TestnetConsoleRoute
   ApiA2aRoute: typeof ApiA2aRoute
@@ -1330,6 +1369,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund': {
+      id: '/refund'
+      path: '/refund'
+      fullPath: '/refund'
+      preLoaderRoute: typeof RefundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/research': {
       id: '/research'
       path: '/research'
@@ -1370,6 +1423,13 @@ declare module '@tanstack/react-router' {
       path: '/tameion'
       fullPath: '/tameion'
       preLoaderRoute: typeof TameionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/testnet-access': {
@@ -1817,12 +1877,15 @@ const rootRouteChildren: RootRouteChildren = {
   PipelineRoute: PipelineRoute,
   PortfolioRoute: PortfolioRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
+  RefundRoute: RefundRoute,
   ResearchRoute: ResearchRoute,
   ReviewRoute: ReviewRoute,
   RiskGateRoute: RiskGateRoute,
   RiskIndicesRoute: RiskIndicesRoute,
   RoadmapRoute: RoadmapRoute,
   TameionRoute: TameionRoute,
+  TermsRoute: TermsRoute,
   TestnetAccessRoute: TestnetAccessRoute,
   TestnetConsoleRoute: TestnetConsoleRoute,
   ApiA2aRoute: ApiA2aRoute,
