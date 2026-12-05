@@ -5,8 +5,8 @@
   "registered_sources": 453,
   "new_http_requests": 18,
   "statuses": {
-    "WORKING": 190,
-    "NO_NEW_EVENT": 32,
+    "WORKING": 193,
+    "NO_NEW_EVENT": 29,
     "SOURCE_UNAVAILABLE": 8,
     "UNSUPPORTED_FORMAT": 9,
     "RIGHTS_PENDING": 0,
