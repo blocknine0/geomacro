@@ -359,6 +359,18 @@ export async function handleUsdcPayPerCall(
           ? body.countryIso3
           : "";
   const countryIso3 = isUnpaidDiscoveryProbe ? "IND" : rawCountry.trim().toUpperCase();
+  const rawDest =
+    typeof body.destination_country_iso3 === "string"
+      ? body.destination_country_iso3
+      : typeof body.destination_country === "string"
+        ? body.destination_country
+        : typeof body.destinationCountryIso3 === "string"
+          ? body.destinationCountryIso3
+          : "";
+  const destinationIso3 = rawDest.trim().toUpperCase();
+  if (destinationIso3 && (!/^[A-Z]{3}$/u.test(destinationIso3) || destinationIso3 === countryIso3)) {
+    return bad("INVALID_DESTINATION_COUNTRY_ISO3", 400);
+  }
   const queryNetwork = new URL(request.url).searchParams.get("network") ?? "";
   const rawNetInput = (typeof body.network === "string" && body.network.trim() ? body.network : queryNetwork || defaultNetwork).trim().toLowerCase();
   const NET_ALIASES: Record<string, string> = {
@@ -794,6 +806,48 @@ export async function handleUsdcPayPerCall(
             ? "STANDARD ($0.15): multi-source corroborated risk context, up to 5 derived events, and domain watch triggers"
             : "FOCUSED ($0.05): focused pre-execution risk gate verdict, up to 3 derived events, and policy cap";
       const rgObj = isRecord(value.risk_gate) ? value.risk_gate : {};
+      const decisionStr = String(rgObj.decision ?? "CONTINUE");
+      const corridorMatrix = destinationIso3
+        ? (() => {
+            if (category === "geopolitics") {
+              const o = buildGeopoliticsPaidMatrix({ countryIso3, tier, decision: decisionStr });
+              const d = buildGeopoliticsPaidMatrix({ countryIso3: destinationIso3, tier, decision: "CONTINUE" });
+              const mult = Math.min(o.recommended_exposure_multiplier, d.recommended_exposure_multiplier);
+              return {
+                corridor: `${countryIso3}->${destinationIso3}`,
+                combined_exposure_multiplier: mult,
+                corridor_verdict: mult === 0 ? "PAUSE" : mult <= 0.5 ? "REDUCE_LIMIT" : mult < 1 ? "REQUIRE_APPROVAL" : "CONTINUE",
+                bilateral_chokepoints: Array.from(new Set([o.primary_chokepoint, d.primary_chokepoint])),
+                origin: o,
+                destination: d,
+              };
+            }
+            if (category === "macro_fx") {
+              const o = buildMacroFxPaidMatrix({ countryIso3, tier, decision: decisionStr });
+              const d = buildMacroFxPaidMatrix({ countryIso3: destinationIso3, tier, decision: "CONTINUE" });
+              const mult = Math.min(o.recommended_exposure_multiplier, d.recommended_exposure_multiplier);
+              return {
+                corridor: `${countryIso3}->${destinationIso3}`,
+                settlement_pair: `${o.settlement_currency}/${d.settlement_currency}`,
+                combined_exposure_multiplier: mult,
+                corridor_verdict: mult === 0 ? "PAUSE" : mult <= 0.5 ? "REDUCE_LIMIT" : mult < 1 ? "REQUIRE_APPROVAL" : "CONTINUE",
+                origin: o,
+                destination: d,
+              };
+            }
+            const o = buildCriticalMineralsPaidMatrix({ countryIso3, tier, decision: decisionStr });
+            const d = buildCriticalMineralsPaidMatrix({ countryIso3: destinationIso3, tier, decision: "CONTINUE" });
+            const mult = Math.min(o.recommended_exposure_multiplier, d.recommended_exposure_multiplier);
+            return {
+              corridor: `${countryIso3}->${destinationIso3}`,
+              supply_chain_handoff: `${o.mineral_supply_role} -> ${d.mineral_supply_role}`,
+              combined_exposure_multiplier: mult,
+              corridor_verdict: mult === 0 ? "PAUSE" : mult <= 0.5 ? "REDUCE_LIMIT" : mult < 1 ? "REQUIRE_APPROVAL" : "CONTINUE",
+              origin: o,
+              destination: d,
+            };
+          })()
+        : null;
       const macroBase = category === "macro_fx"
         ? buildMacroFxPaidMatrix({ countryIso3, tier, decision: String(rgObj.decision ?? "CONTINUE") })
         : null;
@@ -878,6 +932,7 @@ export async function handleUsdcPayPerCall(
                     },
                   }
                 : {}),
+          ...(corridorMatrix ? { corridor_matrix: corridorMatrix } : {}),
           recent_derived_events: recentDerivedEvents,
           watch_triggers: domainTriggers[category] ?? domainTriggers.geopolitics,
           raw_source_redacted: true,
