@@ -348,6 +348,18 @@
     "/av/chat": {
       "classification": "PRODUCTION",
       "status": "LIVE"
+    },
+    "/terms": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/privacy": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/refund": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
     }
   }
 }

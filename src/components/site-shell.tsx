@@ -288,7 +288,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <p className="mt-4 max-w-sm text-sm leading-6">
                 What changed. Why it matters. Geopolitics, Macro / FX and Critical Minerals.
               </p>
-              <p className="mt-4 font-mono text-[11px]">© {new Date().getFullYear()} Geomacro</p>
+              <p className="mt-4 font-mono text-[11px]">© {new Date().getFullYear()} Geomacro · Operated by Pallab Das</p>
             </div>
 
             <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
@@ -333,9 +333,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 font-mono text-[10px] text-muted-foreground sm:px-6">
               <span className="min-w-0 max-w-full leading-relaxed">GeoMacro Intelligence · Ed25519-Signed Risk Gates · Store &amp; API pricing available</span>
               <nav aria-label="Legal and trust information" className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-                <Link to="/about" hash="privacy" className="whitespace-nowrap hover:text-foreground">Privacy</Link>
-                <Link to="/about" hash="product-use" className="whitespace-nowrap hover:text-foreground">Product use</Link>
-                <Link to="/about" className="whitespace-nowrap hover:text-foreground">Trust</Link>
+                <Link to="/terms" className="whitespace-nowrap hover:text-foreground">Terms</Link>
+                <Link to="/privacy" className="whitespace-nowrap hover:text-foreground">Privacy</Link>
+                <Link to="/refund" className="whitespace-nowrap hover:text-foreground">Refund Policy</Link>
+                <Link to="/about" hash="privacy" className="whitespace-nowrap hover:text-foreground">Trust &amp; Data</Link>
               </nav>
             </div>
           </div>
