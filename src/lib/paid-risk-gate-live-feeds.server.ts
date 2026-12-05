@@ -14,7 +14,75 @@ export type LiveMacroFeedSnapshot = {
     currency: string;
     fx_per_usd: number | null;
   } | null;
+  imf_weo: {
+    source: string;
+    govt_debt_pct_gdp_2025: number | null;
+    govt_debt_pct_gdp_2026: number | null;
+    current_account_pct_gdp_2025: number | null;
+    current_account_pct_gdp_2026: number | null;
+  } | null;
 };
+
+export type LiveRegulatoryNotice = {
+  document_number: string | null;
+  publication_date: string | null;
+  title: string | null;
+  html_url: string | null;
+};
+
+export async function fetchPaidLiveRegulatoryNotices(input: {
+  fetcher: typeof fetch;
+}): Promise<{ source: string; latest_notices: LiveRegulatoryNotice[] } | null> {
+  try {
+    const url =
+      "https://www.federalregister.gov/api/v1/documents.json" +
+      "?conditions%5Bagencies%5D%5B%5D=foreign-assets-control-office" +
+      "&conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau" +
+      "&per_page=3" +
+      "&fields%5B%5D=title&fields%5B%5D=publication_date&fields%5B%5D=document_number&fields%5B%5D=html_url";
+    const res = await input.fetcher(url, {
+      method: "GET",
+      redirect: "manual",
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(1200),
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { results?: Array<Record<string, unknown>> };
+    const rows = Array.isArray(body?.results) ? body.results : [];
+    return {
+      source: "US Federal Register (OFAC & BIS)",
+      latest_notices: rows.slice(0, 3).map((r) => ({
+        document_number: typeof r?.document_number === "string" ? r.document_number : null,
+        publication_date: typeof r?.publication_date === "string" ? r.publication_date : null,
+        title: typeof r?.title === "string" ? r.title : null,
+        html_url: typeof r?.html_url === "string" ? r.html_url : null,
+      })),
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchImfSeries(indicator: string, isoUpper: string, fetcher: typeof fetch) {
+  try {
+    const url = `https://www.imf.org/external/datamapper/api/v1/${encodeURIComponent(indicator)}?periods=2025,2026`;
+    const res = await fetcher(url, {
+      method: "GET",
+      redirect: "manual",
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(1200),
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { values?: Record<string, Record<string, Record<string, number>>> };
+    const countryObj = body?.values?.[indicator]?.[isoUpper];
+    if (!countryObj || typeof countryObj !== "object") return null;
+    const y2025 = typeof countryObj["2025"] === "number" && Number.isFinite(countryObj["2025"]) ? Number(countryObj["2025"].toFixed(2)) : null;
+    const y2026 = typeof countryObj["2026"] === "number" && Number.isFinite(countryObj["2026"]) ? Number(countryObj["2026"].toFixed(2)) : null;
+    return { y2025, y2026 };
+  } catch {
+    return null;
+  }
+}
 
 export async function fetchPaidLiveMacroSnapshot(input: {
   countryIso3: string;
@@ -22,6 +90,7 @@ export async function fetchPaidLiveMacroSnapshot(input: {
   fetcher: typeof fetch;
 }): Promise<LiveMacroFeedSnapshot> {
   const iso = input.countryIso3.toLowerCase();
+  const isoUpper = input.countryIso3.toUpperCase();
   const ccy = input.currency.toUpperCase();
 
   const wdiPromise = (async () => {
@@ -106,6 +175,18 @@ export async function fetchPaidLiveMacroSnapshot(input: {
     }
   })();
 
-  const [wdi, ecb] = await Promise.all([wdiPromise, ecbPromise]);
-  return { world_bank_wdi: wdi, ecb_daily_fx: ecb };
+  const debtPromise = fetchImfSeries("GGXWDG_NGDP", isoUpper, input.fetcher);
+  const caPromise = fetchImfSeries("BCA_NGDPD", isoUpper, input.fetcher);
+
+  const [wdi, ecb, debt, ca] = await Promise.all([wdiPromise, ecbPromise, debtPromise, caPromise]);
+  const imf_weo = debt || ca
+    ? {
+        source: "IMF DataMapper WEO",
+        govt_debt_pct_gdp_2025: debt?.y2025 ?? null,
+        govt_debt_pct_gdp_2026: debt?.y2026 ?? null,
+        current_account_pct_gdp_2025: ca?.y2025 ?? null,
+        current_account_pct_gdp_2026: ca?.y2026 ?? null,
+      }
+    : null;
+  return { world_bank_wdi: wdi, ecb_daily_fx: ecb, imf_weo };
 }
