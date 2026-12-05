@@ -1,6 +1,7 @@
 import { createHash, createHmac, createPublicKey, randomUUID, verify as edVerify } from "node:crypto";
 import { createFileRoute } from "@tanstack/react-router";
 import { canonicalRiskObjectJson } from "../lib/risk-object-signing.server";
+import { GLOBAL_COUNTRY_ALIASES, buildGeopoliticsPaidMatrix } from "../lib/paid-risk-gate-geopolitics-matrix";
 import { settleRiskGateWithCoinbaseCdp } from "../lib/coinbase-x402.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
 import {
@@ -748,29 +749,7 @@ export async function handleUsdcPayPerCall(
           const findsJson = (await findsRes.json()) as { cards?: Array<Record<string, unknown>> };
           const cards = Array.isArray(findsJson?.cards) ? findsJson.cards : [];
           const domainCards = cards.filter((c) => String(c?.domain ?? "") === findsDomain);
-          const COUNTRY_ALIASES: Record<string, string[]> = {
-            USA: ["UNITED STATES", "U.S.", "FEDERAL RESERVE", "US TREASURY", "WASHINGTON"],
-            GBR: ["UNITED KINGDOM", "BRITAIN", "BRITISH", "BANK OF ENGLAND", "UK "],
-            CHN: ["CHINA", "CHINESE", "PBOC", "BEIJING"],
-            IND: ["INDIA", "INDIAN", "RESERVE BANK OF INDIA", "NEW DELHI"],
-            JPN: ["JAPAN", "JAPANESE", "BANK OF JAPAN", "TOKYO"],
-            DEU: ["GERMANY", "GERMAN", "BERLIN"],
-            FRA: ["FRANCE", "FRENCH", "PARIS"],
-            RUS: ["RUSSIA", "RUSSIAN", "MOSCOW"],
-            UKR: ["UKRAINE", "UKRAINIAN", "KYIV"],
-            ISR: ["ISRAEL", "ISRAELI"],
-            IRN: ["IRAN", "IRANIAN", "TEHRAN"],
-            SAU: ["SAUDI ARABIA", "SAUDI", "RIYADH"],
-            ARE: ["UAE", "UNITED ARAB EMIRATES", "ABU DHABI", "DUBAI"],
-            AUS: ["AUSTRALIA", "AUSTRALIAN", "CANBERRA", "RBA"],
-            CAN: ["CANADA", "CANADIAN", "OTTAWA", "BANK OF CANADA"],
-            BRA: ["BRAZIL", "BRAZILIAN", "BRASILIA"],
-            KOR: ["SOUTH KOREA", "KOREAN", "SEOUL"],
-            TWN: ["TAIWAN", "TAIWANESE", "TAIPEI"],
-            MEX: ["MEXICO", "MEXICAN"],
-            TUR: ["TURKEY", "TURKIYE", "ANKARA"],
-          };
-          const aliases = COUNTRY_ALIASES[countryIso3] ?? [];
+          const aliases = GLOBAL_COUNTRY_ALIASES[countryIso3] ?? [];
           const countryCards = domainCards.filter((c) => {
             if (String(c?.country_iso3 ?? "").toUpperCase() === countryIso3) return true;
             const hay = `${String(c?.headline ?? "")} ${String(c?.what_changed ?? "")} ${String(c?.why_it_matters ?? "")}`.toUpperCase();
@@ -838,6 +817,15 @@ export async function handleUsdcPayPerCall(
         analyst_brief: {
           ...existingBrief,
           tier_scope: tierScope,
+          ...(category === "geopolitics"
+            ? {
+                geopolitics_matrix: buildGeopoliticsPaidMatrix({
+                  countryIso3,
+                  tier,
+                  decision: String(rgObj.decision ?? "CONTINUE"),
+                }),
+              }
+            : {}),
           recent_derived_events: recentDerivedEvents,
           watch_triggers: domainTriggers[category] ?? domainTriggers.geopolitics,
           raw_source_redacted: true,
