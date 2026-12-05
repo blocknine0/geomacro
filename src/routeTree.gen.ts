@@ -85,6 +85,7 @@ import { Route as ApiV1IntelligenceMacroFxRouteImport } from './routes/api.v1.in
 import { Route as ApiV1IntelligenceProductsAvailabilityRouteImport } from './routes/api.v1.intelligence.products-availability'
 import { Route as ApiV1IntelligenceQueryRouteImport } from './routes/api.v1.intelligence.query'
 import { Route as ApiV1IntelligenceStructuredAnswerRouteImport } from './routes/api.v1.intelligence.structured-answer'
+import { Route as ApiV1PaymentsCryptoMacroGateRouteImport } from './routes/api.v1.payments.crypto-macro-gate'
 import { Route as ApiV1PaymentsNetworksRouteImport } from './routes/api.v1.payments.networks'
 import { Route as ApiV1PaymentsPaypalRouteImport } from './routes/api.v1.payments.paypal'
 import { Route as ApiV1PaymentsPreflightRouteImport } from './routes/api.v1.payments.preflight'
@@ -490,6 +491,12 @@ const ApiV1IntelligenceStructuredAnswerRoute =
     path: '/api/v1/intelligence/structured-answer',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiV1PaymentsCryptoMacroGateRoute =
+  ApiV1PaymentsCryptoMacroGateRouteImport.update({
+    id: '/api/v1/payments/crypto-macro-gate',
+    path: '/api/v1/payments/crypto-macro-gate',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiV1PaymentsNetworksRoute = ApiV1PaymentsNetworksRouteImport.update({
   id: '/api/v1/payments/networks',
   path: '/api/v1/payments/networks',
@@ -648,6 +655,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/intelligence/products-availability': typeof ApiV1IntelligenceProductsAvailabilityRoute
   '/api/v1/intelligence/query': typeof ApiV1IntelligenceQueryRoute
   '/api/v1/intelligence/structured-answer': typeof ApiV1IntelligenceStructuredAnswerRoute
+  '/api/v1/payments/crypto-macro-gate': typeof ApiV1PaymentsCryptoMacroGateRoute
   '/api/v1/payments/networks': typeof ApiV1PaymentsNetworksRoute
   '/api/v1/payments/paypal': typeof ApiV1PaymentsPaypalRoute
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
@@ -740,6 +748,7 @@ export interface FileRoutesByTo {
   '/api/v1/intelligence/products-availability': typeof ApiV1IntelligenceProductsAvailabilityRoute
   '/api/v1/intelligence/query': typeof ApiV1IntelligenceQueryRoute
   '/api/v1/intelligence/structured-answer': typeof ApiV1IntelligenceStructuredAnswerRoute
+  '/api/v1/payments/crypto-macro-gate': typeof ApiV1PaymentsCryptoMacroGateRoute
   '/api/v1/payments/networks': typeof ApiV1PaymentsNetworksRoute
   '/api/v1/payments/paypal': typeof ApiV1PaymentsPaypalRoute
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
@@ -833,6 +842,7 @@ export interface FileRoutesById {
   '/api/v1/intelligence/products-availability': typeof ApiV1IntelligenceProductsAvailabilityRoute
   '/api/v1/intelligence/query': typeof ApiV1IntelligenceQueryRoute
   '/api/v1/intelligence/structured-answer': typeof ApiV1IntelligenceStructuredAnswerRoute
+  '/api/v1/payments/crypto-macro-gate': typeof ApiV1PaymentsCryptoMacroGateRoute
   '/api/v1/payments/networks': typeof ApiV1PaymentsNetworksRoute
   '/api/v1/payments/paypal': typeof ApiV1PaymentsPaypalRoute
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
@@ -927,6 +937,7 @@ export interface FileRouteTypes {
     | '/api/v1/intelligence/products-availability'
     | '/api/v1/intelligence/query'
     | '/api/v1/intelligence/structured-answer'
+    | '/api/v1/payments/crypto-macro-gate'
     | '/api/v1/payments/networks'
     | '/api/v1/payments/paypal'
     | '/api/v1/payments/preflight'
@@ -1019,6 +1030,7 @@ export interface FileRouteTypes {
     | '/api/v1/intelligence/products-availability'
     | '/api/v1/intelligence/query'
     | '/api/v1/intelligence/structured-answer'
+    | '/api/v1/payments/crypto-macro-gate'
     | '/api/v1/payments/networks'
     | '/api/v1/payments/paypal'
     | '/api/v1/payments/preflight'
@@ -1111,6 +1123,7 @@ export interface FileRouteTypes {
     | '/api/v1/intelligence/products-availability'
     | '/api/v1/intelligence/query'
     | '/api/v1/intelligence/structured-answer'
+    | '/api/v1/payments/crypto-macro-gate'
     | '/api/v1/payments/networks'
     | '/api/v1/payments/paypal'
     | '/api/v1/payments/preflight'
@@ -1204,6 +1217,7 @@ export interface RootRouteChildren {
   ApiV1IntelligenceProductsAvailabilityRoute: typeof ApiV1IntelligenceProductsAvailabilityRoute
   ApiV1IntelligenceQueryRoute: typeof ApiV1IntelligenceQueryRoute
   ApiV1IntelligenceStructuredAnswerRoute: typeof ApiV1IntelligenceStructuredAnswerRoute
+  ApiV1PaymentsCryptoMacroGateRoute: typeof ApiV1PaymentsCryptoMacroGateRoute
   ApiV1PaymentsNetworksRoute: typeof ApiV1PaymentsNetworksRoute
   ApiV1PaymentsPaypalRoute: typeof ApiV1PaymentsPaypalRoute
   ApiV1PaymentsPreflightRoute: typeof ApiV1PaymentsPreflightRoute
@@ -1754,6 +1768,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1IntelligenceStructuredAnswerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/payments/crypto-macro-gate': {
+      id: '/api/v1/payments/crypto-macro-gate'
+      path: '/api/v1/payments/crypto-macro-gate'
+      fullPath: '/api/v1/payments/crypto-macro-gate'
+      preLoaderRoute: typeof ApiV1PaymentsCryptoMacroGateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/payments/networks': {
       id: '/api/v1/payments/networks'
       path: '/api/v1/payments/networks'
@@ -1935,6 +1956,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1IntelligenceQueryRoute: ApiV1IntelligenceQueryRoute,
   ApiV1IntelligenceStructuredAnswerRoute:
     ApiV1IntelligenceStructuredAnswerRoute,
+  ApiV1PaymentsCryptoMacroGateRoute: ApiV1PaymentsCryptoMacroGateRoute,
   ApiV1PaymentsNetworksRoute: ApiV1PaymentsNetworksRoute,
   ApiV1PaymentsPaypalRoute: ApiV1PaymentsPaypalRoute,
   ApiV1PaymentsPreflightRoute: ApiV1PaymentsPreflightRoute,

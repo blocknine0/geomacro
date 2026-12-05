@@ -27,6 +27,20 @@ export type LiveMacroFeedSnapshot = {
     treasury_bills_pct: number | null;
     treasury_notes_pct: number | null;
   } | null;
+  crypto_macro_liquidity: {
+    source: string;
+    btc_usd: number | null;
+    btc_change_pct: number | null;
+    eth_usd: number | null;
+    eth_change_pct: number | null;
+    sol_usd: number | null;
+    sol_change_pct: number | null;
+    usdc_usd: number | null;
+    usdc_peg_deviation_bps: number | null;
+    usdt_usd: number | null;
+    usdt_peg_deviation_bps: number | null;
+    crypto_risk_regime: "CALM" | "ELEVATED_VOLATILITY" | "DEPEG_OR_SHOCK";
+  } | null;
 };
 
 export type LiveRegulatoryNotice = {
@@ -79,6 +93,32 @@ export async function fetchPaidLiveStateDeptAdvisory(input: {
   } catch {
     return null;
   }
+}
+
+
+async function fetchCryptoMacroLiquidity(fetcher: typeof fetch) {
+  try {
+    const res = await fetcher("https://api.kraken.com/0/public/Ticker?pair=XBTUSD,ETHUSD,SOLUSD,USDCUSD,USDTZUSD", {
+      method: "GET", redirect: "manual", headers: { accept: "application/json" }, signal: AbortSignal.timeout(1200),
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { error?: unknown[]; result?: Record<string, { c?: string[]; o?: string }> };
+    if (Array.isArray(body?.error) && body.error.length > 0) return null;
+    const r = body?.result ?? {};
+    const parsePair = (key: string, dec: number) => {
+      const last = Number(r[key]?.c?.[0]), open = Number(r[key]?.o);
+      const price = Number.isFinite(last) && last > 0 ? Number(last.toFixed(dec)) : null;
+      const pct = Number.isFinite(last) && Number.isFinite(open) && open > 0 ? Number((((last - open) / open) * 100).toFixed(2)) : null;
+      return { price, pct };
+    };
+    const btc = parsePair("XXBTZUSD", 2), eth = parsePair("XETHZUSD", 2), sol = parsePair("SOLUSD", 2);
+    const usdc = parsePair("USDCUSD", 4), usdt = parsePair("USDTZUSD", 4);
+    const usdcBps = usdc.price !== null ? Math.round(Math.abs(usdc.price - 1) * 10000) : null;
+    const usdtBps = usdt.price !== null ? Math.round(Math.abs(usdt.price - 1) * 10000) : null;
+    const regime = (usdcBps !== null && usdcBps >= 50) || (usdtBps !== null && usdtBps >= 100) || (btc.pct !== null && Math.abs(btc.pct) >= 8)
+      ? "DEPEG_OR_SHOCK" : (btc.pct !== null && Math.abs(btc.pct) >= 3.5) || (eth.pct !== null && Math.abs(eth.pct) >= 5) ? "ELEVATED_VOLATILITY" : "CALM";
+    return { source: "Kraken Public Market Ticker", btc_usd: btc.price, btc_change_pct: btc.pct, eth_usd: eth.price, eth_change_pct: eth.pct, sol_usd: sol.price, sol_change_pct: sol.pct, usdc_usd: usdc.price, usdc_peg_deviation_bps: usdcBps, usdt_usd: usdt.price, usdt_peg_deviation_bps: usdtBps, crypto_risk_regime: regime as "CALM" | "ELEVATED_VOLATILITY" | "DEPEG_OR_SHOCK" };
+  } catch { return null; }
 }
 
 async function fetchUsTreasuryBenchmark(fetcher: typeof fetch) {
@@ -263,8 +303,9 @@ export async function fetchPaidLiveMacroSnapshot(input: {
   const debtPromise = fetchImfSeries("GGXWDG_NGDP", isoUpper, input.fetcher);
   const caPromise = fetchImfSeries("BCA_NGDPD", isoUpper, input.fetcher);
   const treasuryPromise = fetchUsTreasuryBenchmark(input.fetcher);
+  const cryptoPromise = fetchCryptoMacroLiquidity(input.fetcher);
 
-  const [wdi, ecb, debt, ca, us_treasury_benchmark] = await Promise.all([wdiPromise, ecbPromise, debtPromise, caPromise, treasuryPromise]);
+  const [wdi, ecb, debt, ca, us_treasury_benchmark, crypto_macro_liquidity] = await Promise.all([wdiPromise, ecbPromise, debtPromise, caPromise, treasuryPromise, cryptoPromise]);
   const imf_weo = debt || ca
     ? {
         source: "IMF DataMapper WEO",
@@ -274,5 +315,5 @@ export async function fetchPaidLiveMacroSnapshot(input: {
         current_account_pct_gdp_2026: ca?.y2026 ?? null,
       }
     : null;
-  return { world_bank_wdi: wdi, ecb_daily_fx: ecb, imf_weo, us_treasury_benchmark };
+  return { world_bank_wdi: wdi, ecb_daily_fx: ecb, imf_weo, us_treasury_benchmark, crypto_macro_liquidity };
 }

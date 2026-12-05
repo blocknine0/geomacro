@@ -876,6 +876,14 @@ export async function handleUsdcPayPerCall(
                 }
               : {}),
             ...(liveMacro ? { live_macro_snapshot: liveMacro } : {}),
+            ...(liveMacro?.crypto_macro_liquidity ? {
+              algo_trade_guardrail: {
+                market_maker_posture: liveMacro.crypto_macro_liquidity.crypto_risk_regime === "DEPEG_OR_SHOCK" || String(rgObj.decision ?? "") === "PAUSE" ? "PULL_QUOTES_PAUSE" : liveMacro.crypto_macro_liquidity.crypto_risk_regime === "ELEVATED_VOLATILITY" || String(rgObj.decision ?? "") === "REDUCE_LIMIT" ? "WIDEN_SPREAD_2X" : "KEEP_QUOTING",
+                spread_bps_multiplier: liveMacro.crypto_macro_liquidity.crypto_risk_regime === "DEPEG_OR_SHOCK" ? 4.0 : liveMacro.crypto_macro_liquidity.crypto_risk_regime === "ELEVATED_VOLATILITY" ? 2.0 : 1.0,
+                usdc_peg_deviation_bps: liveMacro.crypto_macro_liquidity.usdc_peg_deviation_bps,
+                execution_authorized: false,
+              },
+            } : {}),
           }
         : null;
       const existingBrief = isRecord(value.analyst_brief) ? value.analyst_brief : {};

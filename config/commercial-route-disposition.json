@@ -360,6 +360,10 @@
     "/refund": {
       "classification": "PRODUCTION",
       "status": "LIVE"
+    },
+    "/api/v1/payments/crypto-macro-gate": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
     }
   }
 }
