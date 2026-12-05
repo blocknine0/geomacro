@@ -58,9 +58,12 @@ const CATEGORY_STYLE = {
 // LOCKED PRESENTATION CONTRACT: OSINT and official-derived findings share this Story component,
 // category styling, layout, save action, What changed and Risk → Effect → Price Impact.
 function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;saved:boolean;onSave:()=>void}) {
+  const [copiedCurl, setCopiedCurl] = useState(false);
   const look = CATEGORY_STYLE[signal.category];
   const mandatoryCredits=intelligenceRequiredSourceCredits(signal);
   const takeaways=intelligenceRiskTakeaways(signal.category,signal);
+  const x402Category = signal.category === "rare_earth" ? "critical_minerals" : signal.category;
+  const x402Curl = `curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate -H "Content-Type: application/json" -d '{"country_iso3":"USA","category":"${x402Category}","tier":"BASIC"}'`;
   return (
     <article data-testid="geomacro-concrete-intelligence-card"
       data-geomacro-story-id={signal.id}
@@ -87,16 +90,33 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
         <p className="mt-4 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">What changed</p>
         <p className="mt-1 text-sm leading-relaxed text-foreground/85">{displayProse(intelligenceActorChange(signal))}</p>
         <div className="mt-5 rounded-xl border border-border/60 bg-muted/35 p-4">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">RISK → EFFECT → PRICE IMPACT</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">RISK → EFFECT → PRICE IMPACT</p>
+            <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-primary">GATED DECISION LAYER</span>
+          </div>
           <dl className="mt-3 grid gap-3 text-sm leading-6">
             <div><dt className="font-semibold text-foreground">Risk mechanism</dt><dd className="text-foreground/80">{takeaways.mechanism}</dd></div>
-            <div><dt className="font-semibold text-foreground">Why it matters · Downstream effect</dt><dd className="text-foreground/80">{takeaways.effect}</dd></div>
-            <div><dt className="font-semibold text-foreground">Affected FX / commodity / corridor</dt><dd className="text-foreground/80">{takeaways.market}</dd></div>
+            <div className="relative overflow-hidden rounded-lg border border-border/50 bg-background/50 p-3">
+              <div className="space-y-2.5 blur-[5px] select-none pointer-events-none" aria-hidden="true">
+                <div><dt className="font-semibold text-foreground">Why it matters · Downstream effect</dt><dd className="text-foreground/80">{takeaways.effect}</dd></div>
+                <div><dt className="font-semibold text-foreground">Affected FX / commodity / corridor</dt><dd className="text-foreground/80">{takeaways.market}</dd></div>
+                <span className="inline-flex rounded-full border border-border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-muted-foreground">ACTION POSTURE · {takeaways.posture}</span>
+              </div>
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-background/45 px-3 text-center">
+                <p className="text-xs font-semibold text-foreground">Unlock exact FX/corridor impact &amp; Action Posture</p>
+                <p className="mt-0.5 text-[11px] text-muted-foreground">$0.05 per call via x402 USDC or $15 for 360 calls</p>
+              </div>
+            </div>
           </dl>
-          <span className="mt-3 inline-flex rounded-full border border-border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-muted-foreground">ACTION POSTURE · {takeaways.posture}</span>
-          <a href="/pricing" className="mt-4 flex min-h-11 items-center justify-center rounded-lg bg-primary px-3 py-2 text-center text-xs font-semibold leading-5 text-primary-foreground">
-            Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing
-          </a>
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <a href="/pricing#payment-checkout" className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-primary px-3 py-2 text-center text-xs font-semibold leading-5 text-primary-foreground hover:opacity-95">
+              Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing
+            </a>
+            <button type="button" onClick={() => { void navigator.clipboard?.writeText(x402Curl); setCopiedCurl(true); setTimeout(() => setCopiedCurl(false), 2000); }}
+              className="flex min-h-11 items-center justify-center rounded-lg border border-border bg-background px-3 py-2 font-mono text-[11px] font-semibold text-foreground hover:bg-muted">
+              {copiedCurl ? "Copied $0.05 curl" : "Copy $0.05 x402 curl"}
+            </button>
+          </div>
         </div>
         <time className="mt-4 block text-[11px] text-muted-foreground" dateTime={signal.published_at}>{formatInstant(signal.published_at)}</time>
         {mandatoryCredits.length > 0 ? (
