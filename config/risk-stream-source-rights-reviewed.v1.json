@@ -2911,8 +2911,7 @@
       "parent_media_entity": "us_bis_federal_register",
       "source_role": "TRADE_CUSTOMS",
       "categories": [
-        "CRITICAL_MINERALS",
-        "GEOPOLITICS"
+        "CRITICAL_MINERALS"
       ],
       "status": "APPROVED",
       "rights_evidence": {

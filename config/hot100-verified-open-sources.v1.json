@@ -1,0 +1,48 @@
+{
+  "schema": "geomacro.hot100-verified-open-sources.v1",
+  "note": "Live HTTP 200 zero-redirect official open-license (Public Domain / CC BY / NLOD / official central-bank) sources mapped to ISO3 countries for Hot-100 coverage.",
+  "sources": [
+    {
+      "source_id": "us_fed_press_monetary_pd",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_bis_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau",
+      "format": "rss"
+    },
+    {
+      "source_id": "rba_fx_ccby",
+      "owner_country_iso3": "AUS",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.rba.gov.au/rss/rss-cb-exchange-rates.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "ind_rbi_press_rss",
+      "owner_country_iso3": "IND",
+      "category": "MACRO_FX",
+      "feed_url": "https://rbi.org.in/pressreleases_rss.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "jpn_mof_ccby_rss",
+      "owner_country_iso3": "JPN",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.mof.go.jp/english/news.rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "nor_ssb_nlod_rss",
+      "owner_country_iso3": "NOR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.ssb.no/rss/?lang=en",
+      "format": "rss"
+    }
+  ]
+}
