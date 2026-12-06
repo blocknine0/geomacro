@@ -1757,7 +1757,7 @@
   },
   "approved_pricing_focused_packs_sync_20261204": {
     "approval": "Founder explicitly authorized FOCUSED ($0.05/$0.15/$0.25) pricing, bonus monthly packs (1,800/4,000/9,000 credits), and public discovery sync on 2026-12-04.",
-    "approved_source_commit": "b70a6a666251b7d4f637c38e6e333025e677375a",
+    "approved_source_commit": "9dfaf6ba7d850550e1fdf6f775d14e62f1820745",
     "approved_paths": [
       "src/components/api-keys-notice.tsx",
       "src/components/capability-price-schedule.test.tsx",
@@ -1781,7 +1781,9 @@
       "src/routes/privacy.tsx",
       "src/routes/refund.tsx",
       "src/components/intelligence/stateless-live-desk.tsx",
-      "src/components/home/commercial-home.tsx"
+      "src/components/home/commercial-home.tsx",
+      "public/.well-known/api-catalog",
+      "public/apis.json"
     ],
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
