@@ -114,7 +114,7 @@ Instead of polling and reconciling 30+ disparate feeds (OFAC/BIS, US State Dept 
 
 ### 1. AI Trading, DeFi & Polymarket Guardrail (`POST /api/v1/payments/crypto-macro-gate`)
 ```bash
-curl -sS -X POST [https://geomacro.live/api/v1/payments/crypto-macro-gate](https://geomacro.live/api/v1/payments/crypto-macro-gate) \
+curl -sS -X POST https://geomacro.live/api/v1/payments/crypto-macro-gate \
   -H "Content-Type: application/json" \
   -d '{"country_iso3":"USA","tier":"STANDARD","network":"polygon"}'
 ```
@@ -122,7 +122,7 @@ Returns `algo_trade_guardrail` (`market_maker_posture`: `KEEP_QUOTING` | `WIDEN_
 
 ### 2. Supply-Chain & Critical Minerals Corridor (`POST /api/v1/payments/usdc-risk-gate`)
 ```bash
-curl -sS -X POST [https://geomacro.live/api/v1/payments/usdc-risk-gate](https://geomacro.live/api/v1/payments/usdc-risk-gate) \
+curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate \
   -H "Content-Type: application/json" \
   -d '{"country_iso3":"CHL","destination_country_iso3":"DEU","category":"CRITICAL_MINERALS","tier":"COMPLEX"}'
 ```
@@ -130,7 +130,7 @@ Returns bilateral `corridor_matrix`, affected HS codes (`2836`, `2603`, `2613`),
 
 ### 3. Cross-Border Treasury & FX Settlement (`POST /api/v1/payments/usdc-risk-gate`)
 ```bash
-curl -sS -X POST [https://geomacro.live/api/v1/payments/usdc-risk-gate](https://geomacro.live/api/v1/payments/usdc-risk-gate) \
+curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate \
   -H "Content-Type: application/json" \
   -d '{"country_iso3":"NGA","category":"MACRO_FX","tier":"STANDARD"}'
 ```
