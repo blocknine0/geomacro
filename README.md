@@ -104,3 +104,34 @@ Never commit production secrets. Keep server credentials server-side and do not 
 ## License
 
 GeoMacro application code and product implementation are proprietary unless a file or dependency states otherwise. See [SECURITY.md](SECURITY.md) for security reporting.
+
+
+## Why Pay $0.05-$0.25 Instead of Calling Free APIs Yourself?
+
+Instead of polling and reconciling 30+ disparate feeds (OFAC/BIS, US State Dept 195-country advisories, World Bank WDI, IMF WEO, ECB FX, US Treasury yields, Kraken crypto/stablecoin peg, and 26 continental RSS wires), a single paid call returns deterministic, decision-ready JSON with `news_risk_surcharge_bps`, `recommended_exposure_multiplier`, and an `Ed25519` cryptographic signature (`execution_authorized: false`).
+
+## 3 Live Commercial Demos (x402 v2 Mainnet: Base, Polygon, Arc, X Layer)
+
+### 1. AI Trading, DeFi & Polymarket Guardrail (`POST /api/v1/payments/crypto-macro-gate`)
+```bash
+curl -sS -X POST [https://geomacro.live/api/v1/payments/crypto-macro-gate](https://geomacro.live/api/v1/payments/crypto-macro-gate) \
+  -H "Content-Type: application/json" \
+  -d '{"country_iso3":"USA","tier":"STANDARD","network":"polygon"}'
+```
+Returns `algo_trade_guardrail` (`market_maker_posture`: `KEEP_QUOTING` | `WIDEN_SPREAD_2X` | `PULL_QUOTES_PAUSE`, `spread_bps_multiplier`, `usdc_peg_deviation_bps`), BTC/ETH/SOL 24h volatility, ECB FX, IMF WEO, and US Treasury benchmarks.
+
+### 2. Supply-Chain & Critical Minerals Corridor (`POST /api/v1/payments/usdc-risk-gate`)
+```bash
+curl -sS -X POST [https://geomacro.live/api/v1/payments/usdc-risk-gate](https://geomacro.live/api/v1/payments/usdc-risk-gate) \
+  -H "Content-Type: application/json" \
+  -d '{"country_iso3":"CHL","destination_country_iso3":"DEU","category":"CRITICAL_MINERALS","tier":"COMPLEX"}'
+```
+Returns bilateral `corridor_matrix`, affected HS codes (`2836`, `2603`, `2613`), US IRA FEOC status, `supply_lead_time_delay_days`, `executive_playbook`, and `escalation_thresholds`.
+
+### 3. Cross-Border Treasury & FX Settlement (`POST /api/v1/payments/usdc-risk-gate`)
+```bash
+curl -sS -X POST [https://geomacro.live/api/v1/payments/usdc-risk-gate](https://geomacro.live/api/v1/payments/usdc-risk-gate) \
+  -H "Content-Type: application/json" \
+  -d '{"country_iso3":"NGA","category":"MACRO_FX","tier":"STANDARD"}'
+```
+Returns `settlement_currency`, `fx_convertibility_tier`, `fx_repatriation_delay_days`, `import_cover_alert_tier`, World Bank WDI (`CPI`, `GDP`, `Import Cover months`), and IMF WEO Debt/Current Account forecasts.
