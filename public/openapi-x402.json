@@ -9,6 +9,11 @@
       "name": "GeoMacro",
       "email": "contact@geomacro.live",
       "url": "https://geomacro.live"
+    },
+    "termsOfService": "https://geomacro.live/terms",
+    "license": {
+      "name": "GeoMacro Commercial API License",
+      "url": "https://geomacro.live/terms"
     }
   },
   "servers": [
@@ -4765,6 +4770,59 @@
           }
         }
       }
+    },
+    "/api/v1/payments/crypto-macro-gate": {
+      "get": {
+        "tags": [
+          "Crypto & DeFi Guardrail",
+          "x402 Payments & Risk Gate"
+        ],
+        "summary": "Crypto-Macro Guardrail discovery & x402 v2 challenge (Base, Polygon, Arc, X Layer)",
+        "operationId": "getCryptoMacroGuardrailChallenge",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Endpoint capability metadata and live crypto-macro guardrail schema."
+          },
+          "402": {
+            "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base, Polygon, Arc, and X Layer USDC accepts[]."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Crypto & DeFi Guardrail",
+          "x402 Payments & Risk Gate"
+        ],
+        "summary": "Keyless x402 v2 Crypto-Macro Guardrail for AI Trading, DeFi & Polymarket Agents",
+        "operationId": "postCryptoMacroGuardrail",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeylessRiskGateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ed25519-signed decision with algo_trade_guardrail (KEEP_QUOTING | WIDEN_SPREAD_2X | PULL_QUOTES_PAUSE), Kraken BTC/ETH/SOL & USDC/USDT peg bps, ECB FX, IMF WEO, US Treasury yields, and 24h RSS news_risk_surcharge_bps.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeylessRiskGateDecision"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, Arc, and X Layer USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX)."
+          }
+        }
+      }
     }
   },
   "x-geomacro": {
@@ -5563,5 +5621,27 @@
         "bearerFormat": "GeoMacro customer API key"
       }
     }
-  }
+  },
+  "externalDocs": {
+    "description": "GeoMacro Documentation, Live Risk Gate & x402 Quickstart",
+    "url": "https://geomacro.live/docs"
+  },
+  "tags": [
+    {
+      "name": "x402 Payments & Risk Gate",
+      "description": "Keyless x402 v2 mainnet USDC pay-per-call risk gates on Base, Polygon, Arc, and X Layer."
+    },
+    {
+      "name": "Crypto & DeFi Guardrail",
+      "description": "Live Kraken BTC/ETH/SOL volatility, USDC/USDT peg deviation, and market-maker posture guardrails."
+    },
+    {
+      "name": "Intelligence & Risk Indices",
+      "description": "Canonical Geopolitics, Macro/FX, and Critical Minerals intelligence across 110+ countries."
+    },
+    {
+      "name": "Agent Discovery & MCP",
+      "description": "MCP, A2A, and OpenAPI machine discovery endpoints."
+    }
+  ]
 }

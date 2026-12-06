@@ -4,6 +4,10 @@
       "anchor": "https://geomacro.live/api/v1/payments/usdc-risk-gate",
       "service-desc": [
         {
+          "href": "https://geomacro.live/openapi-x402.json",
+          "type": "application/openapi+json"
+        },
+        {
           "href": "https://geomacro.live/api/v1/agent?view=openapi",
           "type": "application/openapi+json"
         }
@@ -11,6 +15,27 @@
       "service-doc": [
         {
           "href": "https://geomacro.live/pricing#api-endpoints",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://geomacro.live/api/health",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://geomacro.live/api/v1/payments/crypto-macro-gate",
+      "service-desc": [
+        {
+          "href": "https://geomacro.live/openapi-x402.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://geomacro.live/docs",
           "type": "text/html"
         }
       ],
@@ -33,6 +58,12 @@
         {
           "href": "https://geomacro.live/docs",
           "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://geomacro.live/api/health",
+          "type": "application/json"
         }
       ]
     }
