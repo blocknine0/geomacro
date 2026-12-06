@@ -177,7 +177,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
             </button>
             <button id="gm-agent-x402-tab" type="button" role="tab" aria-controls="gm-agent-x402-panel" aria-selected={rail==="agent_x402"} tabIndex={rail==="agent_x402"?0:-1}
               onClick={()=>setRail("agent_x402")} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${rail==="agent_x402"?"bg-background text-foreground shadow-sm":"text-muted-foreground hover:text-foreground"}`}>
-              <Bot className="h-4 w-4" aria-hidden/>AI Agents Free Pay-Per-Call USDC
+              <Bot className="h-4 w-4" aria-hidden/>AI Agents Keyless Pay-Per-Call USDC
             </button>
           </div>
           <section id="gm-usdc-panel" role="tabpanel" aria-labelledby="gm-usdc-tab" hidden={rail!=="usdc"} className="mt-5 space-y-4">
@@ -232,7 +232,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
             </div>}
           </section>
           <section id="gm-agent-x402-panel" role="tabpanel" aria-labelledby="gm-agent-x402-tab" hidden={rail!=="agent_x402"} className="mt-5 space-y-4">
-            <h3 className="font-semibold">AI Agents Free Pay-Per-Call USDC</h3>
+            <h3 className="font-semibold">AI Agents Keyless Pay-Per-Call USDC</h3>
             <p className="text-sm leading-6 text-muted-foreground">Agent payments use the existing free pay-per-call USDC route on Base Mainnet. Pack checkout and per-call settlement are separate.</p>
             <p className="text-sm">Risk Gate tiers: FOCUSED $0.05, STANDARD $0.15, COMPLEX $0.25 per eligible delivery.</p>
             <a href="/api/v1/payments/usdc-risk-gate" className="break-all font-mono text-sm text-primary underline">/api/v1/payments/usdc-risk-gate</a>

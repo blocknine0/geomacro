@@ -43,7 +43,7 @@ describe("unified Store & API: one authoritative low-barrier pricing catalog", (
     expect(riskGateSetup).toContain('mode: "prepare"');
     expect(riskGateSetup).not.toContain("structuredProductSetup");
     expect(paymentPreview).toContain("Crypto USDC");
-    expect(paymentPreview).toContain("AI Agents Free Pay-Per-Call USDC");
+    expect(paymentPreview).toContain("AI Agents Keyless Pay-Per-Call USDC");
     expect(paymentPreview).toContain("/api/v1/payments/usdc-risk-gate");
     expect(alias).toContain('redirect({ to: "/pricing", replace: true })');
     expect(GEOMACRO_LOW_BARRIER_VERSION).toBe("geomacro.low-barrier.v1");
