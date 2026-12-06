@@ -271,7 +271,7 @@
         "terms_url": "https://www.federalreserve.gov/aboutthefed/contact-us-topics.htm",
         "reviewed_at": "2026-11-15T00:00:00.000Z",
         "reviewer": "owner-reviewed-open-license-registry",
-        "notes": "US Federal Reserve Board-authored factual H.10 rate data is treated as US Government work under 17 U.S.C. § 105, subject to the Board disclaimer exceptions. Exclude third-party material, images, and any separately copyrighted content."
+        "notes": "US Federal Reserve Board-authored factual H.10 rate data is treated as US Government work under 17 U.S.C. \u00a7 105, subject to the Board disclaimer exceptions. Exclude third-party material, images, and any separately copyrighted content."
       },
       "rights_expire_at": "2027-11-15"
     },
@@ -289,7 +289,7 @@
         "terms_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
         "reviewed_at": "2026-11-15T00:00:00.000Z",
         "reviewer": "owner-reviewed-open-license-registry",
-        "notes": "USGS-authored factual mineral statistics and data are US Government works under 17 U.S.C. § 105. Exclude third-party images, credited content, and separately copyrighted materials identified by USGS."
+        "notes": "USGS-authored factual mineral statistics and data are US Government works under 17 U.S.C. \u00a7 105. Exclude third-party images, credited content, and separately copyrighted materials identified by USGS."
       },
       "rights_expire_at": "2027-11-15"
     },
@@ -2886,6 +2886,96 @@
         "notes": "Narodowy Bank Polski official FX rates XML feed; derived-only risk gate output."
       },
       "rights_expire_at": "2027-12-31"
+    },
+    {
+      "source_id": "us_fed_press_monetary_pd",
+      "publisher_root_domain": "federalreserve.gov",
+      "parent_media_entity": "us_federal_reserve_board",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms_url": "https://www.federalreserve.gov/disclaimer.htm",
+        "reviewed_at": "2026-12-06T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "U.S. Federal Reserve Board official monetary policy RSS feed. Works of the U.S. federal government are not subject to U.S. copyright protection under 17 U.S.C. 105. Store attributed factual monetary policy records and derived summaries only; exclude third-party material."
+      },
+      "rights_expire_at": "2027-12-06"
+    },
+    {
+      "source_id": "us_bis_federal_register_pd",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_bis_federal_register",
+      "source_role": "TRADE_CUSTOMS",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
+        "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources",
+        "reviewed_at": "2026-12-06T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Official U.S. Federal Register RSS feed for Bureau of Industry and Security (BIS) export controls and critical-minerals notices. U.S. federal government works are public domain under 17 U.S.C. 105. Store attributed factual regulatory records and derived summaries only."
+      },
+      "rights_expire_at": "2027-12-06"
+    },
+    {
+      "source_id": "ind_rbi_press_rss",
+      "publisher_root_domain": "rbi.org.in",
+      "parent_media_entity": "reserve_bank_of_india",
+      "source_role": "MARKET_PRICE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.rbi.org.in/Scripts/Disclaimer.aspx",
+        "terms_url": "https://www.rbi.org.in/Scripts/Disclaimer.aspx",
+        "reviewed_at": "2026-12-06T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Reserve Bank of India official press releases RSS feed covering FX reserves, monetary policy, and liquidity operations. Store attributed factual central-bank release metadata and derived summaries only; exclude raw article text and third-party material."
+      },
+      "rights_expire_at": "2027-12-06"
+    },
+    {
+      "source_id": "jpn_mof_ccby_rss",
+      "publisher_root_domain": "mof.go.jp",
+      "parent_media_entity": "japan_ministry_of_finance",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "terms_url": "https://www.mof.go.jp/english/about_mof/copyright/index.html",
+        "reviewed_at": "2026-12-06T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Ministry of Finance Japan official English RSS feed. Published under Japan Public Data License 1.0 (compatible with CC BY 4.0) with attribution required. Store attributed factual fiscal/FX statistics and derived summaries only; exclude third-party material."
+      },
+      "rights_expire_at": "2027-12-06"
+    },
+    {
+      "source_id": "nor_ssb_nlod_rss",
+      "publisher_root_domain": "ssb.no",
+      "parent_media_entity": "statistics_norway_ssb",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://data.norge.no/nlod/en/2.0",
+        "terms_url": "https://www.ssb.no/en/omssb/ssbs-virksomhet/om-nettstedet/copyright",
+        "reviewed_at": "2026-12-06T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Statistics Norway (SSB) official English RSS feed licensed under the Norwegian Licence for Open Government Data (NLOD 2.0, CC BY 4.0 compatible). Attribute Statistics Norway and store factual macroeconomic indicators and derived summaries only."
+      },
+      "rights_expire_at": "2027-12-06"
     }
   ]
 }

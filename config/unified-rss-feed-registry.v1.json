@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 180,
+  "feed_count": 185,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -1573,6 +1573,51 @@
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_fed_press_monetary_pd",
+      "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "macro",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_bis_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "ind_rbi_press_rss",
+      "url": "https://rbi.org.in/pressreleases_rss.xml",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "macro",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "jpn_mof_ccby_rss",
+      "url": "https://www.mof.go.jp/english/news.rss",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "macro",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "nor_ssb_nlod_rss",
+      "url": "https://www.ssb.no/rss/?lang=en",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "macro",
       "risk_stream_item_licensed": true,
       "risk_stream_standard_item_license_candidate": true
     }
