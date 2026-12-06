@@ -14,6 +14,7 @@ import {validateRiskStreamItemLicense} from "../../workers/control-plane/src/ris
 const fullManifest=JSON.parse(readFileSync("config/risk-stream-source-rights-reviewed.v1.json","utf8"));
 const feedManifest=JSON.parse(readFileSync("config/unified-rss-feed-registry.v1.json","utf8"));
 const officialAtomManifest=JSON.parse(readFileSync("config/official-ogl-atom-sources.json","utf8"));
+const manifestAt=t=>({...fullManifest,entries:fullManifest.entries.filter(row=>!row.rights_evidence?.reviewed_at||Date.parse(row.rights_evidence.reviewed_at)<=t)});
 const now=Date.parse("2026-11-15T10:00:00.000Z");
 const manifest={...fullManifest,entries:fullManifest.entries.filter(row=>
  !row.rights_evidence?.reviewed_at||Date.parse(row.rights_evidence.reviewed_at)<=now)};
@@ -77,7 +78,7 @@ test("all nine reviewed Lane A sources are wired to matching opt-in feed entries
 
 test("all approved rights rows have an opt-in feed and OGL fallback is rights-manifest matched",()=>{
  const approved=fullManifest.entries.filter(row=>row.status==="APPROVED");
- const wired=reviewedFeedSources({rightsManifest:fullManifest,feeds:feedManifest,
+ const wired=reviewedFeedSources({rightsManifest:manifestAt(now),feeds:feedManifest,
   officialAtomSources:officialAtomManifest.sources});
  assert.ok(approved.length>=153);
  assert.deepEqual(approved.filter(row=>!wired.some(feed=>feed.name===row.source_id)),[]);
@@ -87,11 +88,11 @@ test("all approved rights rows have an opt-in feed and OGL fallback is rights-ma
   assert.equal(feedRow.risk_stream_standard_item_license_candidate,true,row.source_id);
  }
  const fcdo=fullManifest.entries.find(row=>row.source_id==="uk_fcdo_ogl_official_atom");
- const fallback=reviewedFeedSources({rightsManifest:fullManifest,
+ const fallback=reviewedFeedSources({rightsManifest:manifestAt(now),
   feeds:{schema:feedManifest.schema,sources:feedManifest.sources.filter(row=>row.name!==fcdo.source_id)},
   officialAtomSources:officialAtomManifest.sources});
  assert.ok(fallback.some(row=>row.name===fcdo.source_id));
- const rejected=reviewedFeedSources({rightsManifest:fullManifest,
+ const rejected=reviewedFeedSources({rightsManifest:manifestAt(now),
   feeds:{schema:feedManifest.schema,sources:[]},officialAtomSources:[
    {...officialAtomManifest.sources.find(row=>row.source_id===fcdo.source_id),
     license:"https://example.invalid/license"},
@@ -146,7 +147,7 @@ test("Bank of Canada FX JSON pairs with ECB on the same Hot 50 currency identity
  const collect=async(sourceRights,url,body,category)=>collectRiskStreamFeedExtensions({collector:"direct",now,
   fetchImpl:async(actual)=>{assert.equal(actual,url);return {ok:true,text:async()=>body,
    headers:{get:()=>"bank_of_canada_fx_ogl"===sourceRights.source_id?"application/json":"application/xml"}}},
-  rightsManifest:fullManifest,feeds:{schema:"geomacro.unified-rss-feed-registry.v1",sources:[{
+  rightsManifest:manifestAt(now),feeds:{schema:"geomacro.unified-rss-feed-registry.v1",sources:[{
    ...feed(sourceRights.source_id),url,risk_category:category}]},sourceRegistry:fullSourceRegistry});
  const [bocResult,ecbResult]=await Promise.all([collect(boc,bocUrl,bocBody,"macro_economics"),
   collect(ecb,ecbUrl,ecbBody,"macro_economics")]);
@@ -157,7 +158,7 @@ test("Bank of Canada FX JSON pairs with ECB on the same Hot 50 currency identity
  assert.equal(bocOriginal.event_fingerprint,ecbOriginal.event_fingerprint);
  assert.equal(JSON.parse(bocOriginal.raw_payload).schema,"geomacro.boc.fx-rate.v1");
  assert.doesNotMatch(bocOriginal.raw_payload,/headline|article|summary|body/iu);
- assert.doesNotThrow(()=>prepareRiskStreamCandidate(bocOriginal,fullSourceRegistry,now,{rightsManifest:fullManifest}));
+ assert.doesNotThrow(()=>prepareRiskStreamCandidate(bocOriginal,fullSourceRegistry,now,{rightsManifest:manifestAt(now)}));
  assert.doesNotThrow(()=>validateRiskStreamItemLicense(bocOriginal.item_license_evidence,boc,
   {sourceUrl:bocOriginal.source_url,sourceDomain:boc.publisher_root_domain,rawPayload:bocOriginal.raw_payload}));
 });
@@ -172,7 +173,7 @@ test("RBA RDF/RSS exchange-rate items normalize HTTP item links to the reviewed 
  const now=Date.parse("2026-11-20T12:00:00Z");
  const result=await collectRiskStreamFeedExtensions({collector:"direct",now,
   fetchImpl:async(actual)=>{assert.equal(actual,url);return {ok:true,text:async()=>xml,
-   headers:{get:()=>"application/rdf+xml"}}},rightsManifest:fullManifest,
+   headers:{get:()=>"application/rdf+xml"}}},rightsManifest:manifestAt(now),
   feeds:{schema:"geomacro.unified-rss-feed-registry.v1",sources:[{
    ...feed(rights.source_id),url,risk_category:"macro_economics"}]},sourceRegistry:fullSourceRegistry});
  assert.equal(result.originals.length,21);
@@ -186,7 +187,7 @@ test("RBA RDF/RSS exchange-rate items normalize HTTP item links to the reviewed 
  }
  assert.equal(candidate.event_identity.event_type,"fx_intervention");
  assert.equal(JSON.parse(candidate.raw_payload).schema,"geomacro.rba.fx-rate.v1");
- assert.doesNotThrow(()=>prepareRiskStreamCandidate(candidate,fullSourceRegistry,now,{rightsManifest:fullManifest}));
+ assert.doesNotThrow(()=>prepareRiskStreamCandidate(candidate,fullSourceRegistry,now,{rightsManifest:manifestAt(now)}));
 });
 
 test("UN News RSS emits factual records with strategic-corridor enrichment",async()=>{
@@ -196,7 +197,7 @@ test("UN News RSS emits factual records with strategic-corridor enrichment",asyn
  const now=Date.parse("2026-11-20T12:00:00Z");
  const result=await collectRiskStreamFeedExtensions({collector:"direct",now,
   fetchImpl:async(actual)=>{assert.equal(actual,url);return {ok:true,text:async()=>xml,
-   headers:{get:()=>"application/rss+xml"}}},rightsManifest:fullManifest,
+   headers:{get:()=>"application/rss+xml"}}},rightsManifest:manifestAt(now),
   feeds:{schema:"geomacro.unified-rss-feed-registry.v1",sources:[{
    ...feed(rights.source_id),url,risk_category:"conflict"}]},sourceRegistry:fullSourceRegistry});
  assert.equal(result.originals.length,1);
@@ -205,7 +206,7 @@ test("UN News RSS emits factual records with strategic-corridor enrichment",asyn
  assert.match(candidate.derived.what,/via Red Sea/u);
  assert.equal(JSON.parse(candidate.raw_payload).schema,"geomacro.un-news.factual-record.v1");
  assert.doesNotMatch(candidate.raw_payload,/Sanctions policy update|Officials discuss|headline/iu);
- assert.doesNotThrow(()=>prepareRiskStreamCandidate(candidate,fullSourceRegistry,now,{rightsManifest:fullManifest}));
+ assert.doesNotThrow(()=>prepareRiskStreamCandidate(candidate,fullSourceRegistry,now,{rightsManifest:manifestAt(now)}));
  assert.doesNotThrow(()=>validateRiskStreamItemLicense(candidate.item_license_evidence,rights,
   {sourceUrl:candidate.source_url,sourceDomain:rights.publisher_root_domain,rawPayload:candidate.raw_payload}));
 });
@@ -219,7 +220,7 @@ test("UN News and Global Voices classify mineral and crypto macro records by con
  const unXml='<rss version="2.0"><channel><item><guid>un-mineral-1</guid><title>Dysprosium refining outlook for Zambia</title><link>https://news.un.org/en/story/2026/11/1</link><description>Rare earth supply and processing update.</description><pubDate>Fri, 20 Nov 2026 09:30:00 GMT</pubDate></item></channel></rss>';
  const unResult=await collectRiskStreamFeedExtensions({collector:"direct",now:Date.parse("2026-11-20T12:00:00Z"),
   fetchImpl:async actual=>{assert.equal(actual,unUrl);return {ok:true,text:async()=>unXml,headers:{get:()=>"application/rss+xml"}}},
-  rightsManifest:fullManifest,feeds:{schema:"geomacro.unified-rss-feed-registry.v1",sources:[{
+  rightsManifest:manifestAt(Date.parse("2026-11-20T12:00:00Z")),feeds:{schema:"geomacro.unified-rss-feed-registry.v1",sources:[{
    ...feed(un.source_id),url:unUrl,risk_category:"conflict"}]},sourceRegistry:fullSourceRegistry});
  assert.equal(unResult.originals.length,1);
  const mineral=unResult.originals[0];
@@ -234,7 +235,7 @@ test("UN News and Global Voices classify mineral and crypto macro records by con
  const licensePage=`<a rel="license" href="${global.rights_evidence.licence_url}">Creative Commons Attribution 3.0</a>`;
  const globalResult=await collectRiskStreamFeedExtensions({collector:"direct",now:Date.parse("2026-11-20T12:00:00Z"),
   fetchImpl:async actual=>({ok:true,text:async()=>actual===globalUrl?globalXml:licensePage,
-   headers:{get:()=>"application/atom+xml"}}),rightsManifest:fullManifest,
+   headers:{get:()=>"application/atom+xml"}}),rightsManifest:manifestAt(Date.parse("2026-11-20T12:00:00Z")),
   feeds:{schema:"geomacro.unified-rss-feed-registry.v1",sources:[{
    ...feed(global.source_id),url:globalUrl,risk_category:"conflict"}]},sourceRegistry:fullSourceRegistry});
  assert.equal(globalResult.originals.length,1);
@@ -262,7 +263,7 @@ test("Global Voices RSS verifies article CC BY 3.0 notices within the fetch cap 
   fetchImpl:async url=>{
    if(url===feedUrl)return {ok:true,text:async()=>xml,headers:{get:()=>"application/rss+xml"}};
    articleUrls.push(url);return {ok:true,text:async()=>page,headers:{get:()=>"text/html"}};
-  },rightsManifest:fullManifest,feeds:{schema:"geomacro.unified-rss-feed-registry.v1",sources:[{
+  },rightsManifest:manifestAt(Date.parse("2026-11-20T12:00:00Z")),feeds:{schema:"geomacro.unified-rss-feed-registry.v1",sources:[{
    ...feed(rights.source_id),url:feedUrl,risk_category:"conflict"}]},sourceRegistry:fullSourceRegistry});
  assert.equal(articleUrls.length,25,"article HTML fetches stay within the existing per-feed cap");
  assert.ok(articleUrls.every(url=>url.startsWith("https://globalvoices.org/story/rare-earth-")));
