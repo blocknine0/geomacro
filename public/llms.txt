@@ -96,7 +96,7 @@ A commercial entitlement defines the permitted capability, subject scope, histor
 - successful payment unlocks only the bounded requested product;
 - raw/private warehouse data is not a default customer entitlement;
 - payment success does not authorize a downstream financial action;
-- mainnet x402 v2 pay-per-call is live on Base (eip155:8453), Polygon (eip155:137), Arc (eip155:5042), and X Layer (eip155:196) via POST [https://geomacro.live/api/v1/payments/usdc-risk-gate](https://geomacro.live/api/v1/payments/usdc-risk-gate) and POST [https://geomacro.live/api/v1/payments/crypto-macro-gate](https://geomacro.live/api/v1/payments/crypto-macro-gate) ($0.05 BASIC, $0.15 STANDARD, $0.25 COMPLEX).
+- mainnet x402 v2 pay-per-call is live on Base (eip155:8453), Polygon (eip155:137), Arc (eip155:5042), and X Layer (eip155:196) via POST https://geomacro.live/api/v1/payments/usdc-risk-gate and POST https://geomacro.live/api/v1/payments/crypto-macro-gate ($0.05 BASIC, $0.15 STANDARD, $0.25 COMPLEX).
 
 ## Product and claim boundaries
 
