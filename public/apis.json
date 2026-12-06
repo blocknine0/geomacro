@@ -1,0 +1,159 @@
+{
+  "aid": "geomacro-live",
+  "name": "GeoMacro",
+  "description": "Explainable, fail-closed Pre-Execution Risk Gate and Crypto-Macro Guardrail for AI agents, DeFi protocols, and cross-border USDC/fiat workflows across 110+ countries (Geopolitics, Macro/FX, Critical Minerals). Ed25519-signed advisory verdicts (execution_authorized=false) via x402 v2 mainnet (Base, Polygon, Arc, X Layer), MCP, A2A, and REST.",
+  "url": "https://geomacro.live/apis.json",
+  "created": "2026-10-23",
+  "modified": "2026-12-06",
+  "specificationVersion": "0.18",
+  "tags": [
+    "Geopolitics",
+    "Macroeconomics",
+    "Foreign Exchange",
+    "Critical Minerals",
+    "Crypto Risk",
+    "x402",
+    "MCP",
+    "AI Agents",
+    "Agent Readiness"
+  ],
+  "maintainers": [
+    {
+      "FN": "Pallab Das",
+      "email": "contact@geomacro.live",
+      "url": "https://geomacro.live"
+    }
+  ],
+  "apis": [
+    {
+      "aid": "geomacro-live:risk-gate",
+      "name": "GeoMacro Global Risk Gate & Crypto-Macro Guardrail API",
+      "description": "Keyless x402 v2 pay-per-call ($0.05 BASIC, $0.15 STANDARD, $0.25 COMPLEX) and API-key risk intelligence covering 110+ countries, bilateral supply-chain corridors, 26 continental RSS wires, and live World Bank, IMF, ECB, US Treasury, Kraken, OFAC/BIS, and State Dept feeds.",
+      "image": "https://geomacro.live/favicon.ico",
+      "humanURL": "https://geomacro.live/pricing",
+      "baseURL": "https://geomacro.live",
+      "tags": [
+        "x402",
+        "Risk Gate",
+        "Geopolitics",
+        "Macro FX",
+        "Critical Minerals",
+        "DeFi Guardrail"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://geomacro.live/openapi-x402.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://geomacro.live/docs"
+        },
+        {
+          "type": "Pricing",
+          "url": "https://geomacro.live/pricing"
+        },
+        {
+          "type": "TermsOfService",
+          "url": "https://geomacro.live/terms"
+        },
+        {
+          "type": "PrivacyPolicy",
+          "url": "https://geomacro.live/privacy"
+        },
+        {
+          "type": "StatusPage",
+          "url": "https://geomacro.live/api/health"
+        },
+        {
+          "type": "MCP",
+          "url": "https://geomacro.live/.well-known/mcp/server-card.json"
+        },
+        {
+          "type": "A2A",
+          "url": "https://geomacro.live/.well-known/agent.json"
+        },
+        {
+          "type": "Security",
+          "url": "https://geomacro.live/.well-known/security.txt"
+        },
+        {
+          "type": "GitHubRepository",
+          "url": "https://github.com/blocknine0/geomacro"
+        },
+        {
+          "type": "X-x402-Discovery",
+          "url": "https://geomacro.live/.well-known/x402.json"
+        },
+        {
+          "type": "X-API-Catalog",
+          "url": "https://geomacro.live/.well-known/api-catalog"
+        },
+        {
+          "type": "X-LLMs-Txt",
+          "url": "https://geomacro.live/llms.txt"
+        },
+        {
+          "type": "X-Refund-Policy",
+          "url": "https://geomacro.live/refund"
+        }
+      ]
+    },
+    {
+      "aid": "geomacro-live:mcp",
+      "name": "GeoMacro MCP Server",
+      "description": "Model Context Protocol (MCP) JSON-RPC server exposing GeoMacro country risk, corridor, and crypto-macro guardrail tools to AI agents.",
+      "humanURL": "https://geomacro.live/docs",
+      "baseURL": "https://geomacro.live/api/mcp",
+      "tags": [
+        "MCP",
+        "AI Agents",
+        "JSON-RPC"
+      ],
+      "properties": [
+        {
+          "type": "MCP",
+          "url": "https://geomacro.live/.well-known/mcp/server-card.json"
+        },
+        {
+          "type": "OpenAPI",
+          "url": "https://geomacro.live/openapi-x402.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://geomacro.live/docs"
+        },
+        {
+          "type": "StatusPage",
+          "url": "https://geomacro.live/api/health"
+        }
+      ]
+    }
+  ],
+  "common": [
+    {
+      "type": "TermsOfService",
+      "url": "https://geomacro.live/terms"
+    },
+    {
+      "type": "PrivacyPolicy",
+      "url": "https://geomacro.live/privacy"
+    },
+    {
+      "type": "Pricing",
+      "url": "https://geomacro.live/pricing"
+    },
+    {
+      "type": "Documentation",
+      "url": "https://geomacro.live/docs"
+    },
+    {
+      "type": "StatusPage",
+      "url": "https://geomacro.live/api/health"
+    },
+    {
+      "type": "Security",
+      "url": "https://geomacro.live/.well-known/security.txt"
+    }
+  ]
+}
