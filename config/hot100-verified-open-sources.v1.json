@@ -316,6 +316,111 @@
       "category": "GEOPOLITICS",
       "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/russia/feed/",
       "format": "rss"
+    },
+    {
+      "source_id": "us_ofac_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=foreign-assets-control-office",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_state_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=state-department",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_treasury_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=treasury-department",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_usitc_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=international-trade-commission",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_usgs_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=geological-survey",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_fcdo_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=foreign-commonwealth-development-office",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_dbt_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=department-for-business-and-trade",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_hmt_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=hm-treasury",
+      "format": "atom"
+    },
+    {
+      "source_id": "can_gac_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofforeignaffairstradeanddevelopment&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "can_nrcan_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=naturalresourcescanada&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "eu_commission_ccby4_rss",
+      "owner_country_iso3": "DEU",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+      "format": "rss"
+    },
+    {
+      "source_id": "eu_parliament_open_rss",
+      "owner_country_iso3": "FRA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.europarl.europa.eu/rss/doc/top-stories/en.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "bis_press_releases_rss",
+      "owner_country_iso3": "CHE",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bis.org/doclist/all_pressrels.rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "bis_cb_speeches_rss",
+      "owner_country_iso3": "CHE",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bis.org/doclist/cbspeeches.rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "wto_latest_news_rss",
+      "owner_country_iso3": "CHE",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.wto.org/library/rss/latest_news_e.xml",
+      "format": "rss"
     }
   ]
 }
