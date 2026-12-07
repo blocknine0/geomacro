@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 224,
+  "feed_count": 239,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -1969,6 +1969,141 @@
       "source_type": "verified_media",
       "credibility_score": 0.92,
       "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_ofac_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=foreign-assets-control-office",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_state_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=state-department",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_treasury_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=treasury-department",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_usitc_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=international-trade-commission",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_usgs_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=geological-survey",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gbr_fcdo_ogl_atom",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=foreign-commonwealth-development-office",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gbr_dbt_ogl_atom",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=department-for-business-and-trade",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gbr_hmt_ogl_atom",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=hm-treasury",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "can_gac_ogl_atom",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofforeignaffairstradeanddevelopment&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "can_nrcan_ogl_atom",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=naturalresourcescanada&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "eu_commission_ccby4_rss",
+      "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "eu_parliament_open_rss",
+      "url": "https://www.europarl.europa.eu/rss/doc/top-stories/en.xml",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "bis_press_releases_rss",
+      "url": "https://www.bis.org/doclist/all_pressrels.rss",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "bis_cb_speeches_rss",
+      "url": "https://www.bis.org/doclist/cbspeeches.rss",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "wto_latest_news_rss",
+      "url": "https://www.wto.org/library/rss/latest_news_e.xml",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
       "risk_stream_item_licensed": true,
       "risk_stream_standard_item_license_candidate": true
     }
