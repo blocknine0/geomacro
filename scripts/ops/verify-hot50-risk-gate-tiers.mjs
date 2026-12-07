@@ -17,7 +17,7 @@ if(full){
  if(typeof root!=="string"||root.length<32)throw Error("HOT50_ROLLUP_OWNER_SECRET_MISSING");
  const control=createHmac("sha256",root).update("geomacro-control-plane-v1").digest("hex");
  try{
-  const response=await fetch("https://api.geomacro.live/v1/internal/risk-gate/7d-rollup",{
+  const response=await fetch("https://geomacro-control-plane.daspallab202391.workers.dev/v1/internal/risk-gate/7d-rollup",{
    method:"POST",redirect:"error",signal:AbortSignal.timeout(45000),
    headers:{Authorization:"Bearer "+control,"Content-Type":"application/json"},
    body:JSON.stringify({mode:"BACKFILL"})});

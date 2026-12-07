@@ -1,3 +1,4 @@
+import {buildDomainAnalystOutput} from "./domain-risk-analysts.mjs";
 import {generateProgressiveRiskGateDecision,readProgressiveFacts,
  signProgressiveDecision} from "./progressive-risk-gate.mjs";
 import {parseRequest} from "./predge-risk-gate-d1.mjs";
@@ -111,5 +112,9 @@ export async function storeRiskGateD1(request,env,now=Date.now()){
    return json({ok:false,error:"STORE_RISK_GATE_DEBIT_REJECTED"},403);
   }
  }
- return json({ok:true,...payload,decision_signed_payload:payload,...signature},200);
+ const domain_analyst=parsed.subject.type==="country"?buildDomainAnalystOutput({
+  countryIso3:parsed.subject.id,category:parsed.category,tier:parsed.tier,
+  decision:result?.decision,score:result?.score,recentEvents:[]
+ }):null;
+ return json({ok:true,...payload,...(domain_analyst?{domain_analyst}:{}),decision_signed_payload:payload,...signature},200);
 }
