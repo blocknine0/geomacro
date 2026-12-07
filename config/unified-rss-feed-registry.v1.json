@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 239,
+  "feed_count": 252,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -2101,6 +2101,123 @@
     {
       "name": "wto_latest_news_rss",
       "url": "https://www.wto.org/library/rss/latest_news_e.xml",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_census_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=census-bureau",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_doe_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=energy-department",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_ustr_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=trade-representative-office-of-united-states",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_fed_rules_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=federal-reserve-system",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gbr_ons_ogl_rss",
+      "url": "https://www.ons.gov.uk/releasecalendar?rss",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "can_statcan_ogl_atom",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=statisticscanada&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "can_finance_ogl_atom",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentoffinance&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "can_cbsa_ogl_atom",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=canadaborderservicesagency&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "jpn_boj_whatsnew_rss",
+      "url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "eu_eurostat_ccby4_rss",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "bra_bcb_noticias_rss",
+      "url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "zaf_sarb_publications_rss",
+      "url": "https://www.resbank.co.za/bin/sarb/solr/publications/rss",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "swe_riksbank_press_rss",
+      "url": "https://www.riksbank.se/en-gb/rss/press-releases/",
       "source_type": "verified_media",
       "credibility_score": 0.955,
       "risk_category": "minerals",

@@ -421,6 +421,97 @@
       "category": "CRITICAL_MINERALS",
       "feed_url": "https://www.wto.org/library/rss/latest_news_e.xml",
       "format": "rss"
+    },
+    {
+      "source_id": "us_census_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=census-bureau",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_doe_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=energy-department",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_ustr_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=trade-representative-office-of-united-states",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_fed_rules_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=federal-reserve-system",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_ons_ogl_rss",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.ons.gov.uk/releasecalendar?rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "can_statcan_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "MACRO_FX",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=statisticscanada&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "can_finance_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "MACRO_FX",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentoffinance&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "can_cbsa_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=canadaborderservicesagency&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "jpn_boj_whatsnew_rss",
+      "owner_country_iso3": "JPN",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "eu_eurostat_ccby4_rss",
+      "owner_country_iso3": "DEU",
+      "category": "MACRO_FX",
+      "feed_url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "bra_bcb_noticias_rss",
+      "owner_country_iso3": "BRA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias",
+      "format": "rss"
+    },
+    {
+      "source_id": "zaf_sarb_publications_rss",
+      "owner_country_iso3": "ZAF",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.resbank.co.za/bin/sarb/solr/publications/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "swe_riksbank_press_rss",
+      "owner_country_iso3": "SWE",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.riksbank.se/en-gb/rss/press-releases/",
+      "format": "rss"
     }
   ]
 }
