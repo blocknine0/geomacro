@@ -1792,7 +1792,7 @@
   },
   "approved_ecosystem_blog_proof_20261207": {
     "approval": "Founder approved /ecosystem live visibility page, /blog daily 1-category real proof page, roadmap live status, and GeoMacro Live non-affiliation branding on 2026-12-07.",
-    "approved_source_commit": "04b289d2fbda01c717231ccf71ba0a910e2177de",
+    "approved_source_commit": "587b969e452c34bfa0fa6006acb7fe3138322473",
     "approved_paths": [
       "src/routes/ecosystem.tsx",
       "src/routes/blog.tsx",
