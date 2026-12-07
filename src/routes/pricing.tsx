@@ -63,7 +63,7 @@ function PricingPage() {
               <span className="block text-primary">One balance. Three categories.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-              Compare Risk Gate Packs for Geopolitics, Macro / FX, and Critical Minerals. Each credit is worth $0.01 USD.
+              Start at $0.05 per eligible call ($0 on insufficient evidence) or fund a monthly Risk Gate Pack. Each credit is worth $0.01 USD.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#plans" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
@@ -72,6 +72,9 @@ function PricingPage() {
               <a href="#payment-checkout" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/50 bg-background/80 px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary/5">
                 Payment methods <ShieldCheck className="h-4 w-4" />
               </a>
+              <Link to="/blog" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-background/60 px-4 py-3 text-sm font-medium text-foreground transition hover:bg-muted/40">
+                See live proof first <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-xs font-medium text-muted-foreground">
               {highlights.map(({ label, icon: Icon }) => (
@@ -89,7 +92,6 @@ function PricingPage() {
             </div>
             <p className="mt-6 text-3xl font-semibold tracking-tight">One unified product</p>
             <p className="mt-2 text-sm text-muted-foreground">Geopolitics · Macro / FX · Critical Minerals</p>
-            <p className="mt-1 text-xs text-muted-foreground">Geopolitics, Macro / FX and Critical Minerals</p>
             <div className="my-6 h-px bg-border" />
             <div className="space-y-3 text-sm">
               {[

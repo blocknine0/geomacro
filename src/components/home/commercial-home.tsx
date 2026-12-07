@@ -50,13 +50,17 @@ export function CommercialHome() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link to="/data-api">View products &amp; prices</Link>
+                <Link to="/pricing">View products &amp; prices</Link>
               </Button>
             </div>
             <p className="mt-5 text-xs text-muted-foreground">
               For research, treasury and supply-chain decisions.
             </p>
-            <p className="mt-3 text-xs text-muted-foreground">Free to explore · No account needed</p>
+            <p className="mt-3 text-xs text-muted-foreground">Free to explore · No account needed · $0 on insufficient evidence</p>
+            <div className="mt-3 flex flex-wrap gap-4 text-xs">
+              <Link to="/blog" className="font-medium text-primary hover:underline">Daily Real Proof &amp; Comparison →</Link>
+              <Link to="/ecosystem" className="font-medium text-primary hover:underline">Verified Ecosystem →</Link>
+            </div>
           </div>
           <aside aria-labelledby="home-use-title" className="min-w-0 rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
             <p className="gm-eyebrow">Find your starting point</p>
