@@ -141,6 +141,181 @@
       "category": "GEOPOLITICS",
       "feed_url": "https://globalvoices.org/-/world/latin-america/mexico/feed/",
       "format": "rss"
+    },
+    {
+      "source_id": "gv_fra_ccby3",
+      "owner_country_iso3": "FRA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/france/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ita_ccby3",
+      "owner_country_iso3": "ITA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/italy/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_esp_ccby3",
+      "owner_country_iso3": "ESP",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/spain/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_pol_ccby3",
+      "owner_country_iso3": "POL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/poland/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_nld_ccby3",
+      "owner_country_iso3": "NLD",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/netherlands/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ukr_ccby3",
+      "owner_country_iso3": "UKR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/ukraine/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_tur_ccby3",
+      "owner_country_iso3": "TUR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/turkey/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_egy_ccby3",
+      "owner_country_iso3": "EGY",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/egypt/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_sau_ccby3",
+      "owner_country_iso3": "SAU",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/saudi-arabia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_isr_ccby3",
+      "owner_country_iso3": "ISR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/israel/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_irn_ccby3",
+      "owner_country_iso3": "IRN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/iran/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_idn_ccby3",
+      "owner_country_iso3": "IDN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/indonesia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_vnm_ccby3",
+      "owner_country_iso3": "VNM",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/vietnam/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_tha_ccby3",
+      "owner_country_iso3": "THA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/thailand/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_phl_ccby3",
+      "owner_country_iso3": "PHL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/philippines/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_mys_ccby3",
+      "owner_country_iso3": "MYS",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/malaysia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_sgp_ccby3",
+      "owner_country_iso3": "SGP",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/singapore/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_pak_ccby3",
+      "owner_country_iso3": "PAK",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/south-asia/pakistan/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_bgd_ccby3",
+      "owner_country_iso3": "BGD",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/south-asia/bangladesh/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_arg_ccby3",
+      "owner_country_iso3": "ARG",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/argentina/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_col_ccby3",
+      "owner_country_iso3": "COL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/colombia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_chl_ccby3",
+      "owner_country_iso3": "CHL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/chile/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ken_ccby3",
+      "owner_country_iso3": "KEN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/kenya/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_chn_ccby3",
+      "owner_country_iso3": "CHN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/china/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_rus_ccby3",
+      "owner_country_iso3": "RUS",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/russia/feed/",
+      "format": "rss"
     }
   ]
 }

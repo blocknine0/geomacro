@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 199,
+  "feed_count": 224,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -1741,6 +1741,231 @@
     {
       "name": "gv_mex_ccby3",
       "url": "https://globalvoices.org/-/world/latin-america/mexico/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_fra_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/france/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_ita_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/italy/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_esp_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/spain/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_pol_ccby3",
+      "url": "https://globalvoices.org/-/world/eastern-central-europe/poland/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_nld_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/netherlands/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_ukr_ccby3",
+      "url": "https://globalvoices.org/-/world/eastern-central-europe/ukraine/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_tur_ccby3",
+      "url": "https://globalvoices.org/-/world/eastern-central-europe/turkey/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_egy_ccby3",
+      "url": "https://globalvoices.org/-/world/middle-east-north-africa/egypt/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_sau_ccby3",
+      "url": "https://globalvoices.org/-/world/middle-east-north-africa/saudi-arabia/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_isr_ccby3",
+      "url": "https://globalvoices.org/-/world/middle-east-north-africa/israel/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_irn_ccby3",
+      "url": "https://globalvoices.org/-/world/middle-east-north-africa/iran/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_idn_ccby3",
+      "url": "https://globalvoices.org/-/world/east-asia/indonesia/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_vnm_ccby3",
+      "url": "https://globalvoices.org/-/world/east-asia/vietnam/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_tha_ccby3",
+      "url": "https://globalvoices.org/-/world/east-asia/thailand/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_phl_ccby3",
+      "url": "https://globalvoices.org/-/world/east-asia/philippines/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_mys_ccby3",
+      "url": "https://globalvoices.org/-/world/east-asia/malaysia/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_sgp_ccby3",
+      "url": "https://globalvoices.org/-/world/east-asia/singapore/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_pak_ccby3",
+      "url": "https://globalvoices.org/-/world/south-asia/pakistan/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_bgd_ccby3",
+      "url": "https://globalvoices.org/-/world/south-asia/bangladesh/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_arg_ccby3",
+      "url": "https://globalvoices.org/-/world/latin-america/argentina/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_col_ccby3",
+      "url": "https://globalvoices.org/-/world/latin-america/colombia/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_chl_ccby3",
+      "url": "https://globalvoices.org/-/world/latin-america/chile/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_ken_ccby3",
+      "url": "https://globalvoices.org/-/world/sub-saharan-africa/kenya/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_chn_ccby3",
+      "url": "https://globalvoices.org/-/world/east-asia/china/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_rus_ccby3",
+      "url": "https://globalvoices.org/-/world/eastern-central-europe/russia/feed/",
       "source_type": "verified_media",
       "credibility_score": 0.92,
       "risk_category": "conflict",
