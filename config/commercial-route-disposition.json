@@ -364,6 +364,10 @@
     "/api/v1/payments/crypto-macro-gate": {
       "classification": "PRODUCTION",
       "status": "LIVE"
+    },
+    "/blog": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
     }
   }
 }

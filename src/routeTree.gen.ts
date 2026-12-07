@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArenaRouteImport } from './routes/arena'
 import { Route as AskGeomacroRouteImport } from './routes/ask-geomacro'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BridgeRouteImport } from './routes/bridge'
 import { Route as BridgeSwapRouteImport } from './routes/bridge-swap'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -124,6 +125,11 @@ const AskGeomacroRoute = AskGeomacroRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BridgeRoute = BridgeRouteImport.update({
@@ -584,6 +590,7 @@ export interface FileRoutesByFullPath {
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/bridge': typeof BridgeRoute
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
@@ -677,6 +684,7 @@ export interface FileRoutesByTo {
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/bridge': typeof BridgeRoute
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
@@ -771,6 +779,7 @@ export interface FileRoutesById {
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/bridge': typeof BridgeRoute
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
@@ -866,6 +875,7 @@ export interface FileRouteTypes {
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
+    | '/blog'
     | '/bridge'
     | '/bridge-swap'
     | '/contact'
@@ -959,6 +969,7 @@ export interface FileRouteTypes {
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
+    | '/blog'
     | '/bridge'
     | '/bridge-swap'
     | '/contact'
@@ -1052,6 +1063,7 @@ export interface FileRouteTypes {
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
+    | '/blog'
     | '/bridge'
     | '/bridge-swap'
     | '/contact'
@@ -1146,6 +1158,7 @@ export interface RootRouteChildren {
   ArenaRoute: typeof ArenaRoute
   AskGeomacroRoute: typeof AskGeomacroRoute
   AuthRoute: typeof AuthRoute
+  BlogRoute: typeof BlogRoute
   BridgeRoute: typeof BridgeRoute
   BridgeSwapRoute: typeof BridgeSwapRoute
   ContactRoute: typeof ContactRoute
@@ -1269,6 +1282,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bridge': {
@@ -1882,6 +1902,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArenaRoute: ArenaRoute,
   AskGeomacroRoute: AskGeomacroRoute,
   AuthRoute: AuthRoute,
+  BlogRoute: BlogRoute,
   BridgeRoute: BridgeRoute,
   BridgeSwapRoute: BridgeSwapRoute,
   ContactRoute: ContactRoute,
