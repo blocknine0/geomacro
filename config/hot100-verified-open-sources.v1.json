@@ -64,6 +64,83 @@
       "category": "MACRO_FX",
       "feed_url": "https://www.rbnz.govt.nz/feeds/news",
       "format": "rss"
+    },
+    {
+      "source_id": "gv_gbr_ccby3",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/united-kingdom/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ind_ccby3",
+      "owner_country_iso3": "IND",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/south-asia/india/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_bra_ccby3",
+      "owner_country_iso3": "BRA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/brazil/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_deu_ccby3",
+      "owner_country_iso3": "DEU",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/germany/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_jpn_ccby3",
+      "owner_country_iso3": "JPN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/japan/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_nga_ccby3",
+      "owner_country_iso3": "NGA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/nigeria/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_zaf_ccby3",
+      "owner_country_iso3": "ZAF",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/south-africa/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_kor_ccby3",
+      "owner_country_iso3": "KOR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/south-korea/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_can_ccby3",
+      "owner_country_iso3": "CAN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/north-america/canada/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_aus_ccby3",
+      "owner_country_iso3": "AUS",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/oceania/australia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_mex_ccby3",
+      "owner_country_iso3": "MEX",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/mexico/feed/",
+      "format": "rss"
     }
   ]
 }
