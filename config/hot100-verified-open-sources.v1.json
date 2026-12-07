@@ -43,6 +43,27 @@
       "category": "MACRO_FX",
       "feed_url": "https://www.ssb.no/rss/?lang=en",
       "format": "rss"
+    },
+    {
+      "source_id": "gbr_boe_news_ogl_rss",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bankofengland.co.uk/rss/news",
+      "format": "rss"
+    },
+    {
+      "source_id": "can_news_releases_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?sort=publishedDate&orderBy=desc&publishedDate%3E=2026-01-01&pick=20&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "nzl_rbnz_ccby_rss",
+      "owner_country_iso3": "NZL",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.rbnz.govt.nz/feeds/news",
+      "format": "rss"
     }
   ]
 }
