@@ -3755,7 +3755,7 @@
       "source_id": "us_usgs_federal_register_pd",
       "publisher_root_domain": "federalregister.gov",
       "parent_media_entity": "us_geological_survey",
-      "source_role": "INDEPENDENT_INDUSTRY",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
@@ -3845,7 +3845,7 @@
       "source_id": "can_nrcan_ogl_atom",
       "publisher_root_domain": "canada.ca",
       "parent_media_entity": "natural_resources_canada",
-      "source_role": "INDEPENDENT_INDUSTRY",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
@@ -3971,7 +3971,7 @@
       "source_id": "us_doe_federal_register_pd",
       "publisher_root_domain": "federalregister.gov",
       "parent_media_entity": "us_department_of_energy",
-      "source_role": "INDEPENDENT_INDUSTRY",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
@@ -4259,7 +4259,7 @@
       "source_id": "gbr_desnz_ogl_atom",
       "publisher_root_domain": "gov.uk",
       "parent_media_entity": "uk_desnz",
-      "source_role": "INDEPENDENT_INDUSTRY",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
@@ -4727,7 +4727,7 @@
       "source_id": "us_doi_federal_register_pd",
       "publisher_root_domain": "federalregister.gov",
       "parent_media_entity": "us_dept_of_interior",
-      "source_role": "INDEPENDENT_INDUSTRY",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
@@ -4745,7 +4745,7 @@
       "source_id": "us_msha_federal_register_pd",
       "publisher_root_domain": "federalregister.gov",
       "parent_media_entity": "us_msha",
-      "source_role": "INDEPENDENT_INDUSTRY",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
@@ -4907,7 +4907,7 @@
       "source_id": "can_eccc_ogl_atom",
       "publisher_root_domain": "canada.ca",
       "parent_media_entity": "eccc_canada",
-      "source_role": "INDEPENDENT_INDUSTRY",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
