@@ -2,8 +2,27 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "macro",
-  "updated_at": "2026-12-07T09:59:27.801Z",
+  "updated_at": "2026-12-07T12:12:30.457Z",
   "signals": [
+    {
+      "id": "macro-c77736d9",
+      "category": "macro",
+      "title": "Geomacro finds United Kingdom: signed best ever services trade deal with Switzerland · United Kingdom",
+      "why_it_matters": "Trade and investment agreements can affect market access, cross-border commercial flows and currency exposure; their actual economic impact requires follow-up evidence.",
+      "what_changed": "United Kingdom signed best ever services trade deal with Switzerland. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "agreement",
+      "topic": "trade and economic relations",
+      "published_at": "2026-12-07T11:07:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "macro-21b30519",
       "category": "macro",

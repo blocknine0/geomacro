@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-07T11:37:54.736Z",
+  "checked_at": "2026-12-07T12:12:30.457Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -14,11 +14,11 @@
   "max_items": 600,
   "item_count": 600,
   "counts": {
-    "geopolitics": 423,
-    "macro": 107,
+    "geopolitics": 422,
+    "macro": 108,
     "rare_earth": 70
   },
-  "source_native_ids_sha256": "c83438244c7dbd0e682e81c328e0c58b31a4a7183d6ac73d27b5b1681da05d2a",
+  "source_native_ids_sha256": "c20f8219ad2c983ec120610d39b43f50e7c5ddb676167327dcb08f4d8b0786ca",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,25 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "macro-c77736d9",
+      "category": "macro",
+      "title": "Geomacro finds United Kingdom: signed best ever services trade deal with Switzerland · United Kingdom",
+      "why_it_matters": "Trade and investment agreements can affect market access, cross-border commercial flows and currency exposure; their actual economic impact requires follow-up evidence.",
+      "what_changed": "United Kingdom signed best ever services trade deal with Switzerland. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "agreement",
+      "topic": "trade and economic relations",
+      "published_at": "2026-12-07T11:07:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "macro-21b30519",
       "category": "macro",
@@ -12601,27 +12620,6 @@
       "event_action": "Reported Exposure to Supply Constraints",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-04T22:46:44.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-5dcc55d6",
-      "category": "geopolitics",
-      "title": "GeoMacro Geopolitics Brief · Geopolitical Security — China (CHN)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in China; direction is uncertain (a watchpoint with direction not yet established).",
-      "why_it_matters": "WHY IT MATTERS — Risk: uncertain geopolitical security pressure in China → Downstream effect: routing, transit continuity and insurance costs may shift → Price impact channel: regional freight and war-risk insurance rates. Action Posture: REQUIRE_APPROVAL.",
-      "topic": "geopolitical security",
-      "geography": "China",
-      "country_iso3": "CHN",
-      "corridor": null,
-      "event_direction": "uncertain",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-04T22:40:46.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
