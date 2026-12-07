@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 188,
+  "feed_count": 199,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -1645,6 +1645,105 @@
       "source_type": "verified_media",
       "credibility_score": 0.955,
       "risk_category": "macro",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_gbr_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/united-kingdom/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_ind_ccby3",
+      "url": "https://globalvoices.org/-/world/south-asia/india/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_bra_ccby3",
+      "url": "https://globalvoices.org/-/world/latin-america/brazil/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_deu_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/germany/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_jpn_ccby3",
+      "url": "https://globalvoices.org/-/world/east-asia/japan/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_nga_ccby3",
+      "url": "https://globalvoices.org/-/world/sub-saharan-africa/nigeria/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_zaf_ccby3",
+      "url": "https://globalvoices.org/-/world/sub-saharan-africa/south-africa/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_kor_ccby3",
+      "url": "https://globalvoices.org/-/world/east-asia/south-korea/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_can_ccby3",
+      "url": "https://globalvoices.org/-/world/north-america/canada/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_aus_ccby3",
+      "url": "https://globalvoices.org/-/world/oceania/australia/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_mex_ccby3",
+      "url": "https://globalvoices.org/-/world/latin-america/mexico/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.92,
+      "risk_category": "conflict",
       "risk_stream_item_licensed": true,
       "risk_stream_standard_item_license_candidate": true
     }
