@@ -182,6 +182,42 @@ function BlogPage() {
             </tbody>
           </table>
         </div>
+
+      <section className="mt-14 rounded-2xl border border-border bg-card/50 p-6 sm:p-8" aria-labelledby="trust-proof-heading">
+        <h2 id="trust-proof-heading" className="text-xl font-semibold tracking-tight sm:text-2xl">
+          Security, Compliance &amp; Cryptographic Proof
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+          Built for compliance-sensitive fintech, treasury, and AI-agent teams. GeoMacro Live does not claim paid 3rd-party SOC 2/ISO badges; instead, every control below is enforced in code and publicly verifiable:
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-xs">
+          <a href="/api/risk-object-keys" className="rounded-xl border border-border bg-background/70 p-4 hover:border-primary/50">
+            <p className="font-semibold text-foreground">1. Ed25519 Signed Receipts</p>
+            <p className="mt-1 text-muted-foreground">Verify every Risk Gate payload independently via /api/risk-object-keys.</p>
+          </a>
+          <div className="rounded-xl border border-border bg-background/70 p-4">
+            <p className="font-semibold text-foreground">2. Zero-Custody Architecture</p>
+            <p className="mt-1 text-muted-foreground">execution_authorized: false enforced on every call. Never holds funds or keys.</p>
+          </div>
+          <div className="rounded-xl border border-border bg-background/70 p-4">
+            <p className="font-semibold text-foreground">3. Open-License Copyright Guard</p>
+            <p className="mt-1 text-muted-foreground">raw_source_redacted: true. Only OGL v3.0, US PD, CC BY &amp; official central banks.</p>
+          </div>
+          <div className="rounded-xl border border-border bg-background/70 p-4">
+            <p className="font-semibold text-foreground">4. Stateless Zero-PII &amp; Replay Guard</p>
+            <p className="mt-1 text-muted-foreground">No stored personal query history; idempotent x402 settlement verification.</p>
+          </div>
+          <a href="https://github.com/blocknine0/geomacro/actions" target="_blank" rel="noreferrer" className="rounded-xl border border-border bg-background/70 p-4 hover:border-primary/50">
+            <p className="font-semibold text-foreground">5. CodeQL &amp; Security Headers</p>
+            <p className="mt-1 text-muted-foreground">Automated GitHub CodeQL scans, strict CSP/security headers &amp; lock audits.</p>
+          </a>
+          <a href="/.well-known/agent-registration.json" className="rounded-xl border border-border bg-background/70 p-4 hover:border-primary/50">
+            <p className="font-semibold text-foreground">6. ERC-8004 &amp; Vulnerability Contact</p>
+            <p className="mt-1 text-muted-foreground">Verified agent manifest &amp; direct security contact: contact@geomacro.live.</p>
+          </a>
+        </div>
+      </section>
+
         <p className="mt-6 text-xs text-muted-foreground">
           GeoMacro Live (geomacro.live) is an independent automated Risk Gate and x402/MCP API operated by Pallab Das, not affiliated with BCA Research.
         </p>
