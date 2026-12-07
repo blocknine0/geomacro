@@ -333,7 +333,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
           <div className="border-t border-border/50">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 font-mono text-[10px] text-muted-foreground sm:px-6">
-              <span className="min-w-0 max-w-full leading-relaxed">GeoMacro Live · Independent Risk Gate &amp; MCP API (not affiliated with BCA Research)</span>
+              <span className="min-w-0 max-w-full leading-relaxed">GeoMacro Intelligence · Ed25519-Signed Risk Gates · Store &amp; API pricing available · Not affiliated with BCA Research</span>
               <nav aria-label="Legal and trust information" className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
                 <Link to="/terms" className="whitespace-nowrap hover:text-foreground">Terms</Link>
                 <Link to="/privacy" className="whitespace-nowrap hover:text-foreground">Privacy</Link>

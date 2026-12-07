@@ -3,7 +3,7 @@ export function RoadmapSection() {
   return (
     <EditorialPage
       eyebrow="Roadmap"
-      title="Live today. Expanding coverage daily."
+      title="Use it today. See what’s next."
       intro="Public intelligence, 4-chain x402 Risk Gates, and verified directory listings are live."
       items={[
         {
