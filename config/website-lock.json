@@ -1792,13 +1792,15 @@
   },
   "approved_ecosystem_blog_proof_20261207": {
     "approval": "Founder approved /ecosystem live visibility page, /blog daily 1-category real proof page, roadmap live status, and GeoMacro Live non-affiliation branding on 2026-12-07.",
-    "approved_source_commit": "cec79ff8c24a80c619e102a90b10fb25bc510214",
+    "approved_source_commit": "587b969e452c34bfa0fa6006acb7fe3138322473",
     "approved_paths": [
       "src/routes/ecosystem.tsx",
       "src/routes/blog.tsx",
       "src/components/sections/roadmap-section.tsx",
       "src/components/site-shell.tsx",
-      "public/sitemap.xml"
+      "public/sitemap.xml",
+      "src/components/home/commercial-home.tsx",
+      "src/routes/pricing.tsx"
     ],
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
