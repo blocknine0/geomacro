@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-07T22:52:37.794Z",
+  "checked_at": "2026-12-07T23:13:25.526Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -14,11 +14,11 @@
   "max_items": 600,
   "item_count": 600,
   "counts": {
-    "geopolitics": 421,
+    "geopolitics": 420,
     "macro": 106,
-    "rare_earth": 73
+    "rare_earth": 74
   },
-  "source_native_ids_sha256": "77eae83a9cff679b738d754df6f36ceb3718fc9fe3176a0714efe76aae1ca7a2",
+  "source_native_ids_sha256": "679e24b2bb7bd42bf4b02a4fe09ee77040809718e024fbf4b79eea3c7cfb1e02",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,27 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "rare_earth-f2f2a554",
+      "category": "rare_earth",
+      "title": "GeoMacro Critical Minerals Brief · Critical-Mineral Supply & Processing — South Africa (ZAF)",
+      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported policy or operating action by mineral processors and refining operators, affecting Critical-Mineral Supply & Processing in South Africa; direction is uncertain (a watchpoint with direction not yet established).",
+      "why_it_matters": "WHY IT MATTERS — Risk: uncertain Critical-Mineral Supply & Processing pressure in South Africa → Downstream effect: processor access, conversion capacity and industrial input availability may shift → Price impact channel: critical-mineral benchmark and regional concentrate premiums. Action Posture: REQUIRE_APPROVAL.",
+      "topic": "Critical-Mineral Supply & Processing",
+      "geography": "South Africa",
+      "country_iso3": "ZAF",
+      "corridor": null,
+      "event_direction": "uncertain",
+      "event_action": "Reported Policy or Operating Action",
+      "development_type": "unverified OSINT feed observation",
+      "published_at": "2026-12-07T22:41:11.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-06f91c37",
       "category": "geopolitics",
@@ -12585,27 +12606,6 @@
     },
     {
       "id": "geopolitics-1f77ed41",
-      "category": "geopolitics",
-      "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Iran (IRN)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Iran; direction is uncertain (a watchpoint with direction not yet established).",
-      "why_it_matters": "WHY IT MATTERS — Risk: uncertain geopolitical security pressure in Iran → Downstream effect: routing, transit continuity and insurance costs may shift → Price impact channel: regional freight and war-risk insurance rates. Action Posture: REQUIRE_APPROVAL.",
-      "topic": "geopolitical security",
-      "geography": "Iran",
-      "country_iso3": "IRN",
-      "corridor": null,
-      "event_direction": "uncertain",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-04T23:20:18.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-a49ff8b3",
       "category": "geopolitics",
       "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Iran (IRN)",
       "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Iran; direction is uncertain (a watchpoint with direction not yet established).",
