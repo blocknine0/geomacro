@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 185,
+  "feed_count": 188,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -1615,6 +1615,33 @@
     {
       "name": "nor_ssb_nlod_rss",
       "url": "https://www.ssb.no/rss/?lang=en",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "macro",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gbr_boe_news_ogl_rss",
+      "url": "https://www.bankofengland.co.uk/rss/news",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "macro",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "can_news_releases_ogl_atom",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?sort=publishedDate&orderBy=desc&publishedDate%3E=2026-01-01&pick=20&format=atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "nzl_rbnz_ccby_rss",
+      "url": "https://www.rbnz.govt.nz/feeds/news",
       "source_type": "verified_media",
       "credibility_score": 0.955,
       "risk_category": "macro",
