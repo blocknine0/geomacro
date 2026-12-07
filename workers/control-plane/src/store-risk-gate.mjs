@@ -1,3 +1,4 @@
+import {mergeSignalTelemetryIntoFacts,readUnifiedSignalTelemetry} from "./signal-only-risk-gate.mjs";
 import {buildDomainAnalystOutput} from "./domain-risk-analysts.mjs";
 import {generateProgressiveRiskGateDecision,readProgressiveFacts,
  signProgressiveDecision} from "./progressive-risk-gate.mjs";
@@ -73,7 +74,12 @@ export async function storeRiskGateD1(request,env,now=Date.now()){
  if(!parsed.category)return json({ok:false,error:"STORE_CATEGORY_REQUIRED"},400);
  let facts,decision;
  try{
-  facts=await readProgressiveFacts(env.DB,parsed.subject,now,parsed.category);
+  const [rawFacts,signalTelemetry]=await Promise.all([
+   readProgressiveFacts(env.DB,parsed.subject,now,parsed.category),
+   readUnifiedSignalTelemetry(env.DB,parsed.subject,parsed.category,now)
+  ]);
+  facts=mergeSignalTelemetryIntoFacts(rawFacts,signalTelemetry);
+  var signalOnlyTelemetry=facts.signal_only_telemetry;
   let gro=null,history=false;
   if(parsed.tier==="complex_full"){
    [gro,history]=await Promise.all([
@@ -81,7 +87,8 @@ export async function storeRiskGateD1(request,env,now=Date.now()){
     sevenDayRollupIsReady(env,parsed.subject,now)
    ]);
   }
-  decision=generateStoreProgressiveDecision(parsed,facts,parsed.tier,Boolean(gro),history,now);
+  decision=generateProgressiveRiskGateDecision(parsed,facts,parsed.tier,
+   Boolean(gro||facts.complex_signal_ready),history,now,Boolean(facts.complex_signal_ready));
  }catch{return json({ok:false,error:"RISK_GATE_FACTS_UNAVAILABLE"},503);}
  const chargeable=decision.tierReady===true;
  const chargeCents=chargeable?STORE_RISK_GATE_PRICE_CENTS[parsed.tier]:0;
@@ -112,9 +119,24 @@ export async function storeRiskGateD1(request,env,now=Date.now()){
    return json({ok:false,error:"STORE_RISK_GATE_DEBIT_REJECTED"},403);
   }
  }
- const domain_analyst=parsed.subject.type==="country"?buildDomainAnalystOutput({
-  countryIso3:parsed.subject.id,category:parsed.category,tier:parsed.tier,
-  decision:result?.decision,score:result?.score,recentEvents:[]
+ const domainKey=result?.affected_domain||"geopolitics";
+ const tierScope=parsed.tier==="complex_full"
+  ?"COMPLEX ($0.25): full multi-factor attribution, 7d rollup check, and mitigation policy"
+  :parsed.tier==="standard"
+   ?"STANDARD ($0.15): multi-source corroborated risk context and domain watch triggers"
+   :"FOCUSED ($0.05): focused pre-execution risk gate verdict and policy cap";
+ const tierDeliverables={
+  tier:parsed.tier,
+  price_usdc:(STORE_RISK_GATE_PRICE_CENTS[parsed.tier]/100).toFixed(2),
+  latest_evidence_at:facts?.latest_event_clock??null,
+  distinct_observations_72h:result?.observation_count??0,
+  corroborated_events_72h:Number(facts?.corroborated_events??0),
+  corroborating_sources_count:result?.corroboration_sources_count??0,
+  signal_only_telemetry:signalOnlyTelemetry
+ };
+ const analyst_brief=parsed.subject.type==="country"?buildDomainAnalystOutput({
+  subject:parsed.subject,domainKey,decision,signalOnlyTelemetry,
+  tierScope,tierDeliverables,recentDerivedEvents:[]
  }):null;
- return json({ok:true,...payload,...(domain_analyst?{domain_analyst}:{}),decision_signed_payload:payload,...signature},200);
+ return json({ok:true,...payload,...(analyst_brief?{analyst_brief}:{}),decision_signed_payload:payload,...signature},200);
 }
