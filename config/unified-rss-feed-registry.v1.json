@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 252,
+  "feed_count": 280,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -2218,6 +2218,258 @@
     {
       "name": "swe_riksbank_press_rss",
       "url": "https://www.riksbank.se/en-gb/rss/press-releases/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_dod_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=defense-department",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_cftc_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=commodity-futures-trading-commission",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_sec_federal_register_pd",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=securities-and-exchange-commission",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gbr_mod_ogl_atom",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=ministry-of-defence",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gbr_desnz_ogl_atom",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=department-for-energy-security-and-net-zero",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gbr_ukef_ogl_atom",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=uk-export-finance",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "can_dnd_ogl_atom",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofnationaldefence&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "can_tc_ogl_atom",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=transportcanada&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_per_ccby3",
+      "url": "https://globalvoices.org/-/world/latin-america/peru/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_ven_ccby3",
+      "url": "https://globalvoices.org/-/world/latin-america/venezuela/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_irq_ccby3",
+      "url": "https://globalvoices.org/-/world/middle-east-north-africa/iraq/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_eth_ccby3",
+      "url": "https://globalvoices.org/-/world/sub-saharan-africa/ethiopia/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_gha_ccby3",
+      "url": "https://globalvoices.org/-/world/sub-saharan-africa/ghana/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_mar_ccby3",
+      "url": "https://globalvoices.org/-/world/middle-east-north-africa/morocco/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_kaz_ccby3",
+      "url": "https://globalvoices.org/-/world/central-asia-caucasus/kazakhstan/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_grc_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/greece/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_prt_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/portugal/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_cze_ccby3",
+      "url": "https://globalvoices.org/-/world/eastern-central-europe/czech-republic/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_rou_ccby3",
+      "url": "https://globalvoices.org/-/world/eastern-central-europe/romania/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_hun_ccby3",
+      "url": "https://globalvoices.org/-/world/eastern-central-europe/hungary/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_bel_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/belgium/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_aut_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/austria/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_swe_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/sweden/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_nor_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/norway/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_fin_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/finland/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_dnk_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/denmark/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_irl_ccby3",
+      "url": "https://globalvoices.org/-/world/western-europe/ireland/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.955,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "gv_are_ccby3",
+      "url": "https://globalvoices.org/-/world/middle-east-north-africa/united-arab-emirates/feed/",
       "source_type": "verified_media",
       "credibility_score": 0.955,
       "risk_category": "minerals",

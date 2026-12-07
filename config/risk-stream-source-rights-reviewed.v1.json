@@ -4182,6 +4182,510 @@
         "notes": "Sveriges Riksbank official press releases RSS; derived facts only."
       },
       "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "us_dod_federal_register_pd",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_dept_of_defense",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "US Federal Public Domain (17 U.S.C. 105) DoD notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "us_cftc_federal_register_pd",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_cftc",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "US Federal Public Domain (17 U.S.C. 105) CFTC derivatives/FX notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "us_sec_federal_register_pd",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_sec",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "US Federal Public Domain (17 U.S.C. 105) SEC market notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gbr_mod_ogl_atom",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_ministry_of_defence",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "UK Open Government Licence v3.0 MoD notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gbr_desnz_ogl_atom",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_desnz",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "UK Open Government Licence v3.0 DESNZ energy/minerals notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gbr_ukef_ogl_atom",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_export_finance",
+      "source_role": "TRADE_CUSTOMS",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "UK Open Government Licence v3.0 UK Export Finance notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "can_dnd_ogl_atom",
+      "publisher_root_domain": "canada.ca",
+      "parent_media_entity": "canada_national_defence",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "terms_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Open Government Licence Canada National Defence notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "can_tc_ogl_atom",
+      "publisher_root_domain": "canada.ca",
+      "parent_media_entity": "transport_canada",
+      "source_role": "TRADE_CUSTOMS",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "terms_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Open Government Licence Canada Transport Canada notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_per_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_per",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 PER regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_ven_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_ven",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 VEN regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_irq_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_irq",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 IRQ regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_eth_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_eth",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 ETH regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_gha_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_gha",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 GHA regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_mar_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_mar",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 MAR regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_kaz_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_kaz",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 KAZ regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_grc_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_grc",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 GRC regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_prt_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_prt",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 PRT regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_cze_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_cze",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 CZE regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_rou_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_rou",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 ROU regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_hun_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_hun",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 HUN regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_bel_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_bel",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 BEL regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_aut_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_aut",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 AUT regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_swe_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_swe",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 SWE regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_nor_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_nor",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 NOR regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_fin_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_fin",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 FIN regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_dnk_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_dnk",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 DNK regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_irl_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_irl",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 IRL regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_are_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices_are",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://creativecommons.org/licenses/by/3.0/",
+        "reviewed_at": "2026-12-07T12:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Global Voices CC BY 3.0 ARE regional reporting; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
     }
   ]
 }
