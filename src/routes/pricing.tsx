@@ -91,7 +91,7 @@ function PricingPage() {
               <Braces className="h-5 w-5 text-primary" aria-hidden />
             </div>
             <p className="mt-6 text-3xl font-semibold tracking-tight">One unified product</p>
-            <p className="mt-2 text-sm text-muted-foreground">Geopolitics · Macro / FX · Critical Minerals</p>
+            <p className="mt-2 text-sm text-muted-foreground">Geopolitics, Macro / FX and Critical Minerals</p>
             <div className="my-6 h-px bg-border" />
             <div className="space-y-3 text-sm">
               {[
