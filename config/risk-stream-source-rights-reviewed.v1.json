@@ -3948,6 +3948,240 @@
         "notes": "WTO official trade & tariff dispute notices; derived facts only."
       },
       "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "us_census_federal_register_pd",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_census_bureau",
+      "source_role": "TRADE_CUSTOMS",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "US Federal Public Domain (17 U.S.C. 105) Census trade/export notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "us_doe_federal_register_pd",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_department_of_energy",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "US Federal Public Domain (17 U.S.C. 105) DOE critical materials/energy notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "us_ustr_federal_register_pd",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_trade_representative",
+      "source_role": "TRADE_CUSTOMS",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "US Federal Public Domain (17 U.S.C. 105) USTR tariff & trade notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "us_fed_rules_federal_register_pd",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_federal_reserve_board",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "US Federal Public Domain (17 U.S.C. 105) Federal Reserve notices; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gbr_ons_ogl_rss",
+      "publisher_root_domain": "ons.gov.uk",
+      "parent_media_entity": "uk_ons",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "UK Open Government Licence v3.0 ONS release calendar; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "can_statcan_ogl_atom",
+      "publisher_root_domain": "canada.ca",
+      "parent_media_entity": "statistics_canada",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "terms_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Open Government Licence Canada Statistics Canada releases; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "can_finance_ogl_atom",
+      "publisher_root_domain": "canada.ca",
+      "parent_media_entity": "finance_canada",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "terms_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Open Government Licence Canada Dept of Finance releases; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "can_cbsa_ogl_atom",
+      "publisher_root_domain": "canada.ca",
+      "parent_media_entity": "canada_border_services",
+      "source_role": "TRADE_CUSTOMS",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "terms_url": "https://open.canada.ca/en/open-government-licence-canada",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Open Government Licence Canada CBSA customs/tariff releases; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "jpn_boj_whatsnew_rss",
+      "publisher_root_domain": "boj.or.jp",
+      "parent_media_entity": "bank_of_japan",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.boj.or.jp/en/about/services/rsscaution/index.htm",
+        "terms_url": "https://www.boj.or.jp/en/about/services/rsscaution/index.htm",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Bank of Japan official RSS metadata & policy releases; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "eu_eurostat_ccby4_rss",
+      "publisher_root_domain": "europa.eu",
+      "parent_media_entity": "eurostat",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://ec.europa.eu/eurostat/about-us/policies/copyright",
+        "terms_url": "https://ec.europa.eu/eurostat/about-us/policies/copyright",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Eurostat CC BY 4.0 official statistical updates; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "bra_bcb_noticias_rss",
+      "publisher_root_domain": "bcb.gov.br",
+      "parent_media_entity": "banco_central_do_brasil",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.bcb.gov.br/en/about/legalinformation",
+        "terms_url": "https://www.bcb.gov.br/en/about/legalinformation",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Banco Central do Brasil official policy & macro releases; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "zaf_sarb_publications_rss",
+      "publisher_root_domain": "resbank.co.za",
+      "parent_media_entity": "south_african_reserve_bank",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.resbank.co.za/en/home/terms-and-conditions",
+        "terms_url": "https://www.resbank.co.za/en/home/terms-and-conditions",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "South African Reserve Bank official publications RSS; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "swe_riksbank_press_rss",
+      "publisher_root_domain": "riksbank.se",
+      "parent_media_entity": "sveriges_riksbank",
+      "source_role": "OFFICIAL_STATISTICS",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.riksbank.se/en-gb/about-the-website/copyright-and-use/",
+        "terms_url": "https://www.riksbank.se/en-gb/about-the-website/copyright-and-use/",
+        "reviewed_at": "2026-12-07T06:30:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Sveriges Riksbank official press releases RSS; derived facts only."
+      },
+      "rights_expire_at": "2027-12-07"
     }
   ]
 }
