@@ -2,8 +2,27 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-07T12:12:30.457Z",
+  "updated_at": "2026-12-07T19:51:19.706Z",
   "signals": [
+    {
+      "id": "geopolitics-06f91c37",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning Myanmar must now take responsibility for its actions and implement the ICJ's judgment · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning Myanmar must now take responsibility for its actions and implement the ICJ's judgment. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-07T16:25:29.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-7bbc07cc",
       "category": "geopolitics",
