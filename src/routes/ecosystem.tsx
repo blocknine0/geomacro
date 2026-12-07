@@ -17,6 +17,7 @@ const LIVE_LISTINGS = [
   { name: "DoraHacks BUIDL", role: "Verified Build #49179", href: "https://dorahacks.io/build/49179" },
   { name: "Moltbook Agent Network", role: "Verified Agent @geomacroriskgate", href: "https://www.moltbook.com/u/geomacroriskgate" },
   { name: "GitHub Open Source", role: "Public Engine, Schemas & Audit Logs", href: "https://github.com/blocknine0/geomacro" },
+  { name: "AltHunt Comparison", role: "GeoMacro Live Risk Gate vs Tavily", href: "https://althunt.io/compare/geomacro-live-risk-gate-vs-tavily" },
 ];
 
 const IN_REVIEW = [
@@ -94,6 +95,11 @@ function EcosystemPage() {
               </li>
             ))}
           </ul>
+          <div className="mt-4">
+            <a href="https://althunt.io/compare/geomacro-live-risk-gate-vs-tavily" target="_blank" rel="noopener">
+              <img src="https://althunt.io/api/badge/geomacro-live-risk-gate-vs-tavily.svg?style=featured&theme=light" alt="Featured on AltHunt" width={168} height={36} />
+            </a>
+          </div>
           <div className="mt-5 rounded-xl border border-border/60 bg-background/60 p-4 text-xs text-muted-foreground">
             Machine specs live:{" "}
             <Link to="/pricing" className="text-primary hover:underline">/pricing</Link>{" · "}
