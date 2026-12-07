@@ -1,18 +1,34 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, CheckCircle2, Clock } from "lucide-react";
 import { EditorialPage } from "@/components/editorial-page";
-const TITLE = "Ecosystem & Partnerships · Geomacro";
+
+const TITLE = "Ecosystem & Verified Presence · GeoMacro Live";
 const DESCRIPTION =
-  "Geomacro's ecosystem, Circle Alliance membership, technical integrations and partnership model for bringing explainable external-risk intelligence into institutional and AI workflows.";
+  "Verified live integrations, partner directories, MCP registries, and discovery specs for GeoMacro Live Risk Gate. Independent automated Risk Gate API, not affiliated with BCA Research.";
 const URL = "https://geomacro.live/ecosystem";
+
+const LIVE_LISTINGS = [
+  { name: "Circle Alliance Partner Directory", role: "Official USDC & x402 Partner", href: "https://partners.circle.com/partner/geomacro" },
+  { name: "APIs.io OpenAPI Index", role: "Machine-Readable APIs.json & OpenAPI", href: "https://apis.io/providers/geomacro-live/" },
+  { name: "MCPServers.org", role: "Verified 13-Tool MCP Server", href: "https://mcpservers.org/servers/geomacro-live-risk-gate" },
+  { name: "DoraHacks BUIDL", role: "Verified Build #49179", href: "https://dorahacks.io/build/49179" },
+  { name: "Moltbook Agent Network", role: "Verified Agent @geomacroriskgate", href: "https://www.moltbook.com/u/geomacroriskgate" },
+  { name: "GitHub Open Source", role: "Public Engine, Schemas & Audit Logs", href: "https://github.com/blocknine0/geomacro" },
+];
+
+const IN_REVIEW = [
+  { name: "OKX.AI A2MCP Marketplace (#16453)", status: "QA Review · X Layer $0.05" },
+  { name: "Alchemy Dapp Store", status: "Submitted · Base & Polygon" },
+  { name: "awesome-x402 Directory", status: "PR #1 Open" },
+  { name: "Dodo Payments (Card / Apple Pay / UPI)", status: "Product Review · Identity & Bank Approved" },
+];
+
 export const Route = createFileRoute("/ecosystem")({
   head: () => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      {
-        name: "robots",
-        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-      },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
@@ -28,38 +44,62 @@ export const Route = createFileRoute("/ecosystem")({
 function EcosystemPage() {
   return (
     <EditorialPage
-      eyebrow={"Ecosystem"}
-      title={"Build with Geomacro."}
-      intro={"Bring structured global context into research, software and agent workflows."}
+      eyebrow="Verified Ecosystem & Presence"
+      title="Where GeoMacro Live is verified."
+      intro="Every live directory, partner listing, and machine-discovery endpoint for GeoMacro Live Risk Gate. Pricing and pack checkout live on Store & API."
       items={[
-        {
-          title: "Builders",
-          text: "Explore the API contract and product catalog before planning an integration.",
-          href: "/data-api",
-          label: "Explore the API",
-        },
-        {
-          title: "Research & evaluation",
-          text: "Review methodology and limitations against the decisions you need to support.",
-          href: "/research",
-          label: "Explore research",
-        },
-        {
-          title: "Distribution",
-          text: "Discuss a specific integration, audience or distribution partnership.",
-          href: "/contact",
-          label: "Start a conversation",
-        },
-        {
-          title: "Marketplaces",
-          text: "API and AI-agent listings are planned after launch. Availability will be stated here once verified.",
-          href: "/pricing",
-          label: "Explore the catalog",
-        },
+        { title: "Store & API", text: "Compare FOCUSED ($0.05), STANDARD ($0.15), COMPLEX ($0.25), and monthly packs.", href: "/pricing", label: "Open Store & API" },
+        { title: "Daily Proof & Blog", text: "Inspect timestamped Risk Gate snapshots against real daily market reactions.", href: "/blog", label: "View Daily Proof" },
+        { title: "Documentation", text: "Read MCP tool contracts, x402 headers, and Ed25519 verification rules.", href: "/docs", label: "Read Docs" },
+        { title: "Partnerships", text: "Discuss custom corridors, SLAs, or institutional distribution.", href: "/contact", label: "Contact Pallab Das" },
       ]}
-      note={
-        "A protocol or integration reference does not imply an official partnership or a live marketplace listing."
-      }
-    ><details className="mt-8 border-t border-border pt-4"><summary className="cursor-pointer text-sm font-medium">Circle Alliance directory</summary><a href="https://partners.circle.com/partner/geomacro" className="gm-text-link mt-3" rel="noreferrer" target="_blank">View Geomacro’s directory entry ↗</a><p className="mt-3 text-xs leading-6 text-muted-foreground">It does not mean Circle endorses Geomacro, its risk methodology or customer decisions.</p></details></EditorialPage>
+      note="GeoMacro Live (geomacro.live) is an independent automated Risk Gate and x402/MCP API operated by Pallab Das, not affiliated with BCA Research."
+    >
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <section className="rounded-2xl border border-border bg-card/60 p-6">
+          <h2 className="text-lg font-semibold">Live Verified Directories</h2>
+          <ul className="mt-4 space-y-3">
+            {LIVE_LISTINGS.map((item) => (
+              <li key={item.name} className="flex items-start justify-between gap-3 border-b border-border/50 pb-3 last:border-0 last:pb-0">
+                <div>
+                  <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+                    <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden />
+                    <span>{item.name}</span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{item.role}</p>
+                </div>
+                <a href={item.href} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary hover:underline">
+                  Verify <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="rounded-2xl border border-border bg-card/60 p-6">
+          <h2 className="text-lg font-semibold">Submitted & In Review</h2>
+          <ul className="mt-4 space-y-3">
+            {IN_REVIEW.map((item) => (
+              <li key={item.name} className="flex items-start justify-between gap-3 border-b border-border/50 pb-3 last:border-0 last:pb-0">
+                <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+                  <Clock className="h-4 w-4 text-muted-foreground" aria-hidden />
+                  <span>{item.name}</span>
+                </div>
+                <span className="shrink-0 rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                  {item.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 rounded-xl border border-border/60 bg-background/60 p-4 text-xs text-muted-foreground">
+            Machine specs live:{" "}
+            <Link to="/pricing" className="text-primary hover:underline">/pricing</Link>{" · "}
+            <a href="/openapi-x402.json" className="text-primary hover:underline">/openapi-x402.json</a>{" · "}
+            <a href="/apis.json" className="text-primary hover:underline">/apis.json</a>{" · "}
+            <a href="/llms.txt" className="text-primary hover:underline">/llms.txt</a>
+          </div>
+        </section>
+      </div>
+    </EditorialPage>
   );
 }

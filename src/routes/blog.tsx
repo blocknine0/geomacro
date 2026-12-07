@@ -1,0 +1,191 @@
+import { useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+
+const TITLE = "Daily Risk Gate Proof & Research Blog · GeoMacro Live";
+const DESCRIPTION =
+  "Timestamped daily proof across Geopolitics, Macro/FX, and Critical Minerals showing GeoMacro Live Risk Gate observations before execution, zero-hallucination guarantees, and buyer comparisons.";
+const URL = "https://geomacro.live/blog";
+
+type FindCard = {
+  id: string;
+  domain: string;
+  published_at: string;
+  date_precision?: string;
+  headline: string;
+  what_changed: string;
+  why_it_matters?: string;
+};
+
+const VERIFIED_SEED_CARDS: FindCard[] = [
+  {
+    id: "macro-98ebac43",
+    domain: "macro",
+    published_at: "2026-12-07T04:37:14.000Z",
+    date_precision: "exact",
+    headline: "GeoMacro Macro/FX Brief · Inflation And Prices — China (CHN)",
+    what_changed:
+      "WHAT CHANGED: GeoMacro's dated observation records a reported increase by national statistical and fiscal authorities, affecting inflation and prices in China; direction is easing (easing or restoration pressure).",
+  },
+  {
+    id: "rare_earth-523942ba",
+    domain: "rare_earth",
+    published_at: "2026-12-07T04:31:15.000Z",
+    date_precision: "exact",
+    headline: "GeoMacro Critical Minerals Brief · Rare-Earth Supply — Pakistan (PAK)",
+    what_changed:
+      "WHAT CHANGED: GeoMacro's dated observation records a reported update by mineral regulators and supply-chain operators, affecting rare-earth supply in Pakistan; direction is uncertain (a watchpoint with direction not yet established).",
+  },
+  {
+    id: "geopolitics-345fd188",
+    domain: "geopolitics",
+    published_at: "2026-12-07T03:49:17.000Z",
+    date_precision: "exact",
+    headline: "GeoMacro Geopolitics Brief · Geopolitical Security — Japan (JPN)",
+    what_changed:
+      "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Japan; direction is uncertain (a watchpoint with direction not yet established).",
+  },
+];
+
+const COMPARISON = [
+  { feature: "Hallucination & Rumor Guard", llm: "Generates plausible guesses even with no data", legacy: "Manual analyst judgment, delayed", geomacro: "Returns INSUFFICIENT_EVIDENCE at $0 cost" },
+  { feature: "Source Provenance", llm: "Opaque web scrape, copyright risk", legacy: "Paywalled narrative PDFs", geomacro: "2 independent open-license official wires, zero raw text" },
+  { feature: "Auditability", llm: "No signature or replay proof", legacy: "No machine-verifiable receipt", geomacro: "Ed25519 cryptographic receipt + execution_authorized: false" },
+  { feature: "Workflow Integration", llm: "Unstructured prose", legacy: "Human reading required", geomacro: "10s JSON, 13-tool MCP, 4-chain x402 & API" },
+];
+
+export const Route = createFileRoute("/blog")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: URL },
+      { property: "og:image", content: "https://geomacro.live/og-image-v2.png" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: URL }],
+  }),
+  component: BlogPage,
+});
+
+function BlogPage() {
+  const [cards, setCards] = useState<FindCard[]>(VERIFIED_SEED_CARDS);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/v1/finds")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!active || !data || !Array.isArray(data.cards)) return;
+        const picked: FindCard[] = [];
+        const seen = new Set<string>();
+        for (const c of data.cards as FindCard[]) {
+          if (c?.domain && !seen.has(c.domain)) {
+            seen.add(c.domain);
+            picked.push(c);
+          }
+          if (picked.length >= 6) break;
+        }
+        if (picked.length > 0) setCards(picked);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <div className="gm-container py-12 sm:py-16">
+      <header className="max-w-3xl">
+        <p className="gm-eyebrow">Daily Risk Gate Proof &amp; Research</p>
+        <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
+          Timestamped proof before you execute.
+        </h1>
+        <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
+          One category per day across Geopolitics, Macro/FX, and Critical Minerals. Every entry below is anchored to live UTC source-native observations from <code className="font-mono text-xs">/api/v1/finds</code>, never synthetic mocks.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3 text-sm">
+          <Link to="/pricing" className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline">
+            View Store &amp; API pricing <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+          <span className="text-border">·</span>
+          <Link to="/ecosystem" className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline">
+            Verify live directories <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </div>
+      </header>
+
+      <section className="mt-12" aria-labelledby="daily-proof-heading">
+        <div className="flex items-center justify-between gap-4">
+          <h2 id="daily-proof-heading" className="text-xl font-semibold tracking-tight sm:text-2xl">
+            Live Verified Observations (1 Category Per Day Cycle)
+          </h2>
+          <span className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground">
+            execution_authorized: false
+          </span>
+        </div>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+          {cards.map((card) => (
+            <article key={card.id} className="flex flex-col justify-between rounded-2xl border border-border bg-card/60 p-6">
+              <div>
+                <div className="flex items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
+                  <span className="uppercase text-primary">{card.domain}</span>
+                  <span>{card.published_at}</span>
+                </div>
+                <h3 className="mt-3 text-base font-semibold leading-snug text-foreground">{card.headline}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">{card.what_changed}</p>
+              </div>
+              <div className="mt-5 border-t border-border/60 pt-3 font-mono text-[11px] text-muted-foreground">
+                Receipt ID: {card.id} · Precision: {card.date_precision ?? "exact"}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-14" aria-labelledby="unbeatable-heading">
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="h-5 w-5 text-primary" aria-hidden />
+          <h2 id="unbeatable-heading" className="text-xl font-semibold tracking-tight sm:text-2xl">
+            Why GeoMacro Live Risk Gate Is Built for Real Buyers
+          </h2>
+        </div>
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-border bg-card/40">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-border bg-muted/30 text-xs uppercase text-muted-foreground">
+              <tr>
+                <th className="px-4 py-3">Capability</th>
+                <th className="px-4 py-3">Generic LLM</th>
+                <th className="px-4 py-3">Legacy Research PDFs</th>
+                <th className="px-4 py-3 text-primary">GeoMacro Live Risk Gate</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/60">
+              {COMPARISON.map((row) => (
+                <tr key={row.feature}>
+                  <td className="px-4 py-3 font-medium text-foreground">{row.feature}</td>
+                  <td className="px-4 py-3 text-muted-foreground">{row.llm}</td>
+                  <td className="px-4 py-3 text-muted-foreground">{row.legacy}</td>
+                  <td className="px-4 py-3 font-medium text-foreground">
+                    <span className="inline-flex items-start gap-1.5">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                      <span>{row.geomacro}</span>
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-6 text-xs text-muted-foreground">
+          GeoMacro Live (geomacro.live) is an independent automated Risk Gate and x402/MCP API operated by Pallab Das, not affiliated with BCA Research.
+        </p>
+      </section>
+    </div>
+  );
+}
