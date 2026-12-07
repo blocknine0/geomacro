@@ -3228,6 +3228,456 @@
         "notes": "Country-specific Global Voices RSS feed (MEX) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
       },
       "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_fra_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (FRA) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_ita_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (ITA) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_esp_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (ESP) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_pol_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (POL) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_nld_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (NLD) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_ukr_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (UKR) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_tur_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (TUR) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_egy_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (EGY) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_sau_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (SAU) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_isr_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (ISR) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_irn_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (IRN) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_idn_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (IDN) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_vnm_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (VNM) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_tha_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (THA) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_phl_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (PHL) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_mys_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (MYS) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_sgp_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (SGP) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_pak_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (PAK) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_bgd_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (BGD) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_arg_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (ARG) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_col_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (COL) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_chl_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (CHL) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_ken_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (KEN) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_chn_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (CHN) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "gv_rus_ccby3",
+      "publisher_root_domain": "globalvoices.org",
+      "parent_media_entity": "global_voices",
+      "source_role": "INDEPENDENT_REGIONAL",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+        "terms_url": "https://globalvoices.org/about/global-voices-attribution-policy/",
+        "reviewed_at": "2026-12-07T05:00:00.000Z",
+        "reviewer": "owner-reviewed-open-license-registry",
+        "notes": "Country-specific Global Voices RSS feed (RUS) under CC BY 3.0 attribution policy. Conditional on item-level CC BY 3.0 marker and publisher-origin verification; store attributed factual derived summaries only and exclude third-party media."
+      },
+      "rights_expire_at": "2027-12-07"
     }
   ]
 }
