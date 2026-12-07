@@ -8,9 +8,12 @@ const DESCRIPTION =
 const URL = "https://geomacro.live/ecosystem";
 
 const LIVE_LISTINGS = [
-  { name: "Circle Alliance Partner Directory", role: "Official USDC & x402 Partner", href: "https://partners.circle.com/partner/geomacro" },
+  { name: "Circle Alliance Partner Directory", role: "Circle Alliance Member Directory Listing", href: "https://partners.circle.com/partner/geomacro" },
+  { name: "GitHub CodeQL & CI Audits", role: "Automated Security Scans & Open Audit Trail", href: "https://github.com/blocknine0/geomacro/actions" },
   { name: "APIs.io OpenAPI Index", role: "Machine-Readable APIs.json & OpenAPI", href: "https://apis.io/providers/geomacro-live/" },
-  { name: "MCPServers.org", role: "Verified 13-Tool MCP Server", href: "https://mcpservers.org/servers/geomacro-live-risk-gate" },
+  { name: "MCPServers.org", role: "13-Tool MCP Server Listing", href: "https://mcpservers.org/servers/geomacro-live-risk-gate" },
+  { name: "Glama MCP Directory", role: "Ownership Verified · 100% Uptime Probe", href: "https://glama.ai" },
+  { name: "MCPCost Live Probe", role: "HTTP 200 · 13 Tools Verified", href: "https://geomacro.live/api/mcp" },
   { name: "DoraHacks BUIDL", role: "Verified Build #49179", href: "https://dorahacks.io/build/49179" },
   { name: "Moltbook Agent Network", role: "Verified Agent @geomacroriskgate", href: "https://www.moltbook.com/u/geomacroriskgate" },
   { name: "GitHub Open Source", role: "Public Engine, Schemas & Audit Logs", href: "https://github.com/blocknine0/geomacro" },
