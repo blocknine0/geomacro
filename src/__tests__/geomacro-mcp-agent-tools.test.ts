@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   GEOMACRO_AGENT_TOOL_NAMES,
-  GEOMACRO_AGENT_TOOLS,
   GEOMACRO_MCP_PATH,
   GEOMACRO_MCP_PROTOCOL_VERSION,
   geomacroAgentToolToCanonicalQuery,
@@ -45,8 +44,8 @@ function modernRequest(method: string, params: Record<string, unknown> = {}) {
 describe("Geomacro MCP + thin agent contract", () => {
   it("publishes three category question tools alongside the seven existing bounded tools", async () => {
     expect(GEOMACRO_AGENT_TOOL_NAMES).toEqual([
-      "paid_structured_answer",
       "store_product_query",
+      "paid_structured_answer",
       "answer_question",
       "geopolitics_query",
       "macro_fx_query",
@@ -68,12 +67,12 @@ describe("Geomacro MCP + thin agent contract", () => {
     expect(body.result.tools.map((tool: any) => tool.name)).toEqual(
       GEOMACRO_AGENT_TOOL_NAMES,
     );
-    expect(body.result.tools[0].name).toBe("paid_structured_answer");
-    expect(body.result.tools[0].description).toContain("omit product");
-    expect(body.result.tools[1].name).toBe("store_product_query");
-    expect(body.result.tools[1].description).toContain("exact Geomacro capability and variant SKU");
-    expect(GEOMACRO_AGENT_TOOLS.find(tool=>tool.name==="paid_structured_answer")?.description)
-      .not.toContain("X Layer");
+    const paidTool=body.result.tools.find((tool:any)=>tool.name==="paid_structured_answer");
+    const storeTool=body.result.tools.find((tool:any)=>tool.name==="store_product_query");
+    expect(paidTool?.description).toContain("Preferred first call");
+    expect(paidTool?.description).toContain("omit product");
+    expect(paidTool?.description).not.toContain("X Layer");
+    expect(storeTool?.description).toContain("exact Geomacro capability and variant SKU");
     expect(body.result.ttlMs).toBe(3_600_000);
     expect(body.result.cacheScope).toBe("public");
     for (const tool of body.result.tools) {
