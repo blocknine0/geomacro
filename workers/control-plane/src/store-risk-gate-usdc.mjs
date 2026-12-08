@@ -330,7 +330,7 @@ let facts,decision,streamGro=null,legacyGro=null;
      SELECT network,
       CASE network WHEN 'base' THEN 8453 WHEN 'polygon' THEN 137 WHEN 'arc' THEN 5042 ELSE NULL END,
       tx_hash,request_id,'risk_gate_bundle',NULL,NULL,NULL,NULL,NULL,NULL,tier,amount_atomic,
-      printf('%.6f',CAST(amount_atomic AS REAL)/1000000.0),payer,
+      printf('%.6f',CAST(amount_atomic AS REAL)/1000000.0),LOWER(payer),
       'LEGACY_RECEIPT_RECORDED','LEGACY_SIGNED_HASH_UNAVAILABLE','LEGACY_PARTIAL',occurred_at
      FROM usdc_pay_per_call_receipts`));
    }
