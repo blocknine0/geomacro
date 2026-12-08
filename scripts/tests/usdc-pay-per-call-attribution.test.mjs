@@ -158,5 +158,6 @@ test("Risk Gate receipt and signed attribution are persisted in one D1 batch; da
   assert.match(daily, /COUNT\(DISTINCT payer\)/);
   assert.match(daily, /usdc_24h/);
   assert.match(daily, /total_usdc/);
+  assert.match(daily, /settlement_providers/);
   assert.match(daily, /payer wallets/);
 });
