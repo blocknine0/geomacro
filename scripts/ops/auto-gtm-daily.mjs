@@ -125,7 +125,8 @@ async function collectRevenueAndTraffic() {
       SUM(CASE WHEN attribution_status!='FULL' THEN 1 ELSE 0 END) AS partial_attributions,
       GROUP_CONCAT(DISTINCT tier) AS tiers,
       GROUP_CONCAT(DISTINCT category) AS categories,
-      GROUP_CONCAT(DISTINCT network) AS networks
+      GROUP_CONCAT(DISTINCT network) AS networks,
+      GROUP_CONCAT(DISTINCT chain_id) AS chain_ids
       FROM usdc_pay_per_call_attribution`),
     queryD1(`SELECT COUNT(*) AS total_calls FROM predge_paid_risk_gate_usage_ledger`),
   ]);
@@ -148,7 +149,7 @@ async function collectRevenueAndTraffic() {
 
   if (payPerCallAttributionRows && payPerCallAttributionRows[0]) {
     const a = payPerCallAttributionRows[0];
-    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records from **${a.payers_24h ?? 0}** payer wallets | All-time: **${a.total_attributions ?? 0}** records / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Partial/legacy: **${a.partial_attributions ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"}`);
+    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records from **${a.payers_24h ?? 0}** payer wallets | All-time: **${a.total_attributions ?? 0}** records / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Partial/legacy: **${a.partial_attributions ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"} | Chain IDs: ${a.chain_ids || "n/a"}`);
   } else {
     lines.push("- Risk Gate payment attribution: skipped (migration not applied or table unavailable)");
   }
