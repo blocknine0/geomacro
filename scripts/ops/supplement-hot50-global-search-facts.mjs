@@ -2,7 +2,7 @@
 /** Rotate bounded metadata-only global discovery through Hot50 cells that
  * lack publisher-native facts in the preceding 72 hours. */
 import {createHash} from 'node:crypto';
-import {RISK_GATE_HOT50} from '../../workers/control-plane/src/risk-gate-hot50-scope.mjs';
+import {RISK_GATE_HOT50,RISK_GATE_NEXT50} from '../../workers/control-plane/src/risk-gate-hot50-scope.mjs';
 import {phase2hCountry} from '../../scripts/lib/phase2h-country-originals-195.mjs';
 import {p0bGlobalNewsFallback} from '../lib/p0b-live-global-search.mjs';
 
@@ -15,10 +15,10 @@ const sha=value=>createHash('sha256').update(value).digest('hex');
 const fail=code=>{throw Error('HOT50_GLOBAL_SEARCH_'+code)};
 const iso=ms=>new Date(ms).toISOString();
 
-export function planGlobalSearchTargets(now=Date.now(),limit=10){
+export function planGlobalSearchTargets(now=Date.now(),limit=10,countries=RISK_GATE_HOT50){
  if(!Number.isSafeInteger(now)||!Number.isInteger(limit)||limit<1||limit>15)
   fail('PLAN_INVALID');
- const all=RISK_GATE_HOT50.flatMap(country=>SEARCH_CATEGORIES.map(([source,category])=>({
+ const all=countries.flatMap(country=>SEARCH_CATEGORIES.map(([source,category])=>({
   country_iso3:country,category,source_category:source,
   country_name:phase2hCountry(country)?.name
  })));
@@ -87,7 +87,7 @@ async function d1Query(env,sql,params){
 }
 
 export async function runHot50GlobalSearchSupplement({env=process.env,now=Date.now(),
- targets=planGlobalSearchTargets(now),search=p0bGlobalNewsFallback,fetchImpl=fetch}={}){
+ targets=planGlobalSearchTargets(now,10,env.HOT100_SCOPE==='next50'||process.argv.includes('--scope=next50')?RISK_GATE_NEXT50:RISK_GATE_HOT50),search=p0bGlobalNewsFallback,fetchImpl=fetch}={}){
  if(env.GITHUB_ACTIONS!=='true'||env.GITHUB_REPOSITORY!=='blocknine0/geomacro'||
     env.GITHUB_REF!=='refs/heads/main'||!env.GEOMACRO_COMMERCE_LEDGER_TOKEN||
     !/^[a-f0-9]{32}$/iu.test(env.CLOUDFLARE_ACCOUNT_ID??'')||
