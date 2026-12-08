@@ -227,8 +227,8 @@ function validateModernHeaders(request: Request, body: Record<string, unknown>) 
 }
 
 const MCP_TOOL_USAGE_GUIDANCE: Record<string, string> = {
-  store_product_query: "Use only when you already know the exact Geomacro capability and variant SKU plus structured subjects. If the SKU is unknown or the buyer has a natural-language question, use paid_structured_answer and omit product. Paid via canonical x402 USDC; read-only and never authorizes execution."
-  paid_structured_answer: "Preferred first call for free-form multilingual or cross-domain questions when the product SKU is unknown. Send question and optional subjects/topics; omit product so Geomacro can select the exact eligible SKU. Example: assess India's geopolitical, macro/FX and critical-minerals exposure. For a known exact SKU use store_product_query; for a single domain use its category tool; for a non-executing pre-payment gate use risk_gate_decision_context. Returns an x402 challenge only for an eligible product; read-only and never authorizes execution."
+  store_product_query: "Use only when you already know the exact Geomacro capability and variant SKU plus structured subjects. If the SKU is unknown or the buyer has a natural-language question, use paid_structured_answer and omit product. Paid via canonical x402 USDC; read-only and never authorizes execution.",
+  paid_structured_answer: "Preferred first call for free-form multilingual or cross-domain questions when the product SKU is unknown. Send question and optional subjects/topics; omit product so Geomacro can select the exact eligible SKU. Example: assess India's geopolitical, macro/FX and critical-minerals exposure. For a known exact SKU use store_product_query; for a single domain use its category tool; for a non-executing pre-payment gate use risk_gate_decision_context. Returns an x402 challenge only for an eligible product; read-only and never authorizes execution.",
   answer_question: "Use when asking a concise English natural-language question (up to 1000 chars) naming one or more unambiguous countries without choosing a SKU. Do not use for directional trade corridors (use corridor_risk) or pre-payment policy gates (use risk_gate_decision_context). Paid via x402 USDC; never charges when unavailable.",
   geopolitics_query: "Geomacro Geopolitics Agent: use when asking a focused geopolitics or conflict question for a single country (ISO3). Do not use for cross-domain summaries (use country_risk or three_domain_state) or cross-border corridors (use corridor_risk). Live retrieval is no-charge until commercially verified; published_only uses x402 USDC.",
   macro_fx_query: "Geomacro Macro / FX Agent: use when asking a focused macroeconomic, inflation, or currency question for a single country (ISO3). Do not use for cross-domain summaries (use country_risk or three_domain_state) or cross-border corridors (use corridor_risk). Live retrieval is no-charge until commercially verified; published_only uses x402 USDC.",
@@ -259,7 +259,7 @@ const MCP_PARAM_DESCRIPTIONS: Record<string, string> = {
   fulfillment_mode: "Use live_on_demand (default) for fresh verified retrieval or published_only for cached signed intelligence.",
   product: "Selected Geomacro Store SKU (capability and variant).",
   capability: "Target Geomacro Store capability identifier.",
-  variant: "Exact capability variant when a SKU is already known; omit product entirely on paid_structured_answer to let Geomacro select it."
+  variant: "Exact capability variant when a SKU is already known; omit product entirely on paid_structured_answer to let Geomacro select it.",
   issued_after: "Optional ISO 8601 lower-bound timestamp for source freshness.",
   policy_preset: "Risk tolerance preset: balanced (default), cautious, or strict.",
   action_type: "Intended downstream action type being evaluated by the Risk Gate.",
