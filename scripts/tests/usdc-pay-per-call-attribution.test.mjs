@@ -21,6 +21,7 @@ const base = {
   },
   amountAtomic: "150000",
   payer: "0x" + "c".repeat(40).toUpperCase(),
+  settledVia: "https://api.cdp.coinbase.com/platform/v2/x402",
   payload: { charge_usdc: "0.15", source_gro_id: "gro-ind-macro-001" },
   signature,
   nowIso: "2026-12-08T12:00:00.000Z",
@@ -43,7 +44,8 @@ test("USDC Risk Gate attribution binds settlement to the signed country decision
   assert.equal(row.amount_atomic, "150000");
   assert.equal(row.amount_usdc, "0.15");
   assert.equal(row.payer, base.payer.toLowerCase());
-  assert.equal(row.settlement_status, "FACILITATOR_SETTLED");
+  assert.equal(row.settlement_status, "SETTLED_VERIFIED");
+  assert.equal(row.settlement_provider, base.settledVia);
   assert.equal(row.delivery_status, "SIGNED_OBJECT_CREATED");
   assert.equal(row.attribution_status, "FULL");
   assert.equal(row.decision_payload_sha256, "a".repeat(64));
@@ -146,6 +148,8 @@ test("Risk Gate receipt and signed attribution are persisted in one D1 batch; da
   assert.match(worker, /await env\.DB\.batch\(batchStatements\)/);
   assert.match(worker, /payment_attribution:paymentAttribution/);
   assert.match(worker, /USDC_REQUEST_ALREADY_USED/);
+  assert.match(worker, /settled_via/);
+  assert.match(apiRoute, /settled_via: proof\.settled_via/);
   const apiRoute = fs.readFileSync(new URL("../../src/routes/api.v1.payments.usdc-risk-gate.ts", import.meta.url), "utf8");
   assert.match(apiRoute, /let enrichedValue: Record<string, unknown> = value/);
   assert.match(apiRoute, /\.\.\.enrichedValue, usdc_payment_proof: proof/);
