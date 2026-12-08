@@ -429,14 +429,23 @@ function ctx(){
 test("runtime preflight reports only deployed source, research flags, auth, Queue and D1 readiness",()=>{
  const status=riskStreamRuntimeStatus({GEOMACRO_SOURCE_SHA:"a".repeat(40),
   RISK_STREAM_ACTIVE:"1",STREAM_INGESTION_ENABLED:"true",STREAM_MODE:"PRODUCTION",
-  RISK_STREAM_HOT50_AUTONOMOUS_ENABLED:"1",CONTROL_PLANE_TOKEN:"x".repeat(48),
+  RISK_STREAM_HOT50_AUTONOMOUS_ENABLED:"1",RISK_STREAM_HOT100_ENABLED:"1",
+  CONTROL_PLANE_TOKEN:"x".repeat(48),
   RISK_STREAM_QUEUE:{sendBatch(){}},DB:{prepare(){},batch(){}}});
  assert.equal(status.ready,true);
  assert.equal(status.deployed_source_sha,"a".repeat(40));
  assert.equal(status.queue_binding_present,true);
  assert.equal(status.d1_binding_present,true);
  assert.equal(status.auth_configured,true);
+ assert.equal(status.research_flags.hot100_research_enabled,true);
  assert.equal(JSON.stringify(status).includes("x".repeat(48)),false);
+ const hot50Only=riskStreamRuntimeStatus({RISK_STREAM_ACTIVE:"1",
+  STREAM_INGESTION_ENABLED:"true",STREAM_MODE:"PRODUCTION",
+  RISK_STREAM_HOT50_AUTONOMOUS_ENABLED:"1",RISK_STREAM_HOT100_ENABLED:"0",
+  CONTROL_PLANE_TOKEN:"x".repeat(48),RISK_STREAM_QUEUE:{sendBatch(){}},
+  DB:{prepare(){},batch(){}}});
+ assert.equal(hot50Only.ready,true);
+ assert.equal(hot50Only.research_flags.hot100_research_enabled,false);
  const held=riskStreamRuntimeStatus({RISK_STREAM_ACTIVE:"0",STREAM_INGESTION_ENABLED:"false"});
  assert.equal(held.ready,false);
  assert.equal(held.queue_binding_present,false);
