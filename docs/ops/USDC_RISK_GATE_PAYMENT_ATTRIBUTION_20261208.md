@@ -18,7 +18,7 @@ The receipt row and attribution row are inserted in one D1 batch. Duplicate tran
 ## Status semantics
 
 - `SETTLED_VERIFIED`: the authenticated payment path reported a successful settlement; `settlement_provider` preserves the exact `settled_via` identifier. Legacy rows leave the provider null.
-- `SIMULATED_REVIEW`: an official reviewer simulation; it is stored as a non-revenue audit event and is not inserted into the paid-receipt ledger.
+- `SIMULATED_REVIEW`: an official reviewer simulation; it is stored as a non-revenue audit event and is not inserted into the paid-receipt ledger. Historical rows with the exact `xlayer:okx-review:` request-ID prefix are classified the same way during one-time backfill.
 - `SIGNED_OBJECT_CREATED`: Geomacro created and signed the decision object. This is not a client acknowledgement that the HTTP response was received.
 - `FULL`: payment, chain ID, product, subject, tier and signed-object hash are all bound.
 - `LEGACY_PARTIAL`: a historical receipt existed before signed-object attribution; missing subject/hash fields are intentionally left null.
