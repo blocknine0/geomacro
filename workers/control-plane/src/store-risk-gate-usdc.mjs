@@ -31,7 +31,7 @@ function validLedgerAuth(request,env){
 
 /** Build an auditable, non-custodial receipt for the signed Risk Gate object. */
 export function buildUsdcPayPerCallAttribution({
- network,txHash,parsed,amountAtomic,payer,payload,signature,nowIso,
+ network,txHash,parsed,amountAtomic,payer,settledVia,payload,signature,nowIso,
 }){
  const hash=String(signature?.decision_payload_sha256??"").toLowerCase();
  const normalizedTxHash=typeof txHash==="string"?txHash.toLowerCase():"";
@@ -62,7 +62,7 @@ export function buildUsdcPayPerCallAttribution({
   category:parsed.category??null,tier:parsed.tier,
   amount_atomic:amountAtomic,amount_usdc:payload.charge_usdc,
   payer:typeof payer==="string"?payer.toLowerCase():null,
-  settlement_status:"FACILITATOR_SETTLED",
+  settlement_status:"SETTLED_VERIFIED",settlement_provider:settledVia,
   delivery_status:"SIGNED_OBJECT_CREATED",
   attribution_status:CHAIN_ID_BY_NETWORK[network]===undefined?"PARTIAL_CHAIN_ID_UNAVAILABLE":"FULL",
   decision_payload_sha256:hash,decision_signature_key_id:keyId,
@@ -151,7 +151,7 @@ export async function storeRiskGateUsdcD1(request,env,now=Date.now()){
  if((request.headers.get("content-type")??"").split(";")[0].trim().toLowerCase()!=="application/json")
   return json({ok:false,error:"UNSUPPORTED_MEDIA_TYPE"},415);
  let body;try{body=await request.json()}catch{return json({ok:false,error:"INVALID_JSON"},400);}
- const {network:_n,tx_hash:_t,amount_atomic:_a,payer:_p,...gateBody}=body&&typeof body==="object"&&!Array.isArray(body)?body:{};
+ const {network:_n,tx_hash:_t,amount_atomic:_a,payer:_p,settled_via:_sv,...gateBody}=body&&typeof body==="object"&&!Array.isArray(body)?body:{};
  const parsed=parseRequest(gateBody,now);
  if(!parsed)return json({ok:false,error:"INVALID_RISK_GATE_REQUEST"},400);
  if(!parsed.category)return json({ok:false,error:"STORE_CATEGORY_REQUIRED"},400);
@@ -159,7 +159,8 @@ export async function storeRiskGateUsdcD1(request,env,now=Date.now()){
  const txHash=String(body?.tx_hash??"").trim().toLowerCase();
  const amountAtomic=String(body?.amount_atomic??"").trim();
  const payer=body?.payer?String(body.payer).trim().toLowerCase():null;
- if(!VALID_NETWORKS.has(network)||!TX_RE.test(txHash)||!/^[1-9][0-9]*$/.test(amountAtomic))
+ const settledVia=String(body?.settled_via??"").trim();
+ if(!VALID_NETWORKS.has(network)||!TX_RE.test(txHash)||!/^[1-9][0-9]*$/.test(amountAtomic)||!settledVia||settledVia.length>256)
   return json({ok:false,error:"INVALID_USDC_RECEIPT_BINDING"},400);
 
 let facts,decision,streamGro=null,legacyGro=null;
@@ -278,7 +279,7 @@ let facts,decision,streamGro=null,legacyGro=null;
     subject_type TEXT, subject_id TEXT, country_iso3 TEXT,
     origin_country_iso3 TEXT, destination_country_iso3 TEXT, category TEXT,
     tier TEXT NOT NULL, amount_atomic TEXT NOT NULL, amount_usdc TEXT NOT NULL,
-    payer TEXT, settlement_status TEXT NOT NULL, delivery_status TEXT NOT NULL,
+    payer TEXT, settlement_status TEXT NOT NULL, settlement_provider TEXT NOT NULL, delivery_status TEXT NOT NULL,
     attribution_status TEXT NOT NULL, decision_payload_sha256 TEXT,
     decision_signature_key_id TEXT, decision_signature_scheme TEXT,
     source_gro_id TEXT, signed_at TEXT, created_at TEXT NOT NULL,
@@ -305,7 +306,7 @@ let facts,decision,streamGro=null,legacyGro=null;
     WHERE migration_key=?`).bind("legacy_receipts_backfilled_v1").first();
    const needsLegacyBackfill=!backfillMarker;
    paymentAttribution=buildUsdcPayPerCallAttribution({
-    network,txHash,parsed,amountAtomic,payer,payload,signature,nowIso
+    network,txHash,parsed,amountAtomic,payer,settledVia,payload,signature,nowIso
    });
    if(typeof env.DB.batch!=="function")throw new Error("D1_BATCH_UNAVAILABLE");
    const receiptInsert=env.DB.prepare(`INSERT INTO usdc_pay_per_call_receipts
@@ -315,16 +316,16 @@ let facts,decision,streamGro=null,legacyGro=null;
    const attributionInsert=env.DB.prepare(`INSERT INTO usdc_pay_per_call_attribution
     (network,chain_id,tx_hash,request_id,idempotency_key,product,subject_type,subject_id,country_iso3,
      origin_country_iso3,destination_country_iso3,category,tier,amount_atomic,
-     amount_usdc,payer,settlement_status,delivery_status,attribution_status,
+     amount_usdc,payer,settlement_status,settlement_provider,delivery_status,attribution_status,
      decision_payload_sha256,decision_signature_key_id,decision_signature_scheme,
      source_gro_id,signed_at,created_at)
-    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
      paymentAttribution.network,paymentAttribution.chain_id,paymentAttribution.tx_hash,paymentAttribution.request_id,
      paymentAttribution.idempotency_key,paymentAttribution.product,paymentAttribution.subject_type,paymentAttribution.subject_id,
      paymentAttribution.country_iso3,paymentAttribution.origin_country_iso3,
      paymentAttribution.destination_country_iso3,paymentAttribution.category,
      paymentAttribution.tier,paymentAttribution.amount_atomic,paymentAttribution.amount_usdc,
-     paymentAttribution.payer,paymentAttribution.settlement_status,
+     paymentAttribution.payer,paymentAttribution.settlement_status,paymentAttribution.settlement_provider,
      paymentAttribution.delivery_status,paymentAttribution.attribution_status,
      paymentAttribution.decision_payload_sha256,paymentAttribution.decision_signature_key_id,
      paymentAttribution.decision_signature_scheme,paymentAttribution.source_gro_id,
