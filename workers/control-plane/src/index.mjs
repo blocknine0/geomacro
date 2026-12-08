@@ -1455,7 +1455,7 @@ export default {
     // authorize paid delivery. Runs on the existing one-minute Worker cron.
     if(env?.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED==="1")
       ctx.waitUntil(runHot50AutonomousStreamTick(env,{
-        now:controller?.scheduledTime??Date.now()}).then(r=>{
+        now:controller?.scheduledTime??Date.now(),perTick:6}).then(r=>{
         if(r.status!=="HOT50_RESEARCH_TICK_D1_READBACK_PASS")
           console.warn("RISK_STREAM_HOT50_GAPFILL_HELD",r.status);
       }).catch(()=>console.error("RISK_STREAM_HOT50_GAPFILL_UNAVAILABLE")));
