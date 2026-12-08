@@ -1,4 +1,4 @@
-import {RISK_GATE_HOT50} from "./risk-gate-hot50-scope.mjs";
+import {RISK_GATE_HOT100} from "./risk-gate-hot50-scope.mjs";
 // Separate from quote/release snapshots: minute cron cannot advance the
 // routine-source clock or erase the last actual successful intake.
 const KEY='news_intake_admission_v1';
@@ -124,7 +124,7 @@ export async function admitProgressiveRiskFacts(env,facts,now=Date.now()){
    raw_news_text_stored:false};
 }
 
-const HOT50_SET=new Set(RISK_GATE_HOT50);
+const HOT50_SET=new Set(RISK_GATE_HOT100);
 const OBSERVATION_CATEGORY=Object.freeze({
  geopolitics:"GEOPOLITICS",macro:"MACRO_FX",rare_earth:"CRITICAL_MINERALS",
 });
