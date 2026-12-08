@@ -44,6 +44,16 @@ test('candidate inherits all production secrets/resources/flags without copying 
  assert.equal(verifyCandidateBindings(baseline,candidate(),sha,[],researchRuntime),true);
 });
 
+test('HOT100 candidate flag requires a separate no-funds owner confirmation',()=>{
+ const runtime={...researchRuntime,RISK_STREAM_HOT100_ENABLED:'1',
+  HOT100_RUNTIME_CONFIRMATION:'ENABLE_HOT100_RESEARCH_NO_FUNDS'};
+ const config=candidateConfig(baseline,sha,[],runtime);
+ assert.equal(config.vars.RISK_STREAM_HOT100_ENABLED,'1');
+ assert.throws(()=>candidateConfig(baseline,sha,[],{
+  ...researchRuntime,RISK_STREAM_HOT100_ENABLED:'1'}),
+  /HOT100_EXPLICIT_NO_FUNDS_APPROVAL_REQUIRED/);
+});
+
 test('candidate config materializes STREAM_MODE when the live baseline omits it',()=>{
  const live=structuredClone(baseline);
  live.resources.bindings=live.resources.bindings.filter(x=>x.name!=='STREAM_MODE');
@@ -299,6 +309,9 @@ test('zero-traffic candidate requires explicit separate Hot50 review and secrets
  assert.match(src,/--secrets-file/);
  assert.match(src,/rmSync\(secretFile,\{force:true\}\)/);
  assert.match(flow,/reviewed_hot50_runtime:/);
+ assert.match(flow,/reviewed_hot100_runtime:/);
+ assert.match(flow,/RISK_STREAM_HOT100_ENABLED/);
+ assert.match(flow,/ENABLE_HOT100_RESEARCH_NO_FUNDS/);
  assert.match(flow,/GEOMACRO_LICENSE_ED25519_PRIVATE_KEY_PKCS8_B64/);
  assert.match(flow,/RISK_STREAM_INDEX_LEAD_BEARER/);
 });
