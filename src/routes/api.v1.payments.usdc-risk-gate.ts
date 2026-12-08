@@ -721,31 +721,6 @@ export async function handleUsdcPayPerCall(
     });
     let finalStatus = upstream.status;
     let value = (await upstream.json()) as Record<string, unknown>;
-    if (finalStatus === 400 && value.error === "INVALID_USDC_RECEIPT_BINDING" && network === "xlayer") {
-      const retry = await fetcher(origin + "/v1/store/risk-gate-usdc", {
-        method: "POST",
-        redirect: "manual",
-        headers: {
-          "content-type": "application/json",
-          authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          request_id: isOkxReviewer ? `xlayer:okx-review:${proof.tx_hash}` : requestId,
-          country_iso3: countryIso3,
-          category,
-          tier,
-          network: "base",
-          tx_hash: proof.tx_hash,
-          amount_atomic: proof.amount_atomic,
-          payer: proof.payer,
-          settled_via: proof.settled_via,
-          policy: body.policy ?? DEFAULT_POLICY,
-        }),
-        signal: AbortSignal.timeout(5500),
-      });
-      finalStatus = retry.status;
-      value = (await retry.json()) as Record<string, unknown>;
-    }
     if (finalStatus === 200) {
       const trusted = await resolveDecisionKey(origin, fetcher);
       if (!validateSignedDecision(value, trusted.key, trusted.id)) {
