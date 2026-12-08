@@ -110,22 +110,22 @@ test("attribution fails closed when payment or signed-object binding is incomple
   );
 });
 
-test("migration preserves old receipts as explicitly partial and creates full attribution indexes", () => {
-  const migration = fs.readFileSync(new URL(
-    "../../workers/control-plane/migrations/0223_usdc_pay_per_call_attribution.sql",
+test("runtime bootstrap preserves old receipts as explicitly partial and creates append-only attribution indexes", () => {
+  const worker = fs.readFileSync(new URL(
+    "../../workers/control-plane/src/store-risk-gate-usdc.mjs",
     import.meta.url,
   ), "utf8");
-  assert.match(migration, /CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution/);
-  assert.match(migration, /chain_id INTEGER/);
-  assert.match(migration, /WHEN 'arc' THEN 5042/);
-  assert.match(migration, /INSERT OR IGNORE INTO usdc_pay_per_call_attribution/);
-  assert.match(migration, /LEGACY_SIGNED_HASH_UNAVAILABLE/);
-  assert.match(migration, /LEGACY_PARTIAL/);
-  assert.match(migration, /idx_usdc_pay_per_call_attribution_payer/);
-  assert.match(migration, /idx_usdc_pay_per_call_attribution_idempotency/);
-  assert.match(migration, /USDC_PAY_PER_CALL_ATTRIBUTION_APPEND_ONLY/);
-  assert.match(migration, /BEFORE UPDATE ON usdc_pay_per_call_attribution/);
-  assert.match(migration, /BEFORE DELETE ON usdc_pay_per_call_attribution/);
+  assert.match(worker, /CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution/);
+  assert.match(worker, /CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution_meta/);
+  assert.match(worker, /INSERT OR IGNORE INTO usdc_pay_per_call_attribution/);
+  assert.match(worker, /legacy_receipts_backfilled_v1/);
+  assert.match(worker, /LEGACY_SIGNED_HASH_UNAVAILABLE/);
+  assert.match(worker, /LEGACY_PARTIAL/);
+  assert.match(worker, /idx_usdc_pay_per_call_attribution_payer/);
+  assert.match(worker, /idx_usdc_pay_per_call_attribution_idempotency/);
+  assert.match(worker, /USDC_PAY_PER_CALL_ATTRIBUTION_APPEND_ONLY/);
+  assert.match(worker, /BEFORE UPDATE ON usdc_pay_per_call_attribution/);
+  assert.match(worker, /BEFORE DELETE ON usdc_pay_per_call_attribution/);
 });
 
 test("Risk Gate receipt and signed attribution are persisted in one D1 batch; daily report exposes counts only", () => {
