@@ -165,18 +165,17 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
     <section id="payment-checkout" aria-labelledby="gm-checkout-heading" data-dual-rail-checkout="mainnet-usdc"
       className="scroll-mt-40 rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:p-7">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3"><div>
-        <p className="gm-eyebrow">Mainnet USDC checkout</p>
-        <h2 id="gm-checkout-heading" className="mt-2 text-2xl font-semibold tracking-tight">Pay directly from this page</h2>
+        <p className="gm-eyebrow">Card, Apple Pay, UPI & Mainnet USDC</p>
+        <h2 id="gm-checkout-heading" className="mt-2 text-2xl font-semibold tracking-tight">Complete your pack checkout</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Choose a pack, verify your email, link a self-custody EVM wallet, and send native USDC on Base, Polygon PoS, or Arc.
-          Confirmed transfers are checked against the selected pack and credited to your account.
+          Pay instantly in your local currency with Card, Apple Pay, or UPI via Dodo Payments, or send native USDC on Base, Polygon PoS, or Arc.
         </p>
       </div></div>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <aside aria-label="Selected pricing product" className="self-start rounded-xl border border-border bg-background p-5">
           <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Selected product</p>
           <h3 className="mt-3 text-lg font-semibold">{activeSelection.name}</h3>
-          <p className="mt-3 text-4xl font-semibold">{"$"}{activeSelection.amountUsd}<span className="ml-2 text-sm font-normal text-muted-foreground">USDC</span></p>
+          <p className="mt-3 text-4xl font-semibold">{"$"}{activeSelection.amountUsd}<span className="ml-2 text-sm font-normal text-muted-foreground">USD / USDC</span></p>
           <p className="mt-3 font-medium">{activeSelection.credits.toLocaleString("en-US")} credits</p>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">One-time pack purchase. Unused credits do not expire and roll over.</p>
           <div className="mt-4 flex flex-wrap gap-2">

@@ -74,7 +74,7 @@ function PricingPage() {
               <a href="#plans" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
                 Explore Risk Gate Packs <ArrowRight className="h-4 w-4" />
               </a>
-              <a href="#payment-checkout" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/50 bg-background/80 px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary/5">
+              <a href="#payment-checkout" onClick={e => { e.preventDefault(); setActiveTab("payment-checkout"); document.getElementById("plans")?.scrollIntoView({ behavior: "smooth" }); }} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/50 bg-background/80 px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary/5">
                 Payment methods <ShieldCheck className="h-4 w-4" />
               </a>
               <Link to="/blog" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-background/60 px-4 py-3 text-sm font-medium text-foreground transition hover:bg-muted/40">
@@ -111,7 +111,7 @@ function PricingPage() {
               ))}
             </div>
             <p className="mt-6 rounded-lg bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">
-              Pay with native USDC/USDt0 on Base, Polygon, Arc, or X Layer. Verified transfers fund your Risk Gate credit balance.
+              Pay with Card, Apple Pay, UPI (via Dodo Payments) or native USDC/USDt0 on Base, Polygon, Arc, or X Layer.
             </p>
           </div>
         </div>
@@ -135,13 +135,6 @@ function PricingPage() {
       </nav>
 
       <section id="plans" role="tabpanel" aria-labelledby={`pricing-tab-${activeTab === "payment-checkout" ? "payment-checkout" : "plans"}`} hidden={activeTab !== "plans" && activeTab !== "payment-checkout"} className="scroll-mt-40 pt-12 sm:pt-16">
-        <div className={`mb-7 max-w-3xl ${activeTab === "payment-checkout" ? "hidden" : ""}`}>
-          <p className="gm-eyebrow">Risk Gate Packs · {GEOMACRO_LOW_BARRIER_VERSION}</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Monthly credit packs for every stage.</h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Choose Small, Standard, or Best for one balance shared across the three Risk Gate categories.
-          </p>
-        </div>
         {/* Preserve the standalone pricing component marker used by the existing catalog contract: <LowBarrierPricing /> */}
         <LowBarrierPricing
           activeView={activeTab === "payment-checkout" ? "payment" : "packs"}
