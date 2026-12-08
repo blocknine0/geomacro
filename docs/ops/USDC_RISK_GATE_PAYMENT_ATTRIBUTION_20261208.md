@@ -19,7 +19,7 @@ The receipt row and attribution row are inserted in one D1 batch. A duplicate tr
 
 - `FACILITATOR_SETTLED`: the authenticated payment path reported a successful settlement.
 - `SIGNED_OBJECT_CREATED`: Geomacro created and signed the decision object. This is not a client acknowledgement that the HTTP response was received.
-- `FULL`: payment, product, subject, tier and signed-object hash are all bound.
+- `FULL`: payment, chain ID, product, subject, tier and signed-object hash are all bound.
 - `LEGACY_PARTIAL`: a historical receipt existed before signed-object attribution; missing subject/hash fields are intentionally left null.
 
 ## Privacy and reporting
