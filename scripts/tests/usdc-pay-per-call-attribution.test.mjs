@@ -67,6 +67,21 @@ test("corridor attribution preserves both endpoints without inventing a country"
   assert.equal(row.destination_country_iso3, "CHN");
 });
 
+test("Worker chain IDs stay aligned with the canonical native-USDC rail identities", () => {
+  const worker = fs.readFileSync(new URL(
+    "../../workers/control-plane/src/store-risk-gate-usdc.mjs",
+    import.meta.url,
+  ), "utf8");
+  const identities = fs.readFileSync(new URL(
+    "../../src/lib/usdc-native-rail-identities.ts",
+    import.meta.url,
+  ), "utf8");
+  assert.match(worker, /CHAIN_ID_BY_NETWORK=Object\.freeze\(\{base:8453,polygon:137,arc:5042\}\)/);
+  assert.match(identities, /id:"base",name:"Base",chain_id:8453/);
+  assert.match(identities, /id:"arc",name:"Arc",chain_id:5042/);
+  assert.match(identities, /id:"polygon",name:"Polygon",chain_id:137/);
+});
+
 test("unknown chain ID is marked partial rather than inferred", () => {
   const row = buildUsdcPayPerCallAttribution({ ...base, network: "xlayer" });
   assert.equal(row.chain_id, null);
