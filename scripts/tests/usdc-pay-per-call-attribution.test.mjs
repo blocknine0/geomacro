@@ -67,6 +67,12 @@ test("corridor attribution preserves both endpoints without inventing a country"
   assert.equal(row.destination_country_iso3, "CHN");
 });
 
+test("unknown chain ID is marked partial rather than inferred", () => {
+  const row = buildUsdcPayPerCallAttribution({ ...base, network: "xlayer" });
+  assert.equal(row.chain_id, null);
+  assert.equal(row.attribution_status, "PARTIAL_CHAIN_ID_UNAVAILABLE");
+});
+
 test("attribution fails closed when payment or signed-object binding is incomplete", () => {
   assert.throws(
     () => buildUsdcPayPerCallAttribution({
