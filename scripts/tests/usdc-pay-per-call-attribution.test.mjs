@@ -1,0 +1,113 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {
+  buildUsdcPayPerCallAttribution,
+} from "../../workers/control-plane/src/store-risk-gate-usdc.mjs";
+
+const signature = {
+  decision_signature_scheme: "Ed25519",
+  decision_signature_key_id: "geomacro-ed25519-v1",
+  decision_payload_sha256: "a".repeat(64),
+};
+const base = {
+  network: "base",
+  txHash: "0x" + "b".repeat(64),
+  parsed: {
+    request_id: "riskgate:req-001",
+    subject: { type: "country", id: "IND" },
+    category: "macro",
+    tier: "standard",
+  },
+  amountAtomic: "150000",
+  payer: "0x" + "c".repeat(40).toUpperCase(),
+  payload: { charge_usdc: "0.15", source_gro_id: "gro-ind-macro-001" },
+  signature,
+  nowIso: "2026-12-08T12:00:00.000Z",
+};
+
+test("USDC Risk Gate attribution binds settlement to the signed country decision", () => {
+  const row = buildUsdcPayPerCallAttribution(base);
+  assert.equal(row.schema_version, "geomacro.usdc-pay-per-call-attribution.v1");
+  assert.equal(row.product, "risk_gate_bundle");
+  assert.equal(row.network, "base");
+  assert.equal(row.tx_hash, base.txHash);
+  assert.equal(row.request_id, "riskgate:req-001");
+  assert.equal(row.subject_type, "country");
+  assert.equal(row.subject_id, "IND");
+  assert.equal(row.country_iso3, "IND");
+  assert.equal(row.category, "macro");
+  assert.equal(row.tier, "standard");
+  assert.equal(row.amount_atomic, "150000");
+  assert.equal(row.amount_usdc, "0.15");
+  assert.equal(row.payer, base.payer.toLowerCase());
+  assert.equal(row.settlement_status, "FACILITATOR_SETTLED");
+  assert.equal(row.delivery_status, "SIGNED_OBJECT_CREATED");
+  assert.equal(row.attribution_status, "FULL");
+  assert.equal(row.decision_payload_sha256, "a".repeat(64));
+  assert.equal(row.decision_signature_key_id, "geomacro-ed25519-v1");
+  assert.equal(row.source_gro_id, "gro-ind-macro-001");
+  assert.equal(row.signed_at, base.nowIso);
+  assert.equal(row.created_at, base.nowIso);
+});
+
+test("corridor attribution preserves both endpoints without inventing a country", () => {
+  const row = buildUsdcPayPerCallAttribution({
+    ...base,
+    parsed: {
+      ...base.parsed,
+      subject: { type: "corridor", id: "IND>CHN" },
+    },
+  });
+  assert.equal(row.subject_type, "corridor");
+  assert.equal(row.subject_id, "IND>CHN");
+  assert.equal(row.country_iso3, null);
+  assert.equal(row.origin_country_iso3, "IND");
+  assert.equal(row.destination_country_iso3, "CHN");
+});
+
+test("attribution fails closed when payment or signed-object binding is incomplete", () => {
+  assert.throws(
+    () => buildUsdcPayPerCallAttribution({
+      ...base,
+      signature: { ...signature, decision_payload_sha256: "bad" },
+    }),
+    /USDC_ATTRIBUTION_BINDING_INVALID/,
+  );
+  assert.throws(
+    () => buildUsdcPayPerCallAttribution({ ...base, network: "unknown" }),
+    /USDC_ATTRIBUTION_BINDING_INVALID/,
+  );
+  assert.throws(
+    () => buildUsdcPayPerCallAttribution({
+      ...base,
+      parsed: { ...base.parsed, subject: { type: "country", id: "INDIA" } },
+    }),
+    /USDC_ATTRIBUTION_SUBJECT_INVALID/,
+  );
+});
+
+test("migration preserves old receipts as explicitly partial and creates full attribution indexes", () => {
+  const migration = fs.readFileSync(new URL(
+    "../../workers/control-plane/migrations/0223_usdc_pay_per_call_attribution.sql",
+    import.meta.url,
+  ), "utf8");
+  assert.match(migration, /CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution/);
+  assert.match(migration, /INSERT OR IGNORE INTO usdc_pay_per_call_attribution/);
+  assert.match(migration, /LEGACY_SIGNED_HASH_UNAVAILABLE/);
+  assert.match(migration, /LEGACY_PARTIAL/);
+  assert.match(migration, /idx_usdc_pay_per_call_attribution_payer/);
+});
+
+test("Risk Gate receipt and signed attribution are persisted in one D1 batch; daily report exposes counts only", () => {
+  const worker = fs.readFileSync(new URL(
+    "../../workers/control-plane/src/store-risk-gate-usdc.mjs",
+    import.meta.url,
+  ), "utf8");
+  assert.match(worker, /await env\.DB\.batch\(\[receiptInsert,attributionInsert\]\)/);
+  assert.match(worker, /payment_attribution:paymentAttribution/);
+  const daily = fs.readFileSync(new URL("../ops/auto-gtm-daily.mjs", import.meta.url), "utf8");
+  assert.match(daily, /FROM usdc_pay_per_call_attribution/);
+  assert.match(daily, /COUNT\(DISTINCT payer\)/);
+  assert.match(daily, /payer wallets/);
+});
