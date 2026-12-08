@@ -227,8 +227,8 @@ function validateModernHeaders(request: Request, body: Record<string, unknown>) 
 }
 
 const MCP_TOOL_USAGE_GUIDANCE: Record<string, string> = {
-  store_product_query: "Use when you already know the exact Geomacro Store SKU (capability and variant) and structured subjects. Do not use for free-form natural-language questions (use answer_question or paid_structured_answer instead). Paid via x402 USDC; read-only and never authorizes execution.",
-  paid_structured_answer: "Use when you have a free-form multilingual question and want deterministic Store SKU selection with x402 USDC delivery. Do not use for free signature verification (use verify_risk_object) or domain-locked single-country queries (use geopolitics_query, macro_fx_query, or critical_minerals_query). Read-only; never authorizes execution.",
+  store_product_query: "Use only when you already know the exact Geomacro capability and variant SKU plus structured subjects. If the SKU is unknown or the buyer has a natural-language question, use paid_structured_answer and omit product. Paid via canonical x402 USDC; read-only and never authorizes execution.",
+  paid_structured_answer: "Preferred first call for free-form multilingual or cross-domain questions when the product SKU is unknown. Send question and optional subjects/topics; omit product so Geomacro can select the exact eligible SKU. Example: assess India's geopolitical, macro/FX and critical-minerals exposure. For a known exact SKU use store_product_query; for a single domain use its category tool; for a non-executing pre-payment gate use risk_gate_decision_context. Returns an x402 challenge only for an eligible product; read-only and never authorizes execution.",
   answer_question: "Use when asking a concise English natural-language question (up to 1000 chars) naming one or more unambiguous countries without choosing a SKU. Do not use for directional trade corridors (use corridor_risk) or pre-payment policy gates (use risk_gate_decision_context). Paid via x402 USDC; never charges when unavailable.",
   geopolitics_query: "Geomacro Geopolitics Agent: use when asking a focused geopolitics or conflict question for a single country (ISO3). Do not use for cross-domain summaries (use country_risk or three_domain_state) or cross-border corridors (use corridor_risk). Live retrieval is no-charge until commercially verified; published_only uses x402 USDC.",
   macro_fx_query: "Geomacro Macro / FX Agent: use when asking a focused macroeconomic, inflation, or currency question for a single country (ISO3). Do not use for cross-domain summaries (use country_risk or three_domain_state) or cross-border corridors (use corridor_risk). Live retrieval is no-charge until commercially verified; published_only uses x402 USDC.",
@@ -257,9 +257,9 @@ const MCP_PARAM_DESCRIPTIONS: Record<string, string> = {
   detail: "Response verbosity level: compact (summary), standard (default), or full (detailed drivers).",
   client_request_id: "Optional caller-supplied idempotency key (4 to 128 characters) for tracking or retries.",
   fulfillment_mode: "Use live_on_demand (default) for fresh verified retrieval or published_only for cached signed intelligence.",
-  product: "Selected Geomacro Store SKU (capability and variant).",
+  product: "Optional exact Geomacro Store SKU (capability and variant); omit it on paid_structured_answer to let Geomacro select the eligible product from the question.",
   capability: "Target Geomacro Store capability identifier.",
-  variant: "Target product variant (for example, standard or complex).",
+  variant: "Exact capability variant required when a product SKU is supplied.",
   issued_after: "Optional ISO 8601 lower-bound timestamp for source freshness.",
   policy_preset: "Risk tolerance preset: balanced (default), cautious, or strict.",
   action_type: "Intended downstream action type being evaluated by the Risk Gate.",
@@ -598,7 +598,7 @@ export const geomacroMcpHandlers = {
           version: GEOMACRO_MCP_SERVER_VERSION,
         },
         instructions:
-          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. For live pay-per-call USDC Risk Gate ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX on Base, Polygon, Arc; $0 on insufficient evidence), call POST https://geomacro.live/api/v1/payments/usdc-risk-gate (or get prepaid monthly packs at https://geomacro.live/pricing: $15->$18 credit, $30->$40 credit, $60->$90 credit). For custom multi-year historical baselines (1950-2025 Critical Minerals and Macro regimes) paired with live Risk Gate, contact@geomacro.live offers paid Custom Monthly Packs. No tool authorizes trading, payments or financial execution.",
+          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. For a free-form question or unknown product SKU, start with paid_structured_answer and omit product; use store_product_query only when the exact capability and variant are already known. Check current prices and eligibility at GET https://geomacro.live/api/v1/pricing and GET https://geomacro.live/api/v1/agent?view=openapi. For live pay-per-call USDC Risk Gate ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX on Base, Polygon and Arc; $0 on insufficient evidence), use POST https://geomacro.live/api/v1/payments/usdc-risk-gate. No tool authorizes trading, payments or financial execution."
       });
     }
 
@@ -615,7 +615,7 @@ export const geomacroMcpHandlers = {
         supportedVersions: [GEOMACRO_MCP_PROTOCOL_VERSION],
         capabilities: { tools: { listChanged: false } },
         instructions:
-          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. Paid intelligence tools route through the canonical x402 intelligence API. No tool authorizes trading, payments or financial execution.",
+          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. For natural-language discovery, start with paid_structured_answer and omit product; store_product_query requires an exact capability and variant. Check GET https://geomacro.live/api/v1/pricing for current price and launch status. Paid calls use the canonical x402 API. No tool authorizes trading or financial execution.",
         ttlMs: 3_600_000,
         cacheScope: "public",
       });
