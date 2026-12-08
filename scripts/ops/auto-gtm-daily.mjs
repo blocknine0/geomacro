@@ -119,19 +119,22 @@ async function collectRevenueAndTraffic() {
       COALESCE(SUM(CASE WHEN occurred_at >= datetime('now', '-1 day') THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS usdc_24h
       FROM usdc_pay_per_call_receipts`),
     queryD1(`SELECT
-      COUNT(*) AS total_attributions,
-      COUNT(DISTINCT payer) AS unique_payers,
-      COALESCE(SUM(CAST(amount_atomic AS REAL)), 0) / 1000000.0 AS total_usdc,
-      COALESCE(SUM(CASE WHEN julianday(created_at) >= julianday('now', '-1 day') THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS usdc_24h,
-      SUM(CASE WHEN julianday(created_at) >= julianday('now', '-1 day') THEN 1 ELSE 0 END) AS attributions_24h,
-      COUNT(DISTINCT CASE WHEN julianday(created_at) >= julianday('now', '-1 day') THEN payer END) AS payers_24h,
-      SUM(CASE WHEN attribution_status='FULL' THEN 1 ELSE 0 END) AS full_attributions,
-      SUM(CASE WHEN attribution_status!='FULL' THEN 1 ELSE 0 END) AS partial_attributions,
-      GROUP_CONCAT(DISTINCT tier) AS tiers,
-      GROUP_CONCAT(DISTINCT category) AS categories,
-      GROUP_CONCAT(DISTINCT network) AS networks,
-      GROUP_CONCAT(DISTINCT chain_id) AS chain_ids,
-      GROUP_CONCAT(DISTINCT settlement_provider) AS settlement_providers
+      COUNT(*) AS total_records,
+      SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' THEN 1 ELSE 0 END) AS total_attributions,
+      COUNT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN payer END) AS unique_payers,
+      COALESCE(SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS total_usdc,
+      COALESCE(SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' AND julianday(created_at) >= julianday('now', '-1 day') THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS usdc_24h,
+      SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' AND julianday(created_at) >= julianday('now', '-1 day') THEN 1 ELSE 0 END) AS attributions_24h,
+      COUNT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' AND julianday(created_at) >= julianday('now', '-1 day') THEN payer END) AS payers_24h,
+      SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' AND attribution_status='FULL' THEN 1 ELSE 0 END) AS full_attributions,
+      SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' AND attribution_status!='FULL' THEN 1 ELSE 0 END) AS partial_attributions,
+      SUM(CASE WHEN settlement_status='LEGACY_RECEIPT_RECORDED' THEN 1 ELSE 0 END) AS legacy_receipts,
+      SUM(CASE WHEN settlement_status='SIMULATED_REVIEW' THEN 1 ELSE 0 END) AS simulated_reviews,
+      GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN tier END) AS tiers,
+      GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN category END) AS categories,
+      GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN network END) AS networks,
+      GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN chain_id END) AS chain_ids,
+      GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN settlement_provider END) AS settlement_providers
       FROM usdc_pay_per_call_attribution`),
     queryD1(`SELECT COUNT(*) AS total_calls FROM predge_paid_risk_gate_usage_ledger`),
   ]);
@@ -154,9 +157,9 @@ async function collectRevenueAndTraffic() {
 
   if (payPerCallAttributionRows && payPerCallAttributionRows[0]) {
     const a = payPerCallAttributionRows[0];
-    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records / **${Number(a.usdc_24h ?? 0).toFixed(2)} USDC** from **${a.payers_24h ?? 0}** payer wallets | All-time: **${a.total_attributions ?? 0}** records / **${Number(a.total_usdc ?? 0).toFixed(2)} USDC** / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Partial/legacy: **${a.partial_attributions ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"} | Chain IDs: ${a.chain_ids || "n/a"} | Providers: ${a.settlement_providers || "n/a"}`);
+    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records / **${Number(a.usdc_24h ?? 0).toFixed(2)} USDC** from **${a.payers_24h ?? 0}** payer wallets | All-time verified: **${a.total_attributions ?? 0}** records / **${Number(a.total_usdc ?? 0).toFixed(2)} USDC** / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Partial: **${a.partial_attributions ?? 0}** | Legacy receipts: **${a.legacy_receipts ?? 0}** | Simulated reviewer checks (excluded from revenue): **${a.simulated_reviews ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"} | Chain IDs: ${a.chain_ids || "n/a"} | Providers: ${a.settlement_providers || "n/a"}`);
   } else {
-    lines.push("- Risk Gate payment attribution: skipped (migration not applied or table unavailable)");
+    lines.push("- Risk Gate payment attribution: skipped (table is bootstrapped on the first successful paid delivery)");
   }
 
   if (predgeRows && predgeRows[0]) {
