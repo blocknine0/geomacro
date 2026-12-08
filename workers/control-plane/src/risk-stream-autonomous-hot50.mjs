@@ -5,7 +5,7 @@
  * a licence, a verified independent event or a paid/signed GRO.
  * The existing stream Queue and dual-attester pipeline alone sign original GROs.
  */
-import {RISK_GATE_HOT50,hot50RiskGateEnabled} from "./risk-gate-hot50-scope.mjs";
+import {RISK_GATE_HOT50,RISK_GATE_NEXT50,RISK_GATE_HOT100,hot50RiskGateEnabled} from "./risk-gate-hot50-scope.mjs";
 import {phase2hCountry} from "../../../scripts/lib/phase2h-country-originals-195.mjs";
 import {riskPublisherSearchPlan} from "./risk-gate-global-news-search.mjs";
 import {issueDailyNewsBatch} from "./risk-stream-news-gro.mjs";
@@ -117,6 +117,16 @@ export const HOT50_STREAM_TARGETS=Object.freeze(RISK_GATE_HOT50.flatMap(country_
  }))));
 if(HOT50_STREAM_TARGETS.length!==150||HOT50_STREAM_TARGETS.some(x=>!x.name))
  fail("COUNTRY_REGISTRY_DRIFT");
+export const NEXT50_STREAM_TARGETS=Object.freeze(RISK_GATE_NEXT50.flatMap(country_iso3=>
+ HOT50_STREAM_CATEGORIES.map(category=>Object.freeze({
+  country_iso3,category,name:phase2hCountry(country_iso3)?.name
+ }))));
+export function planNext50StreamCells(now=Date.now(),perTick=3){
+ if(!Number.isFinite(now)||!Number.isInteger(perTick)||perTick<1||perTick>5)
+  fail("SCAN_PACE_INVALID");
+ const start=((Math.floor(now/60000)*perTick)%NEXT50_STREAM_TARGETS.length+NEXT50_STREAM_TARGETS.length)%NEXT50_STREAM_TARGETS.length;
+ return Array.from({length:perTick},(_,i)=>NEXT50_STREAM_TARGETS[(start+i)%NEXT50_STREAM_TARGETS.length]);
+}
 
 /** Consecutive cron-minute rotation: each slot visited within 75 minutes at
  * default 2 cells/min, with no long-running timer or manual dispatch. */
@@ -162,7 +172,7 @@ function sameEventOriginalPair(rows,category,now,signed=[]){
 export function projectHot50StreamCell(target,{
  discovery=[],evidence=[],search=[],signed=[],telegramTriggers=[]
 }={},now=Date.now()){
- if(!RISK_GATE_HOT50.includes(target?.country_iso3)||
+ if(!RISK_GATE_HOT100.includes(target?.country_iso3)||
    !HOT50_STREAM_CATEGORIES.includes(target?.category))fail("CELL_SCOPE_INVALID");
  const match=r=>r.country_iso3===target.country_iso3&&
   (LEGACY[r.category]??r.category)===target.category;
@@ -454,7 +464,8 @@ export async function runHot50AutonomousStreamTick(env,{
   console.error("HOT50_UNSIGNED_GRO_RETENTION_HELD");
  }
  const regular=planHot50StreamCells(now,perTick);
- const countries=JSON.stringify(RISK_GATE_HOT50);
+ const hot100On=env?.RISK_STREAM_HOT100_ENABLED==="1";
+ const countries=JSON.stringify(hot100On?RISK_GATE_HOT100:RISK_GATE_HOT50);
  const telegramTriggers=await boundedRead(env.DB,
   "SELECT country_iso3,category,published_at FROM telegram_research_json "+
   "WHERE country_iso3 IN (SELECT value FROM json_each(?)) "+
@@ -465,9 +476,10 @@ export async function runHot50AutonomousStreamTick(env,{
  const triggerTarget=scopedTelegramTriggers.map(r=>({country_iso3:r.country_iso3,
   category:({geopolitics:"GEOPOLITICS",macro:"MACRO_FX",rare_earth:"CRITICAL_MINERALS",
    critical_minerals:"CRITICAL_MINERALS"})[r.category]})).find(t=>
-    t.category&&HOT50_STREAM_TARGETS.some(x=>key(x)===key(t)));
- const targets=triggerTarget&&!regular.some(x=>key(x)===key(triggerTarget))&&regular.length>1?
+    t.category&&(HOT50_STREAM_TARGETS.some(x=>key(x)===key(t))||(hot100On&&NEXT50_STREAM_TARGETS.some(x=>key(x)===key(t)))));
+ const baseTargets=triggerTarget&&!regular.some(x=>key(x)===key(triggerTarget))&&regular.length>1?
   [regular[0],triggerTarget,...regular.slice(2)]:regular;
+ const targets=hot100On?[...baseTargets,...planNext50StreamCells(now,3)]:baseTargets;
  const pool=await loadPulse(env.DB,targets,now,scopedTelegramTriggers);
  const storedGroRows=pool.signed.length;
  const refreshedGroIds=new Set(),refreshedRows=[];
