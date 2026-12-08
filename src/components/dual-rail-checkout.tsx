@@ -20,6 +20,11 @@ const DODO_CHECKOUT_URLS: Record<string, string> = {
   "risk-gate-standard": "https://checkout.dodopayments.com/buy/pdt_0NteEosEliAQATCNMWKap?quantity=1",
   "risk-gate-best": "https://checkout.dodopayments.com/buy/pdt_0NteF85FYGM94UbJob7Vc?quantity=1",
 };
+const QUICK_PACKS: CheckoutSelection[] = [
+  { id: "risk-gate-small", name: "Small Risk Gate Pack", amountUsd: 15, credits: 1_800, kind: "monthly_plan" },
+  { id: "risk-gate-standard", name: "Standard Risk Gate Pack", amountUsd: 30, credits: 4_000, kind: "monthly_plan" },
+  { id: "risk-gate-best", name: "Best Risk Gate Pack", amountUsd: 60, credits: 9_000, kind: "monthly_plan" },
+];
 const RAILS={
   base:{...GEOMACRO_USDC_NATIVE_RAILS.base,chainName:"Base Mainnet",rpc:"https://mainnet.base.org",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18}},
   polygon:{...GEOMACRO_USDC_NATIVE_RAILS.polygon,chainName:"Polygon PoS Mainnet",rpc:"https://polygon-bor-rpc.publicnode.com",nativeCurrency:{name:"POL",symbol:"POL",decimals:18}},
@@ -32,6 +37,8 @@ function errorCode(value:unknown){return value instanceof Error?value.message:"R
 /** Mainnet-only, customer-authenticated USDC checkout. The server readiness
  * gate must pass before a send button or manual transfer instructions appear. */
 export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelection }) {
+  const [activeSelection,setActiveSelection]=useState<CheckoutSelection>(selection);
+  useEffect(()=>{setActiveSelection(selection);},[selection]);
   const [rail,setRail]=useState<"usdc"|"agent_x402">("usdc");
   const [network,setNetwork]=useState<Network>("base");
   const [wallets,setWallets]=useState<WalletProvider[]>([]);
@@ -138,7 +145,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
     if(!user||!walletAddress)throw Error("VERIFY_EMAIL_AND_BIND_WALLET_FIRST");
     if(!/^0x[0-9a-f]{64}$/i.test(hash.trim()))throw Error("TRANSACTION_HASH_INVALID");
     const response=await fetch("/api/v1/payments/usdc-pack-activate",{method:"POST",credentials:"same-origin",
-      headers:{"content-type":"application/json"},body:JSON.stringify({network,sku:selection.id,tx_hash:hash.trim().toLowerCase()})});
+      headers:{"content-type":"application/json"},body:JSON.stringify({network,sku:activeSelection.id,tx_hash:hash.trim().toLowerCase()})});
     const value=await response.json() as ApiResult;
     if(!response.ok||value.ok!==true)throw Error(value.error??value.code??"USDC_PACK_ACTIVATION_FAILED");
     if(value.api_key){setApiKey(value.api_key);setNotice(`Payment verified. ${value.credits_funded?.toLocaleString("en-US")} credits were added. Copy your API key now; it is shown once.`);}
@@ -148,7 +155,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
     if(!connectedProvider||!walletAddress)throw Error("CONNECT_AND_BIND_WALLET_FIRST");
     await switchToSelectedChain(connectedProvider);
     const result=await connectedProvider.request({method:"eth_sendTransaction",params:[{from:walletAddress,to:chain.asset,
-      data:encodeUsdcPackTransferCalldata(selection.amountUsd),value:"0x0"}]});
+      data:encodeUsdcPackTransferCalldata(activeSelection.amountUsd),value:"0x0"}]});
     if(typeof result!=="string"||!/^0x[0-9a-f]{64}$/i.test(result))throw Error("WALLET_TRANSACTION_HASH_INVALID");
     setTxHash(result);await submitTransferHash(result);
   }
@@ -168,16 +175,24 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
       <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <aside aria-label="Selected pricing product" className="self-start rounded-xl border border-border bg-background p-5">
           <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Selected product</p>
-          <h3 className="mt-3 text-lg font-semibold">{selection.name}</h3>
-          <p className="mt-3 text-4xl font-semibold">{"$"}{selection.amountUsd}<span className="ml-2 text-sm font-normal text-muted-foreground">USDC</span></p>
-          <p className="mt-3 font-medium">{selection.credits.toLocaleString("en-US")} credits</p>
+          <h3 className="mt-3 text-lg font-semibold">{activeSelection.name}</h3>
+          <p className="mt-3 text-4xl font-semibold">{"$"}{activeSelection.amountUsd}<span className="ml-2 text-sm font-normal text-muted-foreground">USDC</span></p>
+          <p className="mt-3 font-medium">{activeSelection.credits.toLocaleString("en-US")} credits</p>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">One-time pack purchase. Unused credits do not expire and roll over.</p>
-          <a href="#plans" className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Change pack</a>
-          {DODO_CHECKOUT_URLS[selection.id] && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {QUICK_PACKS.map(p => (
+              <button key={p.id} type="button" onClick={() => setActiveSelection(p)}
+                className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${activeSelection.id === p.id ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:text-foreground"}`}>
+                {"$"}{p.amountUsd} ({p.name.split(" ")[0]})
+              </button>
+            ))}
+          </div>
+          <a href="#plans" onClick={e => { e.preventDefault(); window.dispatchEvent(new CustomEvent("geomacro:change-pack")); }} className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Change pack</a>
+          {DODO_CHECKOUT_URLS[activeSelection.id] && (
             <div className="mt-5 border-t border-border pt-4">
-              <a href={DODO_CHECKOUT_URLS[selection.id]} target="_blank" rel="noopener noreferrer"
+              <a href={DODO_CHECKOUT_URLS[activeSelection.id]} target="_blank" rel="noopener noreferrer"
                 className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-foreground transition hover:opacity-90">
-                Pay {"$"}{selection.amountUsd} with Card, Apple Pay, or UPI
+                Pay {"$"}{activeSelection.amountUsd} with Card, Apple Pay, or UPI
               </a>
               <p className="mt-2 text-xs text-muted-foreground">Instant fiat checkout via Dodo Payments (Merchant of Record).</p>
             </div>
@@ -203,7 +218,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
               </select>
             </div>
             <div className="rounded-lg border border-border p-3 text-sm">
-              <p><span className="font-medium">Exact amount:</span> {selection.amountUsd.toFixed(2)} USDC</p>
+              <p><span className="font-medium">Exact amount:</span> {activeSelection.amountUsd.toFixed(2)} USDC</p>
               <p className="mt-1"><span className="font-medium">Recipient:</span> <code className="break-all">{USDC_PACK_RECIPIENT}</code></p>
               <p className="mt-1"><span className="font-medium">Chain ID:</span> {chain.chain_id} ({chain.caip2})</p>
               <p className="mt-1 break-all font-mono text-xs text-muted-foreground">Native USDC contract: {chain.asset}</p>
@@ -235,7 +250,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
             </div>
             {checkoutEnabled&&walletAddress&&user&&<div className="space-y-3 rounded-lg border border-primary/30 bg-primary/5 p-4">
               <button type="button" disabled={busy} onClick={()=>void safely(sendUsdc)}
-                className="w-full rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50">Send {selection.amountUsd.toFixed(2)} USDC from connected wallet</button>
+                className="w-full rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50">Send {activeSelection.amountUsd.toFixed(2)} USDC from connected wallet</button>
               <p className="text-center text-xs text-muted-foreground">Or transfer manually to the recipient above, then paste the transaction hash.</p>
               <label className="block text-sm">Mainnet transaction hash<input value={txHash} onChange={e=>setTxHash(e.target.value)} placeholder="0x…" spellCheck={false}
                 className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 font-mono text-xs"/></label>
