@@ -68,14 +68,16 @@ export function assessReviewedAdditiveBindingParity(base,candidate,reviewed=[]){
     baseline_count:a.size,candidate_count:b.size});
 }
 
-// Strict reviewed transition for zero-traffic Hot50 research Workers.
-// This does not authorize payment, certified Risk Indices or release-hold removal.
+// Strict reviewed transition for zero-traffic Hot50/HOT100 research Workers.
+// HOT100 requires a separate owner confirmation. This does not authorize payment,
+// certified Risk Indices or release-hold removal.
 export const REVIEWED_HOT50_RUNTIME_VARS=Object.freeze({
  RISK_GATE_COUNTRY_SCOPE:"HOT50",
  RISK_STREAM_ACTIVE:"0",
  STREAM_INGESTION_ENABLED:"false",
  STREAM_MODE:"DISABLED",
  RISK_STREAM_HOT50_AUTONOMOUS_ENABLED:"0",
+ RISK_STREAM_HOT100_ENABLED:"0",
  GEOMACRO_COMMERCIAL_STREAM_RELEASE:"0",
  RISK_STREAM_CANARY_HOLD_CLEARED:"0",
  RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED:"0"
@@ -87,6 +89,7 @@ export function reviewedHot50CandidateVars(sha,predgeRuntimeVars={}){
   STREAM_INGESTION_ENABLED:predgeRuntimeVars.STREAM_INGESTION_ENABLED??REVIEWED_HOT50_RUNTIME_VARS.STREAM_INGESTION_ENABLED,
   STREAM_MODE:predgeRuntimeVars.STREAM_MODE??REVIEWED_HOT50_RUNTIME_VARS.STREAM_MODE,
   RISK_STREAM_HOT50_AUTONOMOUS_ENABLED:predgeRuntimeVars.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED??REVIEWED_HOT50_RUNTIME_VARS.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED,
+  RISK_STREAM_HOT100_ENABLED:predgeRuntimeVars.RISK_STREAM_HOT100_ENABLED??REVIEWED_HOT50_RUNTIME_VARS.RISK_STREAM_HOT100_ENABLED,
   GEOMACRO_COMMERCIAL_STREAM_RELEASE:"0",
   RISK_STREAM_CANARY_HOLD_CLEARED:"0",
   RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED:"0"
@@ -95,6 +98,7 @@ export function reviewedHot50CandidateVars(sha,predgeRuntimeVars={}){
     !["false","true"].includes(stream.STREAM_INGESTION_ENABLED)||
     !["DISABLED","PRODUCTION"].includes(stream.STREAM_MODE)||
     !["0","1"].includes(stream.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED)||
+    !["0","1"].includes(stream.RISK_STREAM_HOT100_ENABLED)||
     !["0","1"].includes(stream.GEOMACRO_COMMERCIAL_STREAM_RELEASE)||
     !["0","1"].includes(stream.RISK_STREAM_CANARY_HOLD_CLEARED)||
     !["0","1"].includes(stream.RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED))
@@ -104,7 +108,11 @@ export function reviewedHot50CandidateVars(sha,predgeRuntimeVars={}){
   stream.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED==="1";
  const anyResearchOn=stream.RISK_STREAM_ACTIVE==="1"||
   stream.STREAM_INGESTION_ENABLED==="true"||stream.STREAM_MODE==="PRODUCTION"||
-  stream.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED==="1";
+  stream.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED==="1"||
+  stream.RISK_STREAM_HOT100_ENABLED==="1";
+ if(stream.RISK_STREAM_HOT100_ENABLED==="1"&&
+    predgeRuntimeVars.HOT100_RUNTIME_CONFIRMATION!=="ENABLE_HOT100_RESEARCH_NO_FUNDS")
+  deny("HOT100_EXPLICIT_NO_FUNDS_APPROVAL_REQUIRED");
  if(anyResearchOn&&!researchOn)deny("RISK_STREAM_RESEARCH_FLAGS_INCOMPLETE");
  if(["GEOMACRO_COMMERCIAL_STREAM_RELEASE","RISK_STREAM_CANARY_HOLD_CLEARED",
      "RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED"].some(name=>
