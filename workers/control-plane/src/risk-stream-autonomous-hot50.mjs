@@ -1,5 +1,5 @@
 /**
- * Continuously rotating Hot50 x 3-category research / corroboration census.
+ * Continuously rotating Hot50 x 3-category census, with separately gated NEXT50 expansion.
  * Reuses five existing non-commercial D1 lanes, real stream originals and
  * Google News global discovery index. An index is NEVER an original publisher,
  * a licence, a verified independent event or a paid/signed GRO.
@@ -270,8 +270,12 @@ async function loadPulse(db,targets,now,telegramTriggers=[]){
 /** One restricted Google News metadata-only search. No automatic publisher
  * full-text fetch, no unlicensed text copying and no synthetic event claims. */
 export async function probeHot50GlobalSearch(target,{now=Date.now(),fetcher=fetch}={}){
- const rotationIndex=HOT50_STREAM_TARGETS.findIndex(x=>
+ const hot50Index=HOT50_STREAM_TARGETS.findIndex(x=>
   x.country_iso3===target.country_iso3&&x.category===target.category);
+ const next50Index=NEXT50_STREAM_TARGETS.findIndex(x=>
+  x.country_iso3===target.country_iso3&&x.category===target.category);
+ const rotationIndex=hot50Index>=0?hot50Index:
+  next50Index>=0?HOT50_STREAM_TARGETS.length+next50Index:-1;
  if(rotationIndex<0)return {status:"SEARCH_CELL_UNAVAILABLE",leads:[]};
  const plan=riskPublisherSearchPlan({name:target.name,category:target.category},now,rotationIndex);
  const url=new URL(plan.url);
@@ -553,7 +557,7 @@ export async function runHot50AutonomousStreamTick(env,{
   }
  }
  return {status:hot50ResearchTickStatus(dailyNewsState),
-  cells_checked:targets.length,total_cells:150,categories:HOT50_STREAM_CATEGORIES,
+  cells_checked:targets.length,total_cells:hot100On?300:150,categories:HOT50_STREAM_CATEGORIES,
   basic_research_cells:basic,internal_signed_standard_cells:internalStandard,
   standard_hold_cells:held,complex_verified_cells:complexReady,
   rejected_unsigned_or_tampered_gro_rows:storedGroRows-pool.signed.length,
