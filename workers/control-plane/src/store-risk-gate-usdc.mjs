@@ -301,7 +301,7 @@ let facts,decision,streamGro=null,legacyGro=null;
    if(typeof env.DB.batch!=="function")throw new Error("D1_BATCH_UNAVAILABLE");
    const receiptInsert=env.DB.prepare(`INSERT INTO usdc_pay_per_call_receipts
     (network,tx_hash,request_id,tier,amount_atomic,payer,occurred_at)
-    VALUES(?,?,?,?,?,?,?)`).bind(network,txHash,parsed.request_id,parsed.tier,
+    VALUES(?,?,?,?,?,?,?)`).bind(network,paymentAttribution.tx_hash,parsed.request_id,parsed.tier,
       amountAtomic,paymentAttribution.payer,nowIso);
    const attributionInsert=env.DB.prepare(`INSERT INTO usdc_pay_per_call_attribution
     (network,chain_id,tx_hash,request_id,idempotency_key,product,subject_type,subject_id,country_iso3,
