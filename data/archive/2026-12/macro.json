@@ -2,8 +2,27 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "macro",
-  "updated_at": "2026-12-08T12:49:35.531Z",
+  "updated_at": "2026-12-08T16:15:01.572Z",
   "signals": [
+    {
+      "id": "macro-4004bfdd",
+      "category": "macro",
+      "title": "Geomacro finds SEC proposed Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
+      "why_it_matters": "An original regulator release concerning digital assets can affect custody, financial-market access or settlement oversight. It verifies the issuer announcement, not allegations, independent corroboration, BTC/ETH prices or price impact.",
+      "what_changed": "SEC proposed Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets.",
+      "geography": null,
+      "development_type": "official update",
+      "topic": "digital-asset policy and market structure",
+      "published_at": "2026-12-08T14:06:33.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "U.S. Securities and Exchange Commission"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "macro-dcd9f717",
       "category": "macro",

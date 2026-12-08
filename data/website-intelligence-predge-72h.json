@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-08T15:25:18.588Z",
+  "checked_at": "2026-12-08T16:15:01.572Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -14,11 +14,11 @@
   "max_items": 600,
   "item_count": 600,
   "counts": {
-    "geopolitics": 322,
-    "macro": 193,
+    "geopolitics": 321,
+    "macro": 194,
     "rare_earth": 85
   },
-  "source_native_ids_sha256": "3bb4c3416fa29afb798d18841d750a133f647a1cd1b99b384282b0aa1faa83ad",
+  "source_native_ids_sha256": "e3cbb712d49f919e0c0efc6fecf141a5c9d1fcb07e037f2ff75920aacba7806f",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,25 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "macro-4004bfdd",
+      "category": "macro",
+      "title": "Geomacro finds SEC proposed Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
+      "why_it_matters": "An original regulator release concerning digital assets can affect custody, financial-market access or settlement oversight. It verifies the issuer announcement, not allegations, independent corroboration, BTC/ETH prices or price impact.",
+      "what_changed": "SEC proposed Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets.",
+      "geography": null,
+      "development_type": "official update",
+      "topic": "digital-asset policy and market structure",
+      "published_at": "2026-12-08T14:06:33.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "U.S. Securities and Exchange Commission"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-3989992c",
       "category": "geopolitics",
@@ -12595,27 +12614,6 @@
       "event_action": "Reported Update",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-06T17:29:00.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-e81b9d29",
-      "category": "geopolitics",
-      "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Iran (IRN)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Iran; direction is uncertain (a watchpoint with direction not yet established).",
-      "why_it_matters": "WHY IT MATTERS — Risk: uncertain geopolitical security pressure in Iran → Downstream effect: routing, transit continuity and insurance costs may shift → Price impact channel: regional freight and war-risk insurance rates. Action Posture: REQUIRE_APPROVAL.",
-      "topic": "geopolitical security",
-      "geography": "Iran",
-      "country_iso3": "IRN",
-      "corridor": null,
-      "event_direction": "uncertain",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-06T17:08:42.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
