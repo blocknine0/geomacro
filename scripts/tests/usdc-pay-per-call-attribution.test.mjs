@@ -142,6 +142,7 @@ test("runtime bootstrap preserves old receipts as explicitly partial and creates
   assert.match(worker, /LOWER\(payer\)/);
   assert.match(worker, /legacy_receipts_backfilled_v1/);
   assert.match(worker, /LEGACY_SIGNED_HASH_UNAVAILABLE/);
+  assert.match(worker, /request_id LIKE 'xlayer:okx-review:%' THEN 'SIMULATED_REVIEW'/);
   assert.match(worker, /LEGACY_PARTIAL/);
   assert.match(worker, /idx_usdc_pay_per_call_attribution_payer/);
   assert.match(worker, /idx_usdc_pay_per_call_attribution_idempotency/);
@@ -167,6 +168,8 @@ test("Risk Gate receipt and signed attribution are persisted in one D1 batch; da
   const daily = fs.readFileSync(new URL("../ops/auto-gtm-daily.mjs", import.meta.url), "utf8");
   assert.match(daily, /FROM usdc_pay_per_call_attribution/);
   assert.match(daily, /COUNT\(DISTINCT payer\)/);
+  assert.match(daily, /request_id NOT LIKE 'xlayer:okx-review:%'/);
+  assert.match(daily, /simulated_review_calls/);
   assert.match(daily, /usdc_24h/);
   assert.match(daily, /total_usdc/);
   assert.match(daily, /settlement_providers/);
