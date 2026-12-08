@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution (
   chain_id INTEGER,
   tx_hash TEXT NOT NULL,
   request_id TEXT NOT NULL,
+  idempotency_key TEXT,
   product TEXT NOT NULL,
   subject_type TEXT,
   subject_id TEXT,
@@ -47,6 +48,8 @@ CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_payer
   ON usdc_pay_per_call_attribution(payer);
 CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_request
   ON usdc_pay_per_call_attribution(request_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_idempotency
+  ON usdc_pay_per_call_attribution(idempotency_key) WHERE idempotency_key IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_tier
   ON usdc_pay_per_call_attribution(tier, category);
 
