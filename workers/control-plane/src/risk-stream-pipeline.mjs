@@ -78,8 +78,10 @@ export function riskStreamRuntimeStatus(env){
  const researchFlags={active:env?.RISK_STREAM_ACTIVE==="1",
   ingestion_enabled:env?.STREAM_INGESTION_ENABLED==="true",
   production_mode:env?.STREAM_MODE==="PRODUCTION",
-  hot50_research_enabled:env?.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED==="1"};
- const ready=Object.values(researchFlags).every(Boolean)&&
+  hot50_research_enabled:env?.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED==="1",
+  hot100_research_enabled:env?.RISK_STREAM_HOT100_ENABLED==="1"};
+ const ready=researchFlags.active&&researchFlags.ingestion_enabled&&
+  researchFlags.production_mode&&researchFlags.hot50_research_enabled&&
   typeof env?.RISK_STREAM_QUEUE?.sendBatch==="function"&&
   typeof env?.DB?.prepare==="function"&&typeof env?.DB?.batch==="function"&&
   String(env?.CONTROL_PLANE_TOKEN??"").trim().length>=32;
