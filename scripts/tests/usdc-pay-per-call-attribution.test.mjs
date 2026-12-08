@@ -90,6 +90,16 @@ test("Worker chain IDs stay aligned with the canonical native-USDC rail identiti
   assert.match(identities, /id:"polygon",name:"Polygon",chain_id:137/);
 });
 
+test("official reviewer simulation is explicitly excluded from paid revenue", () => {
+  const row = buildUsdcPayPerCallAttribution({
+    ...base,
+    settledVia: "okx_official_review_test",
+  });
+  assert.equal(row.is_simulated, true);
+  assert.equal(row.settlement_status, "SIMULATED_REVIEW");
+  assert.equal(row.attribution_status, "SIMULATED_NOT_REVENUE");
+});
+
 test("unknown chain ID is marked partial rather than inferred", () => {
   const row = buildUsdcPayPerCallAttribution({ ...base, network: "xlayer" });
   assert.equal(row.chain_id, null);
@@ -148,6 +158,7 @@ test("Risk Gate receipt and signed attribution are persisted in one D1 batch; da
   assert.match(worker, /await env\.DB\.batch\(batchStatements\)/);
   assert.match(worker, /payment_attribution:paymentAttribution/);
   assert.match(worker, /USDC_REQUEST_ALREADY_USED/);
+  assert.match(worker, /if\(!paymentAttribution\.is_simulated\)batchStatements\.push\(receiptInsert\)/);
   assert.match(worker, /settled_via/);
   const apiRoute = fs.readFileSync(new URL("../../src/routes/api.v1.payments.usdc-risk-gate.ts", import.meta.url), "utf8");
   assert.match(apiRoute, /settled_via: proof\.settled_via/);
@@ -159,5 +170,6 @@ test("Risk Gate receipt and signed attribution are persisted in one D1 batch; da
   assert.match(daily, /usdc_24h/);
   assert.match(daily, /total_usdc/);
   assert.match(daily, /settlement_providers/);
+  assert.match(daily, /SIMULATED_REVIEW/);
   assert.match(daily, /payer wallets/);
 });
