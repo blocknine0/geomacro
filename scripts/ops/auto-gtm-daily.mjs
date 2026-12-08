@@ -111,6 +111,9 @@ async function collectRevenueAndTraffic() {
     fetchCloudflareTraffic(),
     queryD1(`SELECT
       COUNT(*) AS total_calls,
+      COUNT(DISTINCT payer) AS unique_payers,
+      GROUP_CONCAT(DISTINCT tier) AS tiers,
+      GROUP_CONCAT(DISTINCT network) AS networks,
       COALESCE(SUM(CAST(amount_atomic AS REAL)), 0) / 1000000.0 AS total_usdc,
       SUM(CASE WHEN occurred_at >= datetime('now', '-1 day') THEN 1 ELSE 0 END) AS calls_24h,
       COALESCE(SUM(CASE WHEN occurred_at >= datetime('now', '-1 day') THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS usdc_24h
@@ -143,7 +146,7 @@ async function collectRevenueAndTraffic() {
 
   if (payPerCallRows && payPerCallRows[0]) {
     const r = payPerCallRows[0];
-    lines.push(`- x402 Pay-Per-Call USDC (24h): **${r.calls_24h ?? 0}** paid calls (**$${Number(r.usdc_24h ?? 0).toFixed(2)} USDC**) | All-time: **${r.total_calls ?? 0}** calls (**$${Number(r.total_usdc ?? 0).toFixed(2)} USDC**)`);
+    lines.push(`- x402 Pay-Per-Call USDC (24h): **${r.calls_24h ?? 0}** paid calls (**${Number(r.usdc_24h ?? 0).toFixed(2)} USDC**) | All-time: **${r.total_calls ?? 0}** calls (**${Number(r.total_usdc ?? 0).toFixed(2)} USDC**) from **${r.unique_payers ?? 0}** payer wallets | Tiers: ${r.tiers || "n/a"} | Networks: ${r.networks || "n/a"}`);
   } else {
     lines.push("- D1 x402 revenue: skipped or table empty");
   }
