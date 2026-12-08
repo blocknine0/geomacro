@@ -131,6 +131,7 @@ async function collectRevenueAndTraffic() {
       SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' AND attribution_status!='FULL' THEN 1 ELSE 0 END) AS partial_attributions,
       SUM(CASE WHEN settlement_status='LEGACY_RECEIPT_RECORDED' THEN 1 ELSE 0 END) AS legacy_receipts,
       SUM(CASE WHEN settlement_status='SIMULATED_REVIEW' THEN 1 ELSE 0 END) AS simulated_reviews,
+      SUM(CASE WHEN settlement_status='SIMULATED_REVIEW' AND settlement_provider='okx_official_review_test' THEN 1 ELSE 0 END) AS new_simulated_reviews,
       GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN tier END) AS tiers,
       GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN category END) AS categories,
       GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN network END) AS networks,
@@ -151,14 +152,14 @@ async function collectRevenueAndTraffic() {
 
   if (payPerCallRows && payPerCallRows[0]) {
     const r = payPerCallRows[0];
-    lines.push(`- x402 Pay-Per-Call USDC (24h): **${r.calls_24h ?? 0}** paid calls (**${Number(r.usdc_24h ?? 0).toFixed(2)} USDC**) | All-time: **${r.total_calls ?? 0}** calls (**${Number(r.total_usdc ?? 0).toFixed(2)} USDC**) from **${r.unique_payers ?? 0}** payer wallets | Simulated reviewer checks excluded: **${r.simulated_review_calls ?? 0}** | Tiers: ${r.tiers || "n/a"} | Networks: ${r.networks || "n/a"}`);
+    lines.push(`- x402 Pay-Per-Call USDC (24h): **${r.calls_24h ?? 0}** paid calls (**${Number(r.usdc_24h ?? 0).toFixed(2)} USDC**) | All-time: **${r.total_calls ?? 0}** calls (**${Number(r.total_usdc ?? 0).toFixed(2)} USDC**) from **${r.unique_payers ?? 0}** payer wallets | Legacy simulated reviewer receipts excluded: **${r.simulated_review_calls ?? 0}** | Tiers: ${r.tiers || "n/a"} | Networks: ${r.networks || "n/a"}`);
   } else {
     lines.push("- D1 x402 revenue: skipped or table empty");
   }
 
   if (payPerCallAttributionRows && payPerCallAttributionRows[0]) {
     const a = payPerCallAttributionRows[0];
-    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records / **${Number(a.usdc_24h ?? 0).toFixed(2)} USDC** from **${a.payers_24h ?? 0}** payer wallets | All-time verified: **${a.total_attributions ?? 0}** records / **${Number(a.total_usdc ?? 0).toFixed(2)} USDC** / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Partial: **${a.partial_attributions ?? 0}** | Legacy receipts: **${a.legacy_receipts ?? 0}** | Simulated reviewer checks (excluded from revenue): **${a.simulated_reviews ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"} | Chain IDs: ${a.chain_ids || "n/a"} | Providers: ${a.settlement_providers || "n/a"}`);
+    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records / **${Number(a.usdc_24h ?? 0).toFixed(2)} USDC** from **${a.payers_24h ?? 0}** payer wallets | All-time verified: **${a.total_attributions ?? 0}** records / **${Number(a.total_usdc ?? 0).toFixed(2)} USDC** / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Partial: **${a.partial_attributions ?? 0}** | Legacy receipts: **${a.legacy_receipts ?? 0}** | New simulated reviewer checks (excluded from revenue): **${a.new_simulated_reviews ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"} | Chain IDs: ${a.chain_ids || "n/a"} | Providers: ${a.settlement_providers || "n/a"}`);
   } else {
     lines.push("- Risk Gate payment attribution: skipped (table is bootstrapped on the first successful paid delivery)");
   }
