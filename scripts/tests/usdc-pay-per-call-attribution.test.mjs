@@ -97,6 +97,9 @@ test("migration preserves old receipts as explicitly partial and creates full at
   assert.match(migration, /LEGACY_SIGNED_HASH_UNAVAILABLE/);
   assert.match(migration, /LEGACY_PARTIAL/);
   assert.match(migration, /idx_usdc_pay_per_call_attribution_payer/);
+  assert.match(migration, /USDC_PAY_PER_CALL_ATTRIBUTION_APPEND_ONLY/);
+  assert.match(migration, /BEFORE UPDATE ON usdc_pay_per_call_attribution/);
+  assert.match(migration, /BEFORE DELETE ON usdc_pay_per_call_attribution/);
 });
 
 test("Risk Gate receipt and signed attribution are persisted in one D1 batch; daily report exposes counts only", () => {
@@ -106,6 +109,9 @@ test("Risk Gate receipt and signed attribution are persisted in one D1 batch; da
   ), "utf8");
   assert.match(worker, /await env\.DB\.batch\(\[receiptInsert,attributionInsert\]\)/);
   assert.match(worker, /payment_attribution:paymentAttribution/);
+  const apiRoute = fs.readFileSync(new URL("../../src/routes/api.v1.payments.usdc-risk-gate.ts", import.meta.url), "utf8");
+  assert.match(apiRoute, /let enrichedValue: Record<string, unknown> = value/);
+  assert.match(apiRoute, /\.\.\.enrichedValue, usdc_payment_proof: proof/);
   const daily = fs.readFileSync(new URL("../ops/auto-gtm-daily.mjs", import.meta.url), "utf8");
   assert.match(daily, /FROM usdc_pay_per_call_attribution/);
   assert.match(daily, /COUNT\(DISTINCT payer\)/);
