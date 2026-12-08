@@ -59,3 +59,15 @@ SELECT
   'LEGACY_RECEIPT_RECORDED', 'LEGACY_SIGNED_HASH_UNAVAILABLE',
   'LEGACY_PARTIAL', occurred_at
 FROM usdc_pay_per_call_receipts;
+
+CREATE TRIGGER IF NOT EXISTS trg_usdc_pay_per_call_attribution_no_update
+BEFORE UPDATE ON usdc_pay_per_call_attribution
+BEGIN
+  SELECT RAISE(ABORT, 'USDC_PAY_PER_CALL_ATTRIBUTION_APPEND_ONLY');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_usdc_pay_per_call_attribution_no_delete
+BEFORE DELETE ON usdc_pay_per_call_attribution
+BEGIN
+  SELECT RAISE(ABORT, 'USDC_PAY_PER_CALL_ATTRIBUTION_APPEND_ONLY');
+END;
