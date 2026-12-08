@@ -85,8 +85,9 @@ test("reviewed Hot50 flags and exact additive secrets pass without broadening re
   version(streamCandidate),sha,REVIEWABLE_ADDITIVE_SECRETS,researchRuntime);
  assert.equal(result.status,"PASS_REVIEWED_HOT50_PARITY");
  assert.equal(result.source_sha,sha);
- assert.equal(result.additions.length,REVIEWABLE_ADDITIVE_SECRETS.length+1);
+ assert.equal(result.additions.length,REVIEWABLE_ADDITIVE_SECRETS.length+2);
  assert.equal(result.additions.includes("STREAM_MODE"),true);
+ assert.equal(result.additions.includes("RISK_STREAM_HOT100_ENABLED"),true);
  const delta=diagnoseReviewedHot50BindingDelta(version(streamBaseline),
   version(streamCandidate),sha,REVIEWABLE_ADDITIVE_SECRETS,researchRuntime);
  assert.deepEqual(delta.expected_additions_missing,[]);
