@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-08T16:15:01.572Z",
+  "checked_at": "2026-12-08T16:48:19.389Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -14,11 +14,11 @@
   "max_items": 600,
   "item_count": 600,
   "counts": {
-    "geopolitics": 321,
+    "geopolitics": 320,
     "macro": 194,
-    "rare_earth": 85
+    "rare_earth": 86
   },
-  "source_native_ids_sha256": "e3cbb712d49f919e0c0efc6fecf141a5c9d1fcb07e037f2ff75920aacba7806f",
+  "source_native_ids_sha256": "e72c9fc95af5f9d2971a8e78a952a1b070ab1d71e8090b0d5555c59587d6ec7a",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -45,6 +45,27 @@
         "U.S. Securities and Exchange Commission"
       ],
       "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-a99d69c8",
+      "category": "rare_earth",
+      "title": "GeoMacro Critical Minerals Brief · Mining & Mineral Processing — Canada (CAN)",
+      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported policy or operating action by mineral processors and refining operators, affecting Mining & Mineral Processing in Canada; direction is uncertain (a watchpoint with direction not yet established).",
+      "why_it_matters": "WHY IT MATTERS — Risk: uncertain Mining & Mineral Processing pressure in Canada → Downstream effect: processor access, conversion capacity and industrial input availability may shift → Price impact channel: critical-mineral benchmark and regional concentrate premiums. Action Posture: REQUIRE_APPROVAL.",
+      "topic": "Mining & Mineral Processing",
+      "geography": "Canada",
+      "country_iso3": "CAN",
+      "corridor": null,
+      "event_direction": "uncertain",
+      "event_action": "Reported Policy or Operating Action",
+      "development_type": "unverified OSINT feed observation",
+      "published_at": "2026-12-08T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "osint_feed_observed_unverified",
       "same_event_corrob_verified": false,
       "severity": null
     },
@@ -12581,27 +12602,6 @@
     },
     {
       "id": "geopolitics-2813f632",
-      "category": "geopolitics",
-      "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Ukraine (UKR)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Ukraine; direction is uncertain (a watchpoint with direction not yet established).",
-      "why_it_matters": "WHY IT MATTERS — Risk: uncertain geopolitical security pressure in Ukraine → Downstream effect: routing, transit continuity and insurance costs may shift → Price impact channel: regional freight and war-risk insurance rates. Action Posture: REQUIRE_APPROVAL.",
-      "topic": "geopolitical security",
-      "geography": "Ukraine",
-      "country_iso3": "UKR",
-      "corridor": null,
-      "event_direction": "uncertain",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-06T17:29:00.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-a616c039",
       "category": "geopolitics",
       "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Ukraine (UKR)",
       "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Ukraine; direction is uncertain (a watchpoint with direction not yet established).",
