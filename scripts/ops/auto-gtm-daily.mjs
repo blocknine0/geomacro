@@ -122,7 +122,7 @@ async function collectRevenueAndTraffic() {
       SUM(CASE WHEN julianday(created_at) >= julianday('now', '-1 day') THEN 1 ELSE 0 END) AS attributions_24h,
       COUNT(DISTINCT CASE WHEN julianday(created_at) >= julianday('now', '-1 day') THEN payer END) AS payers_24h,
       SUM(CASE WHEN attribution_status='FULL' THEN 1 ELSE 0 END) AS full_attributions,
-      SUM(CASE WHEN attribution_status='LEGACY_PARTIAL' THEN 1 ELSE 0 END) AS legacy_partial,
+      SUM(CASE WHEN attribution_status!='FULL' THEN 1 ELSE 0 END) AS partial_attributions,
       GROUP_CONCAT(DISTINCT tier) AS tiers,
       GROUP_CONCAT(DISTINCT category) AS categories,
       GROUP_CONCAT(DISTINCT network) AS networks
@@ -148,7 +148,7 @@ async function collectRevenueAndTraffic() {
 
   if (payPerCallAttributionRows && payPerCallAttributionRows[0]) {
     const a = payPerCallAttributionRows[0];
-    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records from **${a.payers_24h ?? 0}** payer wallets | All-time: **${a.total_attributions ?? 0}** records / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Legacy partial: **${a.legacy_partial ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"}`);
+    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records from **${a.payers_24h ?? 0}** payer wallets | All-time: **${a.total_attributions ?? 0}** records / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Partial/legacy: **${a.partial_attributions ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"}`);
   } else {
     lines.push("- Risk Gate payment attribution: skipped (migration not applied or table unavailable)");
   }
