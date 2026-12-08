@@ -44,6 +44,11 @@ export const Route = createFileRoute("/pricing")({
 
 function PricingPage() {
   const [activeTab, setActiveTab] = useState<PricingTab>("plans");
+  useEffect(() => {
+    const onChangePack = () => setActiveTab("plans");
+    window.addEventListener("geomacro:change-pack", onChangePack);
+    return () => window.removeEventListener("geomacro:change-pack", onChangePack);
+  }, []);
 
   useEffect(() => {
     const hash = window.location.hash.slice(1);
@@ -141,7 +146,6 @@ function PricingPage() {
         <LowBarrierPricing
           activeView={activeTab === "payment-checkout" ? "payment" : "packs"}
           onSelectPackForCheckout={() => setActiveTab("payment-checkout")}
-          onChangePack={() => setActiveTab("plans")}
         />
       </section>
 

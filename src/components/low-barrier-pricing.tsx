@@ -12,11 +12,9 @@ const RISK_GATE_PACKS = [
 export function LowBarrierPricing({
   activeView = "all",
   onSelectPackForCheckout,
-  onChangePack,
 }: {
   activeView?: "all" | "packs" | "payment";
   onSelectPackForCheckout?: () => void;
-  onChangePack?: () => void;
 }) {
   const initialPack = RISK_GATE_PACKS[0];
   const [selection, setSelection] = useState<CheckoutSelection>({
@@ -81,7 +79,7 @@ export function LowBarrierPricing({
       </div>
 
       <div className={activeView === "packs" ? "hidden" : ""}>
-        <LockedDualRailCheckout selection={selection} onChangePack={onChangePack} onSelectPack={setSelection} />
+        <LockedDualRailCheckout selection={selection} />
       </div>
 
     </section>
