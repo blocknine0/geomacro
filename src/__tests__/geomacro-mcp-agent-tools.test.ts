@@ -192,7 +192,9 @@ describe("Geomacro MCP + thin agent contract", () => {
 
   it("requires an exact SKU for store_product_query but infers it for natural-language paid questions",()=>{
     expect(()=>geomacroAgentToolToCanonicalQuery("store_product_query",{
+      question:"What is the current macro risk in India?",
       subjects:[{type:"country",country_iso3:"IND"}],
+      topics:["macro_risk"],
     })).toThrow("STORE_PRODUCT_SELECTION_REQUIRED");
     const inferred=geomacroAgentToolToCanonicalQuery("paid_structured_answer",{
       question:"Assess India's geopolitical, macro/FX and critical-minerals exposure",
