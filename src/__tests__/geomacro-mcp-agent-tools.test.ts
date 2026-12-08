@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   GEOMACRO_AGENT_TOOL_NAMES,
+  GEOMACRO_AGENT_TOOLS,
   GEOMACRO_MCP_PATH,
   GEOMACRO_MCP_PROTOCOL_VERSION,
   geomacroAgentToolToCanonicalQuery,
@@ -44,8 +45,8 @@ function modernRequest(method: string, params: Record<string, unknown> = {}) {
 describe("Geomacro MCP + thin agent contract", () => {
   it("publishes three category question tools alongside the seven existing bounded tools", async () => {
     expect(GEOMACRO_AGENT_TOOL_NAMES).toEqual([
-      "store_product_query",
       "paid_structured_answer",
+      "store_product_query",
       "answer_question",
       "geopolitics_query",
       "macro_fx_query",
@@ -67,6 +68,12 @@ describe("Geomacro MCP + thin agent contract", () => {
     expect(body.result.tools.map((tool: any) => tool.name)).toEqual(
       GEOMACRO_AGENT_TOOL_NAMES,
     );
+    expect(body.result.tools[0].name).toBe("paid_structured_answer");
+    expect(body.result.tools[0].description).toContain("omit product");
+    expect(body.result.tools[1].name).toBe("store_product_query");
+    expect(body.result.tools[1].description).toContain("exact Geomacro capability and variant SKU");
+    expect(GEOMACRO_AGENT_TOOLS.find(tool=>tool.name==="paid_structured_answer")?.description)
+      .not.toContain("X Layer");
     expect(body.result.ttlMs).toBe(3_600_000);
     expect(body.result.cacheScope).toBe("public");
     for (const tool of body.result.tools) {
@@ -85,7 +92,9 @@ describe("Geomacro MCP + thin agent contract", () => {
     expect(response.status).toBe(200);
     expect(body.result.supportedVersions).toEqual(["2026-07-28"]);
     expect(body.result.capabilities.tools.listChanged).toBe(false);
-    expect(body.result.instructions).toContain("canonical x402 intelligence API");
+    expect(body.result.instructions).toContain("paid_structured_answer");
+    expect(body.result.instructions).toContain("store_product_query requires an exact capability and variant");
+    expect(body.result.instructions).toContain("/api/v1/pricing");
     expect(body.result.instructions).toContain("No tool authorizes");
   });
 
@@ -181,6 +190,16 @@ describe("Geomacro MCP + thin agent contract", () => {
     });
   });
 
+  it("requires an exact SKU for store_product_query but infers it for natural-language paid questions",()=>{
+    expect(()=>geomacroAgentToolToCanonicalQuery("store_product_query",{
+      subjects:[{type:"country",country_iso3:"IND"}],
+    })).toThrow("STORE_PRODUCT_SELECTION_REQUIRED");
+    const inferred=geomacroAgentToolToCanonicalQuery("paid_structured_answer",{
+      question:"Assess India's geopolitical, macro/FX and critical-minerals exposure",
+    });
+    expect(inferred.product).toBeDefined();
+  });
+
   it("routes a natural-language paid machine question to the exact canonical SKU, not a second paywall", () => {
     const query=geomacroAgentToolToCanonicalQuery("paid_structured_answer",{
       question:"ভারতের মুদ্রাস্ফীতি ও বৈদেশিক মুদ্রার রিজার্ভ",
@@ -251,6 +270,7 @@ describe("Geomacro MCP + thin agent contract", () => {
     const initBody = await initRes.json() as any;
     expect(initBody.result.protocolVersion).toBe("2025-03-26");
     expect(initBody.result.serverInfo.name).toBe("geomacro");
+    expect(initBody.result.instructions).toContain("paid_structured_answer");
 
     const notifRes = await geomacroMcpHandlers.POST({
       request: new Request("https://geomacro.live/api/mcp", {
