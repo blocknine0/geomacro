@@ -563,7 +563,7 @@
     "ingest-reliefweb-live.yml": "Ingest ReliefWeb live metadata into canonical private D1",
     "rss-private-d1-15m.yml": "RSS canonical private D1 originals every 15 minutes",
     "part2-source-d1-acceptance.yml": "Part 2 Source D1 and Rights Acceptance",
-    "hot50-direct-original-news-20m.yml": "Hot-50 Direct Original News (20-Minute Cron)",
+    "hot50-direct-original-news-20m.yml": "Hot-100 Direct Original News (20-Minute Cron)",
     "cloudflare-five-usd-spend-blocks.yml": "Cloudflare $5 Workers Paid Spend Blocks (No Plan Purchase)",
     "geomacro-protected-hot50-worker-rollout.yml": "GeoMacro Protected Hot50 0-to-100 Worker Rollout (NO FUNDS)",
     "canary-promotion.yml": "GeoMacro Protected Five-Gate Remediation and Canary (NO FUNDS)",
