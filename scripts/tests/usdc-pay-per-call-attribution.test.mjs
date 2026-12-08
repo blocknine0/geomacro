@@ -31,6 +31,7 @@ test("USDC Risk Gate attribution binds settlement to the signed country decision
   assert.equal(row.schema_version, "geomacro.usdc-pay-per-call-attribution.v1");
   assert.equal(row.product, "risk_gate_bundle");
   assert.equal(row.network, "base");
+  assert.equal(row.chain_id, 8453);
   assert.equal(row.tx_hash, base.txHash);
   assert.equal(row.request_id, "riskgate:req-001");
   assert.equal(row.subject_type, "country");
@@ -93,6 +94,8 @@ test("migration preserves old receipts as explicitly partial and creates full at
     import.meta.url,
   ), "utf8");
   assert.match(migration, /CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution/);
+  assert.match(migration, /chain_id INTEGER/);
+  assert.match(migration, /WHEN 'arc' THEN 5042/);
   assert.match(migration, /INSERT OR IGNORE INTO usdc_pay_per_call_attribution/);
   assert.match(migration, /LEGACY_SIGNED_HASH_UNAVAILABLE/);
   assert.match(migration, /LEGACY_PARTIAL/);
