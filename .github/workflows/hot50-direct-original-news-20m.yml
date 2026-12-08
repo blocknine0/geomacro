@@ -1,4 +1,4 @@
-name: Hot-50 Direct Original News (20-Minute Cron)
+name: Hot-100 Direct Original News (20-Minute Cron)
 
 # Poll all eligible existing three-domain direct RSS/Atom/JSON publishers,
 # Hot-50 first, then global sources; no Google index or Telegram.
