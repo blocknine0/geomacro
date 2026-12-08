@@ -119,6 +119,7 @@ async function collectRevenueAndTraffic() {
       COUNT(*) AS total_attributions,
       COUNT(DISTINCT payer) AS unique_payers,
       COALESCE(SUM(CAST(amount_atomic AS REAL)), 0) / 1000000.0 AS total_usdc,
+      COALESCE(SUM(CASE WHEN julianday(created_at) >= julianday('now', '-1 day') THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS usdc_24h,
       SUM(CASE WHEN julianday(created_at) >= julianday('now', '-1 day') THEN 1 ELSE 0 END) AS attributions_24h,
       COUNT(DISTINCT CASE WHEN julianday(created_at) >= julianday('now', '-1 day') THEN payer END) AS payers_24h,
       SUM(CASE WHEN attribution_status='FULL' THEN 1 ELSE 0 END) AS full_attributions,
@@ -149,7 +150,7 @@ async function collectRevenueAndTraffic() {
 
   if (payPerCallAttributionRows && payPerCallAttributionRows[0]) {
     const a = payPerCallAttributionRows[0];
-    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records from **${a.payers_24h ?? 0}** payer wallets | All-time: **${a.total_attributions ?? 0}** records / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Partial/legacy: **${a.partial_attributions ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"} | Chain IDs: ${a.chain_ids || "n/a"}`);
+    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records / **${Number(a.usdc_24h ?? 0).toFixed(2)} USDC** from **${a.payers_24h ?? 0}** payer wallets | All-time: **${a.total_attributions ?? 0}** records / **${Number(a.total_usdc ?? 0).toFixed(2)} USDC** / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Partial/legacy: **${a.partial_attributions ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"} | Chain IDs: ${a.chain_ids || "n/a"}`);
   } else {
     lines.push("- Risk Gate payment attribution: skipped (migration not applied or table unavailable)");
   }
