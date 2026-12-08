@@ -189,11 +189,19 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           <a href="#plans" onClick={e => { e.preventDefault(); window.dispatchEvent(new CustomEvent("geomacro:change-pack")); }} className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Change pack</a>
           {DODO_CHECKOUT_URLS[activeSelection.id] && (
             <div className="mt-5 border-t border-border pt-4">
-              <a href={DODO_CHECKOUT_URLS[activeSelection.id]} target="_blank" rel="noopener noreferrer"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-foreground transition hover:opacity-90">
-                Pay {"$"}{activeSelection.amountUsd} with Card, Apple Pay, or UPI
-              </a>
-              <p className="mt-2 text-xs text-muted-foreground">Instant fiat checkout via Dodo Payments (Merchant of Record).</p>
+              {user ? (
+                <>
+                  <a href={`${DODO_CHECKOUT_URLS[activeSelection.id]}&email=${encodeURIComponent(user)}`} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-foreground transition hover:opacity-90">
+                    Pay {"$"}{activeSelection.amountUsd} with Card, Apple Pay, or UPI
+                  </a>
+                  <p className="mt-2 text-xs text-muted-foreground">Instant fiat checkout via Dodo Payments for {user}.</p>
+                </>
+              ) : (
+                <p className="rounded-lg border border-dashed border-border bg-muted/30 p-3 text-xs leading-5 text-muted-foreground">
+                  Step 1: Sign in with your email to unlock Card, Apple Pay, UPI, and USDC payment options.
+                </p>
+              )}
             </div>
           )}
         </aside>
@@ -209,8 +217,26 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
             </button>
           </div>
           <section id="gm-usdc-panel" role="tabpanel" aria-labelledby="gm-usdc-tab" hidden={rail!=="usdc"} className="mt-5 space-y-4">
+            <div className="rounded-lg border border-border p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-semibold">Step 1 · Sign in with your email</h3>
+                {user && <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-500">Verified</span>}
+              </div>
+              <p className="text-xs text-muted-foreground">Link your email to receive your API key and credit balance across Card, UPI, and USDC payments.</p>
+              {!user && <label className="block text-sm">Email ID<input type="email" autoComplete="email" placeholder="you@company.com" value={email} onChange={e=>setEmail(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2"/></label>}
+              {!user?<div className="flex flex-wrap gap-2"><button type="button" disabled={busy} onClick={()=>void safely(startEmailVerification)}
+                className="rounded-lg border border-primary px-3 py-2 text-sm font-semibold text-primary disabled:opacity-50">Send verification code</button>
+                <input aria-label="Email verification code" placeholder="6-digit code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value)}
+                  className="w-36 rounded-lg border border-input bg-background px-3 py-2"/>
+                <button type="button" disabled={busy||otp.length!==6} onClick={()=>void safely(verifyEmail)}
+                  className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50">Verify email</button></div>
+                :<p className="text-sm font-medium text-emerald-500">Signed in as {user}</p>}
+              {emailNotice&&<p role="status" className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-foreground">{emailNotice}</p>}
+            </div>
+            {user ? (<>
             <div>
-              <label htmlFor="gm-usdc-network" className="block text-sm font-medium">Choose mainnet</label>
+              <label htmlFor="gm-usdc-network" className="block text-sm font-medium">Step 2 · Or pay with Crypto USDC (choose mainnet)</label>
               <select id="gm-usdc-network" value={network} onChange={event=>setNetwork(event.target.value as Network)}
                 className="mt-2 w-full rounded-lg border border-input bg-background px-3 py-3 text-sm">
                 <option value="base">Base Mainnet</option><option value="polygon">Polygon PoS Mainnet</option><option value="arc">Arc Mainnet</option>
@@ -222,20 +248,6 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
               <p className="mt-1"><span className="font-medium">Chain ID:</span> {chain.chain_id} ({chain.caip2})</p>
               <p className="mt-1 break-all font-mono text-xs text-muted-foreground">Native USDC contract: {chain.asset}</p>
               <p className="mt-3 text-xs leading-5 text-muted-foreground">Send exactly this amount of native USDC on the selected mainnet. Unsupported tokens and testnets are not credited.</p>
-            </div>
-            <div className="rounded-lg border border-border p-4 space-y-3">
-              <h3 className="font-semibold">Verify your email</h3>
-              <p className="text-xs text-muted-foreground">Your email profile is linked to your non-custodial wallet. GeoMacro never receives wallet private keys.</p>
-              <label className="block text-sm">Email ID<input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2"/></label>
-              {!user?<div className="flex flex-wrap gap-2"><button type="button" disabled={busy} onClick={()=>void safely(startEmailVerification)}
-                className="rounded-lg border border-primary px-3 py-2 text-sm font-semibold text-primary disabled:opacity-50">Send verification code</button>
-                <input aria-label="Email verification code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value)}
-                  className="w-36 rounded-lg border border-input bg-background px-3 py-2"/>
-                <button type="button" disabled={busy||otp.length!==6} onClick={()=>void safely(verifyEmail)}
-                  className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50">Verify email</button></div>
-                :<p className="text-sm text-emerald-700">Verified: {user}</p>}
-              {emailNotice&&<p role="status" className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-foreground">{emailNotice}</p>}
             </div>
             <div className="rounded-lg border border-border p-4 space-y-3">
               <h3 className="font-semibold">Connect and bind your wallet</h3>
@@ -258,6 +270,11 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
               {apiKey&&<div className="rounded-lg border border-emerald-600/30 bg-emerald-50 p-3"><p className="font-semibold text-emerald-900">API key, shown once</p>
                 <code className="mt-2 block break-all text-xs">{apiKey}</code><button type="button" onClick={()=>void navigator.clipboard.writeText(apiKey)} className="mt-2 text-sm font-semibold underline">Copy API key</button></div>}
             </div>}
+            </>) : (
+              <div className="rounded-lg border border-dashed border-border p-4 text-xs leading-5 text-muted-foreground">
+                Step 2 · Payment options (Card, Apple Pay, UPI via Dodo Payments and Mainnet USDC) will appear right here after email verification.
+              </div>
+            )}
           </section>
           <section id="gm-agent-x402-panel" role="tabpanel" aria-labelledby="gm-agent-x402-tab" hidden={rail!=="agent_x402"} className="mt-5 space-y-4">
             <h3 className="font-semibold">AI Agents Keyless Pay-Per-Call USDC</h3>
