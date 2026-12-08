@@ -5,7 +5,7 @@ import {verifyRiskStreamRuntimeLive} from "../ops/verify-risk-stream-runtime-liv
 const sha="80cef83c0dc9e6e9f71d34f61978ac25863a295d";
 const ready={ok:true,schema:"geomacro.risk-stream-runtime-status.v1",ready:true,
  deployed_source_sha:sha,research_flags:{active:true,ingestion_enabled:true,
- production_mode:true,hot50_research_enabled:true},queue_binding_present:true,
+ production_mode:true,hot50_research_enabled:true,hot100_research_enabled:true},queue_binding_present:true,
  d1_binding_present:true,auth_configured:true};
 const response=(status,body)=>({status,ok:status>=200&&status<300,json:async()=>body});
 
@@ -16,6 +16,25 @@ test("live runtime acceptance checks commit, all flags, Queue, D1, and auth",asy
   fetchImpl:async(url,options)=>{calls++;assert.equal(new URL(url).pathname,"/v1/internal/risk-stream/runtime");
    assert.equal(options.headers.Authorization,"Bearer "+"t".repeat(64));return response(200,ready)}});
  assert.equal(result.status,"PASS");assert.equal(result.source_sha,sha);assert.equal(calls,1);
+});
+
+test("live runtime verifies the separately expected HOT100 flag without conflating Hot50 readiness",async()=>{
+ const result=await verifyRiskStreamRuntimeLive({controlPlaneUrl:"https://control.example",
+  controlPlaneToken:"t".repeat(64),expectedSourceSha:sha,expectedHot100Runtime:"1",
+  sleepImpl:async()=>{},fetchImpl:async()=>response(200,ready)});
+ assert.equal(result.status,"PASS");
+ const hot50Only={...ready,research_flags:{...ready.research_flags,hot100_research_enabled:false}};
+ const disabled=await verifyRiskStreamRuntimeLive({controlPlaneUrl:"https://control.example",
+  controlPlaneToken:"t".repeat(64),expectedSourceSha:sha,expectedHot100Runtime:"0",
+  fetchImpl:async()=>response(200,hot50Only)});
+ assert.equal(disabled.status,"PASS");
+ await assert.rejects(()=>verifyRiskStreamRuntimeLive({controlPlaneUrl:"https://control.example",
+  controlPlaneToken:"t".repeat(64),expectedSourceSha:sha,expectedHot100Runtime:"0",
+  fetchImpl:async()=>response(200,ready)}),/HOT100_RUNTIME_FLAG_MISMATCH/);
+ await assert.rejects(()=>verifyRiskStreamRuntimeLive({controlPlaneUrl:"https://control.example",
+  controlPlaneToken:"t".repeat(64),expectedSourceSha:sha,expectedHot100Runtime:"1",
+  fetchImpl:async()=>response(200,{...ready,research_flags:{...ready.research_flags,hot100_research_enabled:false}})}),
+  /HOT100_RUNTIME_FLAG_MISMATCH/);
 });
 
 test("live runtime retries only propagation and transient service responses",async()=>{
