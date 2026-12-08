@@ -127,9 +127,30 @@ export const COUNTRY_TERMS={USA:["united states","united states of america","u.s
  IRQ:["iraq","iraqi"],NGA:["nigeria","nigerian"],COD:["democratic republic of the congo","d.r. of congo","d.r. congo","dr congo","drc","kinshasa","katanga","congo"],ZMB:["zambia","zambian","lusaka","copperbelt"],
  ARG:["argentina","argentine"],BOL:["bolivia","bolivian"],VNM:["vietnam","vietnamese"],THA:["thailand","thai"],
  MYS:["malaysia","malaysian"],SGP:["singapore","singaporean"],PHL:["philippines","philippine","filipino"],PAK:["pakistan","pakistani"],
- BGD:["bangladesh","bangladeshi"],KAZ:["kazakhstan","kazakh","astana","almaty"],MNG:["mongolia","mongolian"],MMR:["myanmar","burma","burmese"]};
+ BGD:["bangladesh","bangladeshi"],KAZ:["kazakhstan","kazakh","astana","almaty"],MNG:["mongolia","mongolian"],MMR:["myanmar","burma","burmese"],
+ ARM:["armenia","armenian","yerevan"],AUT:["austria","austrian","vienna"],AZE:["azerbaijan","azerbaijani","baku"],
+ BGR:["bulgaria","bulgarian","sofia"],BHR:["bahrain","bahraini","manama"],CMR:["cameroon","cameroonian","yaounde"],
+ COL:["colombia","colombian","bogota"],CRI:["costa rica","costa rican","san jose"],CUB:["cuba","cuban","havana"],
+ CZE:["czechia","czech republic","czech","prague"],DNK:["denmark","danish","copenhagen"],DOM:["dominican republic","dominican","santo domingo"],
+ DZA:["algeria","algerian","algiers"],ECU:["ecuador","ecuadorian","quito"],EST:["estonia","estonian","tallinn"],
+ ETH:["ethiopia","ethiopian","addis ababa"],FIN:["finland","finnish","helsinki"],GEO:["georgia","georgian","tbilisi"],
+ GHA:["ghana","ghanaian","accra"],GIN:["guinea","guinean","conakry"],GRC:["greece","greek","athens"],
+ GTM:["guatemala","guatemalan","guatemala city"],HRV:["croatia","croatian","zagreb"],HUN:["hungary","hungarian","budapest"],
+ IRL:["ireland","irish","dublin"],JOR:["jordan","jordanian","amman"],KEN:["kenya","kenyan","nairobi"],
+ KHM:["cambodia","cambodian","phnom penh"],KWT:["kuwait","kuwaiti"],LBN:["lebanon","lebanese","beirut"],
+ LKA:["sri lanka","sri lankan","colombo"],LTU:["lithuania","lithuanian","vilnius"],MAR:["morocco","moroccan","rabat"],
+ MOZ:["mozambique","mozambican","maputo"],NAM:["namibia","namibian","windhoek"],NPL:["nepal","nepalese","kathmandu"],
+ NZL:["new zealand","wellington"],PAN:["panama","panamanian"],PRT:["portugal","portuguese","lisbon"],
+ ROU:["romania","romanian","bucharest"],SEN:["senegal","senegalese","dakar"],SRB:["serbia","serbian","belgrade"],
+ SVK:["slovakia","slovak","bratislava"],TUN:["tunisia","tunisian","tunis"],TZA:["tanzania","tanzanian","dodoma"],
+ UGA:["uganda","ugandan","kampala"],URY:["uruguay","uruguayan","montevideo"],UZB:["uzbekistan","uzbek","tashkent"],
+ VEN:["venezuela","venezuelan","caracas"],ZWE:["zimbabwe","zimbabwean","harare"]};
 const normalizeSovereignIso3=value=>value==="ATA"?"AUS":value;
 export const HOT50=new Set(["USA","CHN","IND","RUS","GBR","DEU","FRA","JPN","KOR","BEL","CAN","AUS","BRA","MEX","ITA","ESP","NLD","CHE","NOR","SWE","POL","UKR","TUR","SAU","ARE","IRN","ISR","EGY","QAT","OMN","IRQ","ZAF","NGA","COD","ZMB","CHL","PER","ARG","BOL","IDN","VNM","THA","MYS","SGP","PHL","PAK","BGD","KAZ","MNG","MMR"]);
+export const NEXT50=new Set(["ARM","AUT","AZE","BGR","BHR","CMR","COL","CRI","CUB","CZE","DNK","DOM","DZA","ECU","EST","ETH","FIN","GEO","GHA","GIN","GRC","GTM","HRV","HUN","IRL","JOR","KEN","KHM","KWT","LBN","LKA","LTU","MAR","MOZ","NAM","NPL","NZL","PAN","PRT","ROU","SEN","SRB","SVK","TUN","TZA","UGA","URY","UZB","VEN","ZWE"]);
+export const HOT100=new Set([...HOT50,...NEXT50]);
+const EUROZONE_FANOUT=["DEU","FRA","ITA","ESP","NLD","BEL","AUT","FIN","IRL","GRC","PRT","EST","LTU","SVK","HRV"];
+const EUROZONE_SOURCES=new Set(["ecb_fx_reference_rates","ecb_press_original_rss_review","ecb_statistical_press_official_rss_review","private_ecb_all","private_ecb_statistical_press_official_rss_review","private_expansion_eurostat_economy_atom","private_expansion_eurostat_trade_atom","eu_commission_ccby4_rss","eu_parliament_open_rss","eu_jrc_rmis_ccby","eu_official_featured_news_minerals_private_rss_review","private_eu_official_featured_news_minerals_private_rss_review"]);
 const HOT50_ISO2={US:"USA",CN:"CHN",IN:"IND",RU:"RUS",GB:"GBR",DE:"DEU",FR:"FRA",JP:"JPN",KR:"KOR",BE:"BEL",
  CA:"CAN",AU:"AUS",BR:"BRA",MX:"MEX",IT:"ITA",ES:"ESP",NL:"NLD",CH:"CHE",NO:"NOR",SE:"SWE",PL:"POL",UA:"UKR",
  TR:"TUR",SA:"SAU",AE:"ARE",IR:"IRN",IL:"ISR",EG:"EGY",QA:"QAT",OM:"OMN",IQ:"IRQ",ZA:"ZAF",NG:"NGA",CD:"COD",
@@ -185,8 +206,13 @@ export function matchHot50Countries(entry={},corpus=`${entry.title??""} ${entry.
   new RegExp(`(?:^|[^\\p{L}])${name.replaceAll(".","\\.")}(?:$|[^\\p{L}])`,'iu').test(corpus))).map(([iso])=>iso);
  const limit=Number.isInteger(maxCountries)?Math.max(1,Math.min(6,maxCountries)):3;
  const countries=[...new Set([...direct,...mentioned].map(normalizeSovereignIso3)
-  .filter(iso=>HOT50.has(iso)&&iso!==SOURCE_COUNTRY[sourceId]))].slice(0,limit);
- if(!countries.length&&SOURCE_COUNTRY[sourceId])countries.push(SOURCE_COUNTRY[sourceId]);
+  .filter(iso=>HOT100.has(iso)&&iso!==SOURCE_COUNTRY[sourceId]))].slice(0,limit);
+ if(!countries.length&&SOURCE_COUNTRY[sourceId]){
+  countries.push(SOURCE_COUNTRY[sourceId]);
+  if(EUROZONE_SOURCES.has(sourceId)&&limit>1){
+   for(const ez of EUROZONE_FANOUT){if(countries.length>=limit)break;if(!countries.includes(ez))countries.push(ez);}
+  }
+ }
  return countries;
 }
 const stripMarkup=value=>String(value??"").replace(/<[^>]*>/gu," ").replace(/&(?:amp|lt|gt|quot|apos);/gu,x=>
