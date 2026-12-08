@@ -368,6 +368,10 @@
     "/blog": {
       "classification": "PRODUCTION",
       "status": "LIVE"
+    },
+    "/api/v1/payments/dodo/webhook": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
     }
   }
 }
