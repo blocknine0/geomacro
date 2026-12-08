@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 363,
+  "feed_count": 368,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -3222,6 +3222,41 @@
       "risk_category": "conflict",
       "risk_stream_item_licensed": true,
       "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "cze_cnb_press_rss",
+      "url": "https://www.cnb.cz/en/.content/rss-feed/rss-feed_tz.xml",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "macro"
+    },
+    {
+      "name": "us_fr_critical_minerals_rss",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bterm%5D=critical+minerals",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "minerals"
+    },
+    {
+      "name": "un_economic_development_rss",
+      "url": "https://news.un.org/feed/subscribe/en/news/topic/economic-development/feed/rss.xml",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "macro"
+    },
+    {
+      "name": "uk_hmt_search_json",
+      "url": "https://www.gov.uk/api/search.json?count=10&order=-public_timestamp&filter_organisations=hm-treasury",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "macro"
+    },
+    {
+      "name": "uk_dbt_search_json",
+      "url": "https://www.gov.uk/api/search.json?count=10&order=-public_timestamp&filter_organisations=department-for-business-and-trade",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "minerals"
     }
   ]
 }
