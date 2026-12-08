@@ -105,7 +105,7 @@ async function queryD1(sql) {
 }
 
 async function collectRevenueAndTraffic() {
-  const [baseBal, polyBal, cfTraffic, payPerCallRows, predgeRows] = await Promise.all([
+  const [baseBal, polyBal, cfTraffic, payPerCallRows, payPerCallAttributionRows, predgeRows] = await Promise.all([
     fetchUsdcBalance("https://mainnet.base.org", "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", MERCHANT_WALLET),
     fetchUsdcBalance("https://polygon-bor-rpc.publicnode.com", "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", MERCHANT_WALLET),
     fetchCloudflareTraffic(),
@@ -115,6 +115,18 @@ async function collectRevenueAndTraffic() {
       SUM(CASE WHEN occurred_at >= datetime('now', '-1 day') THEN 1 ELSE 0 END) AS calls_24h,
       COALESCE(SUM(CASE WHEN occurred_at >= datetime('now', '-1 day') THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS usdc_24h
       FROM usdc_pay_per_call_receipts`),
+    queryD1(`SELECT
+      COUNT(*) AS total_attributions,
+      COUNT(DISTINCT payer) AS unique_payers,
+      COALESCE(SUM(CAST(amount_atomic AS REAL)), 0) / 1000000.0 AS total_usdc,
+      SUM(CASE WHEN julianday(created_at) >= julianday('now', '-1 day') THEN 1 ELSE 0 END) AS attributions_24h,
+      COUNT(DISTINCT CASE WHEN julianday(created_at) >= julianday('now', '-1 day') THEN payer END) AS payers_24h,
+      SUM(CASE WHEN attribution_status='FULL' THEN 1 ELSE 0 END) AS full_attributions,
+      SUM(CASE WHEN attribution_status='LEGACY_PARTIAL' THEN 1 ELSE 0 END) AS legacy_partial,
+      GROUP_CONCAT(DISTINCT tier) AS tiers,
+      GROUP_CONCAT(DISTINCT category) AS categories,
+      GROUP_CONCAT(DISTINCT network) AS networks
+      FROM usdc_pay_per_call_attribution`),
     queryD1(`SELECT COUNT(*) AS total_calls FROM predge_paid_risk_gate_usage_ledger`),
   ]);
 
@@ -132,6 +144,13 @@ async function collectRevenueAndTraffic() {
     lines.push(`- x402 Pay-Per-Call USDC (24h): **${r.calls_24h ?? 0}** paid calls (**$${Number(r.usdc_24h ?? 0).toFixed(2)} USDC**) | All-time: **${r.total_calls ?? 0}** calls (**$${Number(r.total_usdc ?? 0).toFixed(2)} USDC**)`);
   } else {
     lines.push("- D1 x402 revenue: skipped or table empty");
+  }
+
+  if (payPerCallAttributionRows && payPerCallAttributionRows[0]) {
+    const a = payPerCallAttributionRows[0];
+    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records from **${a.payers_24h ?? 0}** payer wallets | All-time: **${a.total_attributions ?? 0}** records / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Legacy partial: **${a.legacy_partial ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"}`);
+  } else {
+    lines.push("- Risk Gate payment attribution: skipped (migration not applied or table unavailable)");
   }
 
   if (predgeRows && predgeRows[0]) {
