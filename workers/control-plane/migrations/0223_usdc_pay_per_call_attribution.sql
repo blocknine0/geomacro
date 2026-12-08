@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS usdc_pay_per_call_receipts (
 
 CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution (
   network TEXT NOT NULL,
+  chain_id INTEGER,
   tx_hash TEXT NOT NULL,
   request_id TEXT NOT NULL,
   product TEXT NOT NULL,
@@ -50,11 +51,12 @@ CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_tier
   ON usdc_pay_per_call_attribution(tier, category);
 
 INSERT OR IGNORE INTO usdc_pay_per_call_attribution (
-  network, tx_hash, request_id, product, tier, amount_atomic, amount_usdc, payer,
+  network, chain_id, tx_hash, request_id, product, tier, amount_atomic, amount_usdc, payer,
   settlement_status, delivery_status, attribution_status, created_at
 )
 SELECT
-  network, tx_hash, request_id, 'risk_gate_bundle', tier, amount_atomic,
+  network, CASE network WHEN 'base' THEN 8453 WHEN 'polygon' THEN 137 WHEN 'arc' THEN 5042 ELSE NULL END,
+  tx_hash, request_id, 'risk_gate_bundle', tier, amount_atomic,
   printf('%.6f', CAST(amount_atomic AS REAL) / 1000000.0), payer,
   'LEGACY_RECEIPT_RECORDED', 'LEGACY_SIGNED_HASH_UNAVAILABLE',
   'LEGACY_PARTIAL', occurred_at
