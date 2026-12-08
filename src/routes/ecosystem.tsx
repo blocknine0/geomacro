@@ -15,6 +15,8 @@ const LIVE_LISTINGS = [
   { name: "MCPServers.org", role: "13-Tool MCP Server Listing", href: "https://mcpservers.org/servers/geomacro-live-risk-gate" },
   { name: "Glama MCP Directory", role: "Ownership Verified · 100% Uptime Probe", href: "https://glama.ai" },
   { name: "MCPCost Live Probe", role: "HTTP 200 · 13 Tools Verified", href: "https://geomacro.live/api/mcp" },
+  { name: "Stork.AI MCP Directory", role: "Verified Liveness · 13 Tools · streamable-http", href: "https://www.stork.ai/mcp/io-github-blocknine0-geomacro" },
+  { name: "Agent-Tools.cloud", role: "Verified A2A Agent Directory Listing", href: "https://agent-tools.cloud/a2a/agents/geomacro-agent" },
   { name: "DoraHacks BUIDL", role: "Verified Build #49179", href: "https://dorahacks.io/build/49179" },
   { name: "Moltbook Agent Network", role: "Verified Agent @geomacroriskgate", href: "https://www.moltbook.com/u/geomacroriskgate" },
   { name: "GitHub Open Source", role: "Public Engine, Schemas & Audit Logs", href: "https://github.com/blocknine0/geomacro" },
