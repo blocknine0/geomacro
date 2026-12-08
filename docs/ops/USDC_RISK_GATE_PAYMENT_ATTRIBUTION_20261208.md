@@ -13,7 +13,7 @@ A new full record binds:
 - Ed25519 signed decision payload SHA-256, key ID and scheme.
 - Source GRO ID and signed/created timestamps.
 
-The receipt row and attribution row are inserted in one D1 batch. Duplicate transaction hashes and reused request IDs are rejected atomically. A one-time D1 batch backfills prior receipts as `LEGACY_PARTIAL`; the backfill marker is committed atomically with the new receipt.
+The receipt row and attribution row are inserted in one D1 batch. Duplicate transaction hashes and reused request IDs are rejected atomically. A one-time D1 batch backfills prior receipts as `LEGACY_PARTIAL`; the backfill marker is committed atomically with the new receipt. The request-ID uniqueness check protects the attribution ledger after settlement; it is not a pre-settlement reservation and does not by itself prevent a buyer from submitting a second independently settled transaction with the same request ID.
 
 ## Status semantics
 
