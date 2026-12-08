@@ -123,6 +123,7 @@ test("runtime bootstrap preserves old receipts as explicitly partial and creates
   assert.match(worker, /CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution/);
   assert.match(worker, /CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution_meta/);
   assert.match(worker, /INSERT OR IGNORE INTO usdc_pay_per_call_attribution/);
+  assert.match(worker, /LOWER\(payer\)/);
   assert.match(worker, /legacy_receipts_backfilled_v1/);
   assert.match(worker, /LEGACY_SIGNED_HASH_UNAVAILABLE/);
   assert.match(worker, /LEGACY_PARTIAL/);
