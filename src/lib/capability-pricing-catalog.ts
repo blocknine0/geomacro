@@ -19,9 +19,9 @@ export const GEOMACRO_CAPABILITY_PRICES={
     existing_valid_signed:"0.03",newly_qualified_signed:"0.05",
   },
   risk_gate_bundle:{
-    // Predge-parity Addendum v2 customer prices. Legacy variant keys preserve
-    // frozen receipt identities while new quotes use the aligned amounts.
-    existing_proof_preflight:"0.15",standard:"0.20",complex_multi_source:"0.30",
+    // Founder-approved public Risk Gate tiers. Legacy variant keys preserve
+    // frozen receipt identities; new quotes use the current approved amounts.
+    existing_proof_preflight:"0.05",standard:"0.15",complex_multi_source:"0.25",
   },
 } as const satisfies Record<GeomacroCreditCapability,Record<string,string>>;
 
