@@ -9,7 +9,7 @@ A new full record binds:
 - Request ID and product (`risk_gate_bundle`).
 - Country or corridor subject, normalized category and tier.
 - Atomic USDC amount and payer address.
-- Facilitator settlement status.
+- Verified settlement status and the exact `settled_via` provider identifier supplied by the payment-verification path.
 - Ed25519 signed decision payload SHA-256, key ID and scheme.
 - Source GRO ID and signed/created timestamps.
 
@@ -17,7 +17,7 @@ The receipt row and attribution row are inserted in one D1 batch. Duplicate tran
 
 ## Status semantics
 
-- `FACILITATOR_SETTLED`: the authenticated payment path reported a successful settlement.
+- `SETTLED_VERIFIED`: the authenticated payment path reported a successful settlement; `settlement_provider` preserves the exact `settled_via` identifier. Legacy rows leave the provider null.
 - `SIGNED_OBJECT_CREATED`: Geomacro created and signed the decision object. This is not a client acknowledgement that the HTTP response was received.
 - `FULL`: payment, chain ID, product, subject, tier and signed-object hash are all bound.
 - `LEGACY_PARTIAL`: a historical receipt existed before signed-object attribution; missing subject/hash fields are intentionally left null.
