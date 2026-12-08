@@ -5496,6 +5496,24 @@
         "notes": "Global Voices CC BY 3.0 DOM regional reporting; derived facts only."
       },
       "rights_expire_at": "2027-12-07"
+    },
+    {
+      "source_id": "cochilco_chl_minerals_rss",
+      "publisher_root_domain": "cochilco.cl",
+      "parent_media_entity": "chile_cochilco",
+      "source_role": "INDEPENDENT_INDUSTRY",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.cochilco.cl/transparencia/Solicitud_Acceso_Informacion.html",
+        "terms_url": "https://www.cochilco.cl/web/politica-de-privacidad/",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Chilean Copper Commission (Cochilco) official public transparency RSS feed; attribute and link Cochilco, derived Risk Gate summaries only."
+      },
+      "rights_expire_at": "2027-12-09"
     }
   ]
 }
