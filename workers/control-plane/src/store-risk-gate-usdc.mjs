@@ -15,7 +15,7 @@ const CHAIN_ID_BY_NETWORK=Object.freeze({base:8453,polygon:137,arc:5042});
 const TX_RE=/^0x[0-9a-fA-F]{64}$/;
 
 function usdcDecimalToAtomic(value){
- const match=/^(?:0|[1-9][0-9]*)(?:\\.([0-9]{1,6}))?$/.exec(String(value));
+ const match=/^(?:0|[1-9][0-9]*)(?:\.([0-9]{1,6}))?$/.exec(String(value));
  if(!match)return null;
  const whole=String(value).split(".")[0];
  const fraction=(String(value).split(".")[1]??"").padEnd(6,"0");
