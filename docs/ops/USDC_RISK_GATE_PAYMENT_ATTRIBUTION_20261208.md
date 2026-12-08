@@ -5,7 +5,7 @@ The direct USDC Risk Gate path keeps its existing `usdc_pay_per_call_receipts` t
 ## Full attribution fields
 
 A new full record binds:
-- Network, EVM chain ID (8453 Base, 137 Polygon, 5042 Arc) and transaction hash. Unsupported/unknown chain IDs remain explicitly partial.
+- Network, EVM chain ID (8453 Base, 137 Polygon, 5042 Arc), transaction hash and request-level idempotency key. Unsupported/unknown chain IDs remain explicitly partial.
 - Request ID and product (`risk_gate_bundle`).
 - Country or corridor subject, normalized category and tier.
 - Atomic USDC amount and payer address.
@@ -13,7 +13,7 @@ A new full record binds:
 - Ed25519 signed decision payload SHA-256, key ID and scheme.
 - Source GRO ID and signed/created timestamps.
 
-The receipt row and attribution row are inserted in one D1 batch. A duplicate transaction hash remains rejected.
+The receipt row and attribution row are inserted in one D1 batch. Duplicate transaction hashes and reused request IDs are rejected atomically.
 
 ## Status semantics
 
