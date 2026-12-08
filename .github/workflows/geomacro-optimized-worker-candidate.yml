@@ -10,6 +10,10 @@ on:
         description: 'Type ENABLE_HOT50_RESEARCH_NO_FUNDS for reviewed Hot50 noncommercial flags'
         required: true
         type: string
+      reviewed_hot100_runtime:
+        description: 'If RISK_STREAM_HOT100_ENABLED=1, type ENABLE_HOT100_RESEARCH_NO_FUNDS'
+        required: false
+        type: string
       reviewed_additive_secret_names:
         description: 'Comma-separated exact ADDITIONS absent from the provider 100% baseline; empty when none'
         required: false
@@ -64,6 +68,8 @@ jobs:
       STREAM_INGESTION_ENABLED: ${{ vars.STREAM_INGESTION_ENABLED || 'false' }}
       STREAM_MODE: ${{ vars.STREAM_MODE || 'DISABLED' }}
       RISK_STREAM_HOT50_AUTONOMOUS_ENABLED: ${{ vars.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED || '0' }}
+      RISK_STREAM_HOT100_ENABLED: ${{ vars.RISK_STREAM_HOT100_ENABLED || '0' }}
+      HOT100_RUNTIME_CONFIRMATION: ${{ inputs.reviewed_hot100_runtime }}
       GEOMACRO_LICENSE_ED25519_PRIVATE_KEY_PKCS8_B64: ${{ secrets.GEOMACRO_LICENSE_ED25519_PRIVATE_KEY_PKCS8_B64 }}
       GEOMACRO_LICENSE_ED25519_PUBLIC_KEY_SPKI_B64: ${{ secrets.GEOMACRO_LICENSE_ED25519_PUBLIC_KEY_SPKI_B64 }}
       RISK_STREAM_INDEX_LEAD_BEARER: ${{ secrets.RISK_STREAM_INDEX_LEAD_BEARER }}
@@ -82,6 +88,9 @@ jobs:
           set -euo pipefail
           test "${{ inputs.approval }}" = UPLOAD_EXACT_MAIN_ZERO_TRAFFIC_NO_FUNDS
           test "${{ inputs.reviewed_hot50_runtime }}" = ENABLE_HOT50_RESEARCH_NO_FUNDS
+          if test "$RISK_STREAM_HOT100_ENABLED" = "1"; then
+            test "$HOT100_RUNTIME_CONFIRMATION" = ENABLE_HOT100_RESEARCH_NO_FUNDS
+          fi
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git ls-remote https://github.com/blocknine0/geomacro.git refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           test -f config/d1-hotspot-v2-canary.hold
