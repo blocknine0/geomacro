@@ -12,7 +12,7 @@ export const GEOMACRO_CREDIT_COSTS=Object.freeze({
 /** Risk Gate equivalents at the published one-cent-per-credit rate. These
  * are tier metadata; live debit/checkout remains separately gated. */
 export const GEOMACRO_RISK_GATE_CREDIT_COSTS=Object.freeze({
- basic_focused:15,standard:20,complex_full:30,
+ basic_focused:5,standard:15,complex_full:25,
 });
 /** Advertised capabilities are NOT permission to activate unavailable sales. */
 export const GEOMACRO_NEW_SALE_TIER_CAPABILITIES=Object.freeze({
