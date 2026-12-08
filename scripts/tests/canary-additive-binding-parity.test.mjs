@@ -85,8 +85,9 @@ test("reviewed Hot50 flags and exact additive secrets pass without broadening re
   version(streamCandidate),sha,REVIEWABLE_ADDITIVE_SECRETS,researchRuntime);
  assert.equal(result.status,"PASS_REVIEWED_HOT50_PARITY");
  assert.equal(result.source_sha,sha);
- assert.equal(result.additions.length,REVIEWABLE_ADDITIVE_SECRETS.length+1);
+ assert.equal(result.additions.length,REVIEWABLE_ADDITIVE_SECRETS.length+2);
  assert.equal(result.additions.includes("STREAM_MODE"),true);
+ assert.equal(result.additions.includes("RISK_STREAM_HOT100_ENABLED"),true);
  const delta=diagnoseReviewedHot50BindingDelta(version(streamBaseline),
   version(streamCandidate),sha,REVIEWABLE_ADDITIVE_SECRETS,researchRuntime);
  assert.deepEqual(delta.expected_additions_missing,[]);
@@ -275,6 +276,7 @@ test("exact-main upload contract passes with STREAM_MODE and reviewed signing se
 });
 test("Predge vars default fail-closed and explicitly reviewed trial vars are validated",()=>{
  const defaults=reviewedHot50CandidateVars(sha);
+ assert.equal(defaults.RISK_STREAM_HOT100_ENABLED,"0");
  assert.equal(defaults.PREDGE_PAID_TRAFFIC_ENABLED,"NO");
  assert.equal(defaults.PREDGE_PAID_GO_LIVE_CROSSCHECK,"");
  assert.equal(defaults.PREDGE_MUTUAL_TRIAL_STARTED_AT,"");
@@ -286,6 +288,15 @@ test("Predge vars default fail-closed and explicitly reviewed trial vars are val
  assert.equal(explicit.PREDGE_PAID_TRAFFIC_ENABLED,"YES");
  assert.equal(explicit.PREDGE_PAID_GO_LIVE_CROSSCHECK,"PASS");
  assert.equal(explicit.GEOMACRO_STORE_CHECKOUT_ENABLED,"YES");
+ const hot100=reviewedHot50CandidateVars(sha,{
+  RISK_STREAM_ACTIVE:"1",STREAM_INGESTION_ENABLED:"true",STREAM_MODE:"PRODUCTION",
+  RISK_STREAM_HOT50_AUTONOMOUS_ENABLED:"1",RISK_STREAM_HOT100_ENABLED:"1",
+  HOT100_RUNTIME_CONFIRMATION:"ENABLE_HOT100_RESEARCH_NO_FUNDS"});
+ assert.equal(hot100.RISK_STREAM_HOT100_ENABLED,"1");
+ assert.throws(()=>reviewedHot50CandidateVars(sha,{
+  RISK_STREAM_ACTIVE:"1",STREAM_INGESTION_ENABLED:"true",STREAM_MODE:"PRODUCTION",
+  RISK_STREAM_HOT50_AUTONOMOUS_ENABLED:"1",RISK_STREAM_HOT100_ENABLED:"1"}),
+  /HOT100_EXPLICIT_NO_FUNDS_APPROVAL_REQUIRED/);
  assert.throws(()=>reviewedHot50CandidateVars(sha,{GEOMACRO_STORE_CHECKOUT_ENABLED:"true"}),
   /STORE_CHECKOUT_RUNTIME_VAR_INVALID/);
  assert.throws(()=>reviewedHot50CandidateVars(sha,{PREDGE_PAID_TRAFFIC_ENABLED:"true"}),
@@ -373,15 +384,26 @@ test("release reviewer service binding must match the independently protected se
 test("canonical six-stage canary signs Hot50 owner review even when secret additions are empty",async()=>{
  const {readFileSync}=await import("node:fs");
  const flow=readFileSync(new URL("../../.github/workflows/canary-promotion.yml",import.meta.url),"utf8");
+ const deployFlow=readFileSync(new URL("../../.github/workflows/deploy-d1-control-plane.yml",import.meta.url),"utf8");
+ const optimizedFlow=readFileSync(new URL("../../.github/workflows/geomacro-optimized-worker-candidate.yml",import.meta.url),"utf8");
+ const protectedFlow=readFileSync(new URL("../../.github/workflows/geomacro-protected-hot50-worker-rollout.yml",import.meta.url),"utf8");
  const review=readFileSync(new URL("../ops/attest-canary-additive-secrets.mjs",import.meta.url),"utf8");
  const promoter=readFileSync(new URL("../canary-promoter.ts",import.meta.url),"utf8");
  assert.match(flow,/reviewed_hot50_runtime:/);
  assert.match(flow,/ENABLE_HOT50_RESEARCH_NO_FUNDS/);
  assert.match(flow,/CANARY_OWNER_REVIEWED_HOT50_RUNTIME:/);
+ assert.match(flow,/reviewed_hot100_runtime:/);
+ assert.match(deployFlow,/hot100_runtime_confirmation:/);
+ assert.match(deployFlow,/EXPECTED_HOT100_RUNTIME:/);
+ assert.match(optimizedFlow,/reviewed_hot100_runtime:/);
+ assert.match(protectedFlow,/reviewed_hot100_runtime:/);
  assert.match(review,/reviewed_hot50_runtime:"ENABLE_HOT50_RESEARCH_NO_FUNDS"/);
+ assert.match(review,/reviewed_hot100_runtime:runtime\.RISK_STREAM_HOT100_ENABLED/);
+ assert.match(review,/CANARY_OWNER_REVIEWED_HOT100_RUNTIME_REQUIRED/);
  assert.match(review,/no_funds:true,commercial_release_authorized:false,hold_cleared:false/);
  assert.match(promoter,/CANARY_HOT50_SIGNED_OWNER_REVIEW_MISSING/);
  assert.match(promoter,/review\.reviewed_hot50_runtime==='ENABLE_HOT50_RESEARCH_NO_FUNDS'/);
+ assert.match(promoter,/review\.reviewed_hot100_runtime===/);
  assert.match(promoter,/CANARY_ROLLBACK_BASELINE_100_VERIFIED/);
 });
 

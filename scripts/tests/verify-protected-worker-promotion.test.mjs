@@ -33,6 +33,7 @@ const bindings=[
  {name:"STREAM_INGESTION_ENABLED",type:"plain_text",text:"false"},
  {name:"STREAM_MODE",type:"plain_text",text:"DISABLED"},
  {name:"RISK_STREAM_HOT50_AUTONOMOUS_ENABLED",type:"plain_text",text:"0"},
+ {name:"RISK_STREAM_HOT100_ENABLED",type:"plain_text",text:"0"},
  {name:"GEOMACRO_COMMERCIAL_STREAM_RELEASE",type:"plain_text",text:"0"},
  {name:"RISK_STREAM_CANARY_HOLD_CLEARED",type:"plain_text",text:"0"},
  {name:"RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED",type:"plain_text",text:"0"}
@@ -43,7 +44,8 @@ const enabledBindings=[...bindings.map(b=>
   {...b,text:b.name==="STREAM_INGESTION_ENABLED"?"true":
    b.name==="STREAM_MODE"?"PRODUCTION":"1"}:{...b})];
 const reviewedRuntimeVars={RISK_STREAM_ACTIVE:"1",STREAM_INGESTION_ENABLED:"true",
- STREAM_MODE:"PRODUCTION",RISK_STREAM_HOT50_AUTONOMOUS_ENABLED:"1"};
+ STREAM_MODE:"PRODUCTION",RISK_STREAM_HOT50_AUTONOMOUS_ENABLED:"1",
+ RISK_STREAM_HOT100_ENABLED:"0"};
 const version=(id,message="",extra=[])=>({
  id,annotations:{"workers/message":message},
  resources:{bindings:[...(id===A?bindings:enabledBindings),...extra]}

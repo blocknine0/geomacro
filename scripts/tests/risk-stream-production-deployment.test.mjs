@@ -15,7 +15,8 @@ const rightsAttesterConfig=readFileSync(new URL("../../workers/risk-stream-right
 
 test("stream activation is read from protected production vars in both deployment paths",()=>{
  for(const name of ["RISK_STREAM_ACTIVE","STREAM_INGESTION_ENABLED","STREAM_MODE",
-  "RISK_STREAM_HOT50_AUTONOMOUS_ENABLED","GEOMACRO_COMMERCIAL_STREAM_RELEASE",
+  "RISK_STREAM_HOT50_AUTONOMOUS_ENABLED","RISK_STREAM_HOT100_ENABLED",
+  "GEOMACRO_COMMERCIAL_STREAM_RELEASE",
   "RISK_STREAM_CANARY_HOLD_CLEARED","RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED"]){
   assert.match(workflow,new RegExp(`${name}: \\$\\{\\{ vars\\.${name} \\|\\|`));
   assert.match(workflow,new RegExp(`process\\.env\\.${name}`));
@@ -34,6 +35,7 @@ test("stream activation is read from protected production vars in both deploymen
  assert.match(example,/"GEOMACRO_COMMERCIAL_STREAM_RELEASE": "0"/);
  assert.match(example,/"RISK_STREAM_CANARY_HOLD_CLEARED": "0"/);
  assert.match(example,/"RISK_STREAM_HOT50_AUTONOMOUS_ENABLED": "0"/);
+ assert.match(example,/"RISK_STREAM_HOT100_ENABLED": "0"/);
  assert.match(example,/"RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED": "0"/);
 });
 

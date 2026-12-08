@@ -258,6 +258,9 @@ async function checkVersionParity(base:string,candidate:string,headSha:string,{r
   review.no_funds===true&&review.commercial_release_authorized===false&&
   review.hold_cleared===false&&
   review.reviewed_hot50_runtime==='ENABLE_HOT50_RESEARCH_NO_FUNDS'&&
+  review.reviewed_hot100_runtime===
+   (review.reviewed_predge_runtime_vars?.RISK_STREAM_HOT100_ENABLED==='1'?
+    'ENABLE_HOT100_RESEARCH_NO_FUNDS':'DISABLED')&&
   review.owner_workflow_confirmation==='PROMOTE_HOT50_NO_FUNDS'&&
   Array.isArray(review.reviewed_secret_names)&&
   review.reviewed_predge_runtime_vars&&typeof review.reviewed_predge_runtime_vars==='object'&&

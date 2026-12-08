@@ -130,7 +130,7 @@ test("queue arrivals and the rotating Hot50 scanner both drive unsigned GRO crea
  assert.match(pipeline,/unsigned_news_gro_signature_created:false/);
  assert.match(scanner,/planHot50StreamCells\(now,perTick\)/);
  assert.match(scanner,/issueUnsignedDailyNewsBatch\(env,events/);
- assert.match(scanner,/total_cells:150/);
+ assert.match(scanner,/total_cells:hot100On\?300:150/);
 });
 test("unsigned GRO retention keeps the seven-day progression window and prunes bounded expired rows",async()=>{
  const {db,env}=database();

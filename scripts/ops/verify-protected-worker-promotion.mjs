@@ -165,6 +165,8 @@ export function assessWorkerPromotion({
      findVar("RISK_STREAM_ACTIVE")!=="1"||
      findVar("STREAM_INGESTION_ENABLED")!=="true"||
      findVar("RISK_STREAM_HOT50_AUTONOMOUS_ENABLED")!=="1"||
+     findVar("RISK_STREAM_HOT100_ENABLED")!==
+      (reviewedPredgeRuntimeVars.RISK_STREAM_HOT100_ENABLED??"0")||
      findVar("GEOMACRO_COMMERCIAL_STREAM_RELEASE")!=="0"||
      findVar("RISK_STREAM_CANARY_HOLD_CLEARED")!=="0"||
      findVar("RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED")!=="0"||
