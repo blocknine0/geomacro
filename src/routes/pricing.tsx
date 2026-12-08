@@ -141,6 +141,7 @@ function PricingPage() {
         <LowBarrierPricing
           activeView={activeTab === "payment-checkout" ? "payment" : "packs"}
           onSelectPackForCheckout={() => setActiveTab("payment-checkout")}
+          onChangePack={() => setActiveTab("plans")}
         />
       </section>
 
