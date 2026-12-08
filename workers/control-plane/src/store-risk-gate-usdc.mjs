@@ -11,6 +11,7 @@ const headers={"Cache-Control":"private,no-store","X-Content-Type-Options":"nosn
  "Vary":"Authorization"};
 const json=(body,status)=>Response.json(body,{status,headers});
 const VALID_NETWORKS=new Set(["base","polygon","arc","xlayer"]);
+const CHAIN_ID_BY_NETWORK=Object.freeze({base:8453,polygon:137,arc:5042});
 const TX_RE=/^0x[0-9a-fA-F]{64}$/;
 
 function validLedgerAuth(request,env){
@@ -44,7 +45,7 @@ export function buildUsdcPayPerCallAttribution({
   throw new Error("USDC_ATTRIBUTION_SUBJECT_INVALID");
  return Object.freeze({
   schema_version:"geomacro.usdc-pay-per-call-attribution.v1",
-  network,tx_hash:txHash,request_id:parsed.request_id,
+  network,chain_id:CHAIN_ID_BY_NETWORK[network]??null,tx_hash:txHash,request_id:parsed.request_id,
   product:"risk_gate_bundle",subject_type:subject.type,subject_id:subject.id,
   country_iso3:subject.type==="country"?subject.id:null,
   origin_country_iso3:corridor[0],destination_country_iso3:corridor[1],
@@ -269,13 +270,13 @@ let facts,decision,streamGro=null,legacyGro=null;
     VALUES(?,?,?,?,?,?,?)`).bind(network,txHash,parsed.request_id,parsed.tier,
       amountAtomic,paymentAttribution.payer,nowIso);
    const attributionInsert=env.DB.prepare(`INSERT INTO usdc_pay_per_call_attribution
-    (network,tx_hash,request_id,product,subject_type,subject_id,country_iso3,
+    (network,chain_id,tx_hash,request_id,product,subject_type,subject_id,country_iso3,
      origin_country_iso3,destination_country_iso3,category,tier,amount_atomic,
      amount_usdc,payer,settlement_status,delivery_status,attribution_status,
      decision_payload_sha256,decision_signature_key_id,decision_signature_scheme,
      source_gro_id,signed_at,created_at)
-    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
-     paymentAttribution.network,paymentAttribution.tx_hash,paymentAttribution.request_id,
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
+     paymentAttribution.network,paymentAttribution.chain_id,paymentAttribution.tx_hash,paymentAttribution.request_id,
      paymentAttribution.product,paymentAttribution.subject_type,paymentAttribution.subject_id,
      paymentAttribution.country_iso3,paymentAttribution.origin_country_iso3,
      paymentAttribution.destination_country_iso3,paymentAttribution.category,
