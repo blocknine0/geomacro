@@ -37,6 +37,7 @@ export function buildUsdcPayPerCallAttribution({
  const normalizedTxHash=typeof txHash==="string"?txHash.toLowerCase():"";
  const keyId=String(signature?.decision_signature_key_id??"").trim();
  const subject=parsed?.subject;
+ const simulatedReview=settledVia==="okx_official_review_test";
  if(!VALID_NETWORKS.has(network)||!TX_RE.test(txHash)||
     typeof parsed?.request_id!=="string"||!parsed.request_id||
     !subject||!["country","corridor"].includes(subject.type)||
@@ -63,9 +64,11 @@ export function buildUsdcPayPerCallAttribution({
   category:parsed.category??null,tier:parsed.tier,
   amount_atomic:amountAtomic,amount_usdc:payload.charge_usdc,
   payer:typeof payer==="string"?payer.toLowerCase():null,
-  settlement_status:"SETTLED_VERIFIED",settlement_provider:settledVia,
+  settlement_status:simulatedReview?"SIMULATED_REVIEW":"SETTLED_VERIFIED",
+  settlement_provider:settledVia,is_simulated:simulatedReview,
   delivery_status:"SIGNED_OBJECT_CREATED",
-  attribution_status:CHAIN_ID_BY_NETWORK[network]===undefined?"PARTIAL_CHAIN_ID_UNAVAILABLE":"FULL",
+  attribution_status:simulatedReview?"SIMULATED_NOT_REVENUE":
+   CHAIN_ID_BY_NETWORK[network]===undefined?"PARTIAL_CHAIN_ID_UNAVAILABLE":"FULL",
   decision_payload_sha256:hash,decision_signature_key_id:keyId,
   decision_signature_scheme:String(signature?.decision_signature_scheme??"Ed25519"),
   source_gro_id:payload.source_gro_id??null,signed_at:nowIso,created_at:nowIso,
@@ -345,7 +348,8 @@ let facts,decision,streamGro=null,legacyGro=null;
       'LEGACY_RECEIPT_RECORDED','LEGACY_SIGNED_HASH_UNAVAILABLE','LEGACY_PARTIAL',occurred_at
      FROM usdc_pay_per_call_receipts`));
    }
-   batchStatements.push(receiptInsert,attributionInsert);
+   if(!paymentAttribution.is_simulated)batchStatements.push(receiptInsert);
+   batchStatements.push(attributionInsert);
    if(needsLegacyBackfill)batchStatements.push(env.DB.prepare(`INSERT OR IGNORE INTO usdc_pay_per_call_attribution_meta
     (migration_key,value,created_at) VALUES(?,?,?)`).bind(
      "legacy_receipts_backfilled_v1","complete",nowIso));
