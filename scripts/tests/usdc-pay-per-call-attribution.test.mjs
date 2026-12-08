@@ -149,8 +149,8 @@ test("Risk Gate receipt and signed attribution are persisted in one D1 batch; da
   assert.match(worker, /payment_attribution:paymentAttribution/);
   assert.match(worker, /USDC_REQUEST_ALREADY_USED/);
   assert.match(worker, /settled_via/);
-  assert.match(apiRoute, /settled_via: proof\.settled_via/);
   const apiRoute = fs.readFileSync(new URL("../../src/routes/api.v1.payments.usdc-risk-gate.ts", import.meta.url), "utf8");
+  assert.match(apiRoute, /settled_via: proof\.settled_via/);
   assert.match(apiRoute, /let enrichedValue: Record<string, unknown> = value/);
   assert.match(apiRoute, /\.\.\.enrichedValue, usdc_payment_proof: proof/);
   const daily = fs.readFileSync(new URL("../ops/auto-gtm-daily.mjs", import.meta.url), "utf8");
