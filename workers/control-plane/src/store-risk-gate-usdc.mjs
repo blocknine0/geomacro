@@ -14,6 +14,14 @@ const VALID_NETWORKS=new Set(["base","polygon","arc","xlayer"]);
 const CHAIN_ID_BY_NETWORK=Object.freeze({base:8453,polygon:137,arc:5042});
 const TX_RE=/^0x[0-9a-fA-F]{64}$/;
 
+function usdcDecimalToAtomic(value){
+ const match=/^(?:0|[1-9][0-9]*)(?:\\.([0-9]{1,6}))?$/.exec(String(value));
+ if(!match)return null;
+ const whole=String(value).split(".")[0];
+ const fraction=(String(value).split(".")[1]??"").padEnd(6,"0");
+ return (BigInt(whole)*1_000_000n+BigInt(fraction||"0")).toString();
+}
+
 function validLedgerAuth(request,env){
  const token=String(env?.GEOMACRO_COMMERCE_LEDGER_TOKEN??"").trim();
  if(token.length<32)return false;
@@ -36,6 +44,7 @@ export function buildUsdcPayPerCallAttribution({
     typeof amountAtomic!=="string"||!/^[1-9][0-9]*$/.test(amountAtomic)||
     !/^[a-f0-9]{64}$/.test(hash)||!keyId||
     typeof payload?.charge_usdc!=="string"||
+    usdcDecimalToAtomic(payload.charge_usdc)!==amountAtomic||
     typeof nowIso!=="string"||!Number.isFinite(Date.parse(nowIso)))
   throw new Error("USDC_ATTRIBUTION_BINDING_INVALID");
  const corridor=subject.type==="corridor"?subject.id.split(">"):[null,null];
