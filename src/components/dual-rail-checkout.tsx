@@ -20,11 +20,6 @@ const DODO_CHECKOUT_URLS: Record<string, string> = {
   "risk-gate-standard": "https://checkout.dodopayments.com/buy/pdt_0NteEosEliAQATCNMWKap?quantity=1",
   "risk-gate-best": "https://checkout.dodopayments.com/buy/pdt_0NteF85FYGM94UbJob7Vc?quantity=1",
 };
-const QUICK_PACKS: CheckoutSelection[] = [
-  { id: "risk-gate-small", name: "Small Risk Gate Pack", amountUsd: 15, credits: 1_800, kind: "monthly_plan" },
-  { id: "risk-gate-standard", name: "Standard Risk Gate Pack", amountUsd: 30, credits: 4_000, kind: "monthly_plan" },
-  { id: "risk-gate-best", name: "Best Risk Gate Pack", amountUsd: 60, credits: 9_000, kind: "monthly_plan" },
-];
 const RAILS={
   base:{...GEOMACRO_USDC_NATIVE_RAILS.base,chainName:"Base Mainnet",rpc:"https://mainnet.base.org",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18}},
   polygon:{...GEOMACRO_USDC_NATIVE_RAILS.polygon,chainName:"Polygon PoS Mainnet",rpc:"https://polygon-bor-rpc.publicnode.com",nativeCurrency:{name:"POL",symbol:"POL",decimals:18}},
@@ -36,7 +31,7 @@ type ApiResult={ok?:boolean;code?:string;error?:string;checkout_enabled?:boolean
 function errorCode(value:unknown){return value instanceof Error?value.message:"REQUEST_FAILED";}
 /** Mainnet-only, customer-authenticated USDC checkout. The server readiness
  * gate must pass before a send button or manual transfer instructions appear. */
-export function LockedDualRailCheckout({ selection, onChangePack, onSelectPack }: { selection: CheckoutSelection; onChangePack?: () => void; onSelectPack?: (s: CheckoutSelection) => void }) {
+export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelection }) {
   const [rail,setRail]=useState<"usdc"|"agent_x402">("usdc");
   const [network,setNetwork]=useState<Network>("base");
   const [wallets,setWallets]=useState<WalletProvider[]>([]);
@@ -177,17 +172,7 @@ export function LockedDualRailCheckout({ selection, onChangePack, onSelectPack }
           <p className="mt-3 text-4xl font-semibold">{"$"}{selection.amountUsd}<span className="ml-2 text-sm font-normal text-muted-foreground">USDC</span></p>
           <p className="mt-3 font-medium">{selection.credits.toLocaleString("en-US")} credits</p>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">One-time pack purchase. Unused credits do not expire and roll over.</p>
-          {onSelectPack && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {QUICK_PACKS.map(p => (
-                <button key={p.id} type="button" onClick={() => onSelectPack(p)}
-                  className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition ${selection.id === p.id ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:text-foreground"}`}>
-                  {"$"}{p.amountUsd} ({p.name.split(" ")[0]})
-                </button>
-              ))}
-            </div>
-          )}
-          <a href="#plans" onClick={e => { if (onChangePack) { e.preventDefault(); onChangePack(); } }} className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Change pack</a>
+          <a href="#plans" className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Change pack</a>
           {DODO_CHECKOUT_URLS[selection.id] && (
             <div className="mt-5 border-t border-border pt-4">
               <a href={DODO_CHECKOUT_URLS[selection.id]} target="_blank" rel="noopener noreferrer"
