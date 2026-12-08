@@ -1455,10 +1455,10 @@ export default {
     // authorize paid delivery. Runs on the existing one-minute Worker cron.
     if(env?.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED==="1")
       ctx.waitUntil(runHot50AutonomousStreamTick(env,{
-        now:controller?.scheduledTime??Date.now(),perTick:6}).then(r=>{
+        now:controller?.scheduledTime??Date.now(),perTick:4}).then(r=>{
         if(r.status!=="HOT50_RESEARCH_TICK_D1_READBACK_PASS")
           console.warn("RISK_STREAM_HOT50_GAPFILL_HELD",r.status);
-      }).catch(()=>console.error("RISK_STREAM_HOT50_GAPFILL_UNAVAILABLE")));
+      }).catch(e=>console.error("RISK_STREAM_HOT50_GAPFILL_UNAVAILABLE",e?.message??"")));
     // Append ONLY previously reviewed, already licensed customer GROs to
     // a private verified D1/R2 seven-day history; no synthetic backfill.
     if(env?.GEOMACRO_COMMERCIAL_STREAM_RELEASE==="1"&&
