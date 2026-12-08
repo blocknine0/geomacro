@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 325,
+  "feed_count": 326,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -2878,6 +2878,15 @@
       "source_type": "verified_media",
       "credibility_score": 0.955,
       "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "cochilco_chl_minerals_rss",
+      "url": "https://www.cochilco.cl/web/feed/",
+      "source_type": "official",
+      "credibility_score": 0.94,
+      "risk_category": "commodities",
       "risk_stream_item_licensed": true,
       "risk_stream_standard_item_license_candidate": true
     }
