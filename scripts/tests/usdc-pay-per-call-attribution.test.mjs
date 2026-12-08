@@ -142,5 +142,7 @@ test("Risk Gate receipt and signed attribution are persisted in one D1 batch; da
   const daily = fs.readFileSync(new URL("../ops/auto-gtm-daily.mjs", import.meta.url), "utf8");
   assert.match(daily, /FROM usdc_pay_per_call_attribution/);
   assert.match(daily, /COUNT\(DISTINCT payer\)/);
+  assert.match(daily, /usdc_24h/);
+  assert.match(daily, /total_usdc/);
   assert.match(daily, /payer wallets/);
 });
