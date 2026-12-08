@@ -46,7 +46,7 @@ export function buildUsdcPayPerCallAttribution({
  return Object.freeze({
   schema_version:"geomacro.usdc-pay-per-call-attribution.v1",
   network,chain_id:CHAIN_ID_BY_NETWORK[network]??null,tx_hash:txHash,request_id:parsed.request_id,
-  product:"risk_gate_bundle",subject_type:subject.type,subject_id:subject.id,
+  idempotency_key:parsed.request_id,product:"risk_gate_bundle",subject_type:subject.type,subject_id:subject.id,
   country_iso3:subject.type==="country"?subject.id:null,
   origin_country_iso3:corridor[0],destination_country_iso3:corridor[1],
   category:parsed.category??null,tier:parsed.tier,
@@ -271,14 +271,14 @@ let facts,decision,streamGro=null,legacyGro=null;
     VALUES(?,?,?,?,?,?,?)`).bind(network,txHash,parsed.request_id,parsed.tier,
       amountAtomic,paymentAttribution.payer,nowIso);
    const attributionInsert=env.DB.prepare(`INSERT INTO usdc_pay_per_call_attribution
-    (network,chain_id,tx_hash,request_id,product,subject_type,subject_id,country_iso3,
+    (network,chain_id,tx_hash,request_id,idempotency_key,product,subject_type,subject_id,country_iso3,
      origin_country_iso3,destination_country_iso3,category,tier,amount_atomic,
      amount_usdc,payer,settlement_status,delivery_status,attribution_status,
      decision_payload_sha256,decision_signature_key_id,decision_signature_scheme,
      source_gro_id,signed_at,created_at)
-    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
      paymentAttribution.network,paymentAttribution.chain_id,paymentAttribution.tx_hash,paymentAttribution.request_id,
-     paymentAttribution.product,paymentAttribution.subject_type,paymentAttribution.subject_id,
+     paymentAttribution.idempotency_key,paymentAttribution.product,paymentAttribution.subject_type,paymentAttribution.subject_id,
      paymentAttribution.country_iso3,paymentAttribution.origin_country_iso3,
      paymentAttribution.destination_country_iso3,paymentAttribution.category,
      paymentAttribution.tier,paymentAttribution.amount_atomic,paymentAttribution.amount_usdc,
@@ -291,6 +291,8 @@ let facts,decision,streamGro=null,legacyGro=null;
    await env.DB.batch([receiptInsert,attributionInsert]);
   }catch(error){
    const msg=String(error?.message??"");
+   if(msg.includes("idempotency_key"))
+    return json({ok:false,error:"USDC_REQUEST_ALREADY_USED"},409);
    if(msg.includes("UNIQUE")||msg.includes("PRIMARY KEY"))
     return json({ok:false,error:"USDC_TX_ALREADY_USED"},409);
    return json({ok:false,error:"USDC_RECEIPT_ATTRIBUTION_PERSIST_FAILED"},503);
