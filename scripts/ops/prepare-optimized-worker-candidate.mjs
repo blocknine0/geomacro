@@ -395,7 +395,8 @@ export async function prepareCandidate({env=process.env,fetchImpl=fetch,run=exec
   reviewedAdditiveSecretNames:reviewedSecrets});
  writeFileSync('artifacts/protected-canary/worker-promotion-preflight.json',JSON.stringify(promotion,null,2)+'\n');
  const knownFlags=['GEOMACRO_D1_READ_HOTSPOT_V2' ,'GEOMACRO_P1_FANOUT_ENABLED',
-  'GEOMACRO_P1_BUNDLED_LEASES_ENABLED','GEOMACRO_P0B_ADMISSION_ACTIVE','RISK_GATE_COUNTRY_SCOPE'];
+  'GEOMACRO_P1_BUNDLED_LEASES_ENABLED','GEOMACRO_P0B_ADMISSION_ACTIVE','RISK_GATE_COUNTRY_SCOPE',
+  'RISK_STREAM_HOT50_AUTONOMOUS_ENABLED','RISK_STREAM_HOT100_ENABLED'];
  const result={schema:'geomacro.optimized-worker-candidate.v1',status:'CANDIDATE_UPLOADED_NOT_DEPLOYED',
   source_sha:env.GITHUB_SHA,baseline_id:baselineId,candidate_id:candidate.id,
   reviewed_additive_secret_names:reviewedSecrets,
