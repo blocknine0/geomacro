@@ -5,12 +5,14 @@ const fail=code=>{throw Error("RISK_STREAM_LIVE_RUNTIME_"+code)};
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 /** Confirm that the just-deployed Worker is serving the reviewed source and
- * has the protected research, Queue, D1, and authentication bindings ready.
- * The endpoint is internal and intentionally performs no D1 read. */
+ * has the protected Hot50 baseline, separately expected Hot100 scope, Queue,
+ * D1, and authentication bindings ready. The endpoint is internal and performs no D1 read. */
 export async function verifyRiskStreamRuntimeLive({controlPlaneUrl,controlPlaneToken,
- expectedSourceSha,fetchImpl=fetch,sleepImpl=pause,retries=15}={}){
+ expectedSourceSha,expectedHot100Runtime,fetchImpl=fetch,sleepImpl=pause,retries=15}={}){
  if(typeof controlPlaneUrl!=="string"||!controlPlaneToken)fail("CONFIGURATION_MISSING");
  if(!/^[a-f0-9]{40}$/u.test(String(expectedSourceSha??"")))fail("EXPECTED_SOURCE_SHA_INVALID");
+ if(expectedHot100Runtime!==undefined&&!["0","1"].includes(expectedHot100Runtime))
+  fail("EXPECTED_HOT100_RUNTIME_INVALID");
  const endpoint=new URL("/v1/internal/risk-stream/runtime",controlPlaneUrl);
  if(endpoint.protocol!=="https:"||endpoint.username||endpoint.password||endpoint.hash)fail("HTTPS_REQUIRED");
  let lastStatus=0;
@@ -32,6 +34,9 @@ export async function verifyRiskStreamRuntimeLive({controlPlaneUrl,controlPlaneT
    if(flags.active!==true||flags.ingestion_enabled!==true||flags.production_mode!==true||
       flags.hot50_research_enabled!==true)
     fail("RESEARCH_FLAGS_NOT_READY");
+   if(expectedHot100Runtime!==undefined&&
+      flags.hot100_research_enabled!==(expectedHot100Runtime==="1"))
+    fail("HOT100_RUNTIME_FLAG_MISMATCH");
    if(runtime.queue_binding_present!==true)fail("QUEUE_BINDING_MISSING");
    if(runtime.d1_binding_present!==true)fail("D1_BINDING_MISSING");
    if(runtime.auth_configured!==true)fail("AUTH_NOT_CONFIGURED");
@@ -53,6 +58,7 @@ export async function verifyRiskStreamRuntimeLive({controlPlaneUrl,controlPlaneT
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const result=await verifyRiskStreamRuntimeLive({controlPlaneUrl:process.env.CONTROL_PLANE_URL,
   controlPlaneToken:process.env.CONTROL_PLANE_TOKEN,
-  expectedSourceSha:process.env.GITHUB_SHA});
+  expectedSourceSha:process.env.GITHUB_SHA,
+  expectedHot100Runtime:process.env.EXPECTED_HOT100_RUNTIME});
  console.log(JSON.stringify(result));
 }
