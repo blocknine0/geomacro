@@ -170,7 +170,7 @@ const hot50Iso3FromValue=value=>{
 export const SOURCE_COUNTRY={uk_fcdo_ogl_official_atom:"GBR",uk_obr_ogl_macro_atom:"GBR",
  uk_dbt_ogl_minerals_atom:"GBR",uk_hmt_ogl_official_atom:"GBR",uk_desnz_ogl_minerals_atom:"GBR",
  uk_mod_ogl_security_atom:"GBR",uk_cabinet_ogl_security_atom:"GBR",uk_bist_ogl_minerals_atom:"GBR",
- ecb_fx_reference_rates:"DEU",us_fed_h10_public_domain:"USA",usgs_minerals_public_domain:"USA",cochilco_chl_minerals_rss:"CHL",
+ ecb_fx_reference_rates:"DEU",us_fed_h10_public_domain:"USA",usgs_minerals_public_domain:"USA",cochilco_chl_minerals_rss:"CHL",govuk_fcdo_arm:"ARM",govuk_fcdo_aut:"AUT",govuk_fcdo_aze:"AZE",govuk_fcdo_bgr:"BGR",govuk_fcdo_bhr:"BHR",govuk_fcdo_cmr:"CMR",govuk_fcdo_cri:"CRI",govuk_fcdo_cub:"CUB",govuk_fcdo_cze:"CZE",govuk_fcdo_dnk:"DNK",govuk_fcdo_dom:"DOM",govuk_fcdo_dza:"DZA",govuk_fcdo_fin:"FIN",govuk_fcdo_geo:"GEO",govuk_fcdo_gha:"GHA",govuk_fcdo_hrv:"HRV",govuk_fcdo_hun:"HUN",govuk_fcdo_irl:"IRL",govuk_fcdo_jor:"JOR",govuk_fcdo_khm:"KHM",govuk_fcdo_kwt:"KWT",govuk_fcdo_lbn:"LBN",govuk_fcdo_lka:"LKA",govuk_fcdo_ltu:"LTU",govuk_fcdo_mar:"MAR",govuk_fcdo_moz:"MOZ",govuk_fcdo_nam:"NAM",govuk_fcdo_nzl:"NZL",govuk_fcdo_pan:"PAN",govuk_fcdo_prt:"PRT",govuk_fcdo_srb:"SRB",govuk_fcdo_svk:"SVK",govuk_fcdo_tun:"TUN",govuk_fcdo_tza:"TZA",govuk_fcdo_ury:"URY",govuk_fcdo_uzb:"UZB",govuk_fcdo_zwe:"ZWE",
  geoscience_australia_ccby:"AUS",eu_jrc_rmis_ccby:"BEL",
  bank_of_canada_fx_ogl:"CAN",official_pol_nbp_fx_rss:"POL",official_nld_dnb_news_rss:"NLD",official_jpn_boj_whatsnew_rss:"JPN",private_mineral_zaf_dmpr_media:"ZAF",rba_fx_ccby:"AUS",
  private_expansion_uk_bgs_news:"GBR",private_expansion_nrcan_atom:"CAN",
@@ -387,6 +387,21 @@ function fedH10Entries(xml,now){
 }
 
 export function standardEntries(xml,now=Date.now()){
+ if(typeof xml==="string"&&/^\s*\{/.test(xml)){
+  try{
+   const parsed=JSON.parse(xml);
+   if(Array.isArray(parsed?.results)){
+    return parsed.results.map(r=>({
+     id:r.link||r.content_id,
+     link:r.link?.startsWith("http")?r.link:`https://www.gov.uk${r.link??""}`,
+     updated:r.public_timestamp||r.updated_at,
+     title:r.title??"",
+     summary:r.description??"",
+     rights_markers:"Open Government Licence v3.0"
+    }));
+   }
+  }catch{}
+ }
  if(typeof xml==="string"&&/<(?:[\w.-]+:)?Series\b/iu.test(xml)&&
   /<(?:[\w.-]+:)?Obs\b/iu.test(xml)){
   const entries=fedH10Entries(xml,now);

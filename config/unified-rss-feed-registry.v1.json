@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 326,
+  "feed_count": 363,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -2887,6 +2887,339 @@
       "source_type": "official",
       "credibility_score": 0.94,
       "risk_category": "commodities",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_arm",
+      "url": "https://www.gov.uk/api/search.json?q=Armenia&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_aut",
+      "url": "https://www.gov.uk/api/search.json?q=Austria&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_aze",
+      "url": "https://www.gov.uk/api/search.json?q=Azerbaijan&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_bgr",
+      "url": "https://www.gov.uk/api/search.json?q=Bulgaria&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_bhr",
+      "url": "https://www.gov.uk/api/search.json?q=Bahrain&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_cmr",
+      "url": "https://www.gov.uk/api/search.json?q=Cameroon&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_cri",
+      "url": "https://www.gov.uk/api/search.json?q=Costa%20Rica&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_cub",
+      "url": "https://www.gov.uk/api/search.json?q=Cuba&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_cze",
+      "url": "https://www.gov.uk/api/search.json?q=Czechia&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_dnk",
+      "url": "https://www.gov.uk/api/search.json?q=Denmark&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_dom",
+      "url": "https://www.gov.uk/api/search.json?q=Dominican%20Republic&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_dza",
+      "url": "https://www.gov.uk/api/search.json?q=Algeria&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_fin",
+      "url": "https://www.gov.uk/api/search.json?q=Finland&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_geo",
+      "url": "https://www.gov.uk/api/search.json?q=Georgia%20country&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_gha",
+      "url": "https://www.gov.uk/api/search.json?q=Ghana&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_hrv",
+      "url": "https://www.gov.uk/api/search.json?q=Croatia&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_hun",
+      "url": "https://www.gov.uk/api/search.json?q=Hungary&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_irl",
+      "url": "https://www.gov.uk/api/search.json?q=Ireland&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_jor",
+      "url": "https://www.gov.uk/api/search.json?q=Jordan&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_khm",
+      "url": "https://www.gov.uk/api/search.json?q=Cambodia&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_kwt",
+      "url": "https://www.gov.uk/api/search.json?q=Kuwait&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_lbn",
+      "url": "https://www.gov.uk/api/search.json?q=Lebanon&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_lka",
+      "url": "https://www.gov.uk/api/search.json?q=Sri%20Lanka&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_ltu",
+      "url": "https://www.gov.uk/api/search.json?q=Lithuania&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_mar",
+      "url": "https://www.gov.uk/api/search.json?q=Morocco&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_moz",
+      "url": "https://www.gov.uk/api/search.json?q=Mozambique&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_nam",
+      "url": "https://www.gov.uk/api/search.json?q=Namibia&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_nzl",
+      "url": "https://www.gov.uk/api/search.json?q=New%20Zealand&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_pan",
+      "url": "https://www.gov.uk/api/search.json?q=Panama&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_prt",
+      "url": "https://www.gov.uk/api/search.json?q=Portugal&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_srb",
+      "url": "https://www.gov.uk/api/search.json?q=Serbia&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_svk",
+      "url": "https://www.gov.uk/api/search.json?q=Slovakia&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_tun",
+      "url": "https://www.gov.uk/api/search.json?q=Tunisia&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_tza",
+      "url": "https://www.gov.uk/api/search.json?q=Tanzania&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_ury",
+      "url": "https://www.gov.uk/api/search.json?q=Uruguay&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_uzb",
+      "url": "https://www.gov.uk/api/search.json?q=Uzbekistan&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "govuk_fcdo_zwe",
+      "url": "https://www.gov.uk/api/search.json?q=Zimbabwe&count=10&order=-public_timestamp&filter_organisations=foreign-commonwealth-development-office",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "conflict",
       "risk_stream_item_licensed": true,
       "risk_stream_standard_item_license_candidate": true
     }

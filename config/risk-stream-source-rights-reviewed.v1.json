@@ -5514,6 +5514,672 @@
         "notes": "Chilean Copper Commission (Cochilco) official public transparency RSS feed; attribute and link Cochilco, derived Risk Gate summaries only."
       },
       "rights_expire_at": "2027-12-09"
+    },
+    {
+      "source_id": "govuk_fcdo_arm",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for ARM under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_aut",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for AUT under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_aze",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for AZE under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_bgr",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for BGR under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_bhr",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for BHR under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_cmr",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for CMR under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_cri",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for CRI under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_cub",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for CUB under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_cze",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for CZE under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_dnk",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for DNK under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_dom",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for DOM under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_dza",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for DZA under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_fin",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for FIN under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_geo",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for GEO under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_gha",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for GHA under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_hrv",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for HRV under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_hun",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for HUN under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_irl",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for IRL under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_jor",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for JOR under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_khm",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for KHM under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_kwt",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for KWT under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_lbn",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for LBN under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_lka",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for LKA under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_ltu",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for LTU under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_mar",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for MAR under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_moz",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for MOZ under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_nam",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for NAM under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_nzl",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for NZL under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_pan",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for PAN under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_prt",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for PRT under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_srb",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for SRB under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_svk",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for SVK under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_tun",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for TUN under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_tza",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for TZA under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_ury",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for URY under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_uzb",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for UZB under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "govuk_fcdo_zwe",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_fcdo",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "GEOPOLITICS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-08T18:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "UK FCDO search.json API query for ZWE under Open Government Licence v3.0; derived Risk Gate metadata only."
+      },
+      "rights_expire_at": "2027-12-08"
     }
   ]
 }
