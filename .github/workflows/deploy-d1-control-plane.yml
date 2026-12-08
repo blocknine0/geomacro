@@ -18,6 +18,10 @@ on:
         description: "For a held release only, type ENABLE_HOT50_RESEARCH_NO_FUNDS"
         required: false
         type: string
+      hot100_runtime_confirmation:
+        description: "If RISK_STREAM_HOT100_ENABLED=1, type ENABLE_HOT100_RESEARCH_NO_FUNDS"
+        required: false
+        type: string
       stage2_run_id:
         description: "Successful exact-main production-rollout-orchestrator Stage2 run ID"
         required: false
@@ -358,6 +362,8 @@ jobs:
       STREAM_INGESTION_ENABLED: ${{ vars.STREAM_INGESTION_ENABLED || 'false' }}
       STREAM_MODE: ${{ vars.STREAM_MODE || 'DISABLED' }}
       RISK_STREAM_HOT50_AUTONOMOUS_ENABLED: ${{ vars.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED || '0' }}
+      RISK_STREAM_HOT100_ENABLED: ${{ vars.RISK_STREAM_HOT100_ENABLED || '0' }}
+      HOT100_RUNTIME_CONFIRMATION: ${{ inputs.hot100_runtime_confirmation }}
       GEOMACRO_COMMERCIAL_STREAM_RELEASE: ${{ vars.GEOMACRO_COMMERCIAL_STREAM_RELEASE || '0' }}
       RISK_STREAM_CANARY_HOLD_CLEARED: ${{ vars.RISK_STREAM_CANARY_HOLD_CLEARED || '0' }}
       RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED: ${{ vars.RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED || '0' }}
@@ -392,6 +398,8 @@ jobs:
           PROOF_RUN_ID: ${{ inputs.stage2_run_id }}
           CANARY_CONFIRMATION: ${{ inputs.canary_confirmation }}
           HOT50_CONFIRMATION: ${{ inputs.hot50_runtime_confirmation }}
+          HOT100_CONFIRMATION: ${{ inputs.hot100_runtime_confirmation }}
+          HOT100_ENABLED: ${{ vars.RISK_STREAM_HOT100_ENABLED || '0' }}
         with:
           script: |
             const id=String(process.env.PROOF_RUN_ID||'');
@@ -399,6 +407,13 @@ jobs:
                process.env.HOT50_CONFIRMATION!=='ENABLE_HOT50_RESEARCH_NO_FUNDS'||
                !/^[1-9][0-9]{5,20}$/.test(id)){
               core.setFailed('HELD_CANARY_EXPLICIT_NO_FUNDS_APPROVAL_REQUIRED');return;
+            }
+            if(process.env.HOT100_ENABLED==='1'&&
+               process.env.HOT100_CONFIRMATION!=='ENABLE_HOT100_RESEARCH_NO_FUNDS'){
+              core.setFailed('HOT100_EXPLICIT_NO_FUNDS_APPROVAL_REQUIRED');return;
+            }
+            if(!['0','1'].includes(process.env.HOT100_ENABLED)){
+              core.setFailed('HOT100_RUNTIME_FLAG_INVALID');return;
             }
             const {owner,repo}=context.repo;
             const {data:run}=await github.rest.actions.getWorkflowRun({owner,repo,run_id:Number(id)});
@@ -445,6 +460,7 @@ jobs:
           CANDIDATE_VERSION_ID: ${{ steps.candidate.outputs.candidate }}
           CANARY_OWNER_REVIEWED_ADDITIVE_SECRETS: ${{ inputs.reviewed_additive_secret_names }}
           CANARY_OWNER_REVIEWED_HOT50_RUNTIME: ${{ inputs.hot50_runtime_confirmation }}
+          CANARY_OWNER_REVIEWED_HOT100_RUNTIME: ${{ inputs.hot100_runtime_confirmation }}
         run: node --experimental-strip-types scripts/ops/attest-canary-additive-secrets.mjs
       - name: Promote only through canonical signed six-stage health, readiness, and rollback gate
         env:
@@ -539,6 +555,8 @@ jobs:
       STREAM_INGESTION_ENABLED: ${{ vars.STREAM_INGESTION_ENABLED || 'false' }}
       STREAM_MODE: ${{ vars.STREAM_MODE || 'DISABLED' }}
       RISK_STREAM_HOT50_AUTONOMOUS_ENABLED: ${{ vars.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED || '0' }}
+      RISK_STREAM_HOT100_ENABLED: ${{ vars.RISK_STREAM_HOT100_ENABLED || '0' }}
+      HOT100_RUNTIME_CONFIRMATION: ${{ inputs.hot100_runtime_confirmation }}
       GEOMACRO_COMMERCIAL_STREAM_RELEASE: ${{ vars.GEOMACRO_COMMERCIAL_STREAM_RELEASE || '0' }}
       RISK_STREAM_CANARY_HOLD_CLEARED: ${{ vars.RISK_STREAM_CANARY_HOLD_CLEARED || '0' }}
       RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED: ${{ vars.RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED || '0' }}
@@ -772,6 +790,7 @@ jobs:
             STREAM_INGESTION_ENABLED: String(process.env.STREAM_INGESTION_ENABLED || 'false').trim(),
             STREAM_MODE: String(process.env.STREAM_MODE || 'DISABLED').trim(),
             RISK_STREAM_HOT50_AUTONOMOUS_ENABLED: String(process.env.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED || '0').trim(),
+            RISK_STREAM_HOT100_ENABLED: String(process.env.RISK_STREAM_HOT100_ENABLED || '0').trim(),
             GEOMACRO_COMMERCIAL_STREAM_RELEASE: String(process.env.GEOMACRO_COMMERCIAL_STREAM_RELEASE || '0').trim(),
             RISK_STREAM_CANARY_HOLD_CLEARED: String(process.env.RISK_STREAM_CANARY_HOLD_CLEARED || '0').trim(),
             RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED: String(process.env.RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED || '0').trim(),
@@ -780,6 +799,7 @@ jobs:
               !['false','true'].includes(streamVars.STREAM_INGESTION_ENABLED) ||
               !['DISABLED','PRODUCTION'].includes(streamVars.STREAM_MODE) ||
               !['0','1'].includes(streamVars.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED) ||
+              !['0','1'].includes(streamVars.RISK_STREAM_HOT100_ENABLED) ||
               !['0','1'].includes(streamVars.GEOMACRO_COMMERCIAL_STREAM_RELEASE) ||
               !['0','1'].includes(streamVars.RISK_STREAM_CANARY_HOLD_CLEARED) ||
               !['0','1'].includes(streamVars.RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED))
@@ -791,8 +811,12 @@ jobs:
           const anyResearchOn=streamVars.RISK_STREAM_ACTIVE==='1' ||
             streamVars.STREAM_INGESTION_ENABLED==='true' ||
             streamVars.STREAM_MODE==='PRODUCTION' ||
-            streamVars.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED==='1';
+            streamVars.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED==='1' ||
+            streamVars.RISK_STREAM_HOT100_ENABLED==='1';
           if (anyResearchOn && !researchOn) throw Error('RISK_STREAM_RESEARCH_FLAGS_INCOMPLETE');
+          if (streamVars.RISK_STREAM_HOT100_ENABLED==='1' &&
+              process.env.HOT100_RUNTIME_CONFIRMATION!=='ENABLE_HOT100_RESEARCH_NO_FUNDS')
+            throw Error('HOT100_EXPLICIT_NO_FUNDS_APPROVAL_REQUIRED');
           if (researchOn) {
             for (const name of ['RISK_STREAM_FACTS_ATTESTER_BEARER_TOKEN', 'RISK_STREAM_RIGHTS_ATTESTER_BEARER_TOKEN']) {
               if (!/^[A-Za-z0-9+/_=-]{32,256}$/.test(String(process.env[name] || '')))
@@ -1432,6 +1456,7 @@ jobs:
       - name: Require live Risk Stream runtime to match this deployment
         env:
           CONTROL_PLANE_URL: ${{ steps.origin.outputs.url }}
+          EXPECTED_HOT100_RUNTIME: ${{ vars.RISK_STREAM_HOT100_ENABLED || '0' }}
         run: node scripts/ops/verify-risk-stream-runtime-live.mjs
 
       - name: Verify real progressive Risk Gate Ed25519 and D1 idempotent replay (no funds)
