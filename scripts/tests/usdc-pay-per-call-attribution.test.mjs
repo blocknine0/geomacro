@@ -103,6 +103,10 @@ test("attribution fails closed when payment or signed-object binding is incomple
     /USDC_ATTRIBUTION_BINDING_INVALID/,
   );
   assert.throws(
+    () => buildUsdcPayPerCallAttribution({ ...base, amountAtomic: "100000" }),
+    /USDC_ATTRIBUTION_BINDING_INVALID/,
+  );
+  assert.throws(
     () => buildUsdcPayPerCallAttribution({ ...base, network: "unknown" }),
     /USDC_ATTRIBUTION_BINDING_INVALID/,
   );
