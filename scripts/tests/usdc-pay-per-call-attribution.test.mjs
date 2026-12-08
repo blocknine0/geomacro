@@ -53,6 +53,11 @@ test("USDC Risk Gate attribution binds settlement to the signed country decision
   assert.equal(row.created_at, base.nowIso);
 });
 
+test("transaction hash casing is canonicalized before idempotent persistence", () => {
+  const row = buildUsdcPayPerCallAttribution({ ...base, txHash: base.txHash.toUpperCase() });
+  assert.equal(row.tx_hash, base.txHash.toLowerCase());
+});
+
 test("corridor attribution preserves both endpoints without inventing a country", () => {
   const row = buildUsdcPayPerCallAttribution({
     ...base,
