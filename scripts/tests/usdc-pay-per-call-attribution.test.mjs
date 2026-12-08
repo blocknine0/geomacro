@@ -133,7 +133,7 @@ test("Risk Gate receipt and signed attribution are persisted in one D1 batch; da
     "../../workers/control-plane/src/store-risk-gate-usdc.mjs",
     import.meta.url,
   ), "utf8");
-  assert.match(worker, /await env\.DB\.batch\(\[receiptInsert,attributionInsert\]\)/);
+  assert.match(worker, /await env\.DB\.batch\(batchStatements\)/);
   assert.match(worker, /payment_attribution:paymentAttribution/);
   assert.match(worker, /USDC_REQUEST_ALREADY_USED/);
   const apiRoute = fs.readFileSync(new URL("../../src/routes/api.v1.payments.usdc-risk-gate.ts", import.meta.url), "utf8");
