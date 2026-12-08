@@ -15,6 +15,11 @@ export type CheckoutSelection = {
 type Eip1193Provider = { request(args:{method:string;params?:unknown[]|object}):Promise<unknown> };
 type WalletProvider = { name:string; rdns:string; provider:Eip1193Provider };
 
+const DODO_CHECKOUT_URLS: Record<string, string> = {
+  "risk-gate-small": "https://checkout.dodopayments.com/buy/pdt_0NteERHzGH3ZVukgwqTei?quantity=1",
+  "risk-gate-standard": "https://checkout.dodopayments.com/buy/pdt_0NteEosEliAQATCNMWKap?quantity=1",
+  "risk-gate-best": "https://checkout.dodopayments.com/buy/pdt_0NteF85FYGM94UbJob7Vc?quantity=1",
+};
 const RAILS={
   base:{...GEOMACRO_USDC_NATIVE_RAILS.base,chainName:"Base Mainnet",rpc:"https://mainnet.base.org",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18}},
   polygon:{...GEOMACRO_USDC_NATIVE_RAILS.polygon,chainName:"Polygon PoS Mainnet",rpc:"https://polygon-bor-rpc.publicnode.com",nativeCurrency:{name:"POL",symbol:"POL",decimals:18}},
@@ -168,6 +173,15 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           <p className="mt-3 font-medium">{selection.credits.toLocaleString("en-US")} credits</p>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">One-time pack purchase. Unused credits do not expire and roll over.</p>
           <a href="#plans" className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Change pack</a>
+          {DODO_CHECKOUT_URLS[selection.id] && (
+            <div className="mt-5 border-t border-border pt-4">
+              <a href={DODO_CHECKOUT_URLS[selection.id]} target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-foreground transition hover:opacity-90">
+                Pay {"$"}{selection.amountUsd} with Card, Apple Pay, or UPI
+              </a>
+              <p className="mt-2 text-xs text-muted-foreground">Instant fiat checkout via Dodo Payments (Merchant of Record).</p>
+            </div>
+          )}
         </aside>
         <div className="rounded-xl border border-border bg-background p-4 sm:p-5">
           <div role="tablist" aria-label="Payment method" className="grid grid-cols-1 gap-2 rounded-xl bg-muted p-1.5 sm:grid-cols-2">

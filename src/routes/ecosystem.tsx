@@ -8,6 +8,7 @@ const DESCRIPTION =
 const URL = "https://geomacro.live/ecosystem";
 
 const LIVE_LISTINGS = [
+  { name: "Dodo Payments (Card / Apple Pay / UPI)", role: "Live Global Card, Apple Pay & UPI Checkout", href: "https://geomacro.live/pricing" },
   { name: "Circle Alliance Partner Directory", role: "Circle Alliance Member Directory Listing", href: "https://partners.circle.com/partner/geomacro" },
   { name: "GitHub CodeQL & CI Audits", role: "Automated Security Scans & Open Audit Trail", href: "https://github.com/blocknine0/geomacro/actions" },
   { name: "APIs.io OpenAPI Index", role: "Machine-Readable APIs.json & OpenAPI", href: "https://apis.io/providers/geomacro-live/" },
@@ -24,7 +25,6 @@ const IN_REVIEW = [
   { name: "OKX.AI A2MCP Marketplace (#16453)", status: "QA Review · X Layer $0.05" },
   { name: "Alchemy Dapp Store", status: "Submitted · Base & Polygon" },
   { name: "awesome-x402 Directory", status: "PR #1 Open" },
-  { name: "Dodo Payments (Card / Apple Pay / UPI)", status: "Product Review · Identity & Bank Approved" },
 ];
 
 export const Route = createFileRoute("/ecosystem")({
