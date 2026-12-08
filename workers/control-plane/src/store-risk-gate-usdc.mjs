@@ -43,6 +43,7 @@ export function buildUsdcPayPerCallAttribution({
     typeof subject.id!=="string"||!subject.id||
     typeof amountAtomic!=="string"||!/^[1-9][0-9]*$/.test(amountAtomic)||
     !/^[a-f0-9]{64}$/.test(hash)||!keyId||
+    typeof settledVia!=="string"||!settledVia.trim()||settledVia.length>256||
     typeof payload?.charge_usdc!=="string"||
     usdcDecimalToAtomic(payload.charge_usdc)!==amountAtomic||
     typeof nowIso!=="string"||!Number.isFinite(Date.parse(nowIso)))
@@ -279,7 +280,7 @@ let facts,decision,streamGro=null,legacyGro=null;
     subject_type TEXT, subject_id TEXT, country_iso3 TEXT,
     origin_country_iso3 TEXT, destination_country_iso3 TEXT, category TEXT,
     tier TEXT NOT NULL, amount_atomic TEXT NOT NULL, amount_usdc TEXT NOT NULL,
-    payer TEXT, settlement_status TEXT NOT NULL, settlement_provider TEXT NOT NULL, delivery_status TEXT NOT NULL,
+    payer TEXT, settlement_status TEXT NOT NULL, settlement_provider TEXT, delivery_status TEXT NOT NULL,
     attribution_status TEXT NOT NULL, decision_payload_sha256 TEXT,
     decision_signature_key_id TEXT, decision_signature_scheme TEXT,
     source_gro_id TEXT, signed_at TEXT, created_at TEXT NOT NULL,
