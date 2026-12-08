@@ -5,7 +5,7 @@ The direct USDC Risk Gate path keeps its existing `usdc_pay_per_call_receipts` t
 ## Full attribution fields
 
 A new full record binds:
-- Network and transaction hash.
+- Network, EVM chain ID (8453 Base, 137 Polygon, 5042 Arc) and transaction hash. Unsupported/unknown chain IDs remain explicitly partial.
 - Request ID and product (`risk_gate_bundle`).
 - Country or corridor subject, normalized category and tier.
 - Atomic USDC amount and payer address.
