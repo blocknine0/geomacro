@@ -267,7 +267,7 @@ let facts,decision,streamGro=null,legacyGro=null;
    const receiptInsert=env.DB.prepare(`INSERT INTO usdc_pay_per_call_receipts
     (network,tx_hash,request_id,tier,amount_atomic,payer,occurred_at)
     VALUES(?,?,?,?,?,?,?)`).bind(network,txHash,parsed.request_id,parsed.tier,
-      amountAtomic,payer,nowIso);
+      amountAtomic,paymentAttribution.payer,nowIso);
    const attributionInsert=env.DB.prepare(`INSERT INTO usdc_pay_per_call_attribution
     (network,tx_hash,request_id,product,subject_type,subject_id,country_iso3,
      origin_country_iso3,destination_country_iso3,category,tier,amount_atomic,
