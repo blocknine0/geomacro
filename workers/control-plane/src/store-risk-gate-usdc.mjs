@@ -262,6 +262,38 @@ let facts,decision,streamGro=null,legacyGro=null;
     network TEXT NOT NULL, tx_hash TEXT NOT NULL, request_id TEXT NOT NULL,
     tier TEXT NOT NULL, amount_atomic TEXT NOT NULL, payer TEXT,
     occurred_at TEXT NOT NULL, PRIMARY KEY (network, tx_hash))`).run();
+   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution (
+    network TEXT NOT NULL, chain_id INTEGER, tx_hash TEXT NOT NULL,
+    request_id TEXT NOT NULL, idempotency_key TEXT, product TEXT NOT NULL,
+    subject_type TEXT, subject_id TEXT, country_iso3 TEXT,
+    origin_country_iso3 TEXT, destination_country_iso3 TEXT, category TEXT,
+    tier TEXT NOT NULL, amount_atomic TEXT NOT NULL, amount_usdc TEXT NOT NULL,
+    payer TEXT, settlement_status TEXT NOT NULL, delivery_status TEXT NOT NULL,
+    attribution_status TEXT NOT NULL, decision_payload_sha256 TEXT,
+    decision_signature_key_id TEXT, decision_signature_scheme TEXT,
+    source_gro_id TEXT, signed_at TEXT, created_at TEXT NOT NULL,
+    PRIMARY KEY (network, tx_hash))`).run();
+   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution_meta (
+    migration_key TEXT PRIMARY KEY, value TEXT NOT NULL, created_at TEXT NOT NULL)`).run();
+   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_created
+    ON usdc_pay_per_call_attribution(created_at)`).run();
+   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_payer
+    ON usdc_pay_per_call_attribution(payer)`).run();
+   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_request
+    ON usdc_pay_per_call_attribution(request_id)`).run();
+   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_tier
+    ON usdc_pay_per_call_attribution(tier,category)`).run();
+   await env.DB.prepare(`CREATE UNIQUE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_idempotency
+    ON usdc_pay_per_call_attribution(idempotency_key) WHERE idempotency_key IS NOT NULL`).run();
+   await env.DB.prepare(`CREATE TRIGGER IF NOT EXISTS trg_usdc_pay_per_call_attribution_no_update
+    BEFORE UPDATE ON usdc_pay_per_call_attribution
+    BEGIN SELECT RAISE(ABORT,'USDC_PAY_PER_CALL_ATTRIBUTION_APPEND_ONLY'); END`).run();
+   await env.DB.prepare(`CREATE TRIGGER IF NOT EXISTS trg_usdc_pay_per_call_attribution_no_delete
+    BEFORE DELETE ON usdc_pay_per_call_attribution
+    BEGIN SELECT RAISE(ABORT,'USDC_PAY_PER_CALL_ATTRIBUTION_APPEND_ONLY'); END`).run();
+   const backfillMarker=await env.DB.prepare(`SELECT migration_key FROM usdc_pay_per_call_attribution_meta
+    WHERE migration_key=?`).bind("legacy_receipts_backfilled_v1").first();
+   const needsLegacyBackfill=!backfillMarker;
    paymentAttribution=buildUsdcPayPerCallAttribution({
     network,txHash,parsed,amountAtomic,payer,payload,signature,nowIso
    });
@@ -287,8 +319,26 @@ let facts,decision,streamGro=null,legacyGro=null;
      paymentAttribution.decision_payload_sha256,paymentAttribution.decision_signature_key_id,
      paymentAttribution.decision_signature_scheme,paymentAttribution.source_gro_id,
      paymentAttribution.signed_at,paymentAttribution.created_at);
-   // D1 batch is atomic: never record a receipt without its signed-object attribution.
-   await env.DB.batch([receiptInsert,attributionInsert]);
+   // Backfill legacy receipts once; keep unknown historic fields null and explicitly partial.
+   const batchStatements=[];
+   if(needsLegacyBackfill){
+    batchStatements.push(env.DB.prepare(`INSERT OR IGNORE INTO usdc_pay_per_call_attribution
+     (network,chain_id,tx_hash,request_id,product,subject_type,subject_id,country_iso3,
+      origin_country_iso3,destination_country_iso3,category,tier,amount_atomic,amount_usdc,
+      payer,settlement_status,delivery_status,attribution_status,created_at)
+     SELECT network,
+      CASE network WHEN 'base' THEN 8453 WHEN 'polygon' THEN 137 WHEN 'arc' THEN 5042 ELSE NULL END,
+      tx_hash,request_id,'risk_gate_bundle',NULL,NULL,NULL,NULL,NULL,NULL,tier,amount_atomic,
+      printf('%.6f',CAST(amount_atomic AS REAL)/1000000.0),payer,
+      'LEGACY_RECEIPT_RECORDED','LEGACY_SIGNED_HASH_UNAVAILABLE','LEGACY_PARTIAL',occurred_at
+     FROM usdc_pay_per_call_receipts`));
+   }
+   batchStatements.push(receiptInsert,attributionInsert);
+   if(needsLegacyBackfill)batchStatements.push(env.DB.prepare(`INSERT OR IGNORE INTO usdc_pay_per_call_attribution_meta
+    (migration_key,value,created_at) VALUES(?,?,?)`).bind(
+     "legacy_receipts_backfilled_v1","complete",nowIso));
+   // D1 batch is atomic: never record a receipt without its signed-object attribution or backfill marker.
+   await env.DB.batch(batchStatements);
   }catch(error){
    const msg=String(error?.message??"");
    if(msg.includes("idempotency_key"))
