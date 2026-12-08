@@ -93,7 +93,7 @@ describe("official Geomacro API and AI Agent v1",()=>{
   expect(pricing.official_api.macro_fx).toBe(pricing.official_api.risk_gate);
   expect(pricing.official_api.critical_minerals).toBe(pricing.official_api.risk_gate);
   expect(pricing.risk_gate_three_tiers.map(t=>[t.usd_per_call,t.credit_equivalent]))
-   .toEqual([["0.15",15],["0.20",20],["0.30",30]]);
+   .toEqual([["0.05",15],["0.15",20],["0.25",30]]);
   expect(agent.payment_authorized_by_discovery).toBe(false);
   expect(pricing.payment_authorized).toBe(false);
  });
