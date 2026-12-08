@@ -1,6 +1,6 @@
 # USDC Risk Gate Payment Attribution
 
-The direct USDC Risk Gate path keeps its existing `usdc_pay_per_call_receipts` transaction ledger and adds `usdc_pay_per_call_attribution` as the product-and-signed-object attribution layer.
+The direct USDC Risk Gate path keeps its existing `usdc_pay_per_call_receipts` transaction ledger and lazily bootstraps `usdc_pay_per_call_attribution` in the same existing D1 database as the product-and-signed-object attribution layer. No paid D1 migration or new database is required.
 
 ## Full attribution fields
 
@@ -13,7 +13,7 @@ A new full record binds:
 - Ed25519 signed decision payload SHA-256, key ID and scheme.
 - Source GRO ID and signed/created timestamps.
 
-The receipt row and attribution row are inserted in one D1 batch. Duplicate transaction hashes and reused request IDs are rejected atomically.
+The receipt row and attribution row are inserted in one D1 batch. Duplicate transaction hashes and reused request IDs are rejected atomically. A one-time D1 batch backfills prior receipts as `LEGACY_PARTIAL`; the backfill marker is committed atomically with the new receipt.
 
 ## Status semantics
 
@@ -26,4 +26,4 @@ The receipt row and attribution row are inserted in one D1 batch. Duplicate tran
 
 Payer addresses are retained only in the internal D1 attribution ledger for reconciliation. The daily GTM report emits counts of distinct payer wallets and aggregate tier/category/network data; it does not emit wallet addresses or infer wallet owners.
 
-No raw source text or third-party article content is stored. Migration `0223_usdc_pay_per_call_attribution.sql` does not move funds or activate payment routes.
+No raw source text or third-party article content is stored. Runtime table creation/backfill does not move funds or activate payment routes; the daily report skips attribution metrics until the first successful paid delivery bootstraps the table.
