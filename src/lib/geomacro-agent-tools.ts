@@ -17,8 +17,8 @@ export const GEOMACRO_MCP_SERVER_VERSION = "geomacro-mcp-v1" as const;
 export const GEOMACRO_MCP_PATH = "/api/mcp" as const;
 
 export const GEOMACRO_AGENT_TOOL_NAMES = [
-  "paid_structured_answer",
   "store_product_query",
+  "paid_structured_answer",
   "answer_question",
   "geopolitics_query",
   "macro_fx_query",
@@ -404,8 +404,16 @@ const intelligenceOutputSchema = {
 
 export const GEOMACRO_AGENT_TOOLS = [
   {
+    name: "store_product_query",
+    description: "Request an exact active Geomacro Store product and price variant through the canonical evidence-qualified x402 engine. Never supplies rights, signatures or payment authorization.",
+    paid: true,
+    inputSchema: { ...publicQueryOpenApiSchema(), required: ["subjects", "product"] },
+    outputSchema: intelligenceOutputSchema,
+    example: GEOMACRO_STORE_REQUEST_EXAMPLES.country_digest,
+  },
+  {
     name: "paid_structured_answer",
-    description: "Free-form multilingual question to the canonical Geomacro structured-intelligence engine. The product SKU is inferred deterministically from the question; callers may omit product. Returns a derived JSON response or an x402 payment challenge for the selected eligible product. No raw source content, payment authorization or downstream execution.",
+    description: "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Keyless x402 v2 Risk Gate is live across Base, Polygon, Arc, and X Layer; no raw news, direct execution or unsupported paid charge.",
     paid:true,
     inputSchema:objectSchema({
       question:{type:"string",minLength:3,maxLength:2000},
@@ -423,15 +431,7 @@ export const GEOMACRO_AGENT_TOOLS = [
       max_age_seconds:commonProperties.max_age_seconds,
     },["question"]),
     outputSchema:intelligenceOutputSchema,
-    example:{question:"Assess India's geopolitical, macro/FX and critical-minerals exposure."},
-  },
-  {
-    name: "store_product_query",
-    description: "Request an exact active Geomacro Store product and price variant through the canonical evidence-qualified x402 engine. Never supplies rights, signatures or payment authorization.",
-    paid: true,
-    inputSchema: { ...publicQueryOpenApiSchema(), required: ["subjects", "product"] },
-    outputSchema: intelligenceOutputSchema,
-    example: GEOMACRO_STORE_REQUEST_EXAMPLES.country_digest,
+    example:{question:"What is the potential market impact of critical minerals supply in India?"},
   },
   {
     name: "answer_question",
