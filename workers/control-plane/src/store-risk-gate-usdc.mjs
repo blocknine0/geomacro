@@ -26,6 +26,7 @@ export function buildUsdcPayPerCallAttribution({
  network,txHash,parsed,amountAtomic,payer,payload,signature,nowIso,
 }){
  const hash=String(signature?.decision_payload_sha256??"").toLowerCase();
+ const normalizedTxHash=typeof txHash==="string"?txHash.toLowerCase():"";
  const keyId=String(signature?.decision_signature_key_id??"").trim();
  const subject=parsed?.subject;
  if(!VALID_NETWORKS.has(network)||!TX_RE.test(txHash)||
@@ -45,7 +46,7 @@ export function buildUsdcPayPerCallAttribution({
   throw new Error("USDC_ATTRIBUTION_SUBJECT_INVALID");
  return Object.freeze({
   schema_version:"geomacro.usdc-pay-per-call-attribution.v1",
-  network,chain_id:CHAIN_ID_BY_NETWORK[network]??null,tx_hash:txHash,request_id:parsed.request_id,
+  network,chain_id:CHAIN_ID_BY_NETWORK[network]??null,tx_hash:normalizedTxHash,request_id:parsed.request_id,
   idempotency_key:parsed.request_id,product:"risk_gate_bundle",subject_type:subject.type,subject_id:subject.id,
   country_iso3:subject.type==="country"?subject.id:null,
   origin_country_iso3:corridor[0],destination_country_iso3:corridor[1],
