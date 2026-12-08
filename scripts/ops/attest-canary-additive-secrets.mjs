@@ -9,6 +9,9 @@ need(envString("RELEASE_CONFIRMATION")==="PROMOTE_HOT50_NO_FUNDS",
  "CANARY_OWNER_TRAFFIC_CONFIRMATION_REQUIRED");
 need(envString("CANARY_OWNER_REVIEWED_HOT50_RUNTIME")==="ENABLE_HOT50_RESEARCH_NO_FUNDS",
  "CANARY_OWNER_REVIEWED_HOT50_RUNTIME_REQUIRED");
+if(envString("RISK_STREAM_HOT100_ENABLED")==="1")
+ need(envString("CANARY_OWNER_REVIEWED_HOT100_RUNTIME")==="ENABLE_HOT100_RESEARCH_NO_FUNDS",
+  "CANARY_OWNER_REVIEWED_HOT100_RUNTIME_REQUIRED");
 const base=envString("BASELINE_VERSION_ID"),candidate=envString("CANDIDATE_VERSION_ID");
 need(UUID_RE.test(base)&&UUID_RE.test(candidate)&&base!==candidate,
  "CANARY_REVIEW_VERSION_IDS_INVALID");
@@ -31,11 +34,14 @@ signedReport("artifacts/release/canary-reviewed-additive-bindings.json",{
  reviewed_secret_names:reviewed.sort(),
  reviewed_predge_runtime_vars:reviewedPredgeRuntimeVars,
  reviewed_hot50_runtime:"ENABLE_HOT50_RESEARCH_NO_FUNDS",
+ reviewed_hot100_runtime:runtime.RISK_STREAM_HOT100_ENABLED==="1"?
+  "ENABLE_HOT100_RESEARCH_NO_FUNDS":"DISABLED",
  reviewed_at:new Date().toISOString(),
  owner_workflow_confirmation:"PROMOTE_HOT50_NO_FUNDS",
  no_funds:true,commercial_release_authorized:false,hold_cleared:false
 });
 console.log(JSON.stringify({status:"SIGNED_OWNER_REVIEW_STAGED",
  reviewed_additions:reviewed.length,reviewed_hot50_runtime:true,
+ reviewed_hot100_runtime:runtime.RISK_STREAM_HOT100_ENABLED==="1",
  paid_traffic_enabled:runtime.PREDGE_PAID_TRAFFIC_ENABLED,
  secret_values_logged:false,commercial_release_authorized:false}));
