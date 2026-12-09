@@ -55,8 +55,44 @@ function isVerifiedCard(card: FindCard | null | undefined): card is FindCard {
   return !UNVERIFIED_PATTERN.test(`${card.headline} ${card.what_changed}`);
 }
 
-function shareOnXUrl(headline: string, domain: string, timestamp: string): string {
-  const text = `[${domain.toUpperCase()}] ${headline} (${timestamp})\n\nVerified pre-execution Risk Gate proof ($0.05/call or $15/mo for 100+ countries):`;
+function cleanHeadline(headline: string): string {
+  return headline
+    .replace(/^GeoMacro\s+[^·]+·\s*/i, "")
+    .replace(/\s*[—-]\s*/g, " - ")
+    .trim();
+}
+
+function cleanChange(whatChanged: string): string {
+  const cleaned = whatChanged
+    .replace(/^WHAT CHANGED:\s*/i, "")
+    .replace(/^GeoMacro's dated observation records a\s*/i, "")
+    .trim();
+  const firstSentence = cleaned.split(";")[0]?.trim() || cleaned;
+  return firstSentence.length > 110 ? firstSentence.slice(0, 107).trimEnd() + "..." : firstSentence;
+}
+
+function shareOnXUrl(card: FindCard): string {
+  const domainLabel =
+    card.domain === "rare_earth"
+      ? "Critical Minerals"
+      : card.domain === "macro"
+        ? "Macro/FX"
+        : "Geopolitics";
+  const title = cleanHeadline(card.headline);
+  const summary = cleanChange(card.what_changed);
+  const text =
+    `[${domainLabel} Signal] ${title}\n\n` +
+    `${summary}.\n\n` +
+    `Skip $20k/yr terminals. Signed Risk Gate verdicts: $0.05/call or $15/mo (100+ countries).\n` +
+    `Proof (${card.id}):`;
+  return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(URL)}`;
+}
+
+function shareDailySummaryOnXUrl(): string {
+  const text =
+    `Live GeoMacro Risk Gate Proof (${new Date().toISOString().slice(0, 10)})\n\n` +
+    `Real-time Geopolitics, Macro/FX & Critical Minerals verdicts across 100+ countries.\n\n` +
+    `Skip $20k/yr terminals: $0.05/call (x402) or $15/mo (1,800 credits):`;
   return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(URL)}`;
 }
 
@@ -173,7 +209,7 @@ function BlogPage() {
             Try Free Risk Gate <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
           <a
-            href={shareOnXUrl("Daily GeoMacro Risk Gate Proof across 100+ countries", "LIVE PROOF", new Date().toISOString().slice(0, 10))}
+            href={shareDailySummaryOnXUrl()}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-medium text-muted-foreground hover:border-primary/60 hover:text-foreground"
@@ -216,7 +252,7 @@ function BlogPage() {
                     Run Risk Gate ($0.05) <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                   </Link>
                   <a
-                    href={shareOnXUrl(card.headline, card.domain, card.published_at)}
+                    href={shareOnXUrl(card)}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1 font-medium text-muted-foreground hover:border-primary/60 hover:text-foreground"
