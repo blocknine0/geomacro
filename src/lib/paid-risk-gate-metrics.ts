@@ -126,7 +126,7 @@ export function buildMatchedSignalInsights(input: {
   countryIso3: string;
   category: "geopolitics" | "macro_fx" | "critical_minerals";
   tier: "basic_focused" | "standard" | "complex_full";
-  liveWireItems?: ReadonlyArray<{ title: string; country_matched: boolean; source?: string; published_at?: string }>;
+  liveWireItems?: ReadonlyArray<{ title: string; country_matched: boolean; source?: string | null; published_at?: string | null }>;
   liveRegNotices?: ReadonlyArray<Record<string, unknown>>;
   recentDerivedEvents?: ReadonlyArray<Record<string, unknown>>;
   advisoryLevel?: number | null;
