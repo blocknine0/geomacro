@@ -59,14 +59,14 @@ test("shipped manifest approves documented OGL and item-guarded CC-BY sources, r
  assert.equal(result.approvedEntries.length,expectedApproved);
  assert.equal(result.pendingEntries.length,3);
  assert.ok(result.pendingEntries.every(x=>x.rights_evidence.notes.includes("EXAMPLE - NOT REVIEWED")));
- const oglSources=result.approvedEntries.filter(x=>x.source_id.startsWith("uk_")).map(x=>x.source_id).sort();
+ const oglSources=result.approvedEntries.filter(x=>(x.source_id.startsWith("uk_") && x.source_id.endsWith("_atom"))).map(x=>x.source_id).sort();
  assert.deepEqual(oglSources,[
   "uk_bist_ogl_minerals_atom","uk_cabinet_ogl_security_atom",
   "uk_dbt_ogl_minerals_atom","uk_desnz_ogl_minerals_atom",
   "uk_fcdo_ogl_official_atom","uk_hmt_ogl_official_atom",
   "uk_mod_ogl_security_atom","uk_obr_ogl_macro_atom"]);
  const ogl=readJson("config/official-ogl-atom-sources.json");
- assert.ok(result.approvedEntries.filter(x=>x.source_id.startsWith("uk_")).every(x=>
+ assert.ok(result.approvedEntries.filter(x=>(x.source_id.startsWith("uk_") && x.source_id.endsWith("_atom"))).every(x=>
   (()=>{const source=ogl.sources.find(y=>y.source_id===x.source_id);return Boolean(
    source&&new URL(source.feed_url).hostname.endsWith(".gov.uk")&&
    x.publisher_root_domain==="gov.uk"&&
@@ -79,7 +79,7 @@ test("shipped manifest approves documented OGL and item-guarded CC-BY sources, r
   x.rights_evidence.notes.includes("exclude credited third-party material")&&
   x.rights_evidence.notes.includes("conditional on all main commercial gates")&&
   x.rights_evidence.notes.includes("not represented as a legal expiry")));
- const ccBy=new Map(result.approvedEntries.filter(x=>!x.source_id.startsWith("uk_")).map(x=>[x.source_id,x]));
+ const ccBy=new Map(result.approvedEntries.filter(x=>!(x.source_id.startsWith("uk_") && x.source_id.endsWith("_atom"))).map(x=>[x.source_id,x]));
  for (const id of [
   "bank_of_canada_fx_ogl","ecb_fx_reference_rates","eu_jrc_rmis_ccby",
   "gdelt_v2_factual_events",

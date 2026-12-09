@@ -6185,7 +6185,7 @@
       "source_id": "cze_cnb_press_rss",
       "publisher_root_domain": "cnb.cz",
       "parent_media_entity": "czech_national_bank",
-      "source_role": "CENTRAL_BANK",
+      "source_role": "OFFICIAL_STATISTICS",
       "categories": [
         "MACRO_FX"
       ],
@@ -6203,7 +6203,7 @@
       "source_id": "us_fr_critical_minerals_rss",
       "publisher_root_domain": "federalregister.gov",
       "parent_media_entity": "us_federal_register",
-      "source_role": "GOVERNMENT_WIRE",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
@@ -6221,7 +6221,7 @@
       "source_id": "un_economic_development_rss",
       "publisher_root_domain": "news.un.org",
       "parent_media_entity": "united_nations",
-      "source_role": "MULTILATERAL",
+      "source_role": "OFFICIAL_STATISTICS",
       "categories": [
         "MACRO_FX"
       ],
@@ -6239,7 +6239,7 @@
       "source_id": "uk_hmt_search_json",
       "publisher_root_domain": "gov.uk",
       "parent_media_entity": "uk_hmt",
-      "source_role": "GOVERNMENT_WIRE",
+      "source_role": "OFFICIAL_STATISTICS",
       "categories": [
         "MACRO_FX"
       ],
@@ -6257,7 +6257,7 @@
       "source_id": "uk_dbt_search_json",
       "publisher_root_domain": "gov.uk",
       "parent_media_entity": "uk_dbt",
-      "source_role": "GOVERNMENT_WIRE",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
@@ -6275,7 +6275,7 @@
       "source_id": "uk_critical_minerals_search_json",
       "publisher_root_domain": "gov.uk",
       "parent_media_entity": "uk_gov",
-      "source_role": "GOVERNMENT_WIRE",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
@@ -6293,7 +6293,7 @@
       "source_id": "uk_desnz_search_json",
       "publisher_root_domain": "gov.uk",
       "parent_media_entity": "uk_desnz",
-      "source_role": "GOVERNMENT_WIRE",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
@@ -6311,7 +6311,7 @@
       "source_id": "us_fr_treasury_rss",
       "publisher_root_domain": "federalregister.gov",
       "parent_media_entity": "us_treasury",
-      "source_role": "GOVERNMENT_WIRE",
+      "source_role": "OFFICIAL_STATISTICS",
       "categories": [
         "MACRO_FX"
       ],
@@ -6329,7 +6329,7 @@
       "source_id": "us_fr_ita_rss",
       "publisher_root_domain": "federalregister.gov",
       "parent_media_entity": "us_ita",
-      "source_role": "GOVERNMENT_WIRE",
+      "source_role": "OFFICIAL_STATISTICS",
       "categories": [
         "MACRO_FX"
       ],
@@ -6347,7 +6347,7 @@
       "source_id": "us_fr_interior_rss",
       "publisher_root_domain": "federalregister.gov",
       "parent_media_entity": "us_interior",
-      "source_role": "GOVERNMENT_WIRE",
+      "source_role": "TRADE_CUSTOMS",
       "categories": [
         "CRITICAL_MINERALS"
       ],
