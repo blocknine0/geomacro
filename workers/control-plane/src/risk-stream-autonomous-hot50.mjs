@@ -483,7 +483,7 @@ export async function runHot50AutonomousStreamTick(env,{
     t.category&&(HOT50_STREAM_TARGETS.some(x=>key(x)===key(t))||(hot100On&&NEXT50_STREAM_TARGETS.some(x=>key(x)===key(t)))));
  const baseTargets=triggerTarget&&!regular.some(x=>key(x)===key(triggerTarget))&&regular.length>1?
   [regular[0],triggerTarget,...regular.slice(2)]:regular;
- const targets=hot100On?[...baseTargets,...planNext50StreamCells(now,3)]:baseTargets;
+ const targets=hot100On?[...baseTargets,...planNext50StreamCells(now,5)]:baseTargets;
  const pool=await loadPulse(env.DB,targets,now,scopedTelegramTriggers);
  const storedGroRows=pool.signed.length;
  const refreshedGroIds=new Set(),refreshedRows=[];

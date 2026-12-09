@@ -48,10 +48,11 @@ export async function resignExpiredRiskStreamGro(env,groId,{now=Date.now(),row:k
     payload.evidence_and_confidence?.source_rights_and_origins!=="DUAL_MACHINE_ATTESTED"||
     payload.evidence_and_confidence?.raw_source_redacted!==true||
     payload.evidence_and_confidence?.raw_sources_not_republished!==true||
-    payload.eligible_derived_score?.raw_source_redacted!==true||
-    payload.eligible_derived_score?.licensed_source_text_included!==false||
-    payload.eligible_derived_score?.derived_only!==true||
-    payload.eligible_derived_score?.independent_accuracy_certified!==false||
+    !((payload.eligible_derived_score===null&&payload.evidence_and_confidence?.risk_score_not_inferred===true)||
+      (payload.eligible_derived_score?.raw_source_redacted===true&&
+       payload.eligible_derived_score?.licensed_source_text_included===false&&
+       payload.eligible_derived_score?.derived_only===true&&
+       payload.eligible_derived_score?.independent_accuracy_certified===false))||
     payload.subject?.type!=="COUNTRY"||payload.subject.id!==old.country_iso3||
     payload.category!==old.category||payload.event_fingerprint!==old.event_fingerprint||
     !HEX.test(old.event_fingerprint??"")||!Array.isArray(payload.source_originals)||
@@ -67,7 +68,7 @@ export async function resignExpiredRiskStreamGro(env,groId,{now=Date.now(),row:k
   .bind(JSON.stringify(payload.source_originals),old.country_iso3,old.category,
    old.event_fingerprint).all();
  const rows=evidence?.results;
- if(!Array.isArray(rows)||rows.length!==2||rows.some(row=>
+ if(!Array.isArray(rows)||rows.length<2||rows.length>3||rows.some(row=>
    row.country_iso3!==old.country_iso3||row.category!==old.category||
    row.event_fingerprint!==old.event_fingerprint||
    !Number.isFinite(Date.parse(row.published_at))||Date.parse(row.published_at)>now||
