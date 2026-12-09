@@ -1805,5 +1805,20 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_blog_verified_share_x_conversion_20261209": {
+    "approval": "Founder approved /blog verified card filter, Share on X, agent JSON-LD, SME conversion CTAs, and llms.txt update on 2026-12-09.",
+    "approved_source_commit": "3da4398b549aa03a29d525fe9948bff797688cac",
+    "approved_paths": [
+      "src/routes/blog.tsx",
+      "public/llms.txt",
+      "src/components/dual-rail-checkout.tsx",
+      "src/components/low-barrier-pricing.tsx",
+      "src/routes/ecosystem.tsx",
+      "src/routes/pricing.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }

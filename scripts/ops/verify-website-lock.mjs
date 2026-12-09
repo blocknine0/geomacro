@@ -195,6 +195,7 @@ const approvedPricing = [
   config.approved_private_osint_website_projection_20261116,
   config.approved_pricing_focused_packs_sync_20261204,
   config.approved_ecosystem_blog_proof_20261207,
+  config.approved_blog_verified_share_x_conversion_20261209,
   // Exact owner-authorized concrete Intelligence cards and Store & API CTA.
   config.approved_concrete_intelligence_findings_20261116,
   // Pin exact protected website blobs that were already on current main.
