@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 368,
+  "feed_count": 373,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -3262,6 +3262,51 @@
     {
       "name": "uk_dbt_search_json",
       "url": "https://www.gov.uk/api/search.json?count=10&order=-public_timestamp&filter_organisations=department-for-business-and-trade",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "uk_critical_minerals_search_json",
+      "url": "https://www.gov.uk/api/search.json?q=critical+minerals&count=10&order=-public_timestamp",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "uk_desnz_search_json",
+      "url": "https://www.gov.uk/api/search.json?count=10&order=-public_timestamp&filter_organisations=department-for-energy-security-and-net-zero",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "minerals",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_fr_treasury_rss",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=treasury-department",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "macro",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_fr_ita_rss",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=international-trade-administration",
+      "source_type": "official",
+      "credibility_score": 0.96,
+      "risk_category": "macro",
+      "risk_stream_item_licensed": true,
+      "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "us_fr_interior_rss",
+      "url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=interior-department",
       "source_type": "official",
       "credibility_score": 0.96,
       "risk_category": "minerals",
