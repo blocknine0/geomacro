@@ -64,6 +64,7 @@ import {commercialRiskGateEvaluate} from "./commercial-risk-gate.mjs";
 import {storeRiskGateD1} from "./store-risk-gate.mjs";
 import {storeRiskGateUsdcD1} from "./store-risk-gate-usdc.mjs";
 import {storeUsdcPackActivate} from "./store-usdc-pack-activate.mjs";
+import {baseUsdcAttributionHandler} from "./base-usdc-attribution.mjs";
 import {storeDodoWebhook} from "./store-dodo-webhook.mjs";
 import {readIncrementalWebsiteCategoryFeed} from "./website-incremental-feed.mjs";
 import {putUnifiedEvents,readUnifiedEvents,exportUnifiedEvents,reserveUnifiedEventArchiveSlot,verifyUnifiedB2Archive,ackUnifiedEventsArchive,pruneUnifiedEvents} from "./unified-event-stream.mjs";
@@ -1953,6 +1954,8 @@ export default {
       return storeRiskGateUsdcD1(request,env);
     if(url.pathname==="/v1/store/usdc-pack-activate")
       return storeUsdcPackActivate(request,env);
+    if(url.pathname==="/v1/store/base-usdc-attribution")
+      return baseUsdcAttributionHandler(request,env);
     if(url.pathname==="/v1/store/dodo-webhook")
       return storeDodoWebhook(request,env);
     if(url.pathname==="/v2/partner/predge/verify-verdict")
