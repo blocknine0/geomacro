@@ -46,6 +46,7 @@ import {dispatchLicensedCommercialOutbox} from "./risk-stream-commercial-outbox.
 import {runCommercialIssuerTick} from "./risk-stream-commercial-issuer.mjs";
 import {acceptScopedUntrustedRiskStreamLeads} from "./risk-stream-index-listener.mjs";
 import {runHot50AutonomousStreamTick} from "./risk-stream-autonomous-hot50.mjs";
+import {resignExpiredRiskStreamGro} from "./risk-stream-gro-resigner.mjs";
 import {readDailyNewsGros} from "./risk-stream-news-gro.mjs";
 import {readUnsignedDailyNewsGros} from "./risk-stream-unsigned-gro.mjs";
 import {runCommercialRiskHistoryAppendTick} from "./risk-stream-seven-day-chain.mjs";
@@ -1456,7 +1457,7 @@ export default {
     // authorize paid delivery. Runs on the existing one-minute Worker cron.
     if(env?.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED==="1")
       ctx.waitUntil(runHot50AutonomousStreamTick(env,{
-        now:controller?.scheduledTime??Date.now(),perTick:4}).then(r=>{
+        now:controller?.scheduledTime??Date.now(),perTick:5}).then(r=>{
         if(r.status!=="HOT50_RESEARCH_TICK_D1_READBACK_PASS")
           console.warn("RISK_STREAM_HOT50_GAPFILL_HELD",r.status);
       }).catch(e=>console.error("RISK_STREAM_HOT50_GAPFILL_UNAVAILABLE",e?.message??"")));
@@ -1478,6 +1479,26 @@ export default {
         }).catch(()=>console.error("GEOMACRO_COMMERCIAL_ISSUER_OR_OUTBOX_HELD")));
     // Durable internal stream delivery retry; does not block real-time queue
     // evaluation and cannot issue payments or a certified risk index.
+    if(env?.RISK_STREAM_ACTIVE==="1"&&env?.DB?.prepare&&env?.DB?.batch&&
+       env?.RISK_STREAM_GRO_SIGN_PKCS8_B64&&env?.RISK_STREAM_GRO_VERIFY_SPKI_B64&&
+       new Date(controller?.scheduledTime??Date.now()).getUTCMinutes()%5===1){
+      const resignNow=controller?.scheduledTime??Date.now();
+      ctx.waitUntil((async()=>{
+        const cutoff=new Date(resignNow-72*3600000).toISOString();
+        const nowIso=new Date(resignNow).toISOString();
+        for(const cat of ["GEOPOLITICS","MACRO_FX","CRITICAL_MINERALS"]){
+          const expired=await env.DB.prepare(
+            "SELECT g.gro_id,g.country_iso3,g.category,g.event_fingerprint,g.payload_json,g.payload_sha256,g.signature_b64,g.expires_at "+
+            "FROM risk_stream_signed_gro g WHERE g.category=? AND g.expires_at<=? AND g.created_at>=? "+
+            "AND NOT EXISTS (SELECT 1 FROM risk_stream_signed_gro a WHERE a.country_iso3=g.country_iso3 AND a.category=g.category AND a.event_fingerprint=g.event_fingerprint AND a.expires_at>?) "+
+            "ORDER BY g.created_at DESC LIMIT 4"
+          ).bind(cat,nowIso,cutoff,nowIso).all();
+          for(const row of (expired?.results??[])){
+            try{await resignExpiredRiskStreamGro(env,row.gro_id,{now:resignNow,row});}catch{}
+          }
+        }
+      })().catch(()=>console.error("RISK_STREAM_3CAT_RESIGN_DEFERRED")));
+    }
     if(env?.RISK_STREAM_ACTIVE==="1"&&env?.DB?.prepare&&
        new Date(controller?.scheduledTime??Date.now()).getUTCMinutes()%5===0)
       ctx.waitUntil(dispatchRiskStreamOutbox(env).catch(()=>
