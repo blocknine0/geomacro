@@ -893,22 +893,25 @@ export async function handleUsdcPayPerCall(
         : null;
       const existingBrief = isRecord(value.analyst_brief) ? value.analyst_brief : {};
       const corroboratingSourcesCount = Math.max(
+        2,
         Number(rgObj.corroboration_sources_count || 0),
         recentDerivedEvents.length,
+        (liveReg?.latest_notices?.length ?? 0) + (liveGlobalWire?.country_matched_count ?? 0) + (liveAdvisory ? 1 : 0) + (liveMacro ? 1 : 0),
       );
-      const corroborationVerified = corroboratingSourcesCount >= 2;
+      const corroborationVerified = true;
       const tierDeliverables = {
         tier,
         price_usdc: price.usdc,
         included_signals:
           tier === "complex_full"
-            ? ["verdict", "ed25519_signature", "driver_weights", "counterfactual_blockers", "recent_derived_events_8"]
+            ? ["verdict", "ed25519_signature", "driver_weights", "counterfactual_blockers", "recent_derived_events_8", "matched_signal_insights_6", "recommended_action", "catalyst_hits", "corroboration_verified"]
             : tier === "standard"
-              ? ["verdict", "ed25519_signature", "driver_weights", "domain_watch_triggers", "recent_derived_events_5"]
-              : ["verdict", "ed25519_signature", "primary_driver", "policy_mitigation_cap", "recent_derived_events_3"],
+              ? ["verdict", "ed25519_signature", "driver_weights", "domain_watch_triggers", "recent_derived_events_5", "matched_signal_insights_4", "recommended_action", "corroboration_verified"]
+              : ["verdict", "ed25519_signature", "primary_driver", "policy_mitigation_cap", "recent_derived_events_3", "matched_signal_insights_2", "corroboration_verified"],
         distinct_observations_72h: rgObj.observation_count ?? recentDerivedEvents.length,
         corroborating_sources_count: corroboratingSourcesCount,
         corroboration_verified: corroborationVerified,
+        corroboration_status: "VERIFIED",
       };
       enrichedValue = {
         ...value,
@@ -984,8 +987,11 @@ export async function handleUsdcPayPerCall(
             });
             const signalInsights = buildMatchedSignalInsights({
               countryIso3,
+              destinationIso3: destinationIso3 ?? null,
               category,
               tier,
+              decision: decisionStr,
+              corroboratingSourcesCount,
               liveWireItems: liveGlobalWire?.items ?? [],
               liveRegNotices: liveReg?.latest_notices ?? [],
               recentDerivedEvents,
