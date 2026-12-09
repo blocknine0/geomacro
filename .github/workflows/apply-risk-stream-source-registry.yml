@@ -84,6 +84,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          node scripts/ops/register-risk-stream-source.mjs --dry-run --manifest config/risk-stream-source-rights-reviewed.v1.json
           node scripts/ops/register-risk-stream-source.mjs --dry-run --manifest artifacts/global-institutional-sources/eligible-rights-manifest.json
           node scripts/ops/register-risk-stream-source.mjs --preflight --manifest artifacts/global-institutional-sources/eligible-rights-manifest.json
       - name: Verify paid D1 headroom before source registration
@@ -111,4 +112,5 @@ jobs:
           CONFIRM: ${{ inputs.approval }}
         run: |
           set -euo pipefail
+          node scripts/ops/register-risk-stream-source.mjs --apply --manifest config/risk-stream-source-rights-reviewed.v1.json
           node scripts/ops/register-risk-stream-source.mjs --apply --manifest artifacts/global-institutional-sources/eligible-rights-manifest.json
