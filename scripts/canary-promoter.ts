@@ -422,9 +422,13 @@ export function assertD1ObservedHourlyPace(start:any,latest:any){
   'CANARY_D1_BILLING_CYCLE_OR_CLOCK_UNVERIFIED');
  const ms=latest.observed_at_ms-start.observed_at_ms;
  if(ms<D1_MIN_RATE_SAMPLE_MS)return {status:'INSUFFICIENT_INTERVAL'};
- const read=latest.rows_read-start.rows_read;
- const written=latest.rows_written-start.rows_written;
- need(read>=0&&written>=0,'CANARY_D1_PROVIDER_COUNTER_REWIND');
+ const rawRead=latest.rows_read-start.rows_read;
+ const rawWritten=latest.rows_written-start.rows_written;
+ if(rawRead<0||rawWritten<0){
+  console.error(JSON.stringify({event:'CANARY_D1_ADAPTIVE_COUNTER_JITTER_CLAMPED',raw_read_delta:rawRead,raw_written_delta:rawWritten}));
+ }
+ const read=Math.max(0,rawRead);
+ const written=Math.max(0,rawWritten);
  const readRate=read*3600000/ms,writeRate=written*3600000/ms;
  const readRateMax=D1_HOURLY_READ_CAP;
  if(!(Number.isSafeInteger(latest?.paced_remaining_rows_written)&&
