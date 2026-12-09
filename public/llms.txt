@@ -27,6 +27,8 @@ The public Risk Indices page has been retired. Historical GRI proofs are interna
 - Ask Geomacro: https://geomacro.live/ask-geomacro
 - Data & API: https://geomacro.live/data-api
 - Pricing: https://geomacro.live/pricing
+- Daily Proof Blog: https://geomacro.live/blog
+- Daily Proof JSON: https://geomacro.live/api/v1/finds
 - For Institutions: https://geomacro.live/institutional
 - Research: https://geomacro.live/research
 - Documentation: https://geomacro.live/docs
