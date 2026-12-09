@@ -1808,7 +1808,7 @@
   },
   "approved_blog_verified_share_x_conversion_20261209": {
     "approval": "Founder approved /blog verified card filter, Share on X, agent JSON-LD, SME conversion CTAs, and llms.txt update on 2026-12-09.",
-    "approved_source_commit": "3da4398b549aa03a29d525fe9948bff797688cac",
+    "approved_source_commit": "75444f3cb9582045fceb4869c13f982c36179b84",
     "approved_paths": [
       "src/routes/blog.tsx",
       "public/llms.txt",
