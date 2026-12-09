@@ -149,8 +149,9 @@ async function main() {
       resignExpiredRiskStreamGro(env, row.gro_id, { now, row }),
     );
 
-    const stats = { candidates: candidates.length, resigned: 0, already_active: 0, skipped: 0, errors: {} };
-    for (const o of outcomes) {
+    const stats = { candidates: candidates.length, resigned: 0, already_active: 0, skipped: 0, errors: {}, first_policy_mismatch: null };
+    for (let idx = 0; idx < outcomes.length; idx++) {
+      const o = outcomes[idx];
       if (o.ok) {
         if (o.value?.status === "GRO_ALREADY_RESIGNED" || o.value?.status === "GRO_STILL_CURRENT") {
           stats.already_active++;
@@ -160,6 +161,24 @@ async function main() {
       } else {
         stats.skipped++;
         stats.errors[o.error] = (stats.errors[o.error] || 0) + 1;
+        if (o.error === "RISK_STREAM_GRO_RESIGN_INTERNAL_PAYLOAD_POLICY_INVALID" && !stats.first_policy_mismatch) {
+          try {
+            const pl = JSON.parse(candidates[idx].payload_json);
+            stats.first_policy_mismatch = {
+              schema: pl?.schema,
+              corroborated_originals: pl?.evidence_and_confidence?.corroborated_originals,
+              independent_parent_entities: pl?.evidence_and_confidence?.independent_parent_entities,
+              source_rights_and_origins: pl?.evidence_and_confidence?.source_rights_and_origins,
+              factual_confidence: pl?.evidence_and_confidence?.factual_confidence,
+              has_internal_corrob: Boolean(pl?.evidence_and_confidence?.internal_corroboration?.signal_count),
+              risk_score_not_inferred: pl?.evidence_and_confidence?.risk_score_not_inferred,
+              eligible_derived_score_null: pl?.eligible_derived_score === null,
+              source_originals_len: Array.isArray(pl?.source_originals) ? pl.source_originals.length : -1,
+              certified_risk_index: pl?.certified_risk_index,
+              customer_delivery_authorized: pl?.customer_delivery_authorized,
+            };
+          } catch {}
+        }
       }
     }
     summary.per_category[cat] = stats;
