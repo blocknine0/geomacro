@@ -6,7 +6,7 @@ import { buildMacroFxPaidMatrix } from "../lib/paid-risk-gate-macro-matrix";
 import { buildCriticalMineralsPaidMatrix } from "../lib/paid-risk-gate-minerals-matrix";
 import { fetchPaidLiveMacroSnapshot, fetchPaidLiveRegulatoryNotices, fetchPaidLiveStateDeptAdvisory } from "../lib/paid-risk-gate-live-feeds.server";
 import { fetchPaidLiveGlobalNewsWire } from "../lib/paid-risk-gate-global-rss.server";
-import { computeNewsCatalystMetrics, buildLiveMetricsSummary, buildTierPlaybookAndEscalation } from "../lib/paid-risk-gate-metrics";
+import { computeNewsCatalystMetrics, buildLiveMetricsSummary, buildTierPlaybookAndEscalation, buildMatchedSignalInsights } from "../lib/paid-risk-gate-metrics";
 import { settleRiskGateWithCoinbaseCdp } from "../lib/coinbase-x402.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
 import {
@@ -982,7 +982,16 @@ export async function handleUsdcPayPerCall(
               catalyst,
               advisoryLevel: liveAdvisory?.advisory_level ?? null,
             });
-            return { news_catalyst_metrics: catalyst, live_metrics_summary: summary, ...playbook };
+            const signalInsights = buildMatchedSignalInsights({
+              countryIso3,
+              category,
+              tier,
+              liveWireItems: liveGlobalWire?.items ?? [],
+              liveRegNotices: liveReg?.latest_notices ?? [],
+              recentDerivedEvents,
+              advisoryLevel: liveAdvisory?.advisory_level ?? null,
+            });
+            return { news_catalyst_metrics: catalyst, live_metrics_summary: summary, ...playbook, ...signalInsights };
           })(),
           recent_derived_events: recentDerivedEvents,
           watch_triggers: domainTriggers[category] ?? domainTriggers.geopolitics,

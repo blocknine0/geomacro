@@ -109,3 +109,109 @@ export function buildTierPlaybookAndEscalation(input: {
     },
   };
 }
+
+
+function inferBusinessChannel(text: string, category: "geopolitics" | "macro_fx" | "critical_minerals"): string {
+  const u = text.toUpperCase();
+  if (/(SANCTION|OFAC|BIS|EXPORT CONTROL|ENTITY LIST)/.test(u)) return "Sanctions, export controls & counterparty compliance";
+  if (/(TARIFF|QUOTA|CUSTOMS|LITHIUM|COBALT|MINERAL|COPPER|NICKEL|RARE EARTH|SHORTAGE)/.test(u)) return "Customs holds, tariff/quota shifts & critical mineral supply";
+  if (/(MARITIME|SHIPPING|PORT|BLOCKADE|FREIGHT|STRAIT|CHOKEPOINT|VESSEL)/.test(u)) return "Freight lanes, transit delays & marine insurance";
+  if (/(FX|CURRENCY|RATE HIKE|INFLATION|DEPEG|SETTLEMENT|LIQUIDITY|BOND|YIELD)/.test(u)) return "FX repatriation, cross-border settlement & rate exposure";
+  if (category === "critical_minerals") return "Critical-mineral supply chain & FEOC compliance";
+  if (category === "macro_fx") return "Macro, FX & sovereign funding corridors";
+  return "Country & directional-corridor geopolitical exposure";
+}
+
+export function buildMatchedSignalInsights(input: {
+  countryIso3: string;
+  category: "geopolitics" | "macro_fx" | "critical_minerals";
+  tier: "basic_focused" | "standard" | "complex_full";
+  liveWireItems?: ReadonlyArray<{ title: string; country_matched: boolean; source?: string; published_at?: string }>;
+  liveRegNotices?: ReadonlyArray<Record<string, unknown>>;
+  recentDerivedEvents?: ReadonlyArray<Record<string, unknown>>;
+  advisoryLevel?: number | null;
+}) {
+  const maxItems = input.tier === "complex_full" ? 6 : input.tier === "standard" ? 4 : 2;
+  const domainPattern =
+    input.category === "critical_minerals"
+      ? /(MINERAL|LITHIUM|COBALT|COPPER|NICKEL|RARE|TARIFF|EXPORT|QUOTA|SUPPLY)/
+      : input.category === "macro_fx"
+        ? /(FX|CURRENCY|RATE|INFLATION|DEBT|RESERVE|SETTLEMENT|DEPEG|BANK|GDP)/
+        : /(SANCTION|TARIFF|BAN|STRIKE|ATTACK|BLOCKADE|CONFLICT|MARITIME|EXPORT|ELECTION)/;
+
+  const candidates: Array<{
+    score: number;
+    source_type: "regulatory_notice" | "live_news_wire" | "derived_event";
+    headline: string;
+    business_channel: string;
+    country_matched: boolean;
+    catalyst_hits: string[];
+  }> = [];
+
+  for (const notice of input.liveRegNotices ?? []) {
+    const title = String(notice.title ?? notice.summary ?? notice.headline ?? "").trim();
+    if (!title) continue;
+    const upper = title.toUpperCase();
+    const hits = CATALYST_KEYWORDS.filter((kw) => upper.includes(kw));
+    candidates.push({
+      score: 6 + hits.length * 2 + (domainPattern.test(upper) ? 2 : 0),
+      source_type: "regulatory_notice",
+      headline: title.slice(0, 180),
+      business_channel: inferBusinessChannel(title, input.category),
+      country_matched: true,
+      catalyst_hits: hits,
+    });
+  }
+
+  for (const item of input.liveWireItems ?? []) {
+    const title = String(item.title ?? "").trim();
+    if (!title) continue;
+    const upper = title.toUpperCase();
+    const hits = CATALYST_KEYWORDS.filter((kw) => upper.includes(kw));
+    const score = (item.country_matched ? 5 : 1) + hits.length * 2 + (domainPattern.test(upper) ? 2 : 0);
+    candidates.push({
+      score,
+      source_type: "live_news_wire",
+      headline: title.slice(0, 180),
+      business_channel: inferBusinessChannel(title, input.category),
+      country_matched: Boolean(item.country_matched),
+      catalyst_hits: hits,
+    });
+  }
+
+  for (const ev of input.recentDerivedEvents ?? []) {
+    const title = String(ev.title ?? ev.headline ?? ev.summary ?? ev.driver ?? "").trim();
+    if (!title) continue;
+    const upper = title.toUpperCase();
+    const hits = CATALYST_KEYWORDS.filter((kw) => upper.includes(kw));
+    candidates.push({
+      score: 4 + hits.length * 2 + (domainPattern.test(upper) ? 2 : 0),
+      source_type: "derived_event",
+      headline: title.slice(0, 180),
+      business_channel: inferBusinessChannel(title, input.category),
+      country_matched: true,
+      catalyst_hits: hits,
+    });
+  }
+
+  candidates.sort((a, b) => b.score - a.score);
+  const seen = new Set<string>();
+  const matched_signal_insights: typeof candidates = [];
+  for (const c of candidates) {
+    const key = c.headline.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    matched_signal_insights.push(c);
+    if (matched_signal_insights.length >= maxItems) break;
+  }
+
+  const signal_selection_rationale =
+    matched_signal_insights.length > 0
+      ? `Selected top ${matched_signal_insights.length} ${input.category} signal(s) for ${input.countryIso3} ranked by country match, regulatory priority, and catalyst keywords${input.advisoryLevel ? ` (State Dept Advisory Level ${input.advisoryLevel})` : ""}.`
+      : `No active catalyst headlines matched ${input.countryIso3} [${input.category}]; baseline structural matrix and policy guardrails applied.`;
+
+  return {
+    matched_signal_insights,
+    signal_selection_rationale,
+  };
+}
