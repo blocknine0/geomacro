@@ -6270,6 +6270,96 @@
         "notes": "Live 200 OK machine-readable feed verified with <=72h publication timestamps and open/official reuse terms."
       },
       "rights_expire_at": "2027-12-08"
+    },
+    {
+      "source_id": "uk_critical_minerals_search_json",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_gov",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-09T06:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Live 200 OK machine-readable feed verified with <=72h publication timestamps and open/official reuse terms."
+      },
+      "rights_expire_at": "2027-12-09"
+    },
+    {
+      "source_id": "uk_desnz_search_json",
+      "publisher_root_domain": "gov.uk",
+      "parent_media_entity": "uk_desnz",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "terms_url": "https://www.gov.uk/help/terms-conditions",
+        "reviewed_at": "2026-12-09T06:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Live 200 OK machine-readable feed verified with <=72h publication timestamps and open/official reuse terms."
+      },
+      "rights_expire_at": "2027-12-09"
+    },
+    {
+      "source_id": "us_fr_treasury_rss",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_treasury",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "reviewed_at": "2026-12-09T06:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Live 200 OK machine-readable feed verified with <=72h publication timestamps and open/official reuse terms."
+      },
+      "rights_expire_at": "2027-12-09"
+    },
+    {
+      "source_id": "us_fr_ita_rss",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_ita",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "MACRO_FX"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "reviewed_at": "2026-12-09T06:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Live 200 OK machine-readable feed verified with <=72h publication timestamps and open/official reuse terms."
+      },
+      "rights_expire_at": "2027-12-09"
+    },
+    {
+      "source_id": "us_fr_interior_rss",
+      "publisher_root_domain": "federalregister.gov",
+      "parent_media_entity": "us_interior",
+      "source_role": "GOVERNMENT_WIRE",
+      "categories": [
+        "CRITICAL_MINERALS"
+      ],
+      "status": "APPROVED",
+      "rights_evidence": {
+        "licence_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "terms_url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+        "reviewed_at": "2026-12-09T06:00:00.000Z",
+        "reviewer": "repository-rights-evidence-audit",
+        "notes": "Live 200 OK machine-readable feed verified with <=72h publication timestamps and open/official reuse terms."
+      },
+      "rights_expire_at": "2027-12-09"
     }
   ]
 }
