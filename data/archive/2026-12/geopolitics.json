@@ -2,8 +2,27 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-09T18:50:21.314Z",
+  "updated_at": "2026-12-09T19:23:53.614Z",
   "signals": [
+    {
+      "id": "geopolitics-ee522100",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning Warfare is changing, but international humanitarian law continues to apply to all means and methods of warfare · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning Warfare is changing, but international humanitarian law continues to apply to all means and methods of warfare. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-09T18:47:18.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-502d7999",
       "category": "geopolitics",
