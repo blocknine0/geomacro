@@ -20,7 +20,7 @@ const ECB_CURRENCY_COUNTRY={USD:"USA",GBP:"GBR",JPY:"JPN",CNY:"CHN",INR:"IND",KR
 const GDELT_FIPS_COUNTRY={UK:"GBR",TU:"TUR",KS:"KOR",IZ:"IRQ",AE:"ARE",CH:"CHN",GM:"DEU",
  SF:"ZAF",CG:"COD",JA:"JPN",RS:"RUS",AS:"AUS",SP:"ESP",SZ:"CHE",SW:"SWE",UP:"UKR",
  SA:"SAU",IS:"ISR",MU:"OMN",NI:"NGA",ZA:"ZMB",CI:"CHL",BL:"BOL",VM:"VNM",SN:"SGP",
- RP:"PHL",BG:"BGD",MG:"MNG",BM:"MMR"};
+ RP:"PHL",BG:"BGD",MG:"MNG",BM:"MMR",AM:"ARM",AU:"AUT",AJ:"AZE",BU:"BGR",BA:"BHR",CM:"CMR",CO:"COL",CS:"CRI",CU:"CUB",EZ:"CZE",DA:"DNK",DR:"DOM",AG:"DZA",EC:"ECU",EN:"EST",ET:"ETH",FI:"FIN",GG:"GEO",GH:"GHA",GV:"GIN",GR:"GRC",GT:"GTM",HR:"HRV",HU:"HUN",EI:"IRL",JO:"JOR",KE:"KEN",CB:"KHM",KU:"KWT",LE:"LBN",CE:"LKA",LH:"LTU",MO:"MAR",MZ:"MOZ",WA:"NAM",NP:"NPL",NZ:"NZL",PM:"PAN",PO:"PRT",RO:"ROU",SG:"SEN",RI:"SRB",LO:"SVK",TS:"TUN",TZ:"TZA",UG:"UGA",UY:"URY",UZ:"UZB",VE:"VEN",ZI:"ZWE"};
 const CATEGORY_BY_FEED={conflict:"GEOPOLITICS",geopolitics:"GEOPOLITICS",
  macro_economics:"MACRO_FX",macro:"MACRO_FX",
  commodities:"CRITICAL_MINERALS",minerals:"CRITICAL_MINERALS",rare_earth:"CRITICAL_MINERALS"};
@@ -156,15 +156,15 @@ const HOT50_ISO2={US:"USA",CN:"CHN",IN:"IND",RU:"RUS",GB:"GBR",DE:"DEU",FR:"FRA"
  CA:"CAN",AU:"AUS",BR:"BRA",MX:"MEX",IT:"ITA",ES:"ESP",NL:"NLD",CH:"CHE",NO:"NOR",SE:"SWE",PL:"POL",UA:"UKR",
  TR:"TUR",SA:"SAU",AE:"ARE",IR:"IRN",IL:"ISR",EG:"EGY",QA:"QAT",OM:"OMN",IQ:"IRQ",ZA:"ZAF",NG:"NGA",CD:"COD",
  ZM:"ZMB",CL:"CHL",PE:"PER",AR:"ARG",BO:"BOL",ID:"IDN",VN:"VNM",TH:"THA",MY:"MYS",SG:"SGP",PH:"PHL",PK:"PAK",
- BD:"BGD",KZ:"KAZ",MN:"MNG",MM:"MMR"};
+ BD:"BGD",KZ:"KAZ",MN:"MNG",MM:"MMR",AM:"ARM",AT:"AUT",AZ:"AZE",BH:"BHR",CM:"CMR",CO:"COL",CR:"CRI",CU:"CUB",CZ:"CZE",DK:"DNK",DO:"DOM",DZ:"DZA",EC:"ECU",EE:"EST",ET:"ETH",FI:"FIN",GE:"GEO",GH:"GHA",GN:"GIN",GR:"GRC",GT:"GTM",HR:"HRV",HU:"HUN",IE:"IRL",JO:"JOR",KE:"KEN",KH:"KHM",KW:"KWT",LB:"LBN",LK:"LKA",LT:"LTU",MA:"MAR",MZ:"MOZ",NA:"NAM",NP:"NPL",NZ:"NZL",PA:"PAN",PT:"PRT",RO:"ROU",SN:"SEN",RS:"SRB",SK:"SVK",TN:"TUN",TZ:"TZA",UG:"UGA",UY:"URY",UZ:"UZB",VE:"VEN",ZW:"ZWE"};
 const HOT50_CURRENCY_COUNTRY={USD:"USA",CNY:"CHN",INR:"IND",RUB:"RUS",GBP:"GBR",EUR:"DEU",JPY:"JPN",KRW:"KOR",
  CAD:"CAN",AUD:"AUS",BRL:"BRA",MXN:"MEX",CHF:"CHE",NOK:"NOR",SEK:"SWE",PLN:"POL",TRY:"TUR",SAR:"SAU",
  AED:"ARE",IRR:"IRN",ILS:"ISR",EGP:"EGY",QAR:"QAT",OMR:"OMN",IQD:"IRQ",ZAR:"ZAF",NGN:"NGA",ZMW:"ZMB",
  CLP:"CHL",PEN:"PER",ARS:"ARG",BOB:"BOL",IDR:"IDN",VND:"VNM",THB:"THA",MYR:"MYS",SGD:"SGP",PHP:"PHL",
- PKR:"PAK",BDT:"BGD",KZT:"KAZ",MNT:"MNG",MMK:"MMR",DKK:"DEU",HUF:"DEU",CZK:"DEU",RON:"DEU"};
+ PKR:"PAK",BDT:"BGD",KZT:"KAZ",MNT:"MNG",MMK:"MMR",DKK:"DNK",HUF:"HUN",CZK:"CZE",RON:"ROU",NZD:"NZL",COP:"COL",KES:"KEN",LKR:"LKA",MAD:"MAR",GHS:"GHA"};
 const hot50Iso3FromValue=value=>{
  const code=String(value??"").trim().toUpperCase();
- if(HOT50.has(code))return code;
+ if(HOT100.has(code))return code;
  if(HOT50_ISO2[code])return HOT50_ISO2[code];
  return matchHot50Countries({},String(value??""))[0]??null;
 };
@@ -326,7 +326,7 @@ function gdeltEventEntries(csv,archiveUrl,now){
   const published=Date.parse(updated);
   if(!Number.isFinite(published)||published>now||now-published>72*60*60*1000)continue;
   const countries=[...new Set([columns[53],columns[7],columns[17]].map(code=>
-   GDELT_FIPS_COUNTRY[code]??HOT50_ISO2[code]??hot50Iso3FromValue(code)).filter(code=>code&&HOT50.has(code)))];
+   GDELT_FIPS_COUNTRY[code]??HOT50_ISO2[code]??hot50Iso3FromValue(code)).filter(code=>code&&HOT100.has(code)))];
   if(!countries.length)continue;
   entries.push({id:globalEventId,link:archiveUrl,updated,title:"GDELT factual event record",summary:"",
    gdelt_category:category,
@@ -633,7 +633,7 @@ function normalizedEntryCandidates(entry,feed,rights,page,feedOrigin="RSS"){
   else if(MACRO_FX_TERMS.test(corpus))category="MACRO_FX";
  }
  const eventType=licenseId==="GDELT_FACTS_ONLY"&&gdeltFacts?
-  gdeltFacts.event_type:
+  (category==="CRITICAL_MINERALS"?"critical_mineral_supply":gdeltFacts.event_type):
   CATEGORY_TERMS[category].find(([rx,type])=>rx.test(corpus)&&
    (category!=="CRITICAL_MINERALS"||CRITICAL_MINERAL_SUPPLY_TERMS.test(corpus)))?.[1];
  if(!eventType)return [];
