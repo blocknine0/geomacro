@@ -5,7 +5,7 @@ const CATEGORIES = ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"];
 const PER_CATEGORY_LIMIT = Number(process.env.GRO_RESIGN_LIMIT_PER_CAT || 60);
 const CONCURRENCY = Number(process.env.GRO_RESIGN_CONCURRENCY || 8);
 // Same-day (24h) window: today's Risk Gate stays active today and expires next day.
-const WINDOW_MS = 24 * 3600_000;
+const WINDOW_MS = 72 * 3600_000;
 
 const accountId = process.env.CLOUDFLARE_ACCOUNT_ID || "";
 const apiToken = process.env.CLOUDFLARE_API_TOKEN || "";
@@ -126,7 +126,7 @@ async function main() {
     RISK_STREAM_GRO_VERIFY_SPKI_B64: process.env.RISK_STREAM_GRO_VERIFY_SPKI_B64,
   };
 
-  const summary = { started_at: nowIso, window_hours: 24, per_category: {} };
+  const summary = { started_at: nowIso, window_hours: 72, per_category: {} };
 
   for (const cat of CATEGORIES) {
     const candidates = await d1Query(
