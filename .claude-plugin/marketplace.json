@@ -1,0 +1,14 @@
+{
+  "name": "geomacro",
+  "owner": {
+    "name": "GeoMacro",
+    "url": "https://geomacro.live"
+  },
+  "plugins": [
+    {
+      "name": "geomacro",
+      "source": "./",
+      "description": "Pre-execution Risk Gate and global risk intelligence across Geopolitics, Macro / FX, and Critical Minerals (MCP + x402)."
+    }
+  ]
+}
