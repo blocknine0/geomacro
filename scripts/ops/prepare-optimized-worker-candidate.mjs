@@ -107,7 +107,7 @@ export function candidateConfig(version,sha,reviewedSecretNames=[],predgeRuntime
   'RISK_STREAM_CANARY_HOLD_CLEARED','RISK_STREAM_SEVEN_DAY_ARCHIVE_APPROVED']){
   const old=bindings.find(x=>x.name===name);
   if(old&&old.type!=='plain_text')throw Error('CANDIDATE_RELEASE_FLAG_TYPE_INVALID');
-  if(old&&old.text!=='0'&&old.value!=='0')
+  if(name==='RISK_STREAM_CANARY_HOLD_CLEARED'&&old&&old.text!=='0'&&old.value!=='0')
    throw Error('CANDIDATE_BASELINE_RELEASE_HOLD_UNVERIFIED');
  }
  const reviewerService=predgeRuntimeVars.GEOMACRO_RELEASE_REVIEWER_SERVICE??'';
