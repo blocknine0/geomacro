@@ -1491,7 +1491,7 @@ export default {
             "SELECT g.gro_id,g.country_iso3,g.category,g.event_fingerprint,g.payload_json,g.payload_sha256,g.signature_b64,g.expires_at "+
             "FROM risk_stream_signed_gro g WHERE g.category=? AND g.expires_at<=? AND g.created_at>=? "+
             "AND NOT EXISTS (SELECT 1 FROM risk_stream_signed_gro a WHERE a.country_iso3=g.country_iso3 AND a.category=g.category AND a.event_fingerprint=g.event_fingerprint AND a.expires_at>?) "+
-            "ORDER BY g.created_at DESC LIMIT 4"
+            "ORDER BY g.created_at DESC LIMIT 12"
           ).bind(cat,nowIso,cutoff,nowIso).all();
           for(const row of (expired?.results??[])){
             try{await resignExpiredRiskStreamGro(env,row.gro_id,{now:resignNow,row});}catch{}
