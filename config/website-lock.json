@@ -1824,7 +1824,7 @@
   "approved_risk_gate_live_preview_20261209": {
     "approval": "Founder approved adding signal-coverage teaser and paywall unlock CTA on /risk-gate on 2026-12-09.",
     "exact_blob_lock": true,
-    "approved_source_commit": "0000000000000000000000000000000000000000",
+    "approved_source_commit": "8e130caf76021df5f2085dd753e0745586f0f9f6",
     "approved_paths": [
       "src/routes/risk-gate.tsx"
     ]
