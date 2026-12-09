@@ -15,7 +15,7 @@ export const STEP3_SET_MAX_SOURCE_ROWS=100000;
 // Reviewed only for the 0211 spool ROWID join. The source-row ceiling is
 // separate from the caller's metered provider rows-read cap across all queries.
 export const STEP3_JOIN_MAX_SOURCE_ROWS=800000;
-export const STEP3_JOIN_CHUNK_ROWS=50000;
+export const STEP3_JOIN_CHUNK_ROWS=250000;
 const PREDICATES=Object.freeze({
  phase2h_private_raw_news:Object.freeze({
   idx_phase2h_pending_recent_ingested_category:'"b2_object_sha256" IS NULL',
