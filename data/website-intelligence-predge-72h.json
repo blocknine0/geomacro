@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-08T23:37:32.487Z",
+  "checked_at": "2026-12-09T00:22:05.281Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -18,7 +18,7 @@
     "macro": 194,
     "rare_earth": 88
   },
-  "source_native_ids_sha256": "f423ecc5fc552a9afe2ee95e8f6348b5d6b878854e3330c1a5330b6a722db3a9",
+  "source_native_ids_sha256": "5b802ff2ff8a8ced02c488baef686fd075412e856585309f76e2c2ccd2c0a047",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,25 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "geopolitics-c4c697d0",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Nations Secretary-General António Guterres: announced today the appointment of Adam Abdelmoula of Sudan as Acting Executive Director of the Joint United Nations Programme on HIV/AIDS (UNAIDS) · Sudan",
+      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
+      "what_changed": "United Nations Secretary-General António Guterres announced today the appointment of Adam Abdelmoula of Sudan as Acting Executive Director of the Joint United Nations Programme on HIV/AIDS (UNAIDS). Country or region mentioned: Sudan.",
+      "geography": "Sudan",
+      "development_type": "official update",
+      "topic": "foreign policy",
+      "published_at": "2026-12-08T23:44:12.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "rare_earth-8596a990",
       "category": "rare_earth",
@@ -12579,27 +12598,6 @@
     },
     {
       "id": "geopolitics-81aa4b27",
-      "category": "geopolitics",
-      "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Ukraine (UKR)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Ukraine; direction is uncertain (a watchpoint with direction not yet established).",
-      "why_it_matters": "WHY IT MATTERS — Risk: uncertain geopolitical security pressure in Ukraine → Downstream effect: routing, transit continuity and insurance costs may shift → Price impact channel: regional freight and war-risk insurance rates. Action Posture: REQUIRE_APPROVAL.",
-      "topic": "geopolitical security",
-      "geography": "Ukraine",
-      "country_iso3": "UKR",
-      "corridor": null,
-      "event_direction": "uncertain",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-06T17:36:00.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-a0a29e4e",
       "category": "geopolitics",
       "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Ukraine (UKR)",
       "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Ukraine; direction is uncertain (a watchpoint with direction not yet established).",

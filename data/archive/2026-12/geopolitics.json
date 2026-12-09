@@ -2,8 +2,27 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-08T23:37:32.487Z",
+  "updated_at": "2026-12-09T00:22:05.281Z",
   "signals": [
+    {
+      "id": "geopolitics-c4c697d0",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Nations Secretary-General António Guterres: announced today the appointment of Adam Abdelmoula of Sudan as Acting Executive Director of the Joint United Nations Programme on HIV/AIDS (UNAIDS) · Sudan",
+      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
+      "what_changed": "United Nations Secretary-General António Guterres announced today the appointment of Adam Abdelmoula of Sudan as Acting Executive Director of the Joint United Nations Programme on HIV/AIDS (UNAIDS). Country or region mentioned: Sudan.",
+      "geography": "Sudan",
+      "development_type": "official update",
+      "topic": "foreign policy",
+      "published_at": "2026-12-08T23:44:12.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-d87aea23",
       "category": "geopolitics",
