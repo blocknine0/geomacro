@@ -21,8 +21,9 @@ const GDELT_FIPS_COUNTRY={UK:"GBR",TU:"TUR",KS:"KOR",IZ:"IRQ",AE:"ARE",CH:"CHN",
  SF:"ZAF",CG:"COD",JA:"JPN",RS:"RUS",AS:"AUS",SP:"ESP",SZ:"CHE",SW:"SWE",UP:"UKR",
  SA:"SAU",IS:"ISR",MU:"OMN",NI:"NGA",ZA:"ZMB",CI:"CHL",BL:"BOL",VM:"VNM",SN:"SGP",
  RP:"PHL",BG:"BGD",MG:"MNG",BM:"MMR"};
-const CATEGORY_BY_FEED={conflict:"GEOPOLITICS",macro_economics:"MACRO_FX",
- commodities:"CRITICAL_MINERALS"};
+const CATEGORY_BY_FEED={conflict:"GEOPOLITICS",geopolitics:"GEOPOLITICS",
+ macro_economics:"MACRO_FX",macro:"MACRO_FX",
+ commodities:"CRITICAL_MINERALS",minerals:"CRITICAL_MINERALS",rare_earth:"CRITICAL_MINERALS"};
 const RISK_CATEGORY_BY_RIGHTS={GEOPOLITICS:"conflict",MACRO_FX:"macro_economics",
  CRITICAL_MINERALS:"commodities"};
 export const CRITICAL_MINERAL_SUPPLY_TERMS=/rare earth|ndpr|dysprosium|terbium|lithium|cobalt|nickel|copper|graphite|gallium|germanium|antimony|tungsten|manganese|vanadium|titanium|uranium|potash|phosphate|polysilicon|silicon|zinc|alumin(?:um|ium)|bauxite|alumina|indium|tellurium|bismuth|chromium|molybdenum|niobium|tantalum|zirconium|beryllium|scandium|platinum|palladium|rhodium|pgm|battery supply chain|semiconductor mineral|critical raw(?: material)?|smelter|smelting|refining capacity|mining royalty|critical mineral|mining|\bmine\b|refining|refinery|ore|metal|battery|supply chain|export control|minerals?|geolog(?:y|ical)|geoscience|quarry|exploration|commodit(?:y|ies)/iu;
@@ -32,7 +33,7 @@ const CATEGORY_TERMS={
   [/ceasefire|hostilities pause/iu,"ceasefire"],
   [/attack|missile|troops|military|conflict|war|gaza|ukraine/iu,"conflict_escalation"],
   [/tariff|trade restriction|trade disruption/iu,"trade_disruption"]],
- MACRO_FX:[[/central bank|interest rate|monetary policy|bank rate|inflation|sovereign debt|bond yield|capital controls/iu,"central_bank_policy"],
+ MACRO_FX:[[/central bank|interest rate|monetary policy|bank rate|rate decision|inflation|sovereign debt|bond yield|treasury|gdp|pmi|unemployment|payroll|fiscal|budget|capital controls/iu,"central_bank_policy"],
   [/crypto|cryptocurrency|bitcoin|\bbtc\b|ethereum|\beth\b|stablecoin|\busdc\b|\busdt\b|cbdc|digital asset|digital currency|\bdefi\b|tokenization|\bvasp\b|crypto exchange|etf flow|fx reserve/iu,"fx_intervention"],
   [/consumer prices/iu,"inflation_release"],
   [/currency|exchange rate|sterling|pound/iu,"fx_intervention"],
@@ -821,7 +822,7 @@ export async function collectRiskStreamFeedExtensions({collector="direct",now=Da
   }
   const structuredCandidateFeed=feedOrigin==="OFFICIAL_API"||
    ["GDELT_FACTS_ONLY","ECB_REFERENCE_STATISTICS"].includes(licenseIdFromRights(rights))||
-   ["BANK_OF_CANADA_OGL","RBA_CC_BY_4","UN_NEWS_TERMS"].includes(licenseIdFromRights(rights))||
+   ["BANK_OF_CANADA_OGL","RBA_CC_BY_4","UN_NEWS_TERMS","OFFICIAL_FACTUAL_METADATA"].includes(licenseIdFromRights(rights))||
    feed.name==="us_fed_h10_public_domain";
   const current=standard.filter(entry=>{
    const published=Date.parse(entry?.updated??"");
@@ -834,7 +835,7 @@ export async function collectRiskStreamFeedExtensions({collector="direct",now=Da
   const built=await Promise.all(current.map(async entry=>{
    counts.standard_entries_seen++;
    let page="";
-   if(!["ECB_REFERENCE_STATISTICS","GDELT_FACTS_ONLY","BANK_OF_CANADA_OGL","RBA_CC_BY_4","UN_NEWS_TERMS"].includes(licenseIdFromRights(rights))&&
+   if(!["ECB_REFERENCE_STATISTICS","GDELT_FACTS_ONLY","BANK_OF_CANADA_OGL","RBA_CC_BY_4","UN_NEWS_TERMS","OFFICIAL_FACTUAL_METADATA"].includes(licenseIdFromRights(rights))&&
       feed.name!=="us_fed_h10_public_domain"){
     if(htmlPageFetches>=MAX_HTML_PAGE_FETCHES_PER_FEED)return [];
     htmlPageFetches++;
