@@ -1820,5 +1820,13 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_risk_gate_live_preview_20261209": {
+    "approval": "Founder approved adding signal-coverage teaser and paywall unlock CTA on /risk-gate on 2026-12-09.",
+    "exact_blob_lock": true,
+    "approved_source_commit": "0000000000000000000000000000000000000000",
+    "approved_paths": [
+      "src/routes/risk-gate.tsx"
+    ]
   }
 }

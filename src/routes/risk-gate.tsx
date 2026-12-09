@@ -1,9 +1,12 @@
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   CheckCircle2,
   Fingerprint,
+  Lock,
   Route as RouteIcon,
+  Search,
   ShieldCheck,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +15,19 @@ import { Button } from "@/components/ui/button";
 const TITLE = "Risk Gate · GeoMacro";
 const DESCRIPTION =
   "GeoMacro Risk Gate is a live decision-context layer for country and directional-corridor risk checks before treasury, payment and agent actions.";
-const OUTPUTS = ["CONTINUE", "REDUCE_LIMIT", "REQUIRE_APPROVAL", "PAUSE"] as const;
+const QUICK_TOPICS = ["China", "Indonesia", "Congo", "India", "Macro", "Rare Earth"] as const;
+
+type LiveFindCard = {
+  id: string;
+  domain: string;
+  headline: string;
+  what_changed: string;
+};
+
+type LiveIndexItem = {
+  key: string;
+  eventCount?: number | null;
+};
 
 export const Route = createFileRoute("/risk-gate")({
   head: () => ({
@@ -34,6 +49,43 @@ export const Route = createFileRoute("/risk-gate")({
 });
 
 function RiskGatePage() {
+  const [query, setQuery] = useState("China");
+  const [cards, setCards] = useState<LiveFindCard[]>([]);
+  const [indices, setIndices] = useState<LiveIndexItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      fetch("/api/v1/finds").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch("/api/public/risk-indices").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ])
+      .then(([findsRes, idxRes]) => {
+        if (!active) return;
+        if (Array.isArray(findsRes?.cards)) setCards(findsRes.cards);
+        const idxList = idxRes?.data?.indices;
+        if (Array.isArray(idxList)) setIndices(idxList.slice(0, 3));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const matched = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return cards;
+    const terms = q.split(/\s+/).filter(Boolean);
+    return cards.filter((c) => {
+      const hay = `${c.domain} ${c.headline} ${c.what_changed}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    });
+  }, [cards, query]);
+
+  const teasers = (matched.length > 0 ? matched : cards).slice(0, 2);
+
   return (
     <main>
       <section className="relative overflow-hidden border-b border-border/55">
@@ -55,23 +107,84 @@ function RiskGatePage() {
               <Button asChild size="lg" variant="outline" className="h-12 px-6"><Link to="/intelligence">See live intelligence</Link></Button>
             </div>
             <p className="mt-5 max-w-3xl text-xs leading-5 text-muted-foreground">
-              Pay-per-call USDC/USDt0 (Base, Polygon, Arc, and X Layer) and prepaid USDC packs are available on <Link to="/pricing" hash="payment-checkout" className="underline underline-offset-2">Pricing &amp; Checkout</Link>. API endpoints: <code className="font-mono">POST /api/v1/payments/usdc-risk-gate</code> and <code className="font-mono">POST /api/v1/payments/xlayer-risk-gate</code>. Decision support only; execution_authorized: false.
+              Pay-per-call USDC/USDt0 (Base, Polygon, Arc, and X Layer) and prepaid USDC packs ($15/mo for 1,800 checks) are available on <Link to="/pricing" hash="payment-checkout" className="underline underline-offset-2">Pricing &amp; Checkout</Link>. API endpoints: <code className="font-mono">POST /api/v1/payments/usdc-risk-gate</code> and <code className="font-mono">POST /api/v1/payments/xlayer-risk-gate</code>. Decision support only; execution_authorized: false.
             </p>
           </div>
 
           <div className="rounded-[1.65rem] border border-border/65 bg-card/65 p-5 shadow-2xl shadow-black/20 backdrop-blur sm:p-7">
-            <p className="font-mono text-[10px] uppercase tracking-[0.17em] text-muted-foreground">Possible Risk Gate outputs</p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {OUTPUTS.map((output, index) => (
-                <div key={output} className="rounded-xl border border-border/60 bg-background/30 p-4">
-                  <p className="font-mono text-[10px] text-primary">0{index + 1}</p>
-                  <p className="mt-2 font-mono text-sm font-semibold">{output}</p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-mono text-[10px] uppercase tracking-[0.17em] text-primary">Check Live Signal Coverage</p>
+              <span className="font-mono text-[10px] text-emerald-400">
+                {loading ? "SCANNING..." : `${matched.length} ACTIVE SIGNALS`}
+              </span>
+            </div>
+            <div className="mt-3 relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Check country or sector (e.g. China, Indonesia, FX)"
+                className="w-full rounded-xl border border-border/70 bg-background/60 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-primary"
+              />
+            </div>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {QUICK_TOPICS.map((topic) => (
+                <button
+                  key={topic}
+                  type="button"
+                  onClick={() => setQuery(topic)}
+                  className={`rounded-md border px-2 py-0.5 font-mono text-[10px] transition ${
+                    query.toLowerCase() === topic.toLowerCase()
+                      ? "border-primary bg-primary/15 text-primary"
+                      : "border-border/60 bg-background/40 text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {topic}
+                </button>
+              ))}
+            </div>
+
+            {indices.length > 0 && (
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                {indices.map((idx) => (
+                  <div key={idx.key} className="rounded-lg border border-border/60 bg-background/40 px-2.5 py-2">
+                    <p className="truncate font-mono text-[9px] uppercase text-muted-foreground">{idx.key.replace("_", " ")}</p>
+                    <p className="mt-0.5 font-mono text-xs font-semibold text-primary">{idx.eventCount ?? 0} live events</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-3 space-y-2">
+              {teasers.map((card) => (
+                <div key={card.id} className="rounded-xl border border-border/60 bg-background/40 px-3.5 py-2.5">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-primary">
+                    <span>{card.domain.toUpperCase()}</span>
+                    <span className="text-muted-foreground">SIGNAL DETECTED</span>
+                  </div>
+                  <p className="mt-1 truncate text-xs font-medium">{card.headline}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-4">
-              <p className="font-mono text-xs text-primary">execution_authorized = false</p>
-              <p className="mt-2 text-xs leading-5 text-muted-foreground">The customer keeps identity, permissions, policy enforcement and final execution.</p>
+
+            <div className="mt-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
+              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-primary">
+                <Lock className="h-3.5 w-3.5" />
+                <span>PAID RISK GATE OUTPUT LOCKED</span>
+              </div>
+              <div className="mt-2 grid grid-cols-2 gap-1.5 font-mono text-[10px] text-muted-foreground">
+                <div>Decision Posture: [LOCKED]</div>
+                <div>Multiplier: [LOCKED]</div>
+                <div>Playbook &amp; Drivers: [LOCKED]</div>
+                <div>Watch Triggers: [LOCKED]</div>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-3">
+                <span className="text-xs text-muted-foreground">$0.05/call (x402) or $15/mo (1,800 checks)</span>
+                <Button asChild size="sm" className="h-8 gap-1.5 px-3 text-xs">
+                  <Link to="/pricing" hash="payment-checkout">Unlock Output <ArrowRight className="h-3.5 w-3.5" /></Link>
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -173,7 +286,7 @@ function TrustCard({ icon: Icon, title, text }: { icon: typeof ShieldCheck; titl
   return (
     <article className="rounded-2xl border border-border/60 bg-card/35 p-5 sm:p-6">
       <Icon className="h-5 w-5 text-primary" />
-      <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+      <h3 className="mt-4 text-base font-semibold">{title}</h3>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
     </article>
   );
