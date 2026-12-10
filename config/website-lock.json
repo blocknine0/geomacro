@@ -1820,5 +1820,32 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_ui_emdash_and_box_cleanup_20261211": {
+    "approval": "Founder explicitly instructed removing verbose desk boxes, removing all UI em-dashes, and cleaning website UI/UX on 2026-12-11 (Asia/Kolkata), while keeping /global-risk frozen.",
+    "approved_source_commit": "d89d7a1e4281ca913d3cd3672f972cbe0de28780",
+    "approved_paths": [
+      "src/components/category-api-pricing.tsx",
+      "src/components/editorial-page.tsx",
+      "src/components/gri/global-risk-workspace.tsx",
+      "src/components/gri/gri-proof-dialog.tsx",
+      "src/components/home/commercial-home.tsx",
+      "src/components/home/gri-preview.tsx",
+      "src/components/intelligence/sidebar.tsx",
+      "src/components/intelligence/stateless-live-desk.tsx",
+      "src/components/live-news-feed.tsx",
+      "src/components/risk-indices/risk-indices-workspace.tsx",
+      "src/components/section-ui.tsx",
+      "src/components/site-shell.tsx",
+      "src/routes/blog.tsx",
+      "src/routes/corridors.tsx",
+      "src/routes/ecosystem.tsx",
+      "src/routes/intelligence.tsx",
+      "src/routes/pricing.tsx",
+      "src/styles.css"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
