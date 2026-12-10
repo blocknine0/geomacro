@@ -119,43 +119,88 @@ const FATF_GREY_LIST = new Set([
   "NAM", "NGA", "PHL", "SEN", "ZAF", "SSD", "SYR", "TZA", "VEN", "VNM", "YEM",
 ]);
 
-type ChokepointSpec = {
+export type ChokepointSpec = {
+  id: string;
   corridor: string;
+  region: string;
   delayDays: string;
   warRiskBps: number;
+  portwatchMatch: readonly string[];
   countries: readonly string[];
 };
 
-const CHOKEPOINTS: readonly ChokepointSpec[] = [
+export const CHOKEPOINTS: readonly ChokepointSpec[] = [
   {
+    id: "red-sea-suez",
     corridor: "Red Sea / Bab el-Mandeb / Suez",
+    region: "Middle East & Europe-Asia",
     delayDays: "7-14",
     warRiskBps: 75,
+    portwatchMatch: ["Suez Canal", "Bab el-Mandeb"],
     countries: ["EGY", "YEM", "SAU", "ISR", "JOR", "SDN", "SOM", "ETH", "KEN", "TZA", "IND", "DEU", "FRA", "ITA", "GBR", "NLD", "BEL", "ESP", "GRC"],
   },
   {
+    id: "hormuz",
     corridor: "Strait of Hormuz",
+    region: "Persian Gulf",
     delayDays: "1-4",
     warRiskBps: 45,
+    portwatchMatch: ["Strait of Hormuz", "Hormuz"],
     countries: ["IRN", "ARE", "QAT", "KWT", "IRQ", "OMN"],
   },
   {
+    id: "black-sea-bosphorus",
     corridor: "Black Sea / Bosphorus",
+    region: "Eastern Europe & Black Sea",
     delayDays: "5-12",
     warRiskBps: 85,
+    portwatchMatch: ["Bosporus", "Bosphorus"],
     countries: ["UKR", "RUS", "TUR", "ROU", "BGR", "BLR"],
   },
   {
+    id: "malacca",
     corridor: "Strait of Malacca / South China Sea",
+    region: "Indo-Pacific",
     delayDays: "1-3",
     warRiskBps: 20,
+    portwatchMatch: ["Malacca"],
     countries: ["CHN", "HKG", "TWN", "SGP", "MYS", "IDN", "JPN", "KOR", "VNM", "THA", "PHL", "AUS", "MMR"],
   },
   {
+    id: "panama-canal",
     corridor: "Panama Canal",
+    region: "Americas",
     delayDays: "2-6",
     warRiskBps: 15,
+    portwatchMatch: ["Panama Canal"],
     countries: ["PAN", "USA", "CAN", "MEX", "COL", "ECU", "PER", "CHL", "BRA", "ARG"],
+  },
+  {
+    id: "taiwan-strait",
+    corridor: "Taiwan Strait",
+    region: "East Asia",
+    delayDays: "1-4",
+    warRiskBps: 30,
+    portwatchMatch: ["Taiwan Strait"],
+    countries: ["TWN", "CHN", "JPN", "KOR", "PHL"],
+  },
+  {
+    id: "cape-of-good-hope",
+    corridor: "Cape of Good Hope",
+    region: "Southern Africa Reroute",
+    delayDays: "10-14",
+    warRiskBps: 15,
+    portwatchMatch: ["Cape of Good Hope"],
+    countries: ["ZAF", "MOZ", "NAM", "AGO", "MDG", "NGA"],
+  },
+  {
+    id: "gibraltar",
+    corridor: "Strait of Gibraltar / Western Med",
+    region: "Atlantic-Mediterranean",
+    delayDays: "0-2",
+    warRiskBps: 12,
+    portwatchMatch: ["Gibraltar"],
+    countries: ["MAR", "DZA", "TUN", "PRT", "MLT"],
   },
 ];
 

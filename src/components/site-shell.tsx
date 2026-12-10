@@ -31,6 +31,7 @@ const PRIMARY_NAV = [
 
 const EXPLORE_NAV = [
   { to: "/institutional", label: "For teams", description: "Risk, treasury and supply-chain workflows" },
+  { to: "/corridors", label: "Corridors & Minerals", description: "Live chokepoints, critical minerals & catalyst calendar" },
   { to: "/ecosystem", label: "Ecosystem & Partnerships", description: "Verified directories, MCP registries and integrations" },
   { to: "/blog", label: "Daily Proof & Blog", description: "Timestamped Risk Gate proof and buyer comparison" },
   { to: "/research", label: "Research & Evidence", description: "Methodology, coverage evidence and limitations" },
