@@ -281,9 +281,9 @@ const commercialAvailabilityPage = await fetchText(
   new URL("/docs/49-commercial-availability", ORIGIN).toString(),
 );
 const llmsClaimsPaidX402Live =
-  /Paid\\s+agent\\s*\\/\\s*x402\\s+access\\s*:\\s*LIVE/i.test(publicLlm.text ?? "");
+  /Paid\s+agent\s*\/\s*x402\s+access\s*:\s*LIVE/i.test(publicLlm.text ?? "");
 const docsClaimPaidX402Gated =
-  /PRODUCTION\\s+GATED/i.test(commercialAvailabilityPage.text ?? "") &&
+  /PRODUCTION\s+GATED/i.test(commercialAvailabilityPage.text ?? "") &&
   /x402|machine delivery|paid agent/i.test(commercialAvailabilityPage.text ?? "");
 const commercialClaimConflict = llmsClaimsPaidX402Live && docsClaimPaidX402Gated;
 const commercialClaimStatus = !publicLlm.ok || !commercialAvailabilityPage.ok
