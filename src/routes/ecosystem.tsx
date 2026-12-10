@@ -9,6 +9,7 @@ const URL = "https://geomacro.live/ecosystem";
 
 const LIVE_LISTINGS = [
   { name: "Dodo Payments (Card / Apple Pay / UPI)", role: "Live Global Card, Apple Pay & UPI Checkout", href: "https://geomacro.live/pricing" },
+  { name: "Circle Agent Marketplace", role: "Live x402 Agent Marketplace · Free Finds + $0.05 USDC Risk Gate", href: "https://agents.circle.com/services/geomacro" },
   { name: "Circle Alliance Partner Directory", role: "Circle Alliance Member Directory Listing", href: "https://partners.circle.com/partner/geomacro" },
   { name: "GitHub CodeQL & CI Audits", role: "Automated Security Scans & Open Audit Trail", href: "https://github.com/blocknine0/geomacro/actions" },
   { name: "APIs.io OpenAPI Index", role: "Machine-Readable APIs.json & OpenAPI", href: "https://apis.io/providers/geomacro-live/" },
