@@ -276,6 +276,34 @@ if (domainData?.country_or_corridor_registry_is_data_coverage !== false) {
   warnings.push("Coverage contract did not explicitly distinguish registry membership from live data coverage.");
 }
 
+const publicLlm = await fetchText(new URL("/llms.txt", ORIGIN).toString());
+const commercialAvailabilityPage = await fetchText(
+  new URL("/docs/49-commercial-availability", ORIGIN).toString(),
+);
+const llmsClaimsPaidX402Live =
+  /Paid\\s+agent\\s*\\/\\s*x402\\s+access\\s*:\\s*LIVE/i.test(publicLlm.text ?? "");
+const docsClaimPaidX402Gated =
+  /PRODUCTION\\s+GATED/i.test(commercialAvailabilityPage.text ?? "") &&
+  /x402|machine delivery|paid agent/i.test(commercialAvailabilityPage.text ?? "");
+const commercialClaimConflict = llmsClaimsPaidX402Live && docsClaimPaidX402Gated;
+const commercialClaimStatus = !publicLlm.ok || !commercialAvailabilityPage.ok
+  ? "WARN"
+  : commercialClaimConflict ? "WARN" : "PASS";
+record("Public paid-access claim alignment", commercialClaimStatus, {
+  llms_http_status: publicLlm.status,
+  commercial_availability_http_status: commercialAvailabilityPage.status,
+  llms_claims_paid_x402_live: llmsClaimsPaidX402Live,
+  commercial_docs_claim_paid_x402_gated: docsClaimPaidX402Gated,
+  conflict_detected: commercialClaimConflict,
+  note: "Website Lock protects public/llms.txt; report drift without silently changing the published baseline.",
+});
+if (commercialClaimConflict) {
+  warnings.push("Public llms.txt says paid agent/x402 access is LIVE while Commercial Availability documentation says PRODUCTION GATED.");
+  recommendations.push("Review public/llms.txt against the Commercial Availability source of truth after explicit Website Lock approval; do not bypass the published baseline.");
+} else if (!publicLlm.ok || !commercialAvailabilityPage.ok) {
+  warnings.push("Public paid-access claim alignment could not be fully checked because one website document was unavailable.");
+}
+
 const sourceJson = sourceStatus.json;
 const sourceSummary = sourceJson && typeof sourceJson === "object"
   ? {

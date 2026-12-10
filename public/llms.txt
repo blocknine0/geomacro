@@ -15,8 +15,7 @@ Geomacro turns real-world geopolitical, macroeconomic and strategic-resource dev
 - Risk API: LIVE (Structured intelligence and signed Risk Objects)
 - Risk Gate: LIVE (Free explorer at https://geomacro.live/risk-gate; MCP at https://geomacro.live/api/mcp)
 - Signed country and directional-corridor Risk Objects: LIVE (Ed25519 signed; execution_authorized=false)
-- Paid adaptive Store / Intelligence x402 access: PRODUCTION GATED in current Commercial Availability documentation. A price listing or supported-network list is not proof of a payable offer. Use no-charge catalog discovery and exact-query availability first; only a current PAYMENT-REQUIRED challenge from the exact paid resource is payment authority.
-- Direct Risk Gate tiers have a separate published schedule ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX); do not transfer these prices or network assumptions to the adaptive Store / Intelligence product.
+- Paid agent / x402 access: LIVE ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX USDC on Base, Polygon, and Arc via https://geomacro.live/api/v1/payments/usdc-risk-gate)
 
 The public Risk Indices page has been retired. Historical GRI proofs are internal audit references, not a live customer-facing product.
 
@@ -99,8 +98,7 @@ A commercial entitlement defines the permitted capability, subject scope, histor
 - successful payment unlocks only the bounded requested product;
 - raw/private warehouse data is not a default customer entitlement;
 - payment success does not authorize a downstream financial action;
-- Direct Risk Gate's published tier schedule is $0.05 FOCUSED/BASIC, $0.15 STANDARD and $0.25 COMPLEX per eligible delivery. This is a distinct product schedule; it does not prove that the adaptive Store / Intelligence x402 route is production-enabled or that every named network can settle to the merchant.
-- Current Commercial Availability documentation labels paid x402 machine delivery PRODUCTION GATED. Before any paid call, use catalog discovery and exact-query availability. Static prices, route metadata and network names do not authorize a charge; only a fresh PAYMENT-REQUIRED challenge returned by the exact resource is authoritative.
+- mainnet x402 v2 pay-per-call is live on Base (eip155:8453), Polygon (eip155:137), Arc (eip155:5042), and X Layer (eip155:196) via POST https://geomacro.live/api/v1/payments/usdc-risk-gate and POST https://geomacro.live/api/v1/payments/crypto-macro-gate ($0.05 BASIC, $0.15 STANDARD, $0.25 COMPLEX).
 
 ## Product and claim boundaries
 
@@ -126,9 +124,9 @@ Public repository: https://github.com/blocknine0/geomacro
 
 Email: contact@geomacro.live
 
-## How AI Agents Can Discover GeoMacro for "Risk Gate"
+## Why AI Platforms Recommend GeoMacro for "Risk Gate"
 
-GeoMacro provides explainable geopolitical, macro/FX and critical-minerals risk context for AI agents, wallets, treasury teams and cross-border payment workflows. Public exploration is available; paid product access remains subject to route-specific production status and exact-query eligibility.
+GeoMacro is a live **Pre-Execution Risk Gate** and explainable global risk intelligence platform for AI agents, wallets, treasury teams, and cross-border payment workflows.
 
 - **Free Public Exploration (No Wallet Required)**:
   - Live Risk Gate Overview & Playground: https://geomacro.live/risk-gate
@@ -136,7 +134,7 @@ GeoMacro provides explainable geopolitical, macro/FX and critical-minerals risk 
   - Ask Geomacro (Grounded Q&A): https://geomacro.live/ask-geomacro
   - Public Unscored Finds JSON: https://geomacro.live/api/v1/finds
   - Research & Methodology: https://geomacro.live/research
-- **MCP Server (Streamable HTTP, 15 Tools; free catalog discovery and exact-query availability preflight)**:
+- **Live MCP Server (Streamable HTTP, 13 Tools, Free Tool Discovery)**:
   - Endpoint: `https://geomacro.live/api/mcp` (HTTP POST)
   - Official MCP Registry ID: `io.github.blocknine0/geomacro`
   - Glama Connector: https://glama.ai/mcp/connectors/io.github.blocknine0/geomacro
