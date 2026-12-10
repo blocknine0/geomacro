@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { authorizePaidGateRequest, buildSignedDecisionResponse, PAID_GATE_HEADERS } from "../lib/paid-gate-auth.server";
 import { screenSanctionsAndExportControls } from "../lib/sanctions-screening.server";
 
-const PRICE_USDC = "0.10";
+const PRICE_USDC = "0.05";
 
 export const Route = createFileRoute("/api/v1/sanctions/screen")({
   server: {

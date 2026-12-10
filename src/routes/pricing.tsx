@@ -62,7 +62,7 @@ function PricingPage() {
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 right-1/3 h-80 w-80 rounded-full bg-primary/5 blur-3xl" />
         <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(270px,0.8fr)] lg:items-center">
           <div>
-            <p className="gm-eyebrow">Geomacro Store · Risk Gate · API & Agents</p>
+            <p className="gm-eyebrow">GeoMacro Store · Risk Gate · API & Agents</p>
             <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               Risk Gate pricing.
               <span className="block text-primary">One balance. Three categories.</span>
@@ -101,7 +101,7 @@ function PricingPage() {
             <div className="space-y-3 text-sm">
               {[
                 "Request-specific verified intelligence",
-                "Transparent source coverage and limitations",
+                "4 specialized corridor, sanctions, airspace & watchlist APIs from $0.05",
                 "No charge for unqualified results",
               ].map((item) => (
                 <p key={item} className="flex items-start gap-2">
@@ -164,7 +164,7 @@ function PricingPage() {
       <section id="developer-access" role="tabpanel" aria-labelledby="pricing-tab-developer-access" hidden={activeTab !== "developer-access"} className="scroll-mt-40 pt-14 sm:pt-20">
         <div className="mb-6">
           <p className="gm-eyebrow">Agent and developer access</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Plan for repeat recharge.</h2>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Built for automated top-ups.</h2>
         </div>
         <ApiKeysNotice />
         <p className="mt-4 max-w-3xl text-xs leading-6 text-muted-foreground">
