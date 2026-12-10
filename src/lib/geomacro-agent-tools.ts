@@ -53,7 +53,7 @@ export const GEOMACRO_PAID_AGENT_TOOL_NAMES = [
 
 export const checkQueryAvailabilityToolSchema = z.object({
   tool_name: z.enum(GEOMACRO_PAID_AGENT_TOOL_NAMES),
-  arguments: z.record(z.unknown()),
+  arguments: z.record(z.string(), z.unknown()),
 }).strict();
 
 export const GEOMACRO_AGENT_DOMAINS = [
