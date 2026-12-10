@@ -9,6 +9,10 @@
       "classification": "PRODUCTION",
       "status": "LIVE"
     },
+    "/api/a2a": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
     "/api/agent/risk": {
       "classification": "REMOVE",
       "status": "REMOVED"
@@ -57,6 +61,10 @@
       "classification": "PRODUCTION",
       "status": "LIVE"
     },
+    "/api/research-risk-gate": {
+      "classification": "INTERNAL",
+      "status": "RESEARCH_ONLY_FAIL_CLOSED"
+    },
     "/api/risk-gate": {
       "classification": "PRODUCTION",
       "status": "PRIVATE_PILOT"
@@ -86,6 +94,18 @@
       "status": "REMOVED"
     },
     "/api/v1/agent": {
+      "classification": "PRODUCTION",
+      "status": "CONTROLLED_PRELAUNCH"
+    },
+    "/api/v1/catalysts": {
+      "classification": "PRODUCTION",
+      "status": "CONTROLLED_PRELAUNCH"
+    },
+    "/api/v1/corridors/chokepoints": {
+      "classification": "PRODUCTION",
+      "status": "CONTROLLED_PRELAUNCH"
+    },
+    "/api/v1/corridors/minerals": {
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
     },
@@ -137,13 +157,13 @@
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
     },
-    "/api/v1/risk-gate": {
-      "classification": "PRODUCTION",
-      "status": "CONTROLLED_PRELAUNCH"
-    },
     "/api/v1/intelligence/structured-answer": {
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
+    },
+    "/api/v1/payments/crypto-macro-gate": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
     },
     "/api/v1/payments/crypto/quote": {
       "classification": "PRODUCTION",
@@ -152,6 +172,10 @@
     "/api/v1/payments/crypto/verify": {
       "classification": "PRODUCTION",
       "status": "NO_FUNDS_PRELAUNCH_LOCKED"
+    },
+    "/api/v1/payments/dodo/webhook": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
     },
     "/api/v1/payments/networks": {
       "classification": "PRODUCTION",
@@ -173,9 +197,25 @@
       "classification": "PRODUCTION",
       "status": "NO_FUNDS_PREFLIGHT"
     },
+    "/api/v1/payments/usdc-pack-activate": {
+      "classification": "PRODUCTION",
+      "status": "CONTROLLED_PRELAUNCH"
+    },
+    "/api/v1/payments/usdc-risk-gate": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/api/v1/payments/xlayer-risk-gate": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
     "/api/v1/pricing": {
       "classification": "PRODUCTION",
       "status": "LIVE_NO_FUNDS_DISCOVERY"
+    },
+    "/api/v1/risk-gate": {
+      "classification": "PRODUCTION",
+      "status": "CONTROLLED_PRELAUNCH"
     },
     "/api/x402/circle/intelligence": {
       "classification": "PRODUCTION",
@@ -209,6 +249,14 @@
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
     },
+    "/av/chat": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/blog": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
     "/bridge": {
       "classification": "REMOVE",
       "status": "REMOVED"
@@ -218,6 +266,10 @@
       "status": "REMOVED"
     },
     "/contact": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/corridors": {
       "classification": "PRODUCTION",
       "status": "LIVE"
     },
@@ -285,6 +337,14 @@
       "classification": "PRODUCTION",
       "status": "LIVE"
     },
+    "/privacy": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/refund": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
     "/research": {
       "classification": "PRODUCTION",
       "status": "LIVE"
@@ -309,6 +369,10 @@
       "classification": "REMOVE",
       "status": "REMOVED"
     },
+    "/terms": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
     "/testnet-access": {
       "classification": "REMOVE",
       "status": "REMOVED"
@@ -317,61 +381,13 @@
       "classification": "REMOVE",
       "status": "REMOVED"
     },
-    "/api/research-risk-gate": {
-      "classification": "INTERNAL",
-      "status": "RESEARCH_ONLY_FAIL_CLOSED"
-    },
-    "/v2/partner/predge/paid-risk-gate": {
-      "classification": "PRODUCTION",
-      "status": "PRIVATE_PILOT"
-    },
     "/v1/risk-stream/commercial-public-key": {
       "classification": "PRODUCTION",
       "status": "LIVE"
     },
-    "/api/v1/payments/usdc-risk-gate": {
+    "/v2/partner/predge/paid-risk-gate": {
       "classification": "PRODUCTION",
-      "status": "LIVE"
-    },
-    "/api/v1/payments/usdc-pack-activate": {
-      "classification": "PRODUCTION",
-      "status": "CONTROLLED_PRELAUNCH"
-    },
-    "/api/v1/payments/xlayer-risk-gate": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
-    },
-    "/api/a2a": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
-    },
-    "/av/chat": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
-    },
-    "/terms": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
-    },
-    "/privacy": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
-    },
-    "/refund": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
-    },
-    "/api/v1/payments/crypto-macro-gate": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
-    },
-    "/blog": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
-    },
-    "/api/v1/payments/dodo/webhook": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
+      "status": "PRIVATE_PILOT"
     }
   }
 }

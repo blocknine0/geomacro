@@ -24,7 +24,7 @@ export function recognizeDegradedOfficialMeshObservation({code,stdout}={}){
      !Number.isSafeInteger(data.active_source_count)||
      data.active_source_count<15||
      !Number.isSafeInteger(data.quarantined_not_polled)||
-     data.quarantined_not_polled<0||
+     data.quarantined_not_polled<3||
      !Number.isSafeInteger(data.active_transport_failures)||
      data.active_transport_failures<1||
      data.active_transport_failures>data.active_source_count||
