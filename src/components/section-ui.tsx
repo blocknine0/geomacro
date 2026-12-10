@@ -109,7 +109,7 @@ export function AgentPosition({
             Track Record
           </div>
           <div className={`font-mono text-sm tabular-nums ${accent}`}>
-            {trackRecord == null ? "—" : `${trackRecord}%`}
+            {trackRecord == null ? "-" : `${trackRecord}%`}
           </div>
         </div>
       </div>

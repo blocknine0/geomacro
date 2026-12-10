@@ -190,10 +190,10 @@ function IndexCard({index}:{index:PublicRiskIndex}){
     <Clock3 className="h-3.5 w-3.5" /> {index.readingAsOf ? (index.readingStatus==="current"?"Recent observation · ":"Last observed · ")+formatDate(index.readingAsOf) : "No original release date"}
   </p>
   <dl className="grid grid-cols-2 gap-x-4 gap-y-5 pt-5">
-    <Metric label="Public news" value={index.sourceMix?.public_news.toLocaleString() ?? "—"} />
-    <Metric label="GeoMacro OSINT" value={index.sourceMix?.osint.toLocaleString() ?? "—"} />
-    <Metric label="Confidence" value={index.confidence===null?"—":Math.round(index.confidence)+"%"} />
-    <Metric label="Source count" value={index.eventCount ? index.sourceCount.toLocaleString():"—"} />
+    <Metric label="Public news" value={index.sourceMix?.public_news.toLocaleString() ?? "-"} />
+    <Metric label="GeoMacro OSINT" value={index.sourceMix?.osint.toLocaleString() ?? "-"} />
+    <Metric label="Confidence" value={index.confidence===null?"-":Math.round(index.confidence)+"%"} />
+    <Metric label="Source count" value={index.eventCount ? index.sourceCount.toLocaleString():"-"} />
   </dl>
   {index.topEvent?<div className="mt-6 rounded-xl border border-border/60 bg-background/35 p-4"><p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">Latest observed signal</p><p className="mt-2 line-clamp-3 text-sm font-medium leading-6">{index.topEvent.title}</p></div>:null}
  </article>;

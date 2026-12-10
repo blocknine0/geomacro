@@ -105,7 +105,7 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
           <div>
             <p className="gm-eyebrow">Specialized Gate &amp; Screening APIs</p>
             <h3 className="mt-1 text-xl font-semibold tracking-tight">
-              Corridors, Sanctions, Airspace &amp; Watchlists — all starting at 0.05 USDC
+              Corridors, Sanctions, Airspace &amp; Watchlists: all starting at 0.05 USDC
             </h3>
           </div>
           <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs font-medium text-primary">

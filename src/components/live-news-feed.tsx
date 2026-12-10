@@ -233,7 +233,7 @@ export function LiveNewsFeed({
                 >
                   ↗ {e.sourceName ? `${e.sourceName} · ` : ""}{e.sourceTitle}
                 </a>
-                {/* "Publish to Arc" is an internal/admin action — hidden from public UI. */}
+                {/* "Publish to Arc" is an internal/admin action: hidden from public UI. */}
               </div>
             </motion.article>
           ))
