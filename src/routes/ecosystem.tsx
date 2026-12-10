@@ -60,18 +60,14 @@ function EcosystemPage() {
     <EditorialPage
       eyebrow="Verified Ecosystem & Presence"
       title="Where GeoMacro Live is verified."
-      description="Every live directory, partner listing, and machine-discovery endpoint for GeoMacro Live Risk Gate. Pricing and pack checkout live on Store & API."
-      cards={[
-        { title: "Store & API", description: "Compare FOCUSED ($0.05), STANDARD ($0.15), COMPLEX ($0.25), and monthly packs.", href: "/pricing", cta: "Open Store & API" },
-        { title: "Daily Proof & Blog", description: "Inspect timestamped Risk Gate snapshots against real daily market reactions.", href: "/blog", cta: "View Daily Proof" },
-        { title: "Documentation", description: "Read MCP tool contracts, x402 headers, and Ed25519 verification rules.", href: "/docs", cta: "Read Docs" },
-        { title: "Partnerships", description: "Discuss custom corridors, SLAs, or institutional distribution.", href: "/contact", cta: "Contact Pallab Das" },
+      intro="Every live directory, partner listing, and machine-discovery endpoint for GeoMacro Live Risk Gate. Pricing and pack checkout live on Store & API."
+      items={[
+        { title: "Store & API", text: "Compare FOCUSED ($0.05), STANDARD ($0.15), COMPLEX ($0.25), and monthly packs.", href: "/pricing", label: "Open Store & API" },
+        { title: "Daily Proof & Blog", text: "Inspect timestamped Risk Gate snapshots against real daily market reactions.", href: "/blog", label: "View Daily Proof" },
+        { title: "Documentation", text: "Read MCP tool contracts, x402 headers, and Ed25519 verification rules.", href: "/docs", label: "Read Docs" },
+        { title: "Partnerships", text: "Discuss custom corridors, SLAs, or institutional distribution.", href: "/contact", label: "Contact Pallab Das" },
       ]}
-      disclaimer="Circle Alliance listing reflects membership only. It does not mean Circle endorses Geomacro. GeoMacro Live (geomacro.live) is an independent automated Risk Gate and x402/MCP API operated by Pallab Das, not affiliated with BCA Research."
-      links={[
-        { label: "Explore intelligence", to: "/intelligence" },
-        { label: "Visit Store", to: "/pricing" },
-      ]}
+      note="Circle Alliance listing reflects membership only. It does not mean Circle endorses Geomacro. GeoMacro Live (geomacro.live) is an independent automated Risk Gate and x402/MCP API operated by Pallab Das, not affiliated with BCA Research."
     >
       <div className="space-y-8">
         <section>
