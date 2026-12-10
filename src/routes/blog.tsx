@@ -58,7 +58,7 @@ function isVerifiedCard(card: FindCard | null | undefined): card is FindCard {
 function cleanHeadline(headline: string): string {
   return headline
     .replace(/^GeoMacro\s+[^·]+·\s*/i, "")
-    .replace(/\s*[—-]\s*/g, " - ")
+    .replace(/\s*[\u2014-]\s*/g, " - ")
     .trim();
 }
 

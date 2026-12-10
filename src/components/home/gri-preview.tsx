@@ -81,7 +81,7 @@ export function GriPreview({
                 <PreviewMetric label="Coverage" value={`${Math.round(risk.coverage * 100)}%`} />
                 <PreviewMetric
                   label="Confidence"
-                  value={risk.weightedConfidence === null ? "—" : `${Math.round(risk.weightedConfidence)}%`}
+                  value={risk.weightedConfidence === null ? "-" : `${Math.round(risk.weightedConfidence)}%`}
                 />
               </dl>
 

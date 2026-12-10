@@ -31,7 +31,7 @@ function Panel({
 
 /**
  * Restrained desktop context rail. Global Risk reuses the existing
- * useGlobalRisk model — no second calculation of the index.
+ * useGlobalRisk model: no second calculation of the index.
  */
 export function IntelSidebar({
   risk,

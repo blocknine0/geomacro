@@ -99,7 +99,7 @@ export function GlobalRiskWorkspace() {
             <div className="mt-3"><RiskBadge score={data.score} /></div>
             <dl className="mt-6 grid grid-cols-2 gap-4">
               <Metric label="Exact raw" value={fmt(data.rawScore, 6)} />
-              <Metric label="Previous" value={data.previous === null ? "—" : String(data.previous)} />
+              <Metric label="Previous" value={data.previous === null ? "-" : String(data.previous)} />
               <Metric label="As of" value={formatDate(data.snapshotAsOf)} />
               <Metric label="Snapshot" value={shortHash(data.snapshotId)} mono />
             </dl>
@@ -132,7 +132,7 @@ export function GlobalRiskWorkspace() {
             ))}
           </div>
           <p className="text-xs text-muted-foreground">
-            Verified window: {series.low === null ? "—" : `${series.low} low`} · {series.high === null ? "—" : `${series.high} high`}
+            Verified window: {series.low === null ? "-" : `${series.low} low`} · {series.high === null ? "-" : `${series.high} high`}
           </p>
         </div>
         <div className="mt-5 rounded-2xl border border-border/70 bg-card/40 p-4 sm:p-5">
@@ -187,9 +187,9 @@ export function GlobalRiskWorkspace() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <Stat label="Evidence articles" value={String(data.eventCount)} />
           <Stat label="Independent stories" value={String(data.independentStoryCount)} />
-          <Stat label="Sources" value={data.sourceCount === null ? "—" : String(data.sourceCount)} />
+          <Stat label="Sources" value={data.sourceCount === null ? "-" : String(data.sourceCount)} />
           <Stat label="Coverage" value={`${Math.round(data.coverage * 100)}%`} />
-          <Stat label="Weighted confidence" value={data.weightedConfidence === null ? "—" : `${Math.round(data.weightedConfidence)}%`} />
+          <Stat label="Weighted confidence" value={data.weightedConfidence === null ? "-" : `${Math.round(data.weightedConfidence)}%`} />
         </div>
 
         <div className="mt-6 overflow-hidden rounded-2xl border border-border/70 bg-card/35">
@@ -203,8 +203,8 @@ export function GlobalRiskWorkspace() {
                   Evidence recorded · {formatDate(event.published_at ?? event.created_at)}
                 </p>
               </div>
-              <Metric label="Severity" value={event.severity === null ? "—" : fmt(event.severity, 1)} />
-              <Metric label="Confidence" value={event.confidence === null ? "—" : `${Math.round(event.confidence)}%`} />
+              <Metric label="Severity" value={event.severity === null ? "-" : fmt(event.severity, 1)} />
+              <Metric label="Confidence" value={event.confidence === null ? "-" : `${Math.round(event.confidence)}%`} />
             </article>
           )) : (
             <div className="p-5"><Unavailable text="No evidence rows are stored for this verified snapshot window." /></div>
@@ -334,7 +334,7 @@ function Unavailable({ text }: { text: string }) {
 }
 
 function fmt(value: number, digits = 2) {
-  return Number.isFinite(value) ? value.toFixed(digits) : "—";
+  return Number.isFinite(value) ? value.toFixed(digits) : "-";
 }
 
 function shortHash(value: string) {

@@ -1,4 +1,3 @@
-import {MacroFastlanePanel} from "./macro-fastlane-panel";
 import { useEffect, useRef, useState } from "react";
 import { AlertCircle, Bookmark, Clock3, RefreshCw, Search, Globe2, TrendingUp, Gem } from "lucide-react";
 import { getStatelessIntelligence } from "@/lib/stateless-intelligence.functions";
@@ -375,9 +374,6 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
         <p className="mt-4 text-base leading-7 text-muted-foreground">
           A source-neutral briefing across Geopolitics, Macro/FX and Critical Minerals. Public findings are observations; delivered Risk Gates require sufficient evidence.
         </p>
-        <p className="mt-3 rounded-lg border border-border/70 bg-card/40 px-3 py-2 text-xs leading-5 text-muted-foreground">
-          Ed25519 Cryptographically Signed · Zero Copyrighted Republishing · Pay-Per-Call USDC ($0 on Insufficient Evidence)
-        </p>
         <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <Clock3 className="h-4 w-4" aria-hidden />
           <span>No added publication delay · Original dates shown</span>
@@ -411,8 +407,6 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
           ))}
         </div>
       </section>
-
-      {view === "macro" && <MacroFastlanePanel />}
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <label className="flex min-h-11 flex-1 items-center gap-2 rounded-xl border border-border bg-card px-3">
           <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
