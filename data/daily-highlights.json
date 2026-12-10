@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-10T08:46:18.052Z",
+  "generated_at": "2026-12-10T13:16:31.891Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,25 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-8f1855be",
+      "category": "geopolitics",
+      "title": "Geomacro finds General Assembly: adopted Humanitarian Assistance Texts amid Deepening Funding Crisis, Mounting Threats to Relief Workers",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "General Assembly adopted Humanitarian Assistance Texts amid Deepening Funding Crisis, Mounting Threats to Relief Workers.",
+      "geography": null,
+      "development_type": "funding",
+      "topic": "geopolitical security",
+      "published_at": "2026-12-10T03:45:33.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "macro-56537d64",
       "category": "macro",
@@ -344,25 +363,6 @@
       "development_type": "announcement",
       "topic": "foreign policy",
       "published_at": "2026-11-23T09:49:56.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Contains public sector information licensed under the Open Government Licence v3.0."
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-b910cf59",
-      "category": "geopolitics",
-      "title": "Geomacro finds Sovereign AI and National Security Strategic Investment: funded backing British autonomous defence systems firm · United Kingdom",
-      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
-      "what_changed": "Sovereign AI and National Security Strategic Investment funded backing British autonomous defence systems firm. Country or region mentioned: United Kingdom.",
-      "geography": "United Kingdom",
-      "development_type": "funding",
-      "topic": "foreign policy",
-      "published_at": "2026-11-23T08:00:03.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [
