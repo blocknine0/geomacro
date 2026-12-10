@@ -15,6 +15,7 @@ import {
   type GeomacroAgentToolName,
 } from "./geomacro-agent-tools";
 import { geomacroKeylessX402BuyerCatalog } from "./keyless-x402-buyer-catalog";
+import { handleRiskAvailability } from "../routes/api.x402.risk_.availability";
 import {
   assertRiskObjectJsonKeysSafe,
 } from "./risk-object-signing.server";
@@ -494,15 +495,15 @@ async function callQueryAvailability(
 
   try {
     const target = new URL("/api/x402/risk/availability", new URL(request.url).origin);
-    // Deliberately do not forward payment headers, cookies or caller credentials.
-    const response = await fetch(target, {
+    // Invoke the existing no-charge handler in-process. Pass the original MCP
+    // request separately so the endpoint retains its per-client rate-limit key.
+    // No payment headers, cookies or caller credentials are forwarded.
+    const availabilityRequest = new Request(target, {
       method: "POST",
       headers: { "content-type": "application/json", accept: "application/json" },
       body: bodyText,
-      cache: "no-store",
-      redirect: "error",
-      signal: AbortSignal.timeout(15_000),
     });
+    const response = await handleRiskAvailability(availabilityRequest, request);
     const payload = await response.json();
     if (!isRecord(payload)) throw new Error("AVAILABILITY_RESPONSE_NOT_OBJECT");
 
