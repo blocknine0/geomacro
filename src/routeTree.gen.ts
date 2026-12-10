@@ -76,7 +76,9 @@ import { Route as V1RiskStreamCommercialPublicKeyRouteImport } from './routes/v1
 import { Route as ApiGoatPilotArtifactRouteImport } from './routes/api.goat.pilot.artifact'
 import { Route as ApiGoatPilotOrderRouteImport } from './routes/api.goat.pilot.order'
 import { Route as ApiGoatPilotStatusRouteImport } from './routes/api.goat.pilot.status'
+import { Route as ApiV1CorridorsAirspaceRouteImport } from './routes/api.v1.corridors.airspace'
 import { Route as ApiV1CorridorsChokepointsRouteImport } from './routes/api.v1.corridors.chokepoints'
+import { Route as ApiV1CorridorsGateRouteImport } from './routes/api.v1.corridors.gate'
 import { Route as ApiV1CorridorsMineralsRouteImport } from './routes/api.v1.corridors.minerals'
 import { Route as ApiV1CustomerAccountRouteImport } from './routes/api.v1.customer.account'
 import { Route as ApiV1CustomerAuthRouteImport } from './routes/api.v1.customer.auth'
@@ -97,6 +99,8 @@ import { Route as ApiV1PaymentsPreflightRouteImport } from './routes/api.v1.paym
 import { Route as ApiV1PaymentsUsdcPackActivateRouteImport } from './routes/api.v1.payments.usdc-pack-activate'
 import { Route as ApiV1PaymentsUsdcRiskGateRouteImport } from './routes/api.v1.payments.usdc-risk-gate'
 import { Route as ApiV1PaymentsXlayerRiskGateRouteImport } from './routes/api.v1.payments.xlayer-risk-gate'
+import { Route as ApiV1SanctionsScreenRouteImport } from './routes/api.v1.sanctions.screen'
+import { Route as ApiV1WatchlistsEvaluateRouteImport } from './routes/api.v1.watchlists.evaluate'
 import { Route as ApiX402CircleIntelligenceRouteImport } from './routes/api.x402.circle_.intelligence'
 import { Route as ApiX402NeverminedIntelligenceRouteImport } from './routes/api.x402.nevermined_.intelligence'
 import { Route as ApiX402RiskAvailabilityRouteImport } from './routes/api.x402.risk_.availability'
@@ -444,12 +448,22 @@ const ApiGoatPilotStatusRoute = ApiGoatPilotStatusRouteImport.update({
   path: '/api/goat/pilot/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1CorridorsAirspaceRoute = ApiV1CorridorsAirspaceRouteImport.update({
+  id: '/api/v1/corridors/airspace',
+  path: '/api/v1/corridors/airspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1CorridorsChokepointsRoute =
   ApiV1CorridorsChokepointsRouteImport.update({
     id: '/api/v1/corridors/chokepoints',
     path: '/api/v1/corridors/chokepoints',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiV1CorridorsGateRoute = ApiV1CorridorsGateRouteImport.update({
+  id: '/api/v1/corridors/gate',
+  path: '/api/v1/corridors/gate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1CorridorsMineralsRoute = ApiV1CorridorsMineralsRouteImport.update({
   id: '/api/v1/corridors/minerals',
   path: '/api/v1/corridors/minerals',
@@ -562,6 +576,16 @@ const ApiV1PaymentsXlayerRiskGateRoute =
     path: '/api/v1/payments/xlayer-risk-gate',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiV1SanctionsScreenRoute = ApiV1SanctionsScreenRouteImport.update({
+  id: '/api/v1/sanctions/screen',
+  path: '/api/v1/sanctions/screen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1WatchlistsEvaluateRoute = ApiV1WatchlistsEvaluateRouteImport.update({
+  id: '/api/v1/watchlists/evaluate',
+  path: '/api/v1/watchlists/evaluate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiX402CircleIntelligenceRoute =
   ApiX402CircleIntelligenceRouteImport.update({
     id: '/api/x402/circle_/intelligence',
@@ -684,7 +708,9 @@ export interface FileRoutesByFullPath {
   '/api/goat/pilot/artifact': typeof ApiGoatPilotArtifactRoute
   '/api/goat/pilot/order': typeof ApiGoatPilotOrderRoute
   '/api/goat/pilot/status': typeof ApiGoatPilotStatusRoute
+  '/api/v1/corridors/airspace': typeof ApiV1CorridorsAirspaceRoute
   '/api/v1/corridors/chokepoints': typeof ApiV1CorridorsChokepointsRoute
+  '/api/v1/corridors/gate': typeof ApiV1CorridorsGateRoute
   '/api/v1/corridors/minerals': typeof ApiV1CorridorsMineralsRoute
   '/api/v1/customer/account': typeof ApiV1CustomerAccountRoute
   '/api/v1/customer/auth': typeof ApiV1CustomerAuthRoute
@@ -705,6 +731,8 @@ export interface FileRoutesByFullPath {
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
   '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
   '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
+  '/api/v1/sanctions/screen': typeof ApiV1SanctionsScreenRoute
+  '/api/v1/watchlists/evaluate': typeof ApiV1WatchlistsEvaluateRoute
   '/api/x402/circle/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk/availability': typeof ApiX402RiskAvailabilityRoute
@@ -783,7 +811,9 @@ export interface FileRoutesByTo {
   '/api/goat/pilot/artifact': typeof ApiGoatPilotArtifactRoute
   '/api/goat/pilot/order': typeof ApiGoatPilotOrderRoute
   '/api/goat/pilot/status': typeof ApiGoatPilotStatusRoute
+  '/api/v1/corridors/airspace': typeof ApiV1CorridorsAirspaceRoute
   '/api/v1/corridors/chokepoints': typeof ApiV1CorridorsChokepointsRoute
+  '/api/v1/corridors/gate': typeof ApiV1CorridorsGateRoute
   '/api/v1/corridors/minerals': typeof ApiV1CorridorsMineralsRoute
   '/api/v1/customer/account': typeof ApiV1CustomerAccountRoute
   '/api/v1/customer/auth': typeof ApiV1CustomerAuthRoute
@@ -804,6 +834,8 @@ export interface FileRoutesByTo {
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
   '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
   '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
+  '/api/v1/sanctions/screen': typeof ApiV1SanctionsScreenRoute
+  '/api/v1/watchlists/evaluate': typeof ApiV1WatchlistsEvaluateRoute
   '/api/x402/circle/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk/availability': typeof ApiX402RiskAvailabilityRoute
@@ -883,7 +915,9 @@ export interface FileRoutesById {
   '/api/goat/pilot/artifact': typeof ApiGoatPilotArtifactRoute
   '/api/goat/pilot/order': typeof ApiGoatPilotOrderRoute
   '/api/goat/pilot/status': typeof ApiGoatPilotStatusRoute
+  '/api/v1/corridors/airspace': typeof ApiV1CorridorsAirspaceRoute
   '/api/v1/corridors/chokepoints': typeof ApiV1CorridorsChokepointsRoute
+  '/api/v1/corridors/gate': typeof ApiV1CorridorsGateRoute
   '/api/v1/corridors/minerals': typeof ApiV1CorridorsMineralsRoute
   '/api/v1/customer/account': typeof ApiV1CustomerAccountRoute
   '/api/v1/customer/auth': typeof ApiV1CustomerAuthRoute
@@ -904,6 +938,8 @@ export interface FileRoutesById {
   '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
   '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
   '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
+  '/api/v1/sanctions/screen': typeof ApiV1SanctionsScreenRoute
+  '/api/v1/watchlists/evaluate': typeof ApiV1WatchlistsEvaluateRoute
   '/api/x402/circle_/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined_/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk_/availability': typeof ApiX402RiskAvailabilityRoute
@@ -984,7 +1020,9 @@ export interface FileRouteTypes {
     | '/api/goat/pilot/artifact'
     | '/api/goat/pilot/order'
     | '/api/goat/pilot/status'
+    | '/api/v1/corridors/airspace'
     | '/api/v1/corridors/chokepoints'
+    | '/api/v1/corridors/gate'
     | '/api/v1/corridors/minerals'
     | '/api/v1/customer/account'
     | '/api/v1/customer/auth'
@@ -1005,6 +1043,8 @@ export interface FileRouteTypes {
     | '/api/v1/payments/usdc-pack-activate'
     | '/api/v1/payments/usdc-risk-gate'
     | '/api/v1/payments/xlayer-risk-gate'
+    | '/api/v1/sanctions/screen'
+    | '/api/v1/watchlists/evaluate'
     | '/api/x402/circle/intelligence'
     | '/api/x402/nevermined/intelligence'
     | '/api/x402/risk/availability'
@@ -1083,7 +1123,9 @@ export interface FileRouteTypes {
     | '/api/goat/pilot/artifact'
     | '/api/goat/pilot/order'
     | '/api/goat/pilot/status'
+    | '/api/v1/corridors/airspace'
     | '/api/v1/corridors/chokepoints'
+    | '/api/v1/corridors/gate'
     | '/api/v1/corridors/minerals'
     | '/api/v1/customer/account'
     | '/api/v1/customer/auth'
@@ -1104,6 +1146,8 @@ export interface FileRouteTypes {
     | '/api/v1/payments/usdc-pack-activate'
     | '/api/v1/payments/usdc-risk-gate'
     | '/api/v1/payments/xlayer-risk-gate'
+    | '/api/v1/sanctions/screen'
+    | '/api/v1/watchlists/evaluate'
     | '/api/x402/circle/intelligence'
     | '/api/x402/nevermined/intelligence'
     | '/api/x402/risk/availability'
@@ -1182,7 +1226,9 @@ export interface FileRouteTypes {
     | '/api/goat/pilot/artifact'
     | '/api/goat/pilot/order'
     | '/api/goat/pilot/status'
+    | '/api/v1/corridors/airspace'
     | '/api/v1/corridors/chokepoints'
+    | '/api/v1/corridors/gate'
     | '/api/v1/corridors/minerals'
     | '/api/v1/customer/account'
     | '/api/v1/customer/auth'
@@ -1203,6 +1249,8 @@ export interface FileRouteTypes {
     | '/api/v1/payments/usdc-pack-activate'
     | '/api/v1/payments/usdc-risk-gate'
     | '/api/v1/payments/xlayer-risk-gate'
+    | '/api/v1/sanctions/screen'
+    | '/api/v1/watchlists/evaluate'
     | '/api/x402/circle_/intelligence'
     | '/api/x402/nevermined_/intelligence'
     | '/api/x402/risk_/availability'
@@ -1282,7 +1330,9 @@ export interface RootRouteChildren {
   ApiGoatPilotArtifactRoute: typeof ApiGoatPilotArtifactRoute
   ApiGoatPilotOrderRoute: typeof ApiGoatPilotOrderRoute
   ApiGoatPilotStatusRoute: typeof ApiGoatPilotStatusRoute
+  ApiV1CorridorsAirspaceRoute: typeof ApiV1CorridorsAirspaceRoute
   ApiV1CorridorsChokepointsRoute: typeof ApiV1CorridorsChokepointsRoute
+  ApiV1CorridorsGateRoute: typeof ApiV1CorridorsGateRoute
   ApiV1CorridorsMineralsRoute: typeof ApiV1CorridorsMineralsRoute
   ApiV1CustomerAccountRoute: typeof ApiV1CustomerAccountRoute
   ApiV1CustomerAuthRoute: typeof ApiV1CustomerAuthRoute
@@ -1303,6 +1353,8 @@ export interface RootRouteChildren {
   ApiV1PaymentsUsdcPackActivateRoute: typeof ApiV1PaymentsUsdcPackActivateRoute
   ApiV1PaymentsUsdcRiskGateRoute: typeof ApiV1PaymentsUsdcRiskGateRoute
   ApiV1PaymentsXlayerRiskGateRoute: typeof ApiV1PaymentsXlayerRiskGateRoute
+  ApiV1SanctionsScreenRoute: typeof ApiV1SanctionsScreenRoute
+  ApiV1WatchlistsEvaluateRoute: typeof ApiV1WatchlistsEvaluateRoute
   ApiX402CircleIntelligenceRoute: typeof ApiX402CircleIntelligenceRoute
   ApiX402NeverminedIntelligenceRoute: typeof ApiX402NeverminedIntelligenceRoute
   ApiX402RiskAvailabilityRoute: typeof ApiX402RiskAvailabilityRoute
@@ -1785,11 +1837,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGoatPilotStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/corridors/airspace': {
+      id: '/api/v1/corridors/airspace'
+      path: '/api/v1/corridors/airspace'
+      fullPath: '/api/v1/corridors/airspace'
+      preLoaderRoute: typeof ApiV1CorridorsAirspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/corridors/chokepoints': {
       id: '/api/v1/corridors/chokepoints'
       path: '/api/v1/corridors/chokepoints'
       fullPath: '/api/v1/corridors/chokepoints'
       preLoaderRoute: typeof ApiV1CorridorsChokepointsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/corridors/gate': {
+      id: '/api/v1/corridors/gate'
+      path: '/api/v1/corridors/gate'
+      fullPath: '/api/v1/corridors/gate'
+      preLoaderRoute: typeof ApiV1CorridorsGateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/corridors/minerals': {
@@ -1932,6 +1998,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PaymentsXlayerRiskGateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/sanctions/screen': {
+      id: '/api/v1/sanctions/screen'
+      path: '/api/v1/sanctions/screen'
+      fullPath: '/api/v1/sanctions/screen'
+      preLoaderRoute: typeof ApiV1SanctionsScreenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/watchlists/evaluate': {
+      id: '/api/v1/watchlists/evaluate'
+      path: '/api/v1/watchlists/evaluate'
+      fullPath: '/api/v1/watchlists/evaluate'
+      preLoaderRoute: typeof ApiV1WatchlistsEvaluateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/x402/circle_/intelligence': {
       id: '/api/x402/circle_/intelligence'
       path: '/api/x402/circle/intelligence'
@@ -2066,7 +2146,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiGoatPilotArtifactRoute: ApiGoatPilotArtifactRoute,
   ApiGoatPilotOrderRoute: ApiGoatPilotOrderRoute,
   ApiGoatPilotStatusRoute: ApiGoatPilotStatusRoute,
+  ApiV1CorridorsAirspaceRoute: ApiV1CorridorsAirspaceRoute,
   ApiV1CorridorsChokepointsRoute: ApiV1CorridorsChokepointsRoute,
+  ApiV1CorridorsGateRoute: ApiV1CorridorsGateRoute,
   ApiV1CorridorsMineralsRoute: ApiV1CorridorsMineralsRoute,
   ApiV1CustomerAccountRoute: ApiV1CustomerAccountRoute,
   ApiV1CustomerAuthRoute: ApiV1CustomerAuthRoute,
@@ -2090,6 +2172,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1PaymentsUsdcPackActivateRoute: ApiV1PaymentsUsdcPackActivateRoute,
   ApiV1PaymentsUsdcRiskGateRoute: ApiV1PaymentsUsdcRiskGateRoute,
   ApiV1PaymentsXlayerRiskGateRoute: ApiV1PaymentsXlayerRiskGateRoute,
+  ApiV1SanctionsScreenRoute: ApiV1SanctionsScreenRoute,
+  ApiV1WatchlistsEvaluateRoute: ApiV1WatchlistsEvaluateRoute,
   ApiX402CircleIntelligenceRoute: ApiX402CircleIntelligenceRoute,
   ApiX402NeverminedIntelligenceRoute: ApiX402NeverminedIntelligenceRoute,
   ApiX402RiskAvailabilityRoute: ApiX402RiskAvailabilityRoute,
