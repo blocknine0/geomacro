@@ -120,11 +120,11 @@ export function GlobalRiskDomainIndices() {
                 <div className="mt-3"><RiskBadge score={domain.score} /></div>
                 <dl className="mt-6 grid grid-cols-2 gap-4">
                   <Metric label="Exact raw" value={fmt(domain.rawScore, 6)} />
-                  <Metric label="Previous" value={domain.previousScore === null ? "-" : fmt(domain.previousScore, 1)} />
+                  <Metric label="Previous" value={domain.previousScore === null ? "—" : fmt(domain.previousScore, 1)} />
                   <Metric label="Evidence" value={String(domain.eventCount)} />
                   <Metric label="Stories" value={String(domain.independentStoryCount)} />
                   <Metric label="Sources" value={String(domain.sourceCount)} />
-                  <Metric label="Confidence" value={domain.confidence === null ? "-" : `${Math.round(domain.confidence)}%`} />
+                  <Metric label="Confidence" value={domain.confidence === null ? "—" : `${Math.round(domain.confidence)}%`} />
                 </dl>
                 <p className="mt-5 border-t border-border/60 pt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                   {statusLabel} · {formatDate(domain.readingAsOf)}
@@ -228,7 +228,7 @@ function MetricCard({ label, value }: { label: string; value: string }) {
 }
 
 function fmt(value: number, digits = 2) {
-  return Number.isFinite(value) ? value.toFixed(digits) : "-";
+  return Number.isFinite(value) ? value.toFixed(digits) : "—";
 }
 
 function formatDate(value: string) {
