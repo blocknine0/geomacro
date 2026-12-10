@@ -59,7 +59,7 @@ function EcosystemPage() {
   return (
     <EditorialPage
       eyebrow="Verified Ecosystem & Presence"
-      title="Where GeoMacro Live is verified."
+      title="Where GeoMacro is verified."
       intro="Every live directory, partner listing, and machine-discovery endpoint for GeoMacro Live Risk Gate. Pricing and pack checkout live on Store & API."
       items={[
         { title: "Store & API", text: "Compare FOCUSED ($0.05), STANDARD ($0.15), COMPLEX ($0.25), and monthly packs.", href: "/pricing", label: "Open Store & API" },
@@ -158,7 +158,7 @@ function EcosystemPage() {
                 <span className="text-xs text-muted-foreground">Independent comparison</span>
                 <a href="https://althunt.io/compare/geomacro-live-risk-gate-vs-tavily" target="_blank" rel="noopener">
                   <img
-                    src="https://althunt.io/api/badge/geomacro-live-risk-gate-vs-tavily.svg?style=featured&theme=light"
+                    src="https://althunt.io/api/badge/geomacro-live-risk-gate-vs-tavily.svg?style=featured&theme=dark"
                     alt="Featured on AltHunt"
                     width={156}
                     height={34}

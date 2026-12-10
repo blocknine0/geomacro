@@ -4,7 +4,7 @@ import { buildGeopoliticsPaidMatrix } from "../lib/paid-risk-gate-geopolitics-ma
 import { buildCriticalMineralsPaidMatrix } from "../lib/paid-risk-gate-minerals-matrix";
 import { getLiveChokepoints } from "../lib/live-chokepoints.server";
 
-const PRICE_USDC = "0.15";
+const PRICE_USDC = "0.05";
 
 export const Route = createFileRoute("/api/v1/corridors/gate")({
   server: {

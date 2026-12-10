@@ -125,7 +125,7 @@ export function CommercialHome() {
           </Link>
         </div>
         <div className="mt-8 grid gap-5 lg:grid-cols-3">
-          <article className="rounded-2xl border border-border bg-card/40 p-6">
+          <article className="rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/40">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">01 · Geopolitics</p>
             <h3 className="mt-2 text-lg font-semibold">Sanctions, Chokepoints &amp; Security</h3>
             <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
@@ -135,7 +135,7 @@ export function CommercialHome() {
               <li>Continental RSS news catalyst velocity &amp; live-adjusted risk surcharge bps</li>
             </ul>
           </article>
-          <article className="rounded-2xl border border-border bg-card/40 p-6">
+          <article className="rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/40">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">02 · Macro Economics &amp; FX</p>
             <h3 className="mt-2 text-lg font-semibold">Liquidity, Reserves &amp; Crypto Peg</h3>
             <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
@@ -145,7 +145,7 @@ export function CommercialHome() {
               <li>Live BTC/ETH/SOL volatility, USDC/USDT peg bps &amp; algo guardrail (<code className="font-mono">/api/v1/payments/crypto-macro-gate</code>)</li>
             </ul>
           </article>
-          <article className="rounded-2xl border border-border bg-card/40 p-6">
+          <article className="rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/40">
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">03 · Critical Minerals</p>
             <h3 className="mt-2 text-lg font-semibold">Supply Roles, HS Codes &amp; FEOC</h3>
             <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
@@ -157,7 +157,7 @@ export function CommercialHome() {
           </article>
         </div>
         <div className="mt-5 rounded-xl border border-border/80 bg-muted/30 px-5 py-4 text-xs leading-6 text-muted-foreground">
-          <strong className="text-foreground">Included across all 3 categories:</strong> Bilateral Corridor Mode (<code className="font-mono">destination_country_iso3</code>), 26 continental &amp; maritime RSS wires, tier-specific playbooks (<code className="font-mono">$0.05 BASIC</code> · <code className="font-mono">$0.15 STANDARD</code> · <code className="font-mono">$0.25 COMPLEX</code>), counterfactual escalation thresholds, and Ed25519 cryptographic signatures (decision support only).
+          <strong className="text-foreground">Included across all 3 categories:</strong> Bilateral Corridor Mode (<code className="font-mono">destination_country_iso3</code>), 26 continental &amp; maritime RSS wires, tier-specific playbooks (<code className="font-mono">$0.05 FOCUSED</code> · <code className="font-mono">$0.15 STANDARD</code> · <code className="font-mono">$0.25 COMPLEX</code>), counterfactual escalation thresholds, and Ed25519 cryptographic signatures (decision support only).
         </div>
       </section>
       <section className="border-y border-border bg-card/30">
@@ -183,7 +183,7 @@ export function CommercialHome() {
         <div>
           <p className="gm-eyebrow">For applications & agents</p>
           <h2 className="mt-3 text-2xl font-semibold">
-            <Link to="/pricing" className="gm-heading-link">The same intelligence. Structured for your workflow. <ArrowRight className="h-5 w-5 text-primary" aria-hidden /></Link>
+            <Link to="/pricing" className="gm-heading-link">The same intelligence. Structured for your workflow.</Link>
           </h2>
           <p className="mt-3 text-sm text-muted-foreground">
             Prepaid Risk Gate packs and direct pay-per-call USDC access on Arc, Base, and Polygon are available on our pricing page.

@@ -29,8 +29,8 @@ export function EditorialPage({
             <p className="font-mono text-xs text-primary">0{i + 1}</p>
             <h2 className="mt-4 text-xl font-semibold">
               {item.href?.startsWith("/") ? (
-                <Link to={item.href as "/intelligence"} className="gm-heading-link group inline-flex items-center gap-2">
-                  {item.title}<ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-primary opacity-60 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                <Link to={item.href as "/intelligence"} className="gm-heading-link">
+                  {item.title}
                 </Link>
               ) : item.href ? (
                 <a href={item.href} className="gm-heading-link">{item.title}</a>

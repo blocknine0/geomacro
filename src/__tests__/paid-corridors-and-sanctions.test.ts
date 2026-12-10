@@ -6,14 +6,14 @@ import { screenSanctionsAndExportControls } from "@/lib/sanctions-screening.serv
 describe("paid corridors, sanctions, airspace & watchlist gate", () => {
   it("fails closed with 402 Payment Required when unpaid", async () => {
     const req = new Request("https://geomacro.live/api/v1/corridors/gate", { method: "POST" });
-    const res = await authorizePaidGateRequest(req, "0.15");
+    const res = await authorizePaidGateRequest(req, "0.05");
     expect(res.authorized).toBe(false);
     if (!res.authorized) {
       expect(res.response.status).toBe(402);
       const body = await res.response.json() as Record<string, unknown>;
       expect(body.execution_authorized).toBe(false);
       expect(body.chargeable).toBe(false);
-      expect(body.price_usdc).toBe("0.15");
+      expect(body.price_usdc).toBe("0.05");
     }
   });
 
@@ -22,7 +22,7 @@ describe("paid corridors, sanctions, airspace & watchlist gate", () => {
       method: "POST",
       headers: { Authorization: "Bearer gm_fake_unverified_token_123456" },
     });
-    const bearerRes = await authorizePaidGateRequest(fakeBearer, "0.15", {
+    const bearerRes = await authorizePaidGateRequest(fakeBearer, "0.05", {
       fetcher: async () => new Response(JSON.stringify({ ok: false }), { status: 401 }),
     });
     expect(bearerRes.authorized).toBe(false);
@@ -34,7 +34,7 @@ describe("paid corridors, sanctions, airspace & watchlist gate", () => {
       method: "POST",
       headers: { "X-PAYMENT": "fake_x402_payload_should_never_pass" },
     });
-    const x402Res = await authorizePaidGateRequest(fakeX402, "0.15");
+    const x402Res = await authorizePaidGateRequest(fakeX402, "0.05");
     expect(x402Res.authorized).toBe(false);
     if (!x402Res.authorized) {
       expect(x402Res.response.status).toBe(402);
@@ -46,7 +46,7 @@ describe("paid corridors, sanctions, airspace & watchlist gate", () => {
       method: "POST",
       headers: { Authorization: "Bearer gm_live_verified_key_123456" },
     });
-    const res = await authorizePaidGateRequest(validBearer, "0.15", {
+    const res = await authorizePaidGateRequest(validBearer, "0.05", {
       fetcher: async () => new Response(JSON.stringify({ ok: true }), { status: 200 }),
     });
     expect(res).toEqual({ authorized: true, billing_mode: "bearer_api_key" });

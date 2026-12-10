@@ -221,33 +221,52 @@ function IntelligencePage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 md:py-12">
-      <header className="max-w-4xl">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em]">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-primary">
-            <Radio className="h-3 w-3" aria-hidden /> {latestVerifiedFallback ? "PREVIOUSLY VERIFIED" :
-               currentScored ? "CURRENT VERIFIED INTELLIGENCE" : "AWAITING VERIFIED STORIES"}
-          </span>
-          <span className="rounded-full border border-border/70 px-2.5 py-1 text-muted-foreground">
-            Website view · delayed ≥60 minutes
-          </span>
-          <span className="text-muted-foreground">
-            {intel.status === "updating" ? "Updating" : latestVerifiedFallback
-              ? "No current scored intelligence · historical archive available"
-              : currentScored ? `${selectedDomain.label} · current original-dated evidence` :
-                `No eligible scored headlines for ${selectedDomain.label}`}
-          </span>
+      <header className="grid gap-8 rounded-2xl border border-border/70 bg-card/40 p-6 backdrop-blur-md sm:p-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(270px,0.8fr)] lg:items-center">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-primary">
+              <Radio className="h-3 w-3" aria-hidden /> {latestVerifiedFallback ? "PREVIOUSLY VERIFIED" :
+                 currentScored ? "CURRENT VERIFIED INTELLIGENCE" : "AWAITING VERIFIED STORIES"}
+            </span>
+            <span className="rounded-full border border-border/70 bg-background/60 px-2.5 py-1 text-muted-foreground">
+              Public feed · ≥60m release delay
+            </span>
+          </div>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Risk Intelligence</h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+            What changed, why it matters, and how significant is the risk. Explore verified GeoMacro assessments across
+            Geopolitics, Macro / FX, and Critical Minerals with preserved original evidence dates.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link to="/pricing" className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
+              Open Store &amp; API ($0.05) <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/corridors" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-background/60 px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary/40">
+              Corridors &amp; Minerals
+            </Link>
+          </div>
         </div>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Risk Intelligence</h1>
-        <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
-          What changed, why it matters, and how significant is the risk? Explore verified Geomacro assessments across geopolitics, Macro/FX and critical minerals. Website publication is delayed by at least 60 minutes; each assessment retains its original evidence date.
-        </p>
-        <p className="mt-3 text-sm text-muted-foreground">Free to browse. Turn each signal into a signed, machine-readable Risk Gate for analysts and AI agents.</p>
-        <Link to="/pricing" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing</Link>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Publisher inventories and raw evidence stay private. A dataset requiring named credit
-          is not eligible for source-private publication until the exact contributing dataset,
-          its reuse permission and its required attribution can be verified for that assessment.
-        </p>
+
+        <aside className="rounded-xl border border-border/70 bg-background/60 p-5">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-primary">Live Desk Pulse</p>
+          <div className="mt-4 space-y-3 text-xs">
+            <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
+              <span className="text-muted-foreground">Active domain</span>
+              <span className="font-medium text-foreground">{selectedDomain.label}</span>
+            </div>
+            <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
+              <span className="text-muted-foreground">Scored assessments</span>
+              <span className="font-mono font-semibold text-primary">{selectedPool.length}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">Coverage</span>
+              <span className="font-mono text-foreground">110+ Countries</span>
+            </div>
+          </div>
+          <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
+            Publisher inventories stay private until reuse and attribution rights are verified.
+          </p>
+        </aside>
       </header>
 
       {intel.data && intel.error ? (
@@ -510,23 +529,46 @@ function IntelligencePage() {
   );
 }
 
+function cleanSummary(raw: string) {
+  return raw
+    .replace(/\s*\u2014\s*/gu, "; ")
+    .replace(/an official event signal for ([A-Z]{3})/gi, "verified official assessment ($1)")
+    .trim();
+}
+
 function IntelCard({ event }: { event: IntelEvent }) {
   if (event.publicStatus !== "verified_b2" || event.severity === null) return null;
   return (
-    <article className="rounded-2xl border border-border/70 bg-card/40 p-5 transition hover:border-primary/40">
+    <article className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card/50 p-5 pl-6 transition-all hover:border-primary/50 hover:bg-card/80">
+      <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-primary/60 transition-colors group-hover:bg-primary" />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary">{event.category ? prettyCategory(event.category) : "Intelligence"}</span>
+        <div className="flex items-center gap-2">
+          <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-primary">
+            {event.category ? prettyCategory(event.category) : "Intelligence"}
+          </span>
+          <span className="font-mono text-[11px] text-muted-foreground">
+            {event.publishedAt ? formatDate(event.publishedAt) : "Dated"}
+          </span>
+        </div>
         <RiskBadge score={event.severity} showScore />
       </div>
-      <h3 className="mt-3 text-lg font-semibold leading-snug">
-        <Link to="/event/$eventId" params={{ eventId: event.id }} className="hover:text-primary">{publicHeadline(event.title)}</Link>
+      <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight">
+        <Link to="/event/$eventId" params={{ eventId: event.id }} className="transition-colors hover:text-primary">
+          {publicHeadline(event.title)}
+        </Link>
       </h3>
-      {event.summary && <p className="mt-2 text-sm leading-6 text-muted-foreground">{event.summary.replace(/\s*\u2014\s*/gu, "; ")}</p>}
+      {event.summary && (
+        <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">
+          {cleanSummary(event.summary)}
+        </p>
+      )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/50 pt-3 text-xs text-muted-foreground">
-        <span>{event.isCurrent ? "Current verified assessment" : "Historical verified assessment"} · {event.publishedAt ? formatDate(event.publishedAt) : "Original publication time unavailable"}</span>
+        <span>{event.isCurrent ? "Current verified" : "Historical archive"}</span>
         <div className="flex items-center gap-3">
           {event.delta !== null && event.delta !== 0 ? <RiskTrend delta={Math.round(event.delta)} /> : null}
-          <Link to="/event/$eventId" params={{ eventId: event.id }} className="inline-flex items-center gap-1 font-medium text-primary hover:underline">Open assessment <ArrowRight className="h-3 w-3" /></Link>
+          <Link to="/event/$eventId" params={{ eventId: event.id }} className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
+            Read brief <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </div>
     </article>

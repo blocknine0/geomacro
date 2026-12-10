@@ -89,7 +89,7 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
       )}
       <div className="mt-4 space-y-2 text-xs leading-5 text-muted-foreground">
         <p>
-          All categories use one canonical endpoint: <code>geomacro.live /api/v1/risk-gate</code>.
+          All categories use one canonical endpoint: <code>geomacro.live/api/v1/risk-gate</code>.
           Pass <code>category: geopolitics | macro-fx | critical-minerals</code> and <code>country_iso3</code>
           in the JSON request, alongside the selected tier.
         </p>
@@ -100,6 +100,80 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
         </p>
         <p>There is no category surcharge. The same tier price applies across all three categories.</p>
       </div>
+            <div className="mt-8 border-t border-border pt-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p className="gm-eyebrow">Specialized Gate &amp; Screening APIs</p>
+            <h3 className="mt-1 text-xl font-semibold tracking-tight">
+              Corridors, Sanctions, Airspace &amp; Watchlists — all starting at 0.05 USDC
+            </h3>
+          </div>
+          <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs font-medium text-primary">
+            From 0.05 USDC / 5 credits
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {[
+            {
+              name: "Corridor Risk Gate API",
+              path: "/api/v1/corridors/gate",
+              price: "0.05",
+              credits: 5,
+              desc: "Bilateral maritime chokepoint, war-risk bps, transit delay, and export-control gate.",
+              sample: '{"origin_iso3":"CHN","destination_iso3":"DEU"}',
+            },
+            {
+              name: "Sanctions & Entity Screen API",
+              path: "/api/v1/sanctions/screen",
+              price: "0.05",
+              credits: 5,
+              desc: "Country & entity screening against OFAC tiers, FATF AML status, and Federal Register notices.",
+              sample: '{"country_iso3":"RUS","entity_name":"Example Logistics"}',
+            },
+            {
+              name: "Airspace & FIR Notice API",
+              path: "/api/v1/corridors/airspace",
+              price: "0.05",
+              credits: 5,
+              desc: "Overflight restriction check, active FIR advisories, and reroute risk score.",
+              sample: '{"country_iso3":"ISR"}',
+            },
+            {
+              name: "Watchlist Portfolio Evaluator",
+              path: "/api/v1/watchlists/evaluate",
+              price: "0.05",
+              credits: 5,
+              desc: "Batch-evaluate up to 25 ISO3 countries for sanctions, chokepoints, and mineral controls.",
+              sample: '{"countries":["CHN","TWN","ARE"]}',
+            },
+          ].map((endpoint) => (
+            <article
+              key={endpoint.path}
+              data-store-endpoint={endpoint.path}
+              data-price-usdc={endpoint.price}
+              className="flex flex-col justify-between rounded-xl border border-border bg-card/50 p-4 transition-colors hover:border-primary/40"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <h4 className="text-sm font-semibold text-foreground">{endpoint.name}</h4>
+                  <span className="shrink-0 rounded-md bg-primary/15 px-2 py-0.5 font-mono text-xs font-semibold text-primary">
+                    {endpoint.price} USDC
+                  </span>
+                </div>
+                <code className="mt-1.5 block break-all text-xs text-primary">
+                  POST geomacro.live{endpoint.path}
+                </code>
+                <p className="mt-2 text-xs leading-5 text-muted-foreground">{endpoint.desc}</p>
+              </div>
+              <pre className="mt-3 overflow-x-auto rounded-lg border border-border/60 bg-background/70 px-3 py-2 font-mono text-[11px] text-muted-foreground">
+                {endpoint.sample}
+              </pre>
+            </article>
+          ))}
+        </div>
+      </div>
+
       <aside className="mt-5 rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-5" aria-label="Official GeoMacro commercial Risk Gate">
         <p className="text-sm font-semibold">Official GEOMACRO Commercial Risk Gate</p>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
