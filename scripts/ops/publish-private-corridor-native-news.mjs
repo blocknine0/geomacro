@@ -12,7 +12,7 @@ export async function publishPrivateCorridorNews({
 }={}){
  if(!receipt||receipt.schema!=="geomacro.corridor-native-news-candidates.v1"||
    receipt.channel!=="CORRIDOR_ONLY"||receipt.source_count!==77||
-   receipt.native_news_sources_polled!==10||
+   !Number.isSafeInteger(receipt.native_news_sources_polled)||receipt.native_news_sources_polled<10||
    !Array.isArray(receipt.news_candidates)||receipt.news_candidates.length>160||
    receipt.candidate_count!==receipt.news_candidates.length||
    receipt.website_intelligence_enabled!==false||
