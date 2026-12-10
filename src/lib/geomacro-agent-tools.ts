@@ -17,6 +17,8 @@ export const GEOMACRO_MCP_SERVER_VERSION = "geomacro-mcp-v1" as const;
 export const GEOMACRO_MCP_PATH = "/api/mcp" as const;
 
 export const GEOMACRO_AGENT_TOOL_NAMES = [
+  "catalog_discovery",
+  "check_query_availability",
   "store_product_query",
   "paid_structured_answer",
   "answer_question",
@@ -199,7 +201,7 @@ function subjectFromInput(input: z.infer<typeof subjectIntelligenceToolSchema>) 
 }
 
 export function geomacroAgentToolToCanonicalQuery(
-  toolName: Exclude<GeomacroAgentToolName, "verify_risk_object">,
+  toolName: Exclude<GeomacroAgentToolName, "verify_risk_object" | "catalog_discovery" | "check_query_availability">,
   rawArguments: unknown,
 ): AgentAdaptiveQuery {
   if (toolName === "answer_question") {
@@ -404,6 +406,30 @@ const intelligenceOutputSchema = {
 
 export const GEOMACRO_AGENT_TOOLS = [
   {
+    name: "catalog_discovery",
+    description: "Free, read-only discovery of Geomacro's public capability catalog, distinct product schedules, route references and launch/eligibility boundaries. Static catalog prices never authorize settlement or prove a payable offer.",
+    paid: false,
+    inputSchema: objectSchema({}, []),
+    outputSchema: { type: "object", description: "Public discovery-only capability catalog. Payability flags are informational and no payment is requested." },
+    example: {},
+  },
+  {
+    name: "check_query_availability",
+    description: "Free, read-only, exact-query preflight. Submit the same subjects, topics, product SKU, freshness and delivery constraints intended for a paid MCP tool. Returns current deliverability and whether a chargeable offer may be requested; it never creates a payment challenge or authorizes settlement.",
+    paid: false,
+    inputSchema: {
+      ...publicQueryOpenApiSchema(),
+      required: ["subjects"],
+      description: "Exact canonical agent-query request to preflight without payment. Reuse the same subjects, topics, product, freshness and delivery constraints planned for the subsequent paid tool.",
+    },
+    outputSchema: { type: "object", description: "No-charge deliverability result. payment_required_now is always false and execution_authorized is always false." },
+    example: {
+      subjects: [{ type: "country", country_iso3: "IND" }],
+      topics: ["macro_risk"],
+      question: "Assess current macro and FX risk for India.",
+    },
+  },
+  {
     name: "store_product_query",
     description: "Request an exact active Geomacro Store product and price variant through the canonical evidence-qualified x402 engine. Never supplies rights, signatures or payment authorization.",
     paid: true,
@@ -413,7 +439,7 @@ export const GEOMACRO_AGENT_TOOLS = [
   },
   {
     name: "paid_structured_answer",
-    description: "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Keyless x402 v2 Risk Gate is live across Base, Polygon, Arc, and X Layer; no raw news, direct execution or unsupported paid charge.",
+    description: "Natural-language selector for a derived Geomacro intelligence product with deterministic multilingual SKU selection and structured JSON delivery. Price schedules are discovery metadata only: call catalog_discovery and check_query_availability with the exact subjects/topics/product first. Continue only after a positive chargeable preflight; the exact paid tool's current PAYMENT-REQUIRED challenge is the only payment authority. Signed Risk Objects require authentic GeoMacro Ed25519 proof; no raw news or execution authorization.",
     paid:true,
     inputSchema:objectSchema({
       question:{type:"string",minLength:3,maxLength:2000},

@@ -142,20 +142,44 @@ async function mcpToolsList() {
       return null;
     }
     const names = tools.map(tool => tool?.name).filter(name => typeof name === "string").sort();
-    const required = ["paid_structured_answer", "risk_gate_decision_context", "verify_risk_object"];
+    const required = [
+      "catalog_discovery",
+      "check_query_availability",
+      "paid_structured_answer",
+      "risk_gate_decision_context",
+      "verify_risk_object",
+    ];
     const missing = required.filter(name => !names.includes(name));
-    const catalogDiscovery = names.includes("catalog_discovery");
+    const byName = new Map(tools.map(tool => [tool?.name, tool]));
+    const catalogTool = byName.get("catalog_discovery");
+    const availabilityTool = byName.get("check_query_availability");
+    const isFreeReadOnly = tool => Boolean(tool &&
+      tool._meta?.["geomacro/paid"] === false &&
+      tool._meta?.["geomacro/executionAuthorized"] === false &&
+      tool.annotations?.readOnlyHint === true &&
+      tool.annotations?.destructiveHint === false);
+    const catalogFreeReadOnly = isFreeReadOnly(catalogTool);
+    const availabilityFreeReadOnly = isFreeReadOnly(availabilityTool);
     record("MCP tools/list", missing.length ? "WARN" : "PASS", {
       http_status: listed.status,
       tool_count: names.length,
       tool_names: names,
       required_tool_gaps: missing,
-      catalog_discovery_tool_present: catalogDiscovery,
+      catalog_discovery_free_read_only: catalogFreeReadOnly,
+      check_query_availability_free_read_only: availabilityFreeReadOnly,
     });
     if (missing.length) warnings.push(`MCP required tools missing: ${missing.join(", ")}`);
-    if (!catalogDiscovery) {
-      warnings.push("MCP catalog_discovery tool is not present; agents must discover products via the separate pricing REST endpoint.");
-      recommendations.push("Add a read-only catalog_discovery MCP tool backed by /api/v1/pricing and /api/intelligence/capabilities.");
+    const buyerSelectionReady = !missing.includes("catalog_discovery") &&
+      !missing.includes("check_query_availability") &&
+      catalogFreeReadOnly && availabilityFreeReadOnly;
+    record("MCP buyer selection safety", buyerSelectionReady ? "PASS" : "WARN", {
+      catalog_discovery_free_read_only: catalogFreeReadOnly,
+      check_query_availability_free_read_only: availabilityFreeReadOnly,
+      rule: "No-charge catalog and exact-query preflight must both be read-only and explicitly unpaid.",
+    });
+    if (!buyerSelectionReady) {
+      warnings.push("MCP buyer selection flow is missing or its no-charge tools are not marked free/read-only.");
+      recommendations.push("Expose catalog_discovery and check_query_availability as unpaid, read-only MCP tools before routing agents to paid capabilities.");
     }
     return { count: names.length, names };
   } catch (error) {

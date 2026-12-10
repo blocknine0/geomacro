@@ -13,6 +13,7 @@ import {
   verifyRiskObjectToolSchema,
   type GeomacroAgentToolName,
 } from "./geomacro-agent-tools";
+import { geomacroKeylessX402BuyerCatalog } from "./keyless-x402-buyer-catalog";
 import {
   assertRiskObjectJsonKeysSafe,
 } from "./risk-object-signing.server";
@@ -227,8 +228,10 @@ function validateModernHeaders(request: Request, body: Record<string, unknown>) 
 }
 
 const MCP_TOOL_USAGE_GUIDANCE: Record<string, string> = {
-  store_product_query: "Use only when you already know the exact Geomacro capability and variant SKU plus structured subjects. If the SKU is unknown or the buyer has a natural-language question, use paid_structured_answer and omit product. Paid via canonical x402 USDC; read-only and never authorizes execution.",
-  paid_structured_answer: "Preferred first call for free-form multilingual or cross-domain questions when the product SKU is unknown. Send question and optional subjects/topics; omit product so Geomacro can select the exact eligible SKU. Example: assess India's geopolitical, macro/FX and critical-minerals exposure. For a known exact SKU use store_product_query; for a single domain use its category tool; for a non-executing pre-payment gate use risk_gate_decision_context. Returns an x402 challenge only for an eligible product; read-only and never authorizes execution.",
+  catalog_discovery: "Start here when discovering Geomacro or selecting a product. Returns the public capability catalog, distinct product schedules, route references and current launch-status flags. Free and read-only; a listed price is not proof of availability or a payable offer.",
+  check_query_availability: "Before any paid tool, submit the exact same subjects, topics, product SKU, freshness and delivery constraints intended for that call. Free and read-only; never requests payment. Continue only when the response is HTTP 200 with ok=true, chargeable=true and payment_required_now=false. Otherwise stop without payment. The subsequent paid tool's actual PAYMENT-REQUIRED challenge remains the sole payment authority.",
+  store_product_query: "Use only when you know the exact Geomacro capability and variant SKU plus structured subjects. First call catalog_discovery, then check_query_availability with the exact request. Submit this paid tool only after a positive, chargeable no-charge preflight; never infer payable status from a catalog price.",
+  paid_structured_answer: "Natural-language SKU selector for free-form multilingual or cross-domain questions. First call catalog_discovery, then check_query_availability with exact subjects/topics and the intended product if known. Continue only after a positive, chargeable preflight; this tool's actual PAYMENT-REQUIRED challenge is the only payment authority. For a known SKU use store_product_query; for a single domain use its category tool; for a non-executing policy gate use risk_gate_decision_context.",
   answer_question: "Use when asking a concise English natural-language question (up to 1000 chars) naming one or more unambiguous countries without choosing a SKU. Do not use for directional trade corridors (use corridor_risk) or pre-payment policy gates (use risk_gate_decision_context). Paid via x402 USDC; never charges when unavailable.",
   geopolitics_query: "Geomacro Geopolitics Agent: use when asking a focused geopolitics or conflict question for a single country (ISO3). Do not use for cross-domain summaries (use country_risk or three_domain_state) or cross-border corridors (use corridor_risk). Live retrieval is no-charge until commercially verified; published_only uses x402 USDC.",
   macro_fx_query: "Geomacro Macro / FX Agent: use when asking a focused macroeconomic, inflation, or currency question for a single country (ISO3). Do not use for cross-domain summaries (use country_risk or three_domain_state) or cross-border corridors (use corridor_risk). Live retrieval is no-charge until commercially verified; published_only uses x402 USDC.",
@@ -238,7 +241,7 @@ const MCP_TOOL_USAGE_GUIDANCE: Record<string, string> = {
   change_since_last_verified: "Use when checking what materially changed since the previous published verified state for a country or corridor. Do not use if you only need the current baseline snapshot (use country_risk or three_domain_state) or causal drivers (use why_changed). Paid via x402 USDC.",
   why_changed: "Use when investigating the specific drivers and causes behind the latest verified risk-state change for a country or corridor. Do not use for current static risk levels (use country_risk) or pre-payment policy gates (use risk_gate_decision_context). Paid via x402 USDC.",
   three_domain_state: "Use when you want a unified snapshot across all three Geomacro domains (geopolitics, macro/FX, and critical minerals) for a country or corridor. Do not use when filtering to a single domain (use country_risk or a category *_query tool). Paid via x402 USDC.",
-  risk_gate_decision_context: "Use before a treasury, vendor, or agent payment or exposure review to obtain a policy-aware, non-executing Risk Gate decision context (CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE). Do not use for general news summaries. Paid via x402 USDC (live endpoint: POST https://geomacro.live/api/v1/payments/usdc-risk-gate at $0.05 FOCUSED, $0.15 STANDARD, $0.25 COMPLEX on Base, Polygon, and Arc; prepaid packs at https://geomacro.live/pricing); execution_authorized is always false.",
+  risk_gate_decision_context: "Use before a treasury, vendor, or agent payment or exposure review to obtain a policy-aware, non-executing Risk Gate decision context (CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE). Do not use for general news summaries. First run catalog_discovery and the exact no-charge check_query_availability. The published Risk Gate schedule ($0.05 FOCUSED, $0.15 STANDARD, $0.25 COMPLEX) is not proof of current payability or supported settlement networks; only this exact paid tool's current PAYMENT-REQUIRED challenge authorizes a payment attempt. execution_authorized is always false.",
   verify_risk_object: "Use when verifying the Ed25519 signature and integrity of a signed Geomacro Risk Object already in your possession. Free (no payment required) and read-only; verifies cryptographic authenticity only and never authorizes execution.",
 };
 
@@ -300,7 +303,12 @@ function publicTools() {
       .split("_")
       .map((part) => part[0]?.toUpperCase() + part.slice(1))
       .join(" "),
-    description: MCP_TOOL_USAGE_GUIDANCE[tool.name] ?? tool.description,
+    description: [
+      MCP_TOOL_USAGE_GUIDANCE[tool.name] ?? tool.description,
+      tool.paid
+        ? "Required selection flow: call catalog_discovery once, then check_query_availability with the exact same request. Proceed only when the no-charge result is ok=true, chargeable=true and payment_required_now=false. The exact paid resource's current PAYMENT-REQUIRED challenge is the sole payment authority; never pay from a catalog price or stale offer."
+        : "",
+    ].filter(Boolean).join(" "),
     inputSchema: enrichSchemaDescriptions(tool.inputSchema),
     outputSchema: tool.outputSchema,
     annotations: {
@@ -314,7 +322,9 @@ function publicTools() {
       "geomacro/executionAuthorized": false,
       "geomacro/deliveryBoundary": tool.paid
         ? "STRUCTURED_DERIVED_INTELLIGENCE_ONLY"
-        : "SIGNED_RISK_OBJECT_VERIFICATION_ONLY",
+        : tool.name === "verify_risk_object"
+          ? "SIGNED_RISK_OBJECT_VERIFICATION_ONLY"
+          : "PUBLIC_CATALOG_OR_NO_CHARGE_AVAILABILITY_ONLY",
     },
   }));
 }
@@ -439,6 +449,79 @@ function responseWithCanonicalHeaders(
   return json(payload, 200, responseHeaders);
 }
 
+function callCatalogDiscovery(id: JsonRpcId) {
+  const catalog = geomacroKeylessX402BuyerCatalog();
+  return json(toolResult(id, {
+    ...catalog,
+    selection_policy: {
+      first_step: "catalog_discovery",
+      second_step: "check_query_availability_with_exact_request",
+      paid_step: "Call the matching paid MCP tool only after a positive chargeable preflight.",
+      payment_authority: "Only a current PAYMENT-REQUIRED challenge from the exact paid resource is authoritative.",
+      payment_required_now: false,
+      execution_authorized: false,
+    },
+  }, false));
+}
+
+async function callQueryAvailability(
+  request: Request,
+  id: JsonRpcId,
+  rawArguments: unknown,
+) {
+  if (!isRecord(rawArguments)) {
+    return rpcError(id, -32602, "check_query_availability requires a structured agent-query object");
+  }
+  const bodyText = JSON.stringify(rawArguments);
+  if (new TextEncoder().encode(bodyText).byteLength > MAX_MCP_BODY_BYTES) {
+    return rpcError(id, -32602, "Availability request body is too large");
+  }
+
+  try {
+    const target = new URL("/api/x402/risk/availability", new URL(request.url).origin);
+    // Deliberately do not forward payment headers, cookies or caller credentials.
+    const response = await fetch(target, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: bodyText,
+      cache: "no-store",
+      redirect: "error",
+      signal: AbortSignal.timeout(15_000),
+    });
+    const payload = await response.json();
+    if (!isRecord(payload)) throw new Error("AVAILABILITY_RESPONSE_NOT_OBJECT");
+
+    const canProceed = response.ok &&
+      payload.ok === true &&
+      payload.chargeable === true &&
+      payload.payment_required_now === false;
+    const publicPayload = { ...payload };
+    delete publicPayload.live_usdc_risk_gate;
+    return json(toolResult(id, {
+      ...publicPayload,
+      availability_http_status: response.status,
+      payment_required_now: false,
+      execution_authorized: false,
+      selection_decision: canProceed
+        ? "PREFLIGHT_PASSED_CALL_MATCHING_PAID_MCP_TOOL_NEXT"
+        : "STOP_NO_PAYMENT",
+      payment_authority: "Only a current PAYMENT-REQUIRED challenge from the exact paid MCP resource is authoritative.",
+    }, !canProceed));
+  } catch {
+    return json(toolResult(id, {
+      ok: false,
+      chargeable: false,
+      payment_required_now: false,
+      error: {
+        code: "AVAILABILITY_CHECK_UNAVAILABLE",
+        message: "Exact request availability could not be proven. No payment was attempted.",
+      },
+      execution_authorized: false,
+      selection_decision: "STOP_NO_PAYMENT",
+    }, true));
+  }
+}
+
 async function callVerifyRiskObject(id: JsonRpcId, rawArguments: unknown) {
   try {
     const input = verifyRiskObjectToolSchema.parse(rawArguments);
@@ -481,7 +564,7 @@ async function callVerifyRiskObject(id: JsonRpcId, rawArguments: unknown) {
 async function callPaidTool(
   request: Request,
   id: JsonRpcId,
-  toolName: Exclude<GeomacroAgentToolName, "verify_risk_object">,
+  toolName: Exclude<GeomacroAgentToolName, "verify_risk_object" | "catalog_discovery" | "check_query_availability">,
   rawArguments: unknown,
 ) {
   let canonicalQuery;
@@ -598,7 +681,7 @@ export const geomacroMcpHandlers = {
           version: GEOMACRO_MCP_SERVER_VERSION,
         },
         instructions:
-          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. For a free-form question or unknown product SKU, start with paid_structured_answer and omit product; use store_product_query only when the exact capability and variant are already known. Check current prices and eligibility at GET https://geomacro.live/api/v1/pricing and GET https://geomacro.live/api/v1/agent?view=openapi. For live pay-per-call USDC Risk Gate ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX on Base, Polygon and Arc; $0 on insufficient evidence), use POST https://geomacro.live/api/v1/payments/usdc-risk-gate. No tool authorizes trading, payments or financial execution."
+          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. Buyer flow: call catalog_discovery, then check_query_availability with the exact same subjects, topics, product and freshness constraints. Continue only on HTTP 200 with ok=true, chargeable=true and payment_required_now=false; otherwise stop without payment. Then call the matching paid MCP tool; only its current PAYMENT-REQUIRED challenge from the exact resource is authoritative. Price schedules and network lists do not prove payability. Every tool remains execution_authorized=false."
       });
     }
 
@@ -615,7 +698,7 @@ export const geomacroMcpHandlers = {
         supportedVersions: [GEOMACRO_MCP_PROTOCOL_VERSION],
         capabilities: { tools: { listChanged: false } },
         instructions:
-          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. For natural-language discovery, start with paid_structured_answer and omit product; store_product_query requires an exact capability and variant. Check GET https://geomacro.live/api/v1/pricing for current price and launch status. Paid calls use the canonical x402 API. No tool authorizes trading or financial execution.",
+          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. Discover products with catalog_discovery, preflight the exact request with check_query_availability, and call a paid MCP tool only after a positive chargeable preflight. Only a fresh PAYMENT-REQUIRED challenge from the exact paid resource is payment authority; published prices and network names are not. No tool authorizes downstream financial execution.",
         ttlMs: 3_600_000,
         cacheScope: "public",
       });
@@ -638,6 +721,12 @@ export const geomacroMcpHandlers = {
       }
       const args = params.arguments ?? {};
 
+      if (tool.name === "catalog_discovery") {
+        return callCatalogDiscovery(id);
+      }
+      if (tool.name === "check_query_availability") {
+        return callQueryAvailability(request, id, args);
+      }
       if (tool.name === "verify_risk_object") {
         return callVerifyRiskObject(id, args);
       }
