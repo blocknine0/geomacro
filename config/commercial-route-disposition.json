@@ -101,7 +101,15 @@
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
     },
+    "/api/v1/corridors/airspace": {
+      "classification": "PRODUCTION",
+      "status": "CONTROLLED_PRELAUNCH"
+    },
     "/api/v1/corridors/chokepoints": {
+      "classification": "PRODUCTION",
+      "status": "CONTROLLED_PRELAUNCH"
+    },
+    "/api/v1/corridors/gate": {
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
     },
@@ -214,6 +222,14 @@
       "status": "LIVE_NO_FUNDS_DISCOVERY"
     },
     "/api/v1/risk-gate": {
+      "classification": "PRODUCTION",
+      "status": "CONTROLLED_PRELAUNCH"
+    },
+    "/api/v1/sanctions/screen": {
+      "classification": "PRODUCTION",
+      "status": "CONTROLLED_PRELAUNCH"
+    },
+    "/api/v1/watchlists/evaluate": {
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
     },
