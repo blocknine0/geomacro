@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-10T14:17:46.663Z",
+  "generated_at": "2026-12-10T16:01:40.713Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,25 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-042b9b29",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning Russia's attacks on Ukrainian civilians and threats to diplomatic missions · United Kingdom",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "United Kingdom issued a statement to the OSCE concerning Russia's attacks on Ukrainian civilians and threats to diplomatic missions. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "announcement",
+      "topic": "geopolitical security",
+      "published_at": "2026-12-10T14:40:31.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-8f1855be",
       "category": "geopolitics",
@@ -101,6 +120,25 @@
       "observed_release_count": 1,
       "sources_credited": [
         "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "macro-8af772a0",
+      "category": "macro",
+      "title": "Geomacro finds Statistics Canada published employment figures for November 2026 · Canada",
+      "why_it_matters": "Official economic and labour statistics can inform macroeconomic demand, income and currency-risk context. Data values and period-specific direction require the underlying published table.",
+      "what_changed": "Statistics Canada published employment figures for November 2026. The available metadata does not establish the numerical value or change. Country or region mentioned: Canada.",
+      "geography": "Canada",
+      "development_type": "official update",
+      "topic": "official economic statistics",
+      "published_at": "2026-12-09",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Statistics Canada"
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
@@ -354,25 +392,6 @@
       "severity": null
     },
     {
-      "id": "geopolitics-6a21e65e",
-      "category": "geopolitics",
-      "title": "Geomacro finds United Kingdom issued a statement on Ukraine - IAEA Board of Governors November 2026 · United Kingdom",
-      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
-      "what_changed": "United Kingdom issued a statement on Ukraine - IAEA Board of Governors November 2026. Country or region mentioned: United Kingdom.",
-      "geography": "United Kingdom",
-      "development_type": "announcement",
-      "topic": "foreign policy",
-      "published_at": "2026-11-23T09:49:56.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Contains public sector information licensed under the Open Government Licence v3.0."
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
       "id": "macro-d781288b",
       "category": "macro",
       "title": "Geomacro finds Statistics Canada published employment figures for September 2026 · Canada",
@@ -458,25 +477,6 @@
       "development_type": "official update",
       "topic": "official economic statistics",
       "published_at": "2026-11-18",
-      "date_precision": "day",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Statistics Canada"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-838717e2",
-      "category": "macro",
-      "title": "Geomacro finds Statistics Canada published consumer-price figures for October 2026 · Canada",
-      "why_it_matters": "Price developments can affect purchasing power, central-bank decisions and currency-risk context; verify the actual published figures before quantifying impact.",
-      "what_changed": "Statistics Canada published consumer-price figures for October 2026. The available metadata does not establish the numerical value or change. Country or region mentioned: Canada.",
-      "geography": "Canada",
-      "development_type": "price data",
-      "topic": "inflation and prices",
-      "published_at": "2026-11-16",
       "date_precision": "day",
       "observed_release_count": 1,
       "sources_credited": [

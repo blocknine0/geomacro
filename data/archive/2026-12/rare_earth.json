@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "rare_earth",
-  "updated_at": "2026-12-10T14:17:46.663Z",
+  "updated_at": "2026-12-10T16:01:40.713Z",
   "signals": [
     {
       "id": "rare_earth-07e22841",
@@ -22,6 +22,23 @@
       "observed_release_count": 1,
       "sources_credited": [],
       "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-63279bb1",
+      "category": "rare_earth",
+      "title": "Geomacro finds Shri Satish Chandra Dubey: launched National Core Repository Programme and Focused Exploration Initiatives at National Conference on Mineral Exploration and Innovation · India",
+      "why_it_matters": "Extractive-sector updates can affect long-run supply expectations, but an announcement is not proof of operating capacity or delivered output.",
+      "what_changed": "Shri Satish Chandra Dubey launched National Core Repository Programme and Focused Exploration Initiatives at National Conference on Mineral Exploration and Innovation. Country or region mentioned: India.",
+      "geography": "India",
+      "development_type": "research",
+      "topic": "mineral exploration and production",
+      "published_at": "2026-12-10T12:26:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
     },
