@@ -196,6 +196,7 @@ const approvedPricing = [
   config.approved_pricing_focused_packs_sync_20261204,
   config.approved_ecosystem_blog_proof_20261207,
   config.approved_blog_verified_share_x_conversion_20261209,
+  config.approved_ui_emdash_and_box_cleanup_20261211,
   // Exact owner-authorized concrete Intelligence cards and Store & API CTA.
   config.approved_concrete_intelligence_findings_20261116,
   // Pin exact protected website blobs that were already on current main.
