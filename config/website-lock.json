@@ -1823,7 +1823,7 @@
   },
   "approved_ui_emdash_and_box_cleanup_20261211": {
     "approval": "Founder explicitly instructed removing verbose desk boxes, removing all UI em-dashes, and cleaning website UI/UX on 2026-12-11 (Asia/Kolkata), while keeping /global-risk frozen.",
-    "approved_source_commit": "d89d7a1e4281ca913d3cd3672f972cbe0de28780",
+    "approved_source_commit": "0b203cdc9dff0634546a18275339a082bfe766f1",
     "approved_paths": [
       "src/components/category-api-pricing.tsx",
       "src/components/editorial-page.tsx",
