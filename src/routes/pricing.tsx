@@ -62,7 +62,7 @@ function PricingPage() {
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 right-1/3 h-80 w-80 rounded-full bg-primary/5 blur-3xl" />
         <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(270px,0.8fr)] lg:items-center">
           <div>
-            <p className="gm-eyebrow">GeoMacro Store · Risk Gate · API & Agents</p>
+            <p className="gm-eyebrow">Geomacro Store · Risk Gate · API & Agents</p>
             <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               Risk Gate pricing.
               <span className="block text-primary">One balance. Three categories.</span>

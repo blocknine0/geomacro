@@ -151,7 +151,6 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
             <article
               key={endpoint.path}
               data-store-endpoint={endpoint.path}
-              data-price-usdc={endpoint.price}
               className="flex flex-col justify-between rounded-xl border border-border bg-card/50 p-4 transition-colors hover:border-primary/40"
             >
               <div>
