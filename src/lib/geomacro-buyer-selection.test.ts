@@ -12,7 +12,11 @@ describe("Geomacro MCP buyer selection contract", () => {
 
     expect(catalog?.paid).toBe(false);
     expect(availability?.paid).toBe(false);
-    expect(availability?.inputSchema.required).toEqual(["subjects"]);
+    expect(availability?.inputSchema.required).toEqual(["tool_name", "arguments"]);
+    expect(availability?.inputSchema.properties).toMatchObject({
+      tool_name: { type: "string", enum: expect.arrayContaining(["paid_structured_answer", "country_risk"]) },
+      arguments: { type: "object" },
+    });
   });
 
   it("never turns a static buyer catalog into payment authorization", () => {

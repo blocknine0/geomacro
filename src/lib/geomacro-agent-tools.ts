@@ -36,6 +36,26 @@ export const GEOMACRO_AGENT_TOOL_NAMES = [
 
 export type GeomacroAgentToolName = (typeof GEOMACRO_AGENT_TOOL_NAMES)[number];
 
+export const GEOMACRO_PAID_AGENT_TOOL_NAMES = [
+  "store_product_query",
+  "paid_structured_answer",
+  "answer_question",
+  "geopolitics_query",
+  "macro_fx_query",
+  "critical_minerals_query",
+  "country_risk",
+  "corridor_risk",
+  "change_since_last_verified",
+  "why_changed",
+  "three_domain_state",
+  "risk_gate_decision_context",
+] as const;
+
+export const checkQueryAvailabilityToolSchema = z.object({
+  tool_name: z.enum(GEOMACRO_PAID_AGENT_TOOL_NAMES),
+  arguments: z.record(z.unknown()),
+}).strict();
+
 export const GEOMACRO_AGENT_DOMAINS = [
   "geopolitics",
   "macro",
@@ -417,11 +437,10 @@ export const GEOMACRO_AGENT_TOOLS = [
     name: "check_query_availability",
     description: "Free, read-only, exact-query preflight. Submit the same subjects, topics, product SKU, freshness and delivery constraints intended for a paid MCP tool. Returns current deliverability and whether a chargeable offer may be requested; it never creates a payment challenge or authorizes settlement.",
     paid: false,
-    inputSchema: {
-      ...publicQueryOpenApiSchema(),
-      required: ["subjects"],
-      description: "Exact canonical agent-query request to preflight without payment. Reuse the same subjects, topics, product, freshness and delivery constraints planned for the subsequent paid tool.",
-    },
+    inputSchema: objectSchema({
+      tool_name: { type: "string", enum: [...GEOMACRO_PAID_AGENT_TOOL_NAMES], description: "Exact paid MCP tool that you plan to call next." },
+      arguments: { type: "object", description: "The exact argument object you plan to pass to that paid MCP tool. Geomacro maps it through the same canonical query adapter used by the paid call." },
+    }, ["tool_name", "arguments"]),
     outputSchema: { type: "object", description: "No-charge deliverability result. payment_required_now is always false and execution_authorized is always false." },
     example: {
       subjects: [{ type: "country", country_iso3: "IND" }],

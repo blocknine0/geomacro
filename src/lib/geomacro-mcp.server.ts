@@ -10,6 +10,7 @@ import {
   GEOMACRO_MCP_SERVER_VERSION,
   geomacroAgentTool,
   geomacroAgentToolToCanonicalQuery,
+  checkQueryAvailabilityToolSchema,
   verifyRiskObjectToolSchema,
   type GeomacroAgentToolName,
 } from "./geomacro-agent-tools";
@@ -229,9 +230,9 @@ function validateModernHeaders(request: Request, body: Record<string, unknown>) 
 
 const MCP_TOOL_USAGE_GUIDANCE: Record<string, string> = {
   catalog_discovery: "Start here when discovering Geomacro or selecting a product. Returns the public capability catalog, distinct product schedules, route references and current launch-status flags. Free and read-only; a listed price is not proof of availability or a payable offer.",
-  check_query_availability: "Before any paid tool, submit the exact same subjects, topics, product SKU, freshness and delivery constraints intended for that call. Free and read-only; never requests payment. Continue only when the response is HTTP 200 with ok=true, chargeable=true and payment_required_now=false. Otherwise stop without payment. The subsequent paid tool's actual PAYMENT-REQUIRED challenge remains the sole payment authority.",
-  store_product_query: "Use only when you know the exact Geomacro capability and variant SKU plus structured subjects. First call catalog_discovery, then check_query_availability with the exact request. Submit this paid tool only after a positive, chargeable no-charge preflight; never infer payable status from a catalog price.",
-  paid_structured_answer: "Natural-language SKU selector for free-form multilingual or cross-domain questions. First call catalog_discovery, then check_query_availability with exact subjects/topics and the intended product if known. Continue only after a positive, chargeable preflight; this tool's actual PAYMENT-REQUIRED challenge is the only payment authority. For a known SKU use store_product_query; for a single domain use its category tool; for a non-executing policy gate use risk_gate_decision_context.",
+  check_query_availability: "Before any paid tool, call check_query_availability with {tool_name, arguments}, where arguments is the exact argument object intended for that paid tool. Geomacro maps it through the same canonical query adapter. Free and read-only; never requests payment. Continue only when the response is HTTP 200 with ok=true, chargeable=true and payment_required_now=false. Otherwise stop without payment. The subsequent paid tool's actual PAYMENT-REQUIRED challenge remains the sole payment authority.",
+  store_product_query: "Use only when you know the exact Geomacro capability and variant SKU plus structured subjects. First call catalog_discovery, then check_query_availability with {tool_name: \"store_product_query\", arguments: the exact Store request}. Submit this paid tool only after a positive, chargeable no-charge preflight; never infer payable status from a catalog price.",
+  paid_structured_answer: "Natural-language SKU selector for free-form multilingual or cross-domain questions. First call catalog_discovery, then call check_query_availability with {tool_name: \"paid_structured_answer\", arguments: the exact question/subjects/topics/product object you intend to use}. Continue only after a positive, chargeable preflight; this tool's actual PAYMENT-REQUIRED challenge is the only payment authority. For a known SKU use store_product_query; for a single domain use its category tool; for a non-executing policy gate use risk_gate_decision_context.",
   answer_question: "Use when asking a concise English natural-language question (up to 1000 chars) naming one or more unambiguous countries without choosing a SKU. Do not use for directional trade corridors (use corridor_risk) or pre-payment policy gates (use risk_gate_decision_context). Paid via x402 USDC; never charges when unavailable.",
   geopolitics_query: "Geomacro Geopolitics Agent: use when asking a focused geopolitics or conflict question for a single country (ISO3). Do not use for cross-domain summaries (use country_risk or three_domain_state) or cross-border corridors (use corridor_risk). Live retrieval is no-charge until commercially verified; published_only uses x402 USDC.",
   macro_fx_query: "Geomacro Macro / FX Agent: use when asking a focused macroeconomic, inflation, or currency question for a single country (ISO3). Do not use for cross-domain summaries (use country_risk or three_domain_state) or cross-border corridors (use corridor_risk). Live retrieval is no-charge until commercially verified; published_only uses x402 USDC.",
@@ -306,7 +307,7 @@ function publicTools() {
     description: [
       MCP_TOOL_USAGE_GUIDANCE[tool.name] ?? tool.description,
       tool.paid
-        ? "Required selection flow: call catalog_discovery once, then check_query_availability with the exact same request. Proceed only when the no-charge result is ok=true, chargeable=true and payment_required_now=false. The exact paid resource's current PAYMENT-REQUIRED challenge is the sole payment authority; never pay from a catalog price or stale offer."
+        ? "Required selection flow: call catalog_discovery once, then check_query_availability with {tool_name, arguments} where arguments is the exact object for this paid tool. Proceed only when the no-charge result is ok=true, chargeable=true and payment_required_now=false. The exact paid resource's current PAYMENT-REQUIRED challenge is the sole payment authority; never pay from a catalog price or stale offer."
         : "",
     ].filter(Boolean).join(" "),
     inputSchema: enrichSchemaDescriptions(tool.inputSchema),
@@ -469,10 +470,24 @@ async function callQueryAvailability(
   id: JsonRpcId,
   rawArguments: unknown,
 ) {
-  if (!isRecord(rawArguments)) {
-    return rpcError(id, -32602, "check_query_availability requires a structured agent-query object");
+  let canonicalQuery;
+  let preflightToolName: string;
+  try {
+    const input = checkQueryAvailabilityToolSchema.parse(rawArguments);
+    preflightToolName = input.tool_name;
+    canonicalQuery = geomacroAgentToolToCanonicalQuery(input.tool_name, input.arguments);
+  } catch (error) {
+    if (error instanceof ZodError) {
+      return rpcError(
+        id,
+        -32602,
+        "Invalid check_query_availability arguments",
+        error.issues.map(issue => ({ path: issue.path.join("."), message: issue.message })),
+      );
+    }
+    return rpcError(id, -32602, error instanceof Error ? error.message : "Availability query could not be mapped safely");
   }
-  const bodyText = JSON.stringify(rawArguments);
+  const bodyText = JSON.stringify(canonicalQuery);
   if (new TextEncoder().encode(bodyText).byteLength > MAX_MCP_BODY_BYTES) {
     return rpcError(id, -32602, "Availability request body is too large");
   }
@@ -500,6 +515,7 @@ async function callQueryAvailability(
     return json(toolResult(id, {
       ...publicPayload,
       availability_http_status: response.status,
+      preflight_tool_name: preflightToolName,
       payment_required_now: false,
       execution_authorized: false,
       selection_decision: canProceed
@@ -517,6 +533,7 @@ async function callQueryAvailability(
         message: "Exact request availability could not be proven. No payment was attempted.",
       },
       execution_authorized: false,
+      preflight_tool_name: preflightToolName,
       selection_decision: "STOP_NO_PAYMENT",
     }, true));
   }
