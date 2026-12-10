@@ -229,7 +229,7 @@ function IntelligencePage() {
                  currentScored ? "CURRENT VERIFIED INTELLIGENCE" : "AWAITING VERIFIED STORIES"}
             </span>
             <span className="rounded-full border border-border/70 bg-background/60 px-2.5 py-1 text-muted-foreground">
-              Public feed · ≥60m release delay
+              Website view · delayed ≥60 minutes
             </span>
           </div>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Risk Intelligence</h1>
@@ -239,7 +239,7 @@ function IntelligencePage() {
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link to="/pricing" className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
-              Open Store &amp; API ($0.05) <ArrowRight className="h-4 w-4" />
+              Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing
             </Link>
             <Link to="/corridors" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-background/60 px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary/40">
               Corridors &amp; Minerals
@@ -563,7 +563,7 @@ function IntelCard({ event }: { event: IntelEvent }) {
         </p>
       )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/50 pt-3 text-xs text-muted-foreground">
-        <span>{event.isCurrent ? "Current verified" : "Historical archive"}</span>
+        <span>{event.isCurrent ? "Current verified assessment" : "Historical verified assessment"}</span>
         <div className="flex items-center gap-3">
           {event.delta !== null && event.delta !== 0 ? <RiskTrend delta={Math.round(event.delta)} /> : null}
           <Link to="/event/$eventId" params={{ eventId: event.id }} className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
