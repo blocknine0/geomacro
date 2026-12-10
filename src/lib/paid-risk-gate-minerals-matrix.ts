@@ -96,3 +96,21 @@ export function buildCriticalMineralsPaidMatrix(input: { countryIso3: string; ti
   if (input.tier === "standard") return standard;
   return { ...standard, procurement_checklist: [`Verify ${iso} export-license / quota status (${profile.restriction}) for HS ${profile.hsCodes.join(", ")}`, `Screen origin traceability under ${profile.feocFlag}`, `Hold ${profile.delayDays}d inventory buffer and ${multiplier}x supplier concentration cap (${upperDecision})`] };
 }
+
+export function listCriticalMineralProfiles() {
+  return Object.keys(MINERALS_BY_ISO3)
+    .sort()
+    .map((iso) => {
+      const profile = mineralProfileFor(iso);
+      return {
+        country_iso3: iso,
+        mineral_supply_role: profile.role,
+        export_restriction_tier: profile.restriction,
+        feoc_compliance_flag: profile.feocFlag,
+        key_minerals: profile.minerals,
+        affected_hs_codes: profile.hsCodes,
+        supply_lead_time_delay_days: profile.delayDays,
+        supply_cost_pressure_bps: profile.costPressureBps,
+      };
+    });
+}

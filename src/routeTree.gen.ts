@@ -18,6 +18,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BridgeRouteImport } from './routes/bridge'
 import { Route as BridgeSwapRouteImport } from './routes/bridge-swap'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CorridorsRouteImport } from './routes/corridors'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DataApiRouteImport } from './routes/data-api'
 import { Route as DemoRouteImport } from './routes/demo'
@@ -65,6 +66,7 @@ import { Route as ApiTameionConfirmRouteImport } from './routes/api.tameion.conf
 import { Route as ApiTameionDecisionRouteImport } from './routes/api.tameion.decision'
 import { Route as ApiTestnetTesterSplatRouteImport } from './routes/api/testnet-tester/$'
 import { Route as ApiV1AgentRouteImport } from './routes/api.v1.agent'
+import { Route as ApiV1CatalystsRouteImport } from './routes/api.v1.catalysts'
 import { Route as ApiV1FindsRouteImport } from './routes/api.v1.finds'
 import { Route as ApiV1PricingRouteImport } from './routes/api.v1.pricing'
 import { Route as ApiV1RiskGateRouteImport } from './routes/api.v1.risk-gate'
@@ -74,6 +76,8 @@ import { Route as V1RiskStreamCommercialPublicKeyRouteImport } from './routes/v1
 import { Route as ApiGoatPilotArtifactRouteImport } from './routes/api.goat.pilot.artifact'
 import { Route as ApiGoatPilotOrderRouteImport } from './routes/api.goat.pilot.order'
 import { Route as ApiGoatPilotStatusRouteImport } from './routes/api.goat.pilot.status'
+import { Route as ApiV1CorridorsChokepointsRouteImport } from './routes/api.v1.corridors.chokepoints'
+import { Route as ApiV1CorridorsMineralsRouteImport } from './routes/api.v1.corridors.minerals'
 import { Route as ApiV1CustomerAccountRouteImport } from './routes/api.v1.customer.account'
 import { Route as ApiV1CustomerAuthRouteImport } from './routes/api.v1.customer.auth'
 import { Route as ApiV1CustomerKeysRouteImport } from './routes/api.v1.customer.keys'
@@ -146,6 +150,11 @@ const BridgeSwapRoute = BridgeSwapRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CorridorsRoute = CorridorsRouteImport.update({
+  id: '/corridors',
+  path: '/corridors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -384,6 +393,11 @@ const ApiV1AgentRoute = ApiV1AgentRouteImport.update({
   path: '/api/v1/agent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1CatalystsRoute = ApiV1CatalystsRouteImport.update({
+  id: '/api/v1/catalysts',
+  path: '/api/v1/catalysts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1FindsRoute = ApiV1FindsRouteImport.update({
   id: '/api/v1/finds',
   path: '/api/v1/finds',
@@ -428,6 +442,17 @@ const ApiGoatPilotOrderRoute = ApiGoatPilotOrderRouteImport.update({
 const ApiGoatPilotStatusRoute = ApiGoatPilotStatusRouteImport.update({
   id: '/api/goat/pilot/status',
   path: '/api/goat/pilot/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CorridorsChokepointsRoute =
+  ApiV1CorridorsChokepointsRouteImport.update({
+    id: '/api/v1/corridors/chokepoints',
+    path: '/api/v1/corridors/chokepoints',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1CorridorsMineralsRoute = ApiV1CorridorsMineralsRouteImport.update({
+  id: '/api/v1/corridors/minerals',
+  path: '/api/v1/corridors/minerals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiV1CustomerAccountRoute = ApiV1CustomerAccountRouteImport.update({
@@ -601,6 +626,7 @@ export interface FileRoutesByFullPath {
   '/bridge': typeof BridgeRoute
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
+  '/corridors': typeof CorridorsRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -648,6 +674,7 @@ export interface FileRoutesByFullPath {
   '/api/tameion/decision': typeof ApiTameionDecisionRoute
   '/api/testnet-tester/$': typeof ApiTestnetTesterSplatRoute
   '/api/v1/agent': typeof ApiV1AgentRoute
+  '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
@@ -657,6 +684,8 @@ export interface FileRoutesByFullPath {
   '/api/goat/pilot/artifact': typeof ApiGoatPilotArtifactRoute
   '/api/goat/pilot/order': typeof ApiGoatPilotOrderRoute
   '/api/goat/pilot/status': typeof ApiGoatPilotStatusRoute
+  '/api/v1/corridors/chokepoints': typeof ApiV1CorridorsChokepointsRoute
+  '/api/v1/corridors/minerals': typeof ApiV1CorridorsMineralsRoute
   '/api/v1/customer/account': typeof ApiV1CustomerAccountRoute
   '/api/v1/customer/auth': typeof ApiV1CustomerAuthRoute
   '/api/v1/customer/keys': typeof ApiV1CustomerKeysRoute
@@ -696,6 +725,7 @@ export interface FileRoutesByTo {
   '/bridge': typeof BridgeRoute
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
+  '/corridors': typeof CorridorsRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -743,6 +773,7 @@ export interface FileRoutesByTo {
   '/api/tameion/decision': typeof ApiTameionDecisionRoute
   '/api/testnet-tester/$': typeof ApiTestnetTesterSplatRoute
   '/api/v1/agent': typeof ApiV1AgentRoute
+  '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
@@ -752,6 +783,8 @@ export interface FileRoutesByTo {
   '/api/goat/pilot/artifact': typeof ApiGoatPilotArtifactRoute
   '/api/goat/pilot/order': typeof ApiGoatPilotOrderRoute
   '/api/goat/pilot/status': typeof ApiGoatPilotStatusRoute
+  '/api/v1/corridors/chokepoints': typeof ApiV1CorridorsChokepointsRoute
+  '/api/v1/corridors/minerals': typeof ApiV1CorridorsMineralsRoute
   '/api/v1/customer/account': typeof ApiV1CustomerAccountRoute
   '/api/v1/customer/auth': typeof ApiV1CustomerAuthRoute
   '/api/v1/customer/keys': typeof ApiV1CustomerKeysRoute
@@ -792,6 +825,7 @@ export interface FileRoutesById {
   '/bridge': typeof BridgeRoute
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
+  '/corridors': typeof CorridorsRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -839,6 +873,7 @@ export interface FileRoutesById {
   '/api/tameion/decision': typeof ApiTameionDecisionRoute
   '/api/testnet-tester/$': typeof ApiTestnetTesterSplatRoute
   '/api/v1/agent': typeof ApiV1AgentRoute
+  '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
@@ -848,6 +883,8 @@ export interface FileRoutesById {
   '/api/goat/pilot/artifact': typeof ApiGoatPilotArtifactRoute
   '/api/goat/pilot/order': typeof ApiGoatPilotOrderRoute
   '/api/goat/pilot/status': typeof ApiGoatPilotStatusRoute
+  '/api/v1/corridors/chokepoints': typeof ApiV1CorridorsChokepointsRoute
+  '/api/v1/corridors/minerals': typeof ApiV1CorridorsMineralsRoute
   '/api/v1/customer/account': typeof ApiV1CustomerAccountRoute
   '/api/v1/customer/auth': typeof ApiV1CustomerAuthRoute
   '/api/v1/customer/keys': typeof ApiV1CustomerKeysRoute
@@ -889,6 +926,7 @@ export interface FileRouteTypes {
     | '/bridge'
     | '/bridge-swap'
     | '/contact'
+    | '/corridors'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -936,6 +974,7 @@ export interface FileRouteTypes {
     | '/api/tameion/decision'
     | '/api/testnet-tester/$'
     | '/api/v1/agent'
+    | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
     | '/api/v1/risk-gate'
@@ -945,6 +984,8 @@ export interface FileRouteTypes {
     | '/api/goat/pilot/artifact'
     | '/api/goat/pilot/order'
     | '/api/goat/pilot/status'
+    | '/api/v1/corridors/chokepoints'
+    | '/api/v1/corridors/minerals'
     | '/api/v1/customer/account'
     | '/api/v1/customer/auth'
     | '/api/v1/customer/keys'
@@ -984,6 +1025,7 @@ export interface FileRouteTypes {
     | '/bridge'
     | '/bridge-swap'
     | '/contact'
+    | '/corridors'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -1031,6 +1073,7 @@ export interface FileRouteTypes {
     | '/api/tameion/decision'
     | '/api/testnet-tester/$'
     | '/api/v1/agent'
+    | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
     | '/api/v1/risk-gate'
@@ -1040,6 +1083,8 @@ export interface FileRouteTypes {
     | '/api/goat/pilot/artifact'
     | '/api/goat/pilot/order'
     | '/api/goat/pilot/status'
+    | '/api/v1/corridors/chokepoints'
+    | '/api/v1/corridors/minerals'
     | '/api/v1/customer/account'
     | '/api/v1/customer/auth'
     | '/api/v1/customer/keys'
@@ -1079,6 +1124,7 @@ export interface FileRouteTypes {
     | '/bridge'
     | '/bridge-swap'
     | '/contact'
+    | '/corridors'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -1126,6 +1172,7 @@ export interface FileRouteTypes {
     | '/api/tameion/decision'
     | '/api/testnet-tester/$'
     | '/api/v1/agent'
+    | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
     | '/api/v1/risk-gate'
@@ -1135,6 +1182,8 @@ export interface FileRouteTypes {
     | '/api/goat/pilot/artifact'
     | '/api/goat/pilot/order'
     | '/api/goat/pilot/status'
+    | '/api/v1/corridors/chokepoints'
+    | '/api/v1/corridors/minerals'
     | '/api/v1/customer/account'
     | '/api/v1/customer/auth'
     | '/api/v1/customer/keys'
@@ -1175,6 +1224,7 @@ export interface RootRouteChildren {
   BridgeRoute: typeof BridgeRoute
   BridgeSwapRoute: typeof BridgeSwapRoute
   ContactRoute: typeof ContactRoute
+  CorridorsRoute: typeof CorridorsRoute
   DashboardRoute: typeof DashboardRoute
   DataApiRoute: typeof DataApiRoute
   DemoRoute: typeof DemoRoute
@@ -1222,6 +1272,7 @@ export interface RootRouteChildren {
   ApiTameionDecisionRoute: typeof ApiTameionDecisionRoute
   ApiTestnetTesterSplatRoute: typeof ApiTestnetTesterSplatRoute
   ApiV1AgentRoute: typeof ApiV1AgentRoute
+  ApiV1CatalystsRoute: typeof ApiV1CatalystsRoute
   ApiV1FindsRoute: typeof ApiV1FindsRoute
   ApiV1PricingRoute: typeof ApiV1PricingRoute
   ApiV1RiskGateRoute: typeof ApiV1RiskGateRoute
@@ -1231,6 +1282,8 @@ export interface RootRouteChildren {
   ApiGoatPilotArtifactRoute: typeof ApiGoatPilotArtifactRoute
   ApiGoatPilotOrderRoute: typeof ApiGoatPilotOrderRoute
   ApiGoatPilotStatusRoute: typeof ApiGoatPilotStatusRoute
+  ApiV1CorridorsChokepointsRoute: typeof ApiV1CorridorsChokepointsRoute
+  ApiV1CorridorsMineralsRoute: typeof ApiV1CorridorsMineralsRoute
   ApiV1CustomerAccountRoute: typeof ApiV1CustomerAccountRoute
   ApiV1CustomerAuthRoute: typeof ApiV1CustomerAuthRoute
   ApiV1CustomerKeysRoute: typeof ApiV1CustomerKeysRoute
@@ -1324,6 +1377,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/corridors': {
+      id: '/corridors'
+      path: '/corridors'
+      fullPath: '/corridors'
+      preLoaderRoute: typeof CorridorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -1655,6 +1715,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1AgentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/catalysts': {
+      id: '/api/v1/catalysts'
+      path: '/api/v1/catalysts'
+      fullPath: '/api/v1/catalysts'
+      preLoaderRoute: typeof ApiV1CatalystsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/finds': {
       id: '/api/v1/finds'
       path: '/api/v1/finds'
@@ -1716,6 +1783,20 @@ declare module '@tanstack/react-router' {
       path: '/api/goat/pilot/status'
       fullPath: '/api/goat/pilot/status'
       preLoaderRoute: typeof ApiGoatPilotStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/corridors/chokepoints': {
+      id: '/api/v1/corridors/chokepoints'
+      path: '/api/v1/corridors/chokepoints'
+      fullPath: '/api/v1/corridors/chokepoints'
+      preLoaderRoute: typeof ApiV1CorridorsChokepointsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/corridors/minerals': {
+      id: '/api/v1/corridors/minerals'
+      path: '/api/v1/corridors/minerals'
+      fullPath: '/api/v1/corridors/minerals'
+      preLoaderRoute: typeof ApiV1CorridorsMineralsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/customer/account': {
@@ -1927,6 +2008,7 @@ const rootRouteChildren: RootRouteChildren = {
   BridgeRoute: BridgeRoute,
   BridgeSwapRoute: BridgeSwapRoute,
   ContactRoute: ContactRoute,
+  CorridorsRoute: CorridorsRoute,
   DashboardRoute: DashboardRoute,
   DataApiRoute: DataApiRoute,
   DemoRoute: DemoRoute,
@@ -1974,6 +2056,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiTameionDecisionRoute: ApiTameionDecisionRoute,
   ApiTestnetTesterSplatRoute: ApiTestnetTesterSplatRoute,
   ApiV1AgentRoute: ApiV1AgentRoute,
+  ApiV1CatalystsRoute: ApiV1CatalystsRoute,
   ApiV1FindsRoute: ApiV1FindsRoute,
   ApiV1PricingRoute: ApiV1PricingRoute,
   ApiV1RiskGateRoute: ApiV1RiskGateRoute,
@@ -1983,6 +2066,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiGoatPilotArtifactRoute: ApiGoatPilotArtifactRoute,
   ApiGoatPilotOrderRoute: ApiGoatPilotOrderRoute,
   ApiGoatPilotStatusRoute: ApiGoatPilotStatusRoute,
+  ApiV1CorridorsChokepointsRoute: ApiV1CorridorsChokepointsRoute,
+  ApiV1CorridorsMineralsRoute: ApiV1CorridorsMineralsRoute,
   ApiV1CustomerAccountRoute: ApiV1CustomerAccountRoute,
   ApiV1CustomerAuthRoute: ApiV1CustomerAuthRoute,
   ApiV1CustomerKeysRoute: ApiV1CustomerKeysRoute,
