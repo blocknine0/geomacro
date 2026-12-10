@@ -11,7 +11,7 @@ export const Route = createFileRoute("/api/v1/corridors/gate")({
     handlers: {
       OPTIONS: async () => new Response(null, { status: 204, headers: PAID_GATE_HEADERS }),
       POST: async ({ request }) => {
-        const gate = authorizePaidGateRequest(request, PRICE_USDC);
+        const gate = await authorizePaidGateRequest(request, PRICE_USDC);
         if (!gate.authorized) return gate.response;
 
         const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;

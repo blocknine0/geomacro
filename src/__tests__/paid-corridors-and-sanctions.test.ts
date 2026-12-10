@@ -6,7 +6,7 @@ import { screenSanctionsAndExportControls } from "@/lib/sanctions-screening.serv
 describe("paid corridors, sanctions, airspace & watchlist gate", () => {
   it("fails closed with 402 Payment Required when unpaid", async () => {
     const req = new Request("https://geomacro.live/api/v1/corridors/gate", { method: "POST" });
-    const res = authorizePaidGateRequest(req, "0.15");
+    const res = await authorizePaidGateRequest(req, "0.15");
     expect(res.authorized).toBe(false);
     if (!res.authorized) {
       expect(res.response.status).toBe(402);
@@ -17,24 +17,39 @@ describe("paid corridors, sanctions, airspace & watchlist gate", () => {
     }
   });
 
-  it("authorizes with bearer key or x402 payment header", () => {
-    const bearerReq = new Request("https://geomacro.live/api/v1/corridors/gate", {
+  it("rejects arbitrary dummy bearer tokens and dummy x402 headers fail-closed", async () => {
+    const fakeBearer = new Request("https://geomacro.live/api/v1/corridors/gate", {
       method: "POST",
-      headers: { Authorization: "Bearer gm_live_test_key_123456" },
+      headers: { Authorization: "Bearer gm_fake_unverified_token_123456" },
     });
-    expect(authorizePaidGateRequest(bearerReq, "0.15")).toEqual({
-      authorized: true,
-      billing_mode: "bearer_api_key",
+    const bearerRes = await authorizePaidGateRequest(fakeBearer, "0.15", {
+      fetcher: async () => new Response(JSON.stringify({ ok: false }), { status: 401 }),
     });
+    expect(bearerRes.authorized).toBe(false);
+    if (!bearerRes.authorized) {
+      expect(bearerRes.response.status).toBe(401);
+    }
 
-    const x402Req = new Request("https://geomacro.live/api/v1/corridors/gate", {
+    const fakeX402 = new Request("https://geomacro.live/api/v1/corridors/gate", {
       method: "POST",
-      headers: { "X-PAYMENT": "x402_signed_payload_base64_abcdef" },
+      headers: { "X-PAYMENT": "fake_x402_payload_should_never_pass" },
     });
-    expect(authorizePaidGateRequest(x402Req, "0.15")).toEqual({
-      authorized: true,
-      billing_mode: "x402_payment_header",
+    const x402Res = await authorizePaidGateRequest(fakeX402, "0.15");
+    expect(x402Res.authorized).toBe(false);
+    if (!x402Res.authorized) {
+      expect(x402Res.response.status).toBe(402);
+    }
+  });
+
+  it("authorizes when control-plane verifies bearer key", async () => {
+    const validBearer = new Request("https://geomacro.live/api/v1/corridors/gate", {
+      method: "POST",
+      headers: { Authorization: "Bearer gm_live_verified_key_123456" },
     });
+    const res = await authorizePaidGateRequest(validBearer, "0.15", {
+      fetcher: async () => new Response(JSON.stringify({ ok: true }), { status: 200 }),
+    });
+    expect(res).toEqual({ authorized: true, billing_mode: "bearer_api_key" });
   });
 
   it("evaluates airspace FIR restrictions and fails closed on FAA timeout", async () => {
