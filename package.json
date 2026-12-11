@@ -152,7 +152,7 @@
     "zod": "4.6.6",
     "undici": "6.29.1",
     "seroval": "1.6.12",
-    "minimatch": "11.0.1"
+    "minimatch": "^11.0.8"
   },
   "resolutions": {
     "@tanstack/start-server-core": "1.169.39",
@@ -165,6 +165,6 @@
     "zod": "4.6.6",
     "undici": "6.29.1",
     "seroval": "1.6.12",
-    "minimatch": "11.0.1"
+    "minimatch": "^11.0.8"
   }
 }
