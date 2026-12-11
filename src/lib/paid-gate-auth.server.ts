@@ -69,6 +69,10 @@ export async function authorizePaidGateRequest(
     if (expectedAdminKey && safeEqualSecret(token, expectedAdminKey)) {
       return { authorized: true, billing_mode: "bearer_api_key" };
     }
+      const expectedApifyKey = String(process.env.APIFY_BRIDGE_KEY ?? "").trim();
+      if (expectedApifyKey && safeEqualSecret(token, expectedApifyKey)) {
+        return { authorized: true, billing_mode: "bearer_api_key" };
+      }
 
     if (token.length >= 16) {
       const origin = String(process.env.GEOMACRO_CONTROL_PLANE_URL ?? CONTROL_PLANE_FALLBACK).replace(/\/+$/, "");
