@@ -379,6 +379,7 @@
     "risk-stream-shadow-provider-diagnostics.yml",
     "risk-stream-shadow-recovery-offline.yml",
     "rss-private-d1-15m.yml",
+    "scorecard.yml",
     "sec-native-original.yml",
     "security-headers-ci.yml",
     "security-resilience-gate.yml",
