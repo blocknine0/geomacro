@@ -2,7 +2,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GEOMACRO_API_EXAMPLES as examples, GEOMACRO_PUBLIC_API_ENDPOINTS as endpoints } from "../lib/public-api-endpoints";
 import { officialGeomacroAgentDiscovery, officialGeomacroAgentOpenApi, planOfficialGeomacroToolCall } from "../lib/official-geomacro-agent.server";
-import { agentAdaptiveQuerySchema, buildAgentQueryPlan } from "../lib/agent-query-plan";
+import { agentAdaptiveQueryBaseSchema, agentAdaptiveQuerySchema, buildAgentQueryPlan } from "../lib/agent-query-plan";
 import { bindCategoryAliasPayload } from "../lib/category-intelligence-alias.server";
 import { quoteGeomacroUsdcCapabilityPreflight } from "../lib/geomacro-multichain-usdc.server";
 
@@ -45,7 +45,7 @@ describe("public endpoint integration contract", () => {
   it("documents valid schema bounds and the baseline-only preflight instead of arbitrary objects", () => {
     const query = paths["/api/v1/intelligence/query"].post.requestBody.content["application/json"];
     expect(agentAdaptiveQuerySchema.safeParse(query.example).success).toBe(true);
-    expect(Object.keys(query.schema.properties).sort()).toEqual(Object.keys(agentAdaptiveQuerySchema.shape).sort());
+    expect(Object.keys(query.schema.properties).sort()).toEqual(Object.keys(agentAdaptiveQueryBaseSchema.shape).sort());
     expect(query.schema.properties.detail.enum).toEqual(["compact", "standard", "full"]);
     expect(query.schema.properties.subjects.maxItems).toBe(25);
     const baseline = paths["/api/v1/intelligence/availability"].post.requestBody.content["application/json"];

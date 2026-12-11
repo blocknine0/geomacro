@@ -51,7 +51,7 @@ const changeSpec = z.object({
   baseline: z.literal("previous_published"),
 }).strict();
 
-export const agentAdaptiveQuerySchema = z.object({
+export const agentAdaptiveQueryBaseSchema = z.object({
   product: storeProductSelectionSchema.optional(),
   schema_version: z.literal(AGENT_QUERY_SCHEMA_VERSION).default(AGENT_QUERY_SCHEMA_VERSION),
   question: z.string().trim().min(3).max(2_000).optional(),
@@ -79,7 +79,9 @@ export const agentAdaptiveQuerySchema = z.object({
     .default("signed_risk_intelligence"),
   risk_gate_context: riskGateContext.optional(),
   client_request_id: z.string().trim().min(4).max(128).optional(),
-}).strict().superRefine((value, ctx) => {
+}).strict();
+
+export const agentAdaptiveQuerySchema = agentAdaptiveQueryBaseSchema.superRefine((value, ctx) => {
   if (!value.question && value.topics.length === 0 && !value.intent) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["topics"], message: "Provide at least one explicit topic, intent, or a question that can be deterministically classified" });
   }

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { COUNTRIES_195, country195ByIso3 } from "./canonical-country-registry-195";
 import {
   AGENT_QUERY_INTENTS, AGENT_QUERY_TOPICS,
-  agentAdaptiveQuerySchema, buildAgentQueryPlan,
+  agentAdaptiveQueryBaseSchema, agentAdaptiveQuerySchema, buildAgentQueryPlan,
   type AgentQueryIntent, type AgentQueryTopic,
 } from "./agent-query-plan";
 import { resolveGeomacroCapabilityPrice } from "./capability-pricing-catalog";
@@ -21,15 +21,15 @@ const LOCALES = [
 const inputSchema = z.object({
   question: z.string().trim().min(3).max(2000),
   language: z.string().trim().regex(/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i).optional(),
-  subjects: agentAdaptiveQuerySchema.shape.subjects.optional(),
+  subjects: agentAdaptiveQueryBaseSchema.shape.subjects.optional(),
   topics: z.array(z.enum(AGENT_QUERY_TOPICS)).max(16).optional(),
   product: storeProductSelectionSchema.optional(),
-  ranking: agentAdaptiveQuerySchema.shape.ranking.optional(),
-  change: agentAdaptiveQuerySchema.shape.change.optional(),
-  risk_gate_context: agentAdaptiveQuerySchema.shape.risk_gate_context.optional(),
-  as_of: agentAdaptiveQuerySchema.shape.as_of.optional(),
-  max_age_seconds: agentAdaptiveQuerySchema.shape.max_age_seconds.optional(),
-  client_request_id: agentAdaptiveQuerySchema.shape.client_request_id.optional(),
+  ranking: agentAdaptiveQueryBaseSchema.shape.ranking.optional(),
+  change: agentAdaptiveQueryBaseSchema.shape.change.optional(),
+  risk_gate_context: agentAdaptiveQueryBaseSchema.shape.risk_gate_context.optional(),
+  as_of: agentAdaptiveQueryBaseSchema.shape.as_of.optional(),
+  max_age_seconds: agentAdaptiveQueryBaseSchema.shape.max_age_seconds.optional(),
+  client_request_id: agentAdaptiveQueryBaseSchema.shape.client_request_id.optional(),
 }).strict();
 
 type Subject = z.infer<typeof agentAdaptiveQuerySchema>["subjects"][number];

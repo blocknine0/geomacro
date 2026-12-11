@@ -6,6 +6,10 @@ vi.mock("./structural-context.server", async () => {
   const actual = await vi.importActual<typeof import("./structural-context.server")>("./structural-context.server");
   return { ...actual, loadStructuralContext: mocks.loadStructuralContext };
 });
+vi.mock("./agent-query-world-bank-modules.server", async () => {
+  const actual = await vi.importActual<typeof import("./agent-query-world-bank-modules.server")>("./agent-query-world-bank-modules.server");
+  return { ...actual, loadAgentWorldBankModule: vi.fn().mockResolvedValue(null) };
+});
 
 import { checkAgentQueryDeliverability } from "./agent-query-deliverability.server";
 
