@@ -11,13 +11,68 @@ const headers={"Cache-Control":"private,no-store","X-Content-Type-Options":"nosn
  "Vary":"Authorization"};
 const json=(body,status)=>Response.json(body,{status,headers});
 const VALID_NETWORKS=new Set(["base","polygon","arc","xlayer"]);
+const CHAIN_ID_BY_NETWORK=Object.freeze({base:8453,polygon:137,arc:5042});
 const TX_RE=/^0x[0-9a-fA-F]{64}$/;
+
+function usdcDecimalToAtomic(value){
+ const match=/^(?:0|[1-9][0-9]*)(?:\.([0-9]{1,6}))?$/.exec(String(value));
+ if(!match)return null;
+ const whole=String(value).split(".")[0];
+ const fraction=(String(value).split(".")[1]??"").padEnd(6,"0");
+ return (BigInt(whole)*1_000_000n+BigInt(fraction||"0")).toString();
+}
 
 function validLedgerAuth(request,env){
  const token=String(env?.GEOMACRO_COMMERCE_LEDGER_TOKEN??"").trim();
  if(token.length<32)return false;
  const auth=request.headers.get("authorization")??"";
  return auth===`Bearer ${token}`;
+}
+
+/** Build an auditable, non-custodial receipt for the signed Risk Gate object. */
+export function buildUsdcPayPerCallAttribution({
+ network,txHash,parsed,amountAtomic,payer,settledVia,payload,signature,nowIso,
+}){
+ const hash=String(signature?.decision_payload_sha256??"").toLowerCase();
+ const normalizedTxHash=typeof txHash==="string"?txHash.toLowerCase():"";
+ const keyId=String(signature?.decision_signature_key_id??"").trim();
+ const subject=parsed?.subject;
+ const simulatedReview=settledVia==="okx_official_review_test";
+ if(!VALID_NETWORKS.has(network)||!TX_RE.test(txHash)||
+    typeof parsed?.request_id!=="string"||!parsed.request_id||
+    !subject||!["country","corridor"].includes(subject.type)||
+    typeof subject.id!=="string"||!subject.id||
+    typeof amountAtomic!=="string"||!/^[1-9][0-9]*$/.test(amountAtomic)||
+    !/^[a-f0-9]{64}$/.test(hash)||!keyId||
+    typeof settledVia!=="string"||!settledVia.trim()||settledVia.length>256||
+    typeof payload?.charge_usdc!=="string"||
+    usdcDecimalToAtomic(payload.charge_usdc)!==amountAtomic||
+    typeof nowIso!=="string"||!Number.isFinite(Date.parse(nowIso)))
+  throw new Error("USDC_ATTRIBUTION_BINDING_INVALID");
+ const corridor=subject.type==="corridor"?subject.id.split(">"):[null,null];
+ if(subject.type==="corridor"&&(corridor.length!==2||
+   !/^[A-Z]{3}$/.test(corridor[0])||!/^[A-Z]{3}$/.test(corridor[1])))
+  throw new Error("USDC_ATTRIBUTION_SUBJECT_INVALID");
+ if(subject.type==="country"&&!/^[A-Z]{3}$/.test(subject.id))
+  throw new Error("USDC_ATTRIBUTION_SUBJECT_INVALID");
+ return Object.freeze({
+  schema_version:"geomacro.usdc-pay-per-call-attribution.v1",
+  network,chain_id:CHAIN_ID_BY_NETWORK[network]??null,tx_hash:normalizedTxHash,request_id:parsed.request_id,
+  idempotency_key:parsed.request_id,product:"risk_gate_bundle",subject_type:subject.type,subject_id:subject.id,
+  country_iso3:subject.type==="country"?subject.id:null,
+  origin_country_iso3:corridor[0],destination_country_iso3:corridor[1],
+  category:parsed.category??null,tier:parsed.tier,
+  amount_atomic:amountAtomic,amount_usdc:payload.charge_usdc,
+  payer:typeof payer==="string"?payer.toLowerCase():null,
+  settlement_status:simulatedReview?"SIMULATED_REVIEW":"SETTLED_VERIFIED",
+  settlement_provider:settledVia,is_simulated:simulatedReview,
+  delivery_status:"SIGNED_OBJECT_CREATED",
+  attribution_status:simulatedReview?"SIMULATED_NOT_REVENUE":
+   CHAIN_ID_BY_NETWORK[network]===undefined?"PARTIAL_CHAIN_ID_UNAVAILABLE":"FULL",
+  decision_payload_sha256:hash,decision_signature_key_id:keyId,
+  decision_signature_scheme:String(signature?.decision_signature_scheme??"Ed25519"),
+  source_gro_id:payload.source_gro_id??null,signed_at:nowIso,created_at:nowIso,
+ });
 }
 
 async function signedGroForStoreUsdc(db,env,subject,now){
@@ -100,7 +155,7 @@ export async function storeRiskGateUsdcD1(request,env,now=Date.now()){
  if((request.headers.get("content-type")??"").split(";")[0].trim().toLowerCase()!=="application/json")
   return json({ok:false,error:"UNSUPPORTED_MEDIA_TYPE"},415);
  let body;try{body=await request.json()}catch{return json({ok:false,error:"INVALID_JSON"},400);}
- const {network:_n,tx_hash:_t,amount_atomic:_a,payer:_p,...gateBody}=body&&typeof body==="object"&&!Array.isArray(body)?body:{};
+ const {network:_n,tx_hash:_t,amount_atomic:_a,payer:_p,settled_via:_sv,...gateBody}=body&&typeof body==="object"&&!Array.isArray(body)?body:{};
  const parsed=parseRequest(gateBody,now);
  if(!parsed)return json({ok:false,error:"INVALID_RISK_GATE_REQUEST"},400);
  if(!parsed.category)return json({ok:false,error:"STORE_CATEGORY_REQUIRED"},400);
@@ -108,7 +163,8 @@ export async function storeRiskGateUsdcD1(request,env,now=Date.now()){
  const txHash=String(body?.tx_hash??"").trim().toLowerCase();
  const amountAtomic=String(body?.amount_atomic??"").trim();
  const payer=body?.payer?String(body.payer).trim().toLowerCase():null;
- if(!VALID_NETWORKS.has(network)||!TX_RE.test(txHash)||!/^[1-9][0-9]*$/.test(amountAtomic))
+ const settledVia=String(body?.settled_via??"").trim();
+ if(!VALID_NETWORKS.has(network)||!TX_RE.test(txHash)||!/^[1-9][0-9]*$/.test(amountAtomic)||!settledVia||settledVia.length>256)
   return json({ok:false,error:"INVALID_USDC_RECEIPT_BINDING"},400);
 
 let facts,decision,streamGro=null,legacyGro=null;
@@ -213,6 +269,7 @@ let facts,decision,streamGro=null,legacyGro=null;
  let signature;try{signature=await signProgressiveDecision(payload,env)}
  catch{return json({ok:false,error:"RISK_GATE_DECISION_SIGNER_UNAVAILABLE"},503);}
 
+ let paymentAttribution=null;
  if(chargeable){
   const nowIso=new Date(now).toISOString();
   try{
@@ -220,16 +277,96 @@ let facts,decision,streamGro=null,legacyGro=null;
     network TEXT NOT NULL, tx_hash TEXT NOT NULL, request_id TEXT NOT NULL,
     tier TEXT NOT NULL, amount_atomic TEXT NOT NULL, payer TEXT,
     occurred_at TEXT NOT NULL, PRIMARY KEY (network, tx_hash))`).run();
-   await env.DB.prepare(`INSERT INTO usdc_pay_per_call_receipts
+   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution (
+    network TEXT NOT NULL, chain_id INTEGER, tx_hash TEXT NOT NULL,
+    request_id TEXT NOT NULL, idempotency_key TEXT, product TEXT NOT NULL,
+    subject_type TEXT, subject_id TEXT, country_iso3 TEXT,
+    origin_country_iso3 TEXT, destination_country_iso3 TEXT, category TEXT,
+    tier TEXT NOT NULL, amount_atomic TEXT NOT NULL, amount_usdc TEXT NOT NULL,
+    payer TEXT, settlement_status TEXT NOT NULL, settlement_provider TEXT, delivery_status TEXT NOT NULL,
+    attribution_status TEXT NOT NULL, decision_payload_sha256 TEXT,
+    decision_signature_key_id TEXT, decision_signature_scheme TEXT,
+    source_gro_id TEXT, signed_at TEXT, created_at TEXT NOT NULL,
+    PRIMARY KEY (network, tx_hash))`).run();
+   await env.DB.prepare(`CREATE TABLE IF NOT EXISTS usdc_pay_per_call_attribution_meta (
+    migration_key TEXT PRIMARY KEY, value TEXT NOT NULL, created_at TEXT NOT NULL)`).run();
+   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_created
+    ON usdc_pay_per_call_attribution(created_at)`).run();
+   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_payer
+    ON usdc_pay_per_call_attribution(payer)`).run();
+   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_request
+    ON usdc_pay_per_call_attribution(request_id)`).run();
+   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_tier
+    ON usdc_pay_per_call_attribution(tier,category)`).run();
+   await env.DB.prepare(`CREATE UNIQUE INDEX IF NOT EXISTS idx_usdc_pay_per_call_attribution_idempotency
+    ON usdc_pay_per_call_attribution(idempotency_key) WHERE idempotency_key IS NOT NULL`).run();
+   await env.DB.prepare(`CREATE TRIGGER IF NOT EXISTS trg_usdc_pay_per_call_attribution_no_update
+    BEFORE UPDATE ON usdc_pay_per_call_attribution
+    BEGIN SELECT RAISE(ABORT,'USDC_PAY_PER_CALL_ATTRIBUTION_APPEND_ONLY'); END`).run();
+   await env.DB.prepare(`CREATE TRIGGER IF NOT EXISTS trg_usdc_pay_per_call_attribution_no_delete
+    BEFORE DELETE ON usdc_pay_per_call_attribution
+    BEGIN SELECT RAISE(ABORT,'USDC_PAY_PER_CALL_ATTRIBUTION_APPEND_ONLY'); END`).run();
+   const backfillMarker=await env.DB.prepare(`SELECT migration_key FROM usdc_pay_per_call_attribution_meta
+    WHERE migration_key=?`).bind("legacy_receipts_backfilled_v1").first();
+   const needsLegacyBackfill=!backfillMarker;
+   paymentAttribution=buildUsdcPayPerCallAttribution({
+    network,txHash,parsed,amountAtomic,payer,settledVia,payload,signature,nowIso
+   });
+   if(typeof env.DB.batch!=="function")throw new Error("D1_BATCH_UNAVAILABLE");
+   const receiptInsert=env.DB.prepare(`INSERT INTO usdc_pay_per_call_receipts
     (network,tx_hash,request_id,tier,amount_atomic,payer,occurred_at)
-    VALUES(?,?,?,?,?,?,?)`).bind(network,txHash,parsed.request_id,parsed.tier,
-      amountAtomic,payer,nowIso).run();
+    VALUES(?,?,?,?,?,?,?)`).bind(network,paymentAttribution.tx_hash,parsed.request_id,parsed.tier,
+      amountAtomic,paymentAttribution.payer,nowIso);
+   const attributionInsert=env.DB.prepare(`INSERT INTO usdc_pay_per_call_attribution
+    (network,chain_id,tx_hash,request_id,idempotency_key,product,subject_type,subject_id,country_iso3,
+     origin_country_iso3,destination_country_iso3,category,tier,amount_atomic,
+     amount_usdc,payer,settlement_status,settlement_provider,delivery_status,attribution_status,
+     decision_payload_sha256,decision_signature_key_id,decision_signature_scheme,
+     source_gro_id,signed_at,created_at)
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(
+     paymentAttribution.network,paymentAttribution.chain_id,paymentAttribution.tx_hash,paymentAttribution.request_id,
+     paymentAttribution.idempotency_key,paymentAttribution.product,paymentAttribution.subject_type,paymentAttribution.subject_id,
+     paymentAttribution.country_iso3,paymentAttribution.origin_country_iso3,
+     paymentAttribution.destination_country_iso3,paymentAttribution.category,
+     paymentAttribution.tier,paymentAttribution.amount_atomic,paymentAttribution.amount_usdc,
+     paymentAttribution.payer,paymentAttribution.settlement_status,paymentAttribution.settlement_provider,
+     paymentAttribution.delivery_status,paymentAttribution.attribution_status,
+     paymentAttribution.decision_payload_sha256,paymentAttribution.decision_signature_key_id,
+     paymentAttribution.decision_signature_scheme,paymentAttribution.source_gro_id,
+     paymentAttribution.signed_at,paymentAttribution.created_at);
+   // Backfill legacy receipts once; keep unknown historic fields null and explicitly partial.
+   const batchStatements=[];
+   if(needsLegacyBackfill){
+    batchStatements.push(env.DB.prepare(`INSERT OR IGNORE INTO usdc_pay_per_call_attribution
+     (network,chain_id,tx_hash,request_id,product,subject_type,subject_id,country_iso3,
+      origin_country_iso3,destination_country_iso3,category,tier,amount_atomic,amount_usdc,
+      payer,settlement_status,delivery_status,attribution_status,created_at)
+     SELECT network,
+      CASE network WHEN 'base' THEN 8453 WHEN 'polygon' THEN 137 WHEN 'arc' THEN 5042 ELSE NULL END,
+      tx_hash,request_id,'risk_gate_bundle',NULL,NULL,NULL,NULL,NULL,NULL,tier,amount_atomic,
+      printf('%.6f',CAST(amount_atomic AS REAL)/1000000.0),LOWER(payer),
+      CASE WHEN request_id LIKE 'xlayer:okx-review:%' THEN 'SIMULATED_REVIEW' ELSE 'LEGACY_RECEIPT_RECORDED' END,
+      CASE WHEN request_id LIKE 'xlayer:okx-review:%' THEN 'SIMULATED_REVIEW_ONLY' ELSE 'LEGACY_SIGNED_HASH_UNAVAILABLE' END,
+      CASE WHEN request_id LIKE 'xlayer:okx-review:%' THEN 'SIMULATED_NOT_REVENUE' ELSE 'LEGACY_PARTIAL' END,
+      occurred_at
+     FROM usdc_pay_per_call_receipts`));
+   }
+   if(!paymentAttribution.is_simulated)batchStatements.push(receiptInsert);
+   batchStatements.push(attributionInsert);
+   if(needsLegacyBackfill)batchStatements.push(env.DB.prepare(`INSERT OR IGNORE INTO usdc_pay_per_call_attribution_meta
+    (migration_key,value,created_at) VALUES(?,?,?)`).bind(
+     "legacy_receipts_backfilled_v1","complete",nowIso));
+   // D1 batch is atomic: never record a receipt without its signed-object attribution or backfill marker.
+   await env.DB.batch(batchStatements);
   }catch(error){
    const msg=String(error?.message??"");
+   if(msg.includes("idempotency_key"))
+    return json({ok:false,error:"USDC_REQUEST_ALREADY_USED"},409);
    if(msg.includes("UNIQUE")||msg.includes("PRIMARY KEY"))
     return json({ok:false,error:"USDC_TX_ALREADY_USED"},409);
-   return json({ok:false,error:"USDC_RECEIPT_PERSIST_FAILED"},503);
+   return json({ok:false,error:"USDC_RECEIPT_ATTRIBUTION_PERSIST_FAILED"},503);
   }
  }
- return json({ok:true,...payload,decision_signed_payload:payload,...signature},200);
+ return json({ok:true,...payload,decision_signed_payload:payload,...signature,
+  ...(paymentAttribution?{payment_attribution:paymentAttribution}:{})},200);
 }

@@ -105,16 +105,39 @@ async function queryD1(sql) {
 }
 
 async function collectRevenueAndTraffic() {
-  const [baseBal, polyBal, cfTraffic, payPerCallRows, predgeRows] = await Promise.all([
+  const [baseBal, polyBal, cfTraffic, payPerCallRows, payPerCallAttributionRows, predgeRows] = await Promise.all([
     fetchUsdcBalance("https://mainnet.base.org", "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", MERCHANT_WALLET),
     fetchUsdcBalance("https://polygon-bor-rpc.publicnode.com", "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", MERCHANT_WALLET),
     fetchCloudflareTraffic(),
     queryD1(`SELECT
-      COUNT(*) AS total_calls,
-      COALESCE(SUM(CAST(amount_atomic AS REAL)), 0) / 1000000.0 AS total_usdc,
-      SUM(CASE WHEN occurred_at >= datetime('now', '-1 day') THEN 1 ELSE 0 END) AS calls_24h,
-      COALESCE(SUM(CASE WHEN occurred_at >= datetime('now', '-1 day') THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS usdc_24h
+      SUM(CASE WHEN request_id NOT LIKE 'xlayer:okx-review:%' THEN 1 ELSE 0 END) AS total_calls,
+      COUNT(DISTINCT CASE WHEN request_id NOT LIKE 'xlayer:okx-review:%' THEN payer END) AS unique_payers,
+      GROUP_CONCAT(DISTINCT CASE WHEN request_id NOT LIKE 'xlayer:okx-review:%' THEN tier END) AS tiers,
+      GROUP_CONCAT(DISTINCT CASE WHEN request_id NOT LIKE 'xlayer:okx-review:%' THEN network END) AS networks,
+      COALESCE(SUM(CASE WHEN request_id NOT LIKE 'xlayer:okx-review:%' THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS total_usdc,
+      SUM(CASE WHEN request_id NOT LIKE 'xlayer:okx-review:%' AND julianday(occurred_at) >= julianday('now', '-1 day') THEN 1 ELSE 0 END) AS calls_24h,
+      COALESCE(SUM(CASE WHEN request_id NOT LIKE 'xlayer:okx-review:%' AND julianday(occurred_at) >= julianday('now', '-1 day') THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS usdc_24h,
+      SUM(CASE WHEN request_id LIKE 'xlayer:okx-review:%' THEN 1 ELSE 0 END) AS simulated_review_calls
       FROM usdc_pay_per_call_receipts`),
+    queryD1(`SELECT
+      COUNT(*) AS total_records,
+      SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' THEN 1 ELSE 0 END) AS total_attributions,
+      COUNT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN payer END) AS unique_payers,
+      COALESCE(SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS total_usdc,
+      COALESCE(SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' AND julianday(created_at) >= julianday('now', '-1 day') THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS usdc_24h,
+      SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' AND julianday(created_at) >= julianday('now', '-1 day') THEN 1 ELSE 0 END) AS attributions_24h,
+      COUNT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' AND julianday(created_at) >= julianday('now', '-1 day') THEN payer END) AS payers_24h,
+      SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' AND attribution_status='FULL' THEN 1 ELSE 0 END) AS full_attributions,
+      SUM(CASE WHEN settlement_status='SETTLED_VERIFIED' AND attribution_status!='FULL' THEN 1 ELSE 0 END) AS partial_attributions,
+      SUM(CASE WHEN settlement_status='LEGACY_RECEIPT_RECORDED' THEN 1 ELSE 0 END) AS legacy_receipts,
+      SUM(CASE WHEN settlement_status='SIMULATED_REVIEW' THEN 1 ELSE 0 END) AS simulated_reviews,
+      SUM(CASE WHEN settlement_status='SIMULATED_REVIEW' AND settlement_provider='okx_official_review_test' THEN 1 ELSE 0 END) AS new_simulated_reviews,
+      GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN tier END) AS tiers,
+      GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN category END) AS categories,
+      GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN network END) AS networks,
+      GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN chain_id END) AS chain_ids,
+      GROUP_CONCAT(DISTINCT CASE WHEN settlement_status='SETTLED_VERIFIED' THEN settlement_provider END) AS settlement_providers
+      FROM usdc_pay_per_call_attribution`),
     queryD1(`SELECT COUNT(*) AS total_calls FROM predge_paid_risk_gate_usage_ledger`),
   ]);
 
@@ -129,9 +152,16 @@ async function collectRevenueAndTraffic() {
 
   if (payPerCallRows && payPerCallRows[0]) {
     const r = payPerCallRows[0];
-    lines.push(`- x402 Pay-Per-Call USDC (24h): **${r.calls_24h ?? 0}** paid calls (**$${Number(r.usdc_24h ?? 0).toFixed(2)} USDC**) | All-time: **${r.total_calls ?? 0}** calls (**$${Number(r.total_usdc ?? 0).toFixed(2)} USDC**)`);
+    lines.push(`- x402 Pay-Per-Call USDC (24h): **${r.calls_24h ?? 0}** paid calls (**${Number(r.usdc_24h ?? 0).toFixed(2)} USDC**) | All-time: **${r.total_calls ?? 0}** calls (**${Number(r.total_usdc ?? 0).toFixed(2)} USDC**) from **${r.unique_payers ?? 0}** payer wallets | Legacy simulated reviewer receipts excluded: **${r.simulated_review_calls ?? 0}** | Tiers: ${r.tiers || "n/a"} | Networks: ${r.networks || "n/a"}`);
   } else {
     lines.push("- D1 x402 revenue: skipped or table empty");
+  }
+
+  if (payPerCallAttributionRows && payPerCallAttributionRows[0]) {
+    const a = payPerCallAttributionRows[0];
+    lines.push(`- Risk Gate payment attribution (24h): **${a.attributions_24h ?? 0}** signed-object records / **${Number(a.usdc_24h ?? 0).toFixed(2)} USDC** from **${a.payers_24h ?? 0}** payer wallets | All-time verified: **${a.total_attributions ?? 0}** records / **${Number(a.total_usdc ?? 0).toFixed(2)} USDC** / **${a.unique_payers ?? 0}** unique payer wallets | Full: **${a.full_attributions ?? 0}** | Partial: **${a.partial_attributions ?? 0}** | Legacy receipts: **${a.legacy_receipts ?? 0}** | New simulated reviewer checks (excluded from revenue): **${a.new_simulated_reviews ?? 0}** | Tiers: ${a.tiers || "n/a"} | Categories: ${a.categories || "n/a"} | Networks: ${a.networks || "n/a"} | Chain IDs: ${a.chain_ids || "n/a"} | Providers: ${a.settlement_providers || "n/a"}`);
+  } else {
+    lines.push("- Risk Gate payment attribution: skipped (table is bootstrapped on the first successful paid delivery)");
   }
 
   if (predgeRows && predgeRows[0]) {
