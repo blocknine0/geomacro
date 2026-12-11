@@ -9,7 +9,7 @@ export const HOT_100_SEO_COUNTRIES = ["USA", "CHN", "IND", "DEU", "GBR", "JPN", 
 export const Route = createFileRoute("/countries/$iso3")({
   head: ({ params }) => {
     const code = (params.iso3 || "").toUpperCase();
-    const country = country195ByIso3.get(code);
+    const country = country195ByIso3(code);
     const name = country?.name ?? code;
     const title = `${name} (${code}) Geopolitical, FX & Sanctions Risk Gate API | GeoMacro`;
     const description = `Pre-execution geopolitical, macro/FX, critical minerals, sanctions, and trade corridor risk gate for ${name} (${code}). Ed25519-signed JSON, $0 on insufficient evidence.`;
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/countries/$iso3")({
 function CountryRiskSeoPage() {
   const { iso3 } = Route.useParams();
   const code = (iso3 || "").toUpperCase();
-  const country = country195ByIso3.get(code);
+  const country = country195ByIso3(code);
 
   if (!country) {
     return (
