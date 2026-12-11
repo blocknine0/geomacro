@@ -27,7 +27,8 @@ describe("Coinbase x402 adaptive availability boundary", () => {
     const rail = availabilityRoute.indexOf("config = getCoinbaseX402Config()");
     expect(qualified).toBeGreaterThan(0);
     expect(rail).toBeGreaterThan(qualified);
-    expect(availabilityRoute).toContain("allowPublicDemoRequest(request");
+    expect(availabilityRoute).toContain("allowPublicDemoRequest(clientRequest");
+    expect(availabilityRoute).toContain("clientRequest: Request = request");
     expect(availabilityRoute).toContain('namespace: "coinbase-store-no-funds-readiness"');
     expect(availabilityRoute).toContain("data_deliverable_without_payment: availability.deliverable");
     expect(availabilityRoute).toContain("availability: dataStatus");
