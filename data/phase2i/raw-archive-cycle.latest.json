@@ -1,8 +1,8 @@
 {
   "schema": "geomacro.phase2ib.governed-raw-archive-cycle.v1",
-  "production_main_sha": "221c7b16792b3ccbadb06e8455597ac3582c2d47",
-  "github_run_id": "48670606702",
-  "checked_at": "2026-12-10T23:17:03.687Z",
+  "production_main_sha": "f12cd244ceb3827b4d5bf77aec9644e37a5baa6c",
+  "github_run_id": "48814196869",
+  "checked_at": "2026-12-11T15:31:21.110Z",
   "provider_maintenance_admitted": true,
   "archive_schedule": "EVERY_SIX_HOURS_00_06_12_18_UTC",
   "archive_cycle_hours": 6,
