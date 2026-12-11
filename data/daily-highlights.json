@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-11T04:12:22.539Z",
+  "generated_at": "2026-12-11T08:01:17.276Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,63 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "macro-fad8f818",
+      "category": "macro",
+      "title": "Geomacro finds Semiannual: reported on Currency and Monetary Control (Summary)",
+      "why_it_matters": "External-balance releases can affect currency-liquidity and cross-border settlement considerations; this does not indicate a directional FX prediction.",
+      "what_changed": "Semiannual reported on Currency and Monetary Control (Summary).",
+      "geography": null,
+      "development_type": "research",
+      "topic": "FX and external balances",
+      "published_at": "2026-12-11T05:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Bank of Japan"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-1b2c1307",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning Iran’s repression carries chilling echoes of the response to the Women, Life, Freedom movement · United Kingdom",
+      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
+      "what_changed": "United Kingdom issued a statement at the UN Third Committee concerning Iran’s repression carries chilling echoes of the response to the Women, Life, Freedom movement. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "announcement",
+      "topic": "foreign policy",
+      "published_at": "2026-12-10T21:25:08.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-b0cc6ec2",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council: told Restrictions on Women Undermining Afghanistan’s Future · Afghanistan",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "Security Council told Restrictions on Women Undermining Afghanistan’s Future. Country or region mentioned: Afghanistan.",
+      "geography": "Afghanistan",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-10T21:06:30.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-032e8ff6",
       "category": "geopolitics",
@@ -278,25 +335,6 @@
       "severity": null
     },
     {
-      "id": "geopolitics-dd5c4189",
-      "category": "geopolitics",
-      "title": "Geomacro finds Security Council: extended Al-Shabaab Sanctions Measures concerning Somalia, Renews Panel of Experts’ Mandate, Adopting Resolution 2839 (2026) · Somalia",
-      "why_it_matters": "Official sanctions-related developments can affect settlement, trade routing and cross-border exposure. The direction and enforceability of any change still need case-specific review.",
-      "what_changed": "Security Council extended Al-Shabaab Sanctions Measures concerning Somalia, Renews Panel of Experts’ Mandate, Adopting Resolution 2839 (2026). Country or region mentioned: Somalia.",
-      "geography": "Somalia",
-      "development_type": "trade restriction",
-      "topic": "sanctions and trade restrictions",
-      "published_at": "2026-12-01T00:23:31.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "United Nations"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
       "id": "macro-332e43f3",
       "category": "macro",
       "title": "Geomacro finds Statistics Canada published GDP estimates for September 2026 · Canada",
@@ -373,25 +411,6 @@
       "severity": null
     },
     {
-      "id": "geopolitics-fa0e87a4",
-      "category": "geopolitics",
-      "title": "Geomacro finds United Kingdom issued a statement concerning Technology will not make peace for us, but used well, it can help us to build, protect and support it · United Kingdom",
-      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
-      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning Technology will not make peace for us, but used well, it can help us to build, protect and support it. Country or region mentioned: United Kingdom.",
-      "geography": "United Kingdom",
-      "development_type": "security",
-      "topic": "security and diplomacy",
-      "published_at": "2026-11-24T19:27:20.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Contains public sector information licensed under the Open Government Licence v3.0."
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
       "id": "macro-d781288b",
       "category": "macro",
       "title": "Geomacro finds Statistics Canada published employment figures for September 2026 · Canada",
@@ -462,25 +481,6 @@
       "observed_release_count": 1,
       "sources_credited": [
         "Federal Reserve Board"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-e19af56c",
-      "category": "macro",
-      "title": "Geomacro finds Statistics Canada published employment figures for September 2026 · Canada",
-      "why_it_matters": "Official economic and labour statistics can inform macroeconomic demand, income and currency-risk context. Data values and period-specific direction require the underlying published table.",
-      "what_changed": "Statistics Canada published employment figures for September 2026. The available metadata does not establish the numerical value or change. Country or region mentioned: Canada.",
-      "geography": "Canada",
-      "development_type": "official update",
-      "topic": "official economic statistics",
-      "published_at": "2026-11-18",
-      "date_precision": "day",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Statistics Canada"
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,

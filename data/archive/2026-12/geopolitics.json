@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-11T04:12:22.539Z",
+  "updated_at": "2026-12-11T08:01:17.276Z",
   "signals": [
     {
       "id": "geopolitics-37b20375",
@@ -845,6 +845,25 @@
       "severity": null
     },
     {
+      "id": "geopolitics-1b2c1307",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning Iran’s repression carries chilling echoes of the response to the Women, Life, Freedom movement · United Kingdom",
+      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
+      "what_changed": "United Kingdom issued a statement at the UN Third Committee concerning Iran’s repression carries chilling echoes of the response to the Women, Life, Freedom movement. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "announcement",
+      "topic": "foreign policy",
+      "published_at": "2026-12-10T21:25:08.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
       "id": "geopolitics-a6362079",
       "category": "geopolitics",
       "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Lebanon (LBN)",
@@ -862,6 +881,25 @@
       "observed_release_count": 1,
       "sources_credited": [],
       "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-b0cc6ec2",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council: told Restrictions on Women Undermining Afghanistan’s Future · Afghanistan",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "Security Council told Restrictions on Women Undermining Afghanistan’s Future. Country or region mentioned: Afghanistan.",
+      "geography": "Afghanistan",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-10T21:06:30.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
     },
