@@ -83,7 +83,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Reject unknown D1 IDs and unauthorized metadata binding, no network
@@ -101,7 +101,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Probe eighteen active official transports and retain three quarantined routes
@@ -219,7 +219,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node 22 for approved ReliefWeb private metadata discovery
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Probe approved ReliefWeb once with no Supabase B2 D1 or x402 traffic
@@ -263,7 +263,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Probe USGS, Treasury, Federal Register (context only)
@@ -311,7 +311,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Audit actual public HTTP and no-key RSS sources; remain red on unavailable candidates
@@ -352,7 +352,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Probe one rotating bounded public source group
@@ -385,7 +385,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Check MARAD NBU and JOGMEC first-party public context endpoints
@@ -432,7 +432,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node.js 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Prove 195 country x 3 category D1 readiness metadata without identities
@@ -483,7 +483,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Node 22 for no-key official maritime sources
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Prove independent MARAD/ReCAAP/MSCIO fail-closed provenance contract
@@ -511,7 +511,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Verify UKMTO index bounded extraction and fail-closed regression
@@ -532,7 +532,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Apply 24-hour low-quota provider-denial backoff
