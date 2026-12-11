@@ -11,6 +11,8 @@ on:
       - feature/global-intelligence-v1
   workflow_dispatch:
 
+permissions: read-all
+
 jobs:
   structural-and-unit:
     runs-on: ubuntu-latest
