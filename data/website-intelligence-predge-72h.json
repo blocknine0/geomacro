@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-11T08:04:23.833Z",
+  "checked_at": "2026-12-11T09:28:51.804Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -18,7 +18,7 @@
     "macro": 176,
     "rare_earth": 63
   },
-  "source_native_ids_sha256": "4e2caf5ed897559a1d59b7e4efe8c0ee244dd2ec12c2e05dd4c6471fc6db9521",
+  "source_native_ids_sha256": "e589a348a54df7ac3b93d713d299f267331de805696c254629c980257ddbdf8b",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,25 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "geopolitics-191b12e5",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom: condemned Russian disinformation and reaffirms support for Ukraine: UK statement to the OSCE · United Kingdom",
+      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
+      "what_changed": "United Kingdom condemned Russian disinformation and reaffirms support for Ukraine: UK statement to the OSCE. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "announcement",
+      "topic": "foreign policy",
+      "published_at": "2026-12-11T08:42:04.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "macro-2db975b8",
       "category": "macro",
@@ -12577,27 +12596,6 @@
       "event_action": "Reported Update",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-09T15:39:06.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-c2475ff9",
-      "category": "geopolitics",
-      "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Sudan (SDN)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Sudan; direction is uncertain (a watchpoint with direction not yet established).",
-      "why_it_matters": "WHY IT MATTERS — Risk: uncertain geopolitical security pressure in Sudan → Downstream effect: routing, transit continuity and insurance costs may shift → Price impact channel: regional freight and war-risk insurance rates. Action Posture: REQUIRE_APPROVAL.",
-      "topic": "geopolitical security",
-      "geography": "Sudan",
-      "country_iso3": "SDN",
-      "corridor": null,
-      "event_direction": "uncertain",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-09T15:30:56.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
