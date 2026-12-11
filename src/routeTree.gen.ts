@@ -53,6 +53,7 @@ import { Route as ApiRiskGateRouteImport } from './routes/api.risk-gate'
 import { Route as ApiRiskGateReadinessRouteImport } from './routes/api.risk-gate-readiness'
 import { Route as ApiRiskObjectKeysRouteImport } from './routes/api.risk-object-keys'
 import { Route as AvChatRouteImport } from './routes/av.chat'
+import { Route as CountriesIso3RouteImport } from './routes/countries.$iso3'
 import { Route as DocsSlugRouteImport } from './routes/docs_.$slug'
 import { Route as DocsGriArchitectureRouteImport } from './routes/docs_.gri-architecture'
 import { Route as EventEventIdRouteImport } from './routes/event.$eventId'
@@ -329,6 +330,11 @@ const ApiRiskObjectKeysRoute = ApiRiskObjectKeysRouteImport.update({
 const AvChatRoute = AvChatRouteImport.update({
   id: '/av/chat',
   path: '/av/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountriesIso3Route = CountriesIso3RouteImport.update({
+  id: '/countries/$iso3',
+  path: '/countries/$iso3',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsSlugRoute = DocsSlugRouteImport.update({
@@ -685,6 +691,7 @@ export interface FileRoutesByFullPath {
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
   '/av/chat': typeof AvChatRoute
+  '/countries/$iso3': typeof CountriesIso3Route
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
@@ -788,6 +795,7 @@ export interface FileRoutesByTo {
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
   '/av/chat': typeof AvChatRoute
+  '/countries/$iso3': typeof CountriesIso3Route
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
@@ -892,6 +900,7 @@ export interface FileRoutesById {
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
   '/av/chat': typeof AvChatRoute
+  '/countries/$iso3': typeof CountriesIso3Route
   '/docs_/$slug': typeof DocsSlugRoute
   '/docs_/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
@@ -997,6 +1006,7 @@ export interface FileRouteTypes {
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
     | '/av/chat'
+    | '/countries/$iso3'
     | '/docs/$slug'
     | '/docs/gri-architecture'
     | '/event/$eventId'
@@ -1100,6 +1110,7 @@ export interface FileRouteTypes {
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
     | '/av/chat'
+    | '/countries/$iso3'
     | '/docs/$slug'
     | '/docs/gri-architecture'
     | '/event/$eventId'
@@ -1203,6 +1214,7 @@ export interface FileRouteTypes {
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
     | '/av/chat'
+    | '/countries/$iso3'
     | '/docs_/$slug'
     | '/docs_/gri-architecture'
     | '/event/$eventId'
@@ -1307,6 +1319,7 @@ export interface RootRouteChildren {
   ApiRiskGateReadinessRoute: typeof ApiRiskGateReadinessRoute
   ApiRiskObjectKeysRoute: typeof ApiRiskObjectKeysRoute
   AvChatRoute: typeof AvChatRoute
+  CountriesIso3Route: typeof CountriesIso3Route
   DocsSlugRoute: typeof DocsSlugRoute
   DocsGriArchitectureRoute: typeof DocsGriArchitectureRoute
   EventEventIdRoute: typeof EventEventIdRoute
@@ -1674,6 +1687,13 @@ declare module '@tanstack/react-router' {
       path: '/av/chat'
       fullPath: '/av/chat'
       preLoaderRoute: typeof AvChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/countries/$iso3': {
+      id: '/countries/$iso3'
+      path: '/countries/$iso3'
+      fullPath: '/countries/$iso3'
+      preLoaderRoute: typeof CountriesIso3RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs_/$slug': {
@@ -2123,6 +2143,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiRiskGateReadinessRoute: ApiRiskGateReadinessRoute,
   ApiRiskObjectKeysRoute: ApiRiskObjectKeysRoute,
   AvChatRoute: AvChatRoute,
+  CountriesIso3Route: CountriesIso3Route,
   DocsSlugRoute: DocsSlugRoute,
   DocsGriArchitectureRoute: DocsGriArchitectureRoute,
   EventEventIdRoute: EventEventIdRoute,
