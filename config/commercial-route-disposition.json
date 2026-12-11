@@ -404,6 +404,10 @@
     "/v2/partner/predge/paid-risk-gate": {
       "classification": "PRODUCTION",
       "status": "PRIVATE_PILOT"
+    },
+    "/countries/$iso3": {
+      "classification": "PRODUCTION",
+      "status": "Live Hot 100 programmatic SEO country risk gate pages"
     }
   }
 }
