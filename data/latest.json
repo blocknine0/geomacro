@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.website-derived-news-feed.v1",
-  "checked_at": "2026-12-11T15:52:54.042Z",
+  "checked_at": "2026-12-11T18:58:28.091Z",
   "original_release_delay_minutes": 0,
   "retention_days": 3,
   "retention_hours": 72,
@@ -10,6 +10,25 @@
   "chargeable": false,
   "supabase_dependency": false,
   "signals": [
+    {
+      "id": "geopolitics-3714e5c5",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning We welcome the UN Office for Central Africa's efforts to support credible and inclusive elections · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning We welcome the UN Office for Central Africa's efforts to support credible and inclusive elections. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-11T17:56:46.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "rare_earth-2f11a00f",
       "category": "rare_earth",
@@ -6178,27 +6197,6 @@
       "event_action": "Reported Update",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-10T08:28:15.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-f6dadd4b",
-      "category": "geopolitics",
-      "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Russia (RUS)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Russia; direction is uncertain (a watchpoint with direction not yet established).",
-      "why_it_matters": "WHY IT MATTERS — Risk: uncertain geopolitical security pressure in Russia → Downstream effect: routing, transit continuity and insurance costs may shift → Price impact channel: regional freight and war-risk insurance rates. Action Posture: REQUIRE_APPROVAL.",
-      "topic": "geopolitical security",
-      "geography": "Russia",
-      "country_iso3": "RUS",
-      "corridor": null,
-      "event_direction": "uncertain",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-10T08:26:21.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],

@@ -2,8 +2,27 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-11T15:52:54.042Z",
+  "updated_at": "2026-12-11T18:58:28.091Z",
   "signals": [
+    {
+      "id": "geopolitics-3714e5c5",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning We welcome the UN Office for Central Africa's efforts to support credible and inclusive elections · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning We welcome the UN Office for Central Africa's efforts to support credible and inclusive elections. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-11T17:56:46.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-636efd28",
       "category": "geopolitics",

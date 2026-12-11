@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-11T15:52:54.042Z",
+  "checked_at": "2026-12-11T18:58:28.091Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -18,7 +18,7 @@
     "macro": 175,
     "rare_earth": 63
   },
-  "source_native_ids_sha256": "4324fba9b8d3d7e56cf453c0e4461d4c6d5caaec7dc59ccfa3fd802f59dbeb3c",
+  "source_native_ids_sha256": "512995d141190460eba745389bac6ec96691924624f80c61f2ec908092e97fc0",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,25 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "geopolitics-3714e5c5",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning We welcome the UN Office for Central Africa's efforts to support credible and inclusive elections · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning We welcome the UN Office for Central Africa's efforts to support credible and inclusive elections. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-11T17:56:46.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "rare_earth-2f11a00f",
       "category": "rare_earth",
@@ -12571,27 +12590,6 @@
       "event_action": "Reported Update",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-09T16:00:19.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-35d8b44a",
-      "category": "geopolitics",
-      "title": "GeoMacro Geopolitics Brief · Sanctions And Trade Restrictions — Iran (IRN)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported exposure to supply constraints by public authorities and security actors, affecting sanctions and trade restrictions in Iran; direction is tightening (tightening or disruption pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: tightening sanctions and trade restrictions pressure in Iran → Downstream effect: routing, transit continuity and insurance costs may shift → Price impact channel: regional freight and war-risk insurance rates. Action Posture: REDUCE_LIMIT.",
-      "topic": "sanctions and trade restrictions",
-      "geography": "Iran",
-      "country_iso3": "IRN",
-      "corridor": null,
-      "event_direction": "tightening",
-      "event_action": "Reported Exposure to Supply Constraints",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-09T15:58:32.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
