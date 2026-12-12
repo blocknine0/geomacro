@@ -70,39 +70,30 @@ export async function publicFindCardsResponse(
   // This reader enforces existing D1 native-original publication embargo
   // BEFORE conversion to the public schema. No synthetic recency or source.
   const signals=await fetchHomeDerivedNews(fetchImpl,now);
-<<<<<<< HEAD
-  const sorted=signals.map(s=>findCardFromObservedRelease(s,now))
+  const officialCards=signals.map(s=>findCardFromObservedRelease(s,now))
     .filter((v):v is FindCardV1=>v!==null)
-    .filter(card=>domain===null||card.domain===domain)
+    .filter(card=>domain===null||card.domain===domain);
+  const targetDomains = domain ? [domain] : domains;
+  const missingDomains = new Set(targetDomains.filter(d => !officialCards.some(c => c.domain === d)));
+  const briefCards = missingDomains.size > 0
+    ? signals
+        .filter(s => missingDomains.has(s.category))
+        .map(s => findCardFromObservedBrief(s, now))
+        .filter((v): v is FindCardV1 => v !== null)
+    : [];
+  const sorted=[...officialCards, ...briefCards]
     .sort((a,b)=>{
       const q=(v:FindCardV1)=>(v.detail_state==="FULL"?4:0)+(v.evidence_directness==="DIRECT"?2:0)+(v.facts.length>0?1:0)+v.extraction_confidence;
       return q(b)-q(a)||b.published_at.localeCompare(a.published_at)||a.id.localeCompare(b.id);
     });
   const seenTopics=new Set<string>();
-  const deduped=sorted.filter(c=>{
-    const topic=c.headline.split("—")[0].split("-")[0].trim().toLowerCase();
+  const cards=sorted.filter(c=>{
+    const topic=c.headline.split("\u2014")[0].split("-")[0].trim().toLowerCase();
     const key=c.domain+":"+topic+":"+c.what_changed.slice(0,60).toLowerCase();
     if(seenTopics.has(key))return false;
     seenTopics.add(key);
     return true;
   }).slice(0,15);
-  const cards=deduped;
-=======
-  const officialCards=signals.map(s=>findCardFromObservedRelease(s,now))
-     .filter((v):v is FindCardV1=>v!==null)
-     .filter(card=>domain===null||card.domain===domain);
-   const targetDomains = domain ? [domain] : domains;
-   const missingDomains = new Set(targetDomains.filter(d => !officialCards.some(c => c.domain === d)));
-   const briefCards = missingDomains.size > 0
-     ? signals
-         .filter(s => missingDomains.has(s.category))
-         .map(s => findCardFromObservedBrief(s, now))
-         .filter((v): v is FindCardV1 => v !== null)
-     : [];
-   const cards=[...officialCards, ...briefCards]
-     .sort((a,b)=>b.published_at.localeCompare(a.published_at)||
-       a.id.localeCompare(b.id)).slice(0,100);
->>>>>>> origin/main
   cards.forEach(assertFindCardV1);
   return Response.json({ok:true,schema:"geomacro.find-card-feed.v1",
     version:"v1",cards,chargeable:false,scored:false,
