@@ -72,7 +72,11 @@ describe("website lock governance", () => {
     expect(intelligencePolishApproval.previous_baseline_sha).toBe(intelligenceCardsApproval.approved_ui_commit);
     const intelligencePoolApproval = config.approved_intelligence_backdated_pool_20261213;
     expect(intelligencePoolApproval.previous_baseline_sha).toBe(intelligencePolishApproval.approved_ui_commit);
-    expect(config.baseline_sha).toBe(intelligencePoolApproval.approved_ui_commit);
+    const intelligenceFullPoolApproval = config.approved_intelligence_full_archive_p3_20261213;
+    expect(intelligenceFullPoolApproval.previous_baseline_sha).toBe(intelligencePoolApproval.approved_ui_commit);
+    expect(config.baseline_sha).toBe(intelligenceFullPoolApproval.approved_ui_commit);
+    expect(intelligenceFullPoolApproval.website_lock_remains_active).toBe(true);
+    expect(intelligenceFullPoolApproval.global_risk_final_lock_unmodified).toBe(true);
     expect(intelligencePoolApproval.website_lock_remains_active).toBe(true);
     expect(intelligencePoolApproval.global_risk_final_lock_unmodified).toBe(true);
     expect(intelligencePolishApproval.website_lock_remains_active).toBe(true);
