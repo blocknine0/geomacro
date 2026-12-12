@@ -144,7 +144,7 @@ jobs:
             *) echo "::error::X402_FAILED_HEALTH_UNAPPROVED_SOURCE_EVENT"; exit 3 ;;
           esac
       - name: Install Node.js 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Prove live x402 remains no-charge while fresh data unavailable

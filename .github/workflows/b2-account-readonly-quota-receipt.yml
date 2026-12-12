@@ -39,7 +39,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v4
         with:
           node-version: '22'
       - name: Validate zero-write D1 ledger report syntax
@@ -60,7 +60,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Node.js 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v4
         with:
           node-version: '22'
       - name: Inspect actual Cloudflare account-wide D1 billing rows via GraphQL read only
