@@ -28,7 +28,7 @@ export async function publicFindCardsResponse(
       return q(b)-q(a)||b.published_at.localeCompare(a.published_at)||a.id.localeCompare(b.id);
     });
   const seenTopics=new Set<string>();
-  const deduped=cards.filter(c=>{
+  const deduped=sorted.filter(c=>{
     const topic=c.headline.split("—")[0].split("-")[0].trim().toLowerCase();
     const key=c.domain+":"+topic+":"+c.what_changed.slice(0,60).toLowerCase();
     if(seenTopics.has(key))return false;
