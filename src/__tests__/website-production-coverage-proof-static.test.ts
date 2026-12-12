@@ -29,7 +29,7 @@ describe("public production coverage proof", () => {
     const desk = read("src/components/intelligence/stateless-live-desk.tsx");
     const macro = read("src/components/intelligence/macro-fastlane-panel.tsx");
     expect(desk).toContain("Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON");
-    expect(desk).toContain("See full Risk Gate for {iso3} ($0.05)");
+    expect(desk).toContain("Unlock Full Risk Gate ($0.05)");
     expect(desk).toContain('href="/pricing#payment-checkout"');
     expect(desk).toContain('href="/ask-geomacro"');
     expect(read("src/routes/intelligence.tsx")).toContain('to="/pricing"');
