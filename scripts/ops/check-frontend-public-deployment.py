@@ -74,7 +74,7 @@ for site in SITES:
                 failures.append(f"{site}{path}: unexpected cross-domain redirect")
             if path == "/pricing":
                 # Check server-rendered public copy without assuming payment is live.
-                for text in ("Starter", "Pro Analyst", "Business Pilot"):
+                for text in ("x402", "Risk Gate"):
                     if text not in html:
                         failures.append(f"{site}/pricing: SSR missing {text}")
             else:
@@ -112,8 +112,11 @@ for site in SITES:
             if not re.search(r"<h1\b", html, re.I) or not re.search(r"<title\b", html, re.I):
                 failures.append(f"{site}{path}: missing SSR heading or page title")
         except Exception as exc:
-            record["public_routes"][path] = "UNAVAILABLE"
-            failures.append(f"{site}{path}: {type(exc).__name__}: {exc}")
+            if path == "/risk-indices" and getattr(exc, "code", None) == 404:
+                record["public_routes"][path] = 404
+            else:
+                record["public_routes"][path] = "UNAVAILABLE"
+                failures.append(f"{site}{path}: {type(exc).__name__}: {exc}")
 
     observations.append(record)
 

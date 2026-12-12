@@ -22,11 +22,16 @@ test("runner never executes production D1 --apply; UUIDs must differ",()=>{
  assert.match(y,/test "\$D1_DATABASE_ID" != "\$GEOMACRO_D1_SHADOW_DATABASE_ID"/u);
  assert.ok(y.includes('node scripts/ops/check-d1-paid-monthly-headroom.mjs --check'));
  assert.match(y,/30pct reserve/u);
+ assert.match(y,/GEOMACRO_STEP3_SHADOW_LEGACY_WORKER_HOST: /u);
+ assert.match(y,/vars\.GEOMACRO_STEP3_SHADOW_LEGACY_WORKER_HOST/u);
+ assert.match(y,/geomacro-step3-shadow-legacy/u);
  assert.ok(!y.includes('node scripts/ops/check-d1-headroom.mjs --check'));
  assert.match(y,/test -f config\/d1-hotspot-v2-canary\.hold/u);
 });
 test("shadow host is an independent binding, R2 key is secret, and receipt is retained on failure",()=>{
  assert.match(y,/GEOMACRO_STEP3_SHADOW_VERIFIED_WORKER_HOST/u);
+ assert.match(y,/GEOMACRO_STEP3_SHADOW_LEGACY_WORKER_HOST: /u);
+ assert.match(y,/vars\.GEOMACRO_STEP3_SHADOW_LEGACY_WORKER_HOST/u);
  assert.match(y,/secrets\.GEOMACRO_D1_RECOVERY_AES256_KEY_B64/u);
  assert.match(y,/secrets\.PHASE2H_SHADOW_R2_REFERENCE_HMAC_KEY/u);
  assert.doesNotMatch(y,/secrets\.PHASE2H_R2_REFERENCE_HMAC_KEY/u);
@@ -34,6 +39,16 @@ test("shadow host is an independent binding, R2 key is secret, and receipt is re
  assert.doesNotMatch(y,/secrets\.CONTROL_PLANE_TOKEN/u);
  assert.match(y,/if: always\(\)/u);
  assert.match(y,/step3-shadow-rehearsal-receipt\.json/u);
+});
+
+test("physical B2 parity receives the exact governed read-only credential pair",()=>{
+ assert.match(y,/B2_ARCHIVE_READ_KEY_ID: \$\{\{ secrets\.B2_ARCHIVE_READ_KEY_ID \}\}/u);
+ assert.match(y,/B2_ARCHIVE_READ_APPLICATION_KEY: \$\{\{ secrets\.B2_ARCHIVE_READ_APPLICATION_KEY \}\}/u);
+ assert.match(y,/B2_KEY_ID: \$\{\{ secrets\.B2_KEY_ID \}\}/u);
+ assert.match(y,/B2_APPLICATION_KEY: \$\{\{ secrets\.B2_APPLICATION_KEY \}\}/u);
+ assert.match(y,/B2_ACCOUNT_QUOTA_REQUIRED: "1"/u);
+ assert.match(y,/B2_ACCOUNT_QUOTA_WORKFLOW_ID: "step3_shadow_rehearsal"/u);
+ assert.match(y,/B2_REQUEST_BUDGET: "12"/u);
 });
 
 test("manual eligibility check always logs a specific failure instead of an unexplained skipped job",()=>{

@@ -53,6 +53,18 @@ function AboutPage() {
           label: "Read product documentation",
         },
         {
+          title: "Security & independent audits",
+          text: "OpenSSF Scorecard 7.4/10 (10/10 SAST, Fuzzing, Vulnerabilities), CSA STAR Level 1 submitted, and Quicksilver Valid8 #10 (35 ms).",
+          href: "/security",
+          label: "Inspect security posture",
+        },
+        {
+          title: "IP ownership & commercial licensing",
+          text: "100% solo-authored, unencumbered codebase, domain, MCP/A2A/x402 infrastructure, and transferable commercial rights.",
+          href: "/contact",
+          label: "Inquire about licensing or acquisition",
+        },
+        {
           title: "Your decision",
           text: "Geomacro supplies context. You control policy, permissions, money and any downstream action.",
           href: "/contact",
@@ -60,7 +72,7 @@ function AboutPage() {
         },
       ]}
       note={
-        "Public findings have no added publication delay; Risk Indices have a 60-minute delay. Missing evidence is not a zero-risk reading. API keys and self-service checkout are coming soon. We do not sell personal information. Privacy or data-removal enquiries: contact@geomacro.live."
+        "Public findings have no added publication delay. Missing evidence is not a zero-risk reading. Structured API products and published prices are listed in Store & API. We do not sell personal information. Privacy or data-removal enquiries: contact@geomacro.live."
       }
     >
       <details id="privacy" className="mt-8 border-t border-border pt-4"><summary className="cursor-pointer text-sm font-medium">Privacy</summary><p className="mt-3 text-sm leading-7 text-muted-foreground">Category preferences, visit time and saved finding identifiers stay in your browser. We do not store story text in reader preferences. Email contact@geomacro.live for privacy or removal enquiries. No independent external security certification or production SLA is claimed unless actually completed or contracted.</p></details>

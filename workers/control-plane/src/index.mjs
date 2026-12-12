@@ -7,8 +7,8 @@ import {relayTelegramFlashWebhook} from './telegram-flash-relay.mjs';
 import {syncCorridorSevenDay,pruneCorridorSevenDay,corridorSevenDayStatus} from './corridor-seven-day-cache.mjs';
 import {corridorWatchTick,corridorWatchRead} from './corridor-pipeline-health.mjs';
 import {readNewsProductFactory} from './news-product-factory.mjs';
-import {serveSelfCertifiedNewsSeverityGri} from "./geomacro-news-severity-gri.mjs";
-import {readPublicMacro,loadMacroState,storeMacroState,runMacroReleaseTick} from "./macro-fastlane.mjs";
+import {serveSelfCertifiedNewsSeverityGri,serveSnapshotNewsSeverityGri} from "./geomacro-news-severity-gri.mjs";
+import {readPublicMacro,loadMacroState,storeMacroState,runMacroReleaseTick,MACRO_FASTLANE_BODY_MAX_BYTES} from "./macro-fastlane.mjs";
 import {publicSignedNews} from './public-signed-news.mjs';
 import {authorizePrivateNewsProof} from './private-news-proof-auth.mjs';
 import {handlePrivateOsint15m} from './private-osint-15m.mjs';
@@ -31,18 +31,24 @@ import {refreshMaterializedNewsPages} from "./materialized-public-news-pages.mjs
 import {refreshHot50MaterializedNews} from "./hot50-materialized-news.mjs";
 import {publicSharedDerivedNewsFeed} from "./shared-derived-news-feed.mjs";
 import {projectPublicMachineDomainResponse} from "./public-machine-domain-reuse.mjs";
-import {readNewsIntakePolicy,storeNewsIntakePolicy,admitProgressiveRiskFacts} from "./news-intake-policy.mjs";
+import {readNewsIntakePolicy,storeNewsIntakePolicy,admitProgressiveRiskFacts,projectUnverifiedProgressiveObservations} from "./news-intake-policy.mjs";
 import {predgeResearchDerivedNewsFeed} from "./predge-research-derived-news.mjs";
-import {predgeRiskGateD1,predgeRiskGateD1Readiness} from "./predge-risk-gate-d1.mjs";
+import {predgePaidRiskGateD1,predgeRiskGateD1,predgeRiskGateD1Readiness,verifyPredgePaidVerdictD1} from "./predge-risk-gate-d1.mjs";
+import {recordPredgeDeliveryObservation,reconcilePredgeDaily} from "./predge-daily-delivery-ledger.mjs";
 import {controlledRiskGateEvaluate} from "./risk-gate-controlled-bypass.mjs";
 import {DAILY_RG_CORRIDORS,runDailyRiskGates,syncDailyRiskToSupabase,cleanupDailyRiskSupabase,getDailyRiskGate} from "./daily-risk-gate-generator.mjs";
 import {readGroAutoSigningHealth} from "./gro-auto-signing-health.mjs";
-import {enqueueRiskStreamEvents,consumeRiskStreamQueue} from "./risk-stream-pipeline.mjs";
+import {enqueueRiskStreamEvents,consumeRiskStreamQueue,riskStreamRuntimeStatus,
+ readRiskStreamEventReadback} from "./risk-stream-pipeline.mjs";
+import {attestRiskStreamOriginal} from "./risk-stream-attester-bridge.mjs";
 import {dispatchRiskStreamOutbox,consumeRiskStreamDelivery} from "./risk-stream-delivery.mjs";
 import {dispatchLicensedCommercialOutbox} from "./risk-stream-commercial-outbox.mjs";
 import {runCommercialIssuerTick} from "./risk-stream-commercial-issuer.mjs";
 import {acceptScopedUntrustedRiskStreamLeads} from "./risk-stream-index-listener.mjs";
 import {runHot50AutonomousStreamTick} from "./risk-stream-autonomous-hot50.mjs";
+import {resignExpiredRiskStreamGro} from "./risk-stream-gro-resigner.mjs";
+import {readDailyNewsGros} from "./risk-stream-news-gro.mjs";
+import {readUnsignedDailyNewsGros} from "./risk-stream-unsigned-gro.mjs";
 import {runCommercialRiskHistoryAppendTick} from "./risk-stream-seven-day-chain.mjs";
 import {scheduledUnifiedRisk,unifiedRiskGateEvaluate,generateUnifiedSnapshot,syncUnifiedRiskSupabase,cleanupUnifiedRiskSupabase,runUnifiedRiskAssessmentTick,verifyUnifiedRiskDailyRemoteCensus,runUnifiedRiskSevenDayRollup} from "./unified-risk-gate.mjs";
 import {predgePilotCheckV2,publishPredgePilotCheckV2} from "./predge-pilot-check-v2.mjs";
@@ -56,6 +62,11 @@ import {backfillRiskCountryIndex} from "./phase2h-risk-country-index.mjs";
 import {groEvidenceTick,groEvidenceBackfill,groEvidenceStatus,pruneExpiredGroEvidence} from "./gro-evidence-enrichment.mjs";
 import {riskGapEnrichmentTick} from "./risk-gap-enrichment.mjs";
 import {commercialRiskGateEvaluate} from "./commercial-risk-gate.mjs";
+import {storeRiskGateD1} from "./store-risk-gate.mjs";
+import {storeRiskGateUsdcD1} from "./store-risk-gate-usdc.mjs";
+import {storeUsdcPackActivate} from "./store-usdc-pack-activate.mjs";
+import {baseUsdcAttributionHandler} from "./base-usdc-attribution.mjs";
+import {storeDodoWebhook} from "./store-dodo-webhook.mjs";
 import {readIncrementalWebsiteCategoryFeed} from "./website-incremental-feed.mjs";
 import {putUnifiedEvents,readUnifiedEvents,exportUnifiedEvents,reserveUnifiedEventArchiveSlot,verifyUnifiedB2Archive,ackUnifiedEventsArchive,pruneUnifiedEvents} from "./unified-event-stream.mjs";
 import {pingUnifiedIngestorHealth} from "./unified-ingestor-keepalive.mjs";
@@ -74,6 +85,7 @@ import {threeDomainEvidenceContinuity} from "./three-domain-evidence-continuity.
 import {deliverThreeDomainStructuredWithCacheRecovery} from "./three-domain-structured-delivery.mjs";
 import {readPublicFreeD1Cached,eligiblePublicFreeD1CacheRequest,
   eligiblePublicFreeD1MaterializedNewsPageRequest} from "./public-free-d1-cache.mjs";
+import {withPublicEtag} from "./public-http-etag.mjs";
 import {readPublicNewsR2Snapshot,publishPublicNewsR2Snapshot,PUBLIC_NEWS_R2_MAX_BYTES}
   from "./public-news-r2-offload.mjs";
 import { makeGriHistoricalContinuityMetadata } from "./global-risk-historical-status.mjs";
@@ -136,6 +148,86 @@ function json(payload, status = 200) {
   });
 }
 
+const RISK_STREAM_PUBLIC_CATEGORY=Object.freeze({
+  GEOPOLITICS:"geopolitics",MACRO_FX:"macro",CRITICAL_MINERALS:"rare_earth",
+});
+const RISK_STREAM_PUBLIC_TOPIC=Object.freeze({
+  GEOPOLITICS:"foreign policy",
+  MACRO_FX:"monetary policy",
+  CRITICAL_MINERALS:"rare-earth supply",
+});
+const RISK_STREAM_PUBLIC_PUBLISHER_TEXT=/\b(?:Reuters|Associated Press|AP News|Bloomberg|Financial Times|The Guardian|BBC News|Al Jazeera|CNBC|CNN|The New York Times|New York Times|Wall Street Journal|Nikkei|The Hindu|France-Presse|AFP|publisher|according to|reported by|published by|source(?:d)? by|risk_score_0_100|value_0_100|agent_decision|source_originals|signature_b64)\b|\b(?:risk )?score\s*[:=]\s*\d+\b|(?:https?:\/\/|www\.|[a-z0-9_-]{4,}\.(?:com|org|gov|net)\b)/iu;
+function sourceRedactedRiskStreamText(value,max){
+  if(typeof value!=="string")return null;
+  const text=value.replace(/\s+/gu," ").trim();
+  if(text.length<25||text.length>max||/[<>]/u.test(text)||
+     RISK_STREAM_PUBLIC_PUBLISHER_TEXT.test(text))return null;
+  return text;
+}
+function projectRiskStreamPublicTeaser(row,now){
+  if(!row||!/^[a-f0-9]{64}$/u.test(row.gro_id??"")||
+     !/^[A-Z]{3}$/u.test(row.country_iso3??""))return null;
+  const category=Object.hasOwn(RISK_STREAM_PUBLIC_CATEGORY,row.category)?
+    RISK_STREAM_PUBLIC_CATEGORY[row.category]:null;
+  if(!category)return null;
+  const id=`${category}-${String(row.gro_id).toLowerCase().replace(/[^0-9a-f]/g,"").slice(0,8)}`;
+  if(!/^(?:geopolitics|macro|rare_earth)-[0-9a-f]{8}$/u.test(id))return null;
+  const published=Date.parse(row.created_at??"");
+  if(!Number.isFinite(published)||published>now||published<now-24*60*60_000)return null;
+  let payload;
+  try{payload=JSON.parse(row.payload_json)}catch{return null}
+  if(payload?.schema!=="geomacro.event-stream-gro.v1"||
+     payload?.subject?.type!=="COUNTRY"||payload.subject.id!==row.country_iso3||
+     payload.category!==row.category)return null;
+  const what=sourceRedactedRiskStreamText(payload.what_happened,650)??
+    `Official update recorded for ${row.country_iso3}.`;
+  const brief=payload?.eligible_derived_score?.analyst_brief;
+  const mechanism=sourceRedactedRiskStreamText(brief?.risk_mechanism,360);
+  const downstream=sourceRedactedRiskStreamText(brief?.downstream_effects,360);
+  const whyText=mechanism&&downstream?
+    "Risk mechanism: "+mechanism+" Downstream effects: "+downstream:
+    `This official update may affect public policy and market conditions in ${row.country_iso3}.`;
+  const why=whyText.length>700?whyText.slice(0,697).trimEnd()+"...":whyText;
+  if(what.length<25||why.length<25||/[<>]/u.test(what+why)||
+     /(?:https?:\/\/|www\.)/iu.test(what+why)||
+     RISK_STREAM_PUBLIC_PUBLISHER_TEXT.test(what+why))return null;
+  return {
+    id,category,title:("Geomacro finds an official event signal for "+row.country_iso3).slice(0,240),
+    what_changed:what,why_it_matters:why,topic:RISK_STREAM_PUBLIC_TOPIC[row.category],
+    geography:row.country_iso3,
+    development_type:"official update",published_at:new Date(published).toISOString(),
+    date_precision:"exact",observed_release_count:1,sources_credited:[],
+    status:"official_release_observed_unscored",same_event_corrob_verified:false,severity:null,
+  };
+}
+async function readRiskStreamPublicTeasers(env,now=Date.now()){
+  if(!env?.DB?.prepare)return json({ok:false,error:"RISK_STREAM_PUBLIC_TEASERS_UNAVAILABLE",signals:[]},503);
+  try{
+    const {results=[]}=await env.DB.prepare(
+      "SELECT gro_id,country_iso3,category,payload_json,created_at "+
+      "FROM risk_stream_signed_gro WHERE created_at>=? AND created_at<=? "+
+      "ORDER BY created_at DESC,gro_id LIMIT 120")
+      .bind(new Date(now-24*60*60_000).toISOString(),new Date(now).toISOString()).all();
+    if(!Array.isArray(results)||results.length>120)
+      throw Error("RISK_STREAM_PUBLIC_TEASER_READ_LIMIT");
+    const byId=new Map();
+    for(const row of results){
+      const signal=projectRiskStreamPublicTeaser(row,now);
+      if(signal&&!byId.has(signal.id))byId.set(signal.id,signal);
+    }
+    const signals=[...byId.values()];
+    return Response.json({ok:true,schema:"geomacro.risk-stream-public-teasers.v1",
+      checked_at:new Date(now).toISOString(),retention_hours:24,limit:120,
+      score_free:true,source_redacted:true,signals},{headers:{
+        "Cache-Control":"public, max-age=30, stale-while-revalidate=60",
+        "X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer",
+        "Access-Control-Allow-Origin":"*",
+      }});
+  }catch{
+    return json({ok:false,error:"RISK_STREAM_PUBLIC_TEASERS_UNAVAILABLE",signals:[]},503);
+  }
+}
+
 function nowIso() {
   return new Date().toISOString();
 }
@@ -160,6 +252,41 @@ function authorized(request, env) {
   const supplied = bearer(request);
   if (!secureEqual(supplied, expected)) return { ok: false, status: 401, error: "UNAUTHORIZED" };
   return { ok: true };
+}
+
+async function observedPredgeResponse(request,env,apiVersion,handler){
+  try{
+    const response=await handler(request,env);
+    await recordPredgeDeliveryObservation({request,response,env,apiVersion});
+    return response;
+  }catch(error){
+    await recordPredgeDeliveryObservation({request,
+      response:Response.json({ok:false,error:"PREDGE_HANDLER_FAILED"},{status:500}),env,apiVersion});
+    throw error;
+  }
+}
+
+async function predgeDailyLedgerSummary(env,url){
+  const keys=[...url.searchParams.keys()];
+  if(keys.some(k=>k!=="day_utc")||url.searchParams.getAll("day_utc").length>1)
+    return json({ok:false,error:"PREDGE_DAILY_LEDGER_QUERY_INVALID"},400);
+  const day=url.searchParams.get("day_utc")??new Date().toISOString().slice(0,10);
+  const start=`${day}T00:00:00`,parsed=Date.parse(`${day}T00:00:00.000Z`);
+  if(!/^\\d{4}-\\d{2}-\\d{2}$/u.test(day)||!Number.isFinite(parsed)||new Date(parsed).toISOString().slice(0,10)!==day)
+    return json({ok:false,error:"PREDGE_DAILY_LEDGER_DAY_INVALID"},400);
+  if(!env?.DB?.prepare)return json({ok:false,error:"PREDGE_DAILY_LEDGER_UNAVAILABLE"},503);
+  const next=new Date(parsed+86400000).toISOString().slice(0,19);
+  try{
+    const created=await env.DB.prepare(`SELECT gro_id,country_iso3,category,created_at,payload_json,
+      COALESCE(json_extract(payload_json,'$.eligible_derived_score.agent_decision.tier'),
+      json_extract(payload_json,'$.agent_decision.tier'),json_extract(payload_json,'$.tier')) AS tier
+      FROM risk_stream_signed_gro WHERE created_at>=? AND created_at<?`).bind(start,next).all();
+    const deliveries=await env.DB.prepare(`SELECT gro_id,receipt_sha256,day_utc,country_iso3,category,tier,delivery_status
+      FROM risk_stream_predge_daily_delivery_ledger WHERE day_utc=?`).bind(day).all();
+    const summary=reconcilePredgeDaily({day,createdRows:created?.results??[],deliveryRows:deliveries?.results??[]});
+    return Response.json({ok:true,...summary},{headers:{"Cache-Control":"private, no-store",
+      "X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"}});
+  }catch{return json({ok:false,error:"PREDGE_DAILY_LEDGER_UNAVAILABLE"},503);}
 }
 
 async function readJson(request, maxBytes = MAX_BODY_BYTES) {
@@ -1330,10 +1457,10 @@ export default {
     // authorize paid delivery. Runs on the existing one-minute Worker cron.
     if(env?.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED==="1")
       ctx.waitUntil(runHot50AutonomousStreamTick(env,{
-        now:controller?.scheduledTime??Date.now()}).then(r=>{
+        now:controller?.scheduledTime??Date.now(),perTick:5}).then(r=>{
         if(r.status!=="HOT50_RESEARCH_TICK_D1_READBACK_PASS")
           console.warn("RISK_STREAM_HOT50_GAPFILL_HELD",r.status);
-      }).catch(()=>console.error("RISK_STREAM_HOT50_GAPFILL_UNAVAILABLE")));
+      }).catch(e=>console.error("RISK_STREAM_HOT50_GAPFILL_UNAVAILABLE",e?.message??"")));
     // Append ONLY previously reviewed, already licensed customer GROs to
     // a private verified D1/R2 seven-day history; no synthetic backfill.
     if(env?.GEOMACRO_COMMERCIAL_STREAM_RELEASE==="1"&&
@@ -1352,6 +1479,26 @@ export default {
         }).catch(()=>console.error("GEOMACRO_COMMERCIAL_ISSUER_OR_OUTBOX_HELD")));
     // Durable internal stream delivery retry; does not block real-time queue
     // evaluation and cannot issue payments or a certified risk index.
+    if(env?.RISK_STREAM_ACTIVE==="1"&&env?.DB?.prepare&&env?.DB?.batch&&
+       env?.RISK_STREAM_GRO_SIGN_PKCS8_B64&&env?.RISK_STREAM_GRO_VERIFY_SPKI_B64&&
+       new Date(controller?.scheduledTime??Date.now()).getUTCMinutes()%5===1){
+      const resignNow=controller?.scheduledTime??Date.now();
+      ctx.waitUntil((async()=>{
+        const cutoff=new Date(resignNow-72*3600000).toISOString();
+        const nowIso=new Date(resignNow).toISOString();
+        for(const cat of ["GEOPOLITICS","MACRO_FX","CRITICAL_MINERALS"]){
+          const expired=await env.DB.prepare(
+            "SELECT g.gro_id,g.country_iso3,g.category,g.event_fingerprint,g.payload_json,g.payload_sha256,g.signature_b64,g.expires_at "+
+            "FROM risk_stream_signed_gro g WHERE g.category=? AND g.expires_at<=? AND g.created_at>=? "+
+            "AND NOT EXISTS (SELECT 1 FROM risk_stream_signed_gro a WHERE a.country_iso3=g.country_iso3 AND a.category=g.category AND a.event_fingerprint=g.event_fingerprint AND a.expires_at>?) "+
+            "ORDER BY g.created_at DESC LIMIT 12"
+          ).bind(cat,nowIso,cutoff,nowIso).all();
+          for(const row of (expired?.results??[])){
+            try{await resignExpiredRiskStreamGro(env,row.gro_id,{now:resignNow,row});}catch{}
+          }
+        }
+      })().catch(()=>console.error("RISK_STREAM_3CAT_RESIGN_DEFERRED")));
+    }
     if(env?.RISK_STREAM_ACTIVE==="1"&&env?.DB?.prepare&&
        new Date(controller?.scheduledTime??Date.now()).getUTCMinutes()%5===0)
       ctx.waitUntil(dispatchRiskStreamOutbox(env).catch(()=>
@@ -1625,6 +1772,34 @@ export default {
       waitUntil:typeof ctx?.waitUntil==="function"?task=>ctx.waitUntil(task):null,
       swr:env?.GEOMACRO_D1_READ_HOTSPOT_V2==="1",
     });
+    const readCachedImmediateJournal=async(now)=>{
+      const signals=[];let first=null;
+      for(const offset of [0,250,500]){
+        const pageUrl=new URL(request.url);
+        pageUrl.pathname="/v1/public/website-derived-news-immediate";
+        pageUrl.search=offset?"?offset="+offset:"";
+        const pageRequest=new Request(pageUrl.toString(),{
+          method:"GET",headers:{Accept:"application/json"}});
+        const page=await publicReadCache(async()=>
+          await readPublicNewsR2Snapshot(pageRequest,env,now) ??
+          await readDerivedStories(env,now,offset,0,
+            eligiblePublicFreeD1MaterializedNewsPageRequest(pageRequest)||
+            env?.GEOMACRO_D1_READ_HOTSPOT_V2==="1"),pageRequest);
+        if(page.status!==200)return page;
+        const doc=await page.json();
+        if(doc?.ok!==true||doc.schema!=="geomacro.website-derived-news-feed.v1"||
+          !Array.isArray(doc.signals)||doc.signals.length>250)
+          return Response.json({ok:false,error:"DERIVED_NEWS_FEED_SCHEMA_INVALID"},{status:503});
+        if(!first)first=doc;
+        signals.push(...doc.signals);
+        if(signals.length>600)return Response.json({ok:false,error:"DERIVED_NEWS_FEED_TOO_LARGE"},{status:503});
+        if(doc.has_more!==true||doc.next_offset!==offset+250)break;
+      }
+      return Response.json({...first,signals,page_offset:0,page_size:signals.length,
+        has_more:false,next_offset:null},{status:200,headers:{
+          "Content-Type":"application/json; charset=utf-8",
+          "Cache-Control":"public, max-age=60, stale-while-revalidate=300"}});
+    };
     // Authenticated, SHA-keyed, public-format-only Ask cache; never expose
     // endpoint or any cache entry to unauthenticated visitors.
     if(url.pathname==="/v1/internal/ask/public-model-cache"){
@@ -1640,6 +1815,57 @@ export default {
     const parts = url.pathname.split("/").filter(Boolean);
 
     if (request.method === "GET" && url.pathname === "/health") return health(env);
+    if (request.method === "GET" && url.pathname === "/v1/risk-stream/commercial-public-key") {
+      let keys = [];
+      for (const raw of [env.RISK_OBJECT_VERIFY_KEYS_JSON, env.RISK_GATE_VERIFY_KEYS_JSON]) {
+        if (!raw) continue;
+        try {
+          const parsed = JSON.parse(String(raw));
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            keys = parsed;
+            break;
+          } else if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            const mapped = Object.entries(parsed)
+              .filter(([, pub]) => typeof pub === "string" && pub.length > 0)
+              .map(([key_id, public_key_spki_b64]) => ({
+                key_id,
+                algorithm: "Ed25519",
+                public_key_spki_b64,
+                status: "active",
+              }));
+            if (mapped.length > 0) {
+              keys = mapped;
+              break;
+            }
+          }
+        } catch {}
+      }
+      if (keys.length === 0 && env.RISK_OBJECT_SIGNING_KEY_ID && env.RISK_OBJECT_SIGNING_PUBLIC_KEY_SPKI_B64) {
+        keys = [{
+          key_id: env.RISK_OBJECT_SIGNING_KEY_ID,
+          algorithm: "Ed25519",
+          public_key_spki_b64: env.RISK_OBJECT_SIGNING_PUBLIC_KEY_SPKI_B64,
+          status: "active",
+        }];
+      }
+      if (keys.length === 0 && env.RISK_GATE_DECISION_ED25519_KEY_ID && env.RISK_GATE_DECISION_ED25519_PUBLIC_KEY_SPKI_B64) {
+        keys = [{
+          key_id: env.RISK_GATE_DECISION_ED25519_KEY_ID,
+          algorithm: "Ed25519",
+          public_key_spki_b64: env.RISK_GATE_DECISION_ED25519_PUBLIC_KEY_SPKI_B64,
+          status: "active",
+        }];
+      }
+      if (keys.length === 0 && env.GEOMACRO_LICENSE_ED25519_PUBLIC_KEY_SPKI_B64) {
+        keys = [{
+          key_id: env.GEOMACRO_LICENSE_ED25519_KEY_ID || "geomacro-license-v1",
+          algorithm: "Ed25519",
+          public_key_spki_b64: env.GEOMACRO_LICENSE_ED25519_PUBLIC_KEY_SPKI_B64,
+          status: "active",
+        }];
+      }
+      return json({ ok: true, algorithm: "Ed25519", keys }, keys.length > 0 ? 200 : 503);
+    }
     // R2-only public latest-feed. Return a real degraded status rather than
     // running an unbudgeted D1 query or rebuilding the website.
     if(request.method==="GET"&&url.pathname==="/v1/public/latest-feed.json"&&!url.search){
@@ -1740,7 +1966,21 @@ export default {
       return predgeRiskGateD1Readiness(env);
     // Distinct risk-gate credential and D1 quota; never inherit root admin auth.
     if(url.pathname==="/v1/partner/predge/risk-gate")
-      return predgeRiskGateD1(request,env);
+      return observedPredgeResponse(request,env,"v1",predgeRiskGateD1);
+    if(url.pathname==="/v2/partner/predge/paid-risk-gate")
+      return observedPredgeResponse(request,env,"v2",predgePaidRiskGateD1);
+    if(url.pathname==="/v1/store/risk-gate")
+      return storeRiskGateD1(request,env);
+    if(url.pathname==="/v1/store/risk-gate-usdc")
+      return storeRiskGateUsdcD1(request,env);
+    if(url.pathname==="/v1/store/usdc-pack-activate")
+      return storeUsdcPackActivate(request,env);
+    if(url.pathname==="/v1/store/base-usdc-attribution")
+      return baseUsdcAttributionHandler(request,env);
+    if(url.pathname==="/v1/store/dodo-webhook")
+      return storeDodoWebhook(request,env);
+    if(url.pathname==="/v2/partner/predge/verify-verdict")
+      return verifyPredgePaidVerdictD1(request,env);
     if(url.pathname==="/v1/risk-gate/unified/evaluate")
       return unifiedRiskGateEvaluate(request,env);
     if(url.pathname==="/v1/risk-gate/commercial/evaluate")
@@ -1769,12 +2009,29 @@ export default {
             swr:env?.GEOMACRO_D1_READ_HOTSPOT_V2==="1",
           })));
     }
-    if(request.method==="GET"&&url.pathname==="/v1/public/geomacro-certified-news-severity-gri"&&!url.search)
-      return publicReadCache(()=>serveSelfCertifiedNewsSeverityGri(env,{now:Date.now()}));
+    if(request.method==="GET"&&url.pathname==="/v1/public/geomacro-certified-news-severity-gri"&&!url.search){
+      // Reuse the exact immediate journal pages consumed by /intelligence;
+      // the report calculation is memory-only and never reads retained D1 state.
+      const source=async(_runtimeEnv,now)=>readCachedImmediateJournal(now);
+      return withPublicEtag(request,await publicReadCache(()=>
+        serveSelfCertifiedNewsSeverityGri(env,{now:Date.now(),source})));
+    }
+    if(request.method==="GET"&&url.pathname==="/v1/public/geomacro-news-severity-risk-indices"&&!url.search){
+      // Same immediate journal pages as /intelligence; no D1 continuity read
+      // or write is performed when calculating/signing these indicators.
+      const source=async(_runtimeEnv,now)=>readCachedImmediateJournal(now);
+      return withPublicEtag(request,await publicReadCache(()=>
+        serveSnapshotNewsSeverityGri(env,{now:Date.now(),source})));
+    }
     if(request.method==="GET"&&url.pathname==="/v1/public/website-derived-news-bundle"&&!url.search)
-      return publicReadCache(async()=>await readPublicNewsR2Snapshot(request,env) ??
+      return withPublicEtag(request,await publicReadCache(async()=>await readPublicNewsR2Snapshot(request,env) ??
         await readDerivedStoriesBundle(env,Date.now(),
-          eligiblePublicFreeD1CacheRequest(request)||env?.GEOMACRO_D1_READ_HOTSPOT_V2==="1"));
+          eligiblePublicFreeD1CacheRequest(request)||env?.GEOMACRO_D1_READ_HOTSPOT_V2==="1")),{
+            cacheControl:"public, max-age=60, stale-while-revalidate=300"});
+    if(request.method==="GET"&&url.pathname==="/v1/risk-stream/public-teasers"&&!url.search)
+      return withPublicEtag(request,await publicReadCache(()=>
+        readRiskStreamPublicTeasers(env,Date.now())),{
+          cacheControl:"public, max-age=30, stale-while-revalidate=60"});
     // Retired: this public URL exposed private original-page verdicts,
     // source-review clocks and issuer envelopes. Neither browsers, agents
     // nor PREDGE may read internal qualification state.
@@ -1794,17 +2051,18 @@ export default {
       // journal. No arbitrary SQL offsets or raw publisher payloads.
       const q=url.searchParams;
       const allowMaterialized=eligiblePublicFreeD1MaterializedNewsPageRequest(request)||env?.GEOMACRO_D1_READ_HOTSPOT_V2==="1";
-      if(q.size===0)return publicReadCache(async()=>
+      if(q.size===0)return withPublicEtag(request,await publicReadCache(async()=>
         await readPublicNewsR2Snapshot(request,env) ??
         await readDerivedStories(env,Date.now(),0,legacyDelay,
-          allowMaterialized));
+          allowMaterialized)),{
+            cacheControl:"public, max-age=60, stale-while-revalidate=300"});
       if(q.size!==1||q.getAll("offset").length!==1||
          !["250","500"].includes(q.get("offset")))
         return json({ok:false,error:"DERIVED_NEWS_PAGE_INVALID",chargeable:false},400);
-      return publicReadCache(async()=>
+      return withPublicEtag(request,await publicReadCache(async()=>
         await readPublicNewsR2Snapshot(request,env) ??
         await readDerivedStories(env,Date.now(),Number(q.get("offset")),legacyDelay,
-          allowMaterialized));
+          allowMaterialized)));
     }
     if (request.method === "GET" && url.pathname === "/v1/public/source-pulse-30m") {
       return publicReadCache(()=>getPublicThreeDomain30MinSourcePulse(env));
@@ -1833,6 +2091,22 @@ export default {
     if(url.pathname==='/v1/internal/source-handoffs')return handlePrivateSourceHandoffs(request,env);
     const auth = authorized(request, env);
     if (!auth.ok) return json({ ok: false, error: auth.error }, auth.status);
+    if(request.method==="GET"&&url.pathname==="/v1/internal/risk-gate/predge-daily-ledger")
+      return predgeDailyLedgerSummary(env,url);
+    if(url.pathname==="/v1/internal/risk-stream/runtime"&&request.method==="GET")
+      return json(riskStreamRuntimeStatus(env));
+    if(url.pathname==="/v1/internal/risk-stream/readback"&&request.method==="POST")
+      return readRiskStreamEventReadback(env,await readJson(request,16_384));
+    // Owner-only, signed and signature-verified today-news GRO feed.
+    // No public/Predge route or payment can read this private evidence ledger.
+    if(url.pathname==="/v1/internal/risk-stream/daily-news-gros"&&
+       request.method==="GET")return readDailyNewsGros(request,env);
+    // Owner-only review of first-stage Hot50 GROs; the response is unsigned
+    // research and cannot authorize a paid delivery or execution.
+    if(url.pathname==="/v1/internal/risk-stream/unsigned-news-gros"&&
+       request.method==="GET")return readUnsignedDailyNewsGros(request,env);
+    if(url.pathname==='/v1/internal/risk-stream/attest'&&request.method==='POST'&&!url.search)
+      return attestRiskStreamOriginal(request,env);
     // Private event stream producer; root-admin authenticates BEFORE Queue
     // send. Only the independently signed originals may reach GRO signing.
     if(url.pathname==='/v1/internal/risk-stream/events'&&
@@ -1897,6 +2171,15 @@ export default {
           return json({ok:false,error:"PROGRESSIVE_FACT_BATCH_INVALID"},400);
         try{return json(await admitProgressiveRiskFacts(env,body.facts))}
         catch{return json({ok:false,error:"PROGRESSIVE_FACT_BATCH_REJECTED"},422)}
+      }
+      if(request.method==="POST"&&url.pathname==="/v1/internal/risk-gate/progressive-observations"&&!url.search){
+        const body=await readJson(request,50000);
+        if(!body||body.schema!=="geomacro.progressive-observation-projection-request.v1"||
+          !Array.isArray(body.observations)||
+          Object.keys(body).some(k=>!["schema","observations"].includes(k)))
+          return json({ok:false,error:"PROGRESSIVE_OBSERVATION_BATCH_INVALID"},400);
+        try{return json(await projectUnverifiedProgressiveObservations(env,body.observations))}
+        catch{return json({ok:false,error:"PROGRESSIVE_OBSERVATION_BATCH_REJECTED"},422)}
       }
       // Owner-only GRO evidence status: readiness is NOT a paid/signed object.
       if(request.method==="GET"&&url.pathname==="/v1/internal/gro-evidence/status"&&!url.search)
@@ -2154,7 +2437,7 @@ export default {
       }
       if(url.pathname==="/v1/internal/macro-fastlane"&&!url.search){
         if(request.method==="GET")return json({ok:true,state:await loadMacroState(env)});
-        if(request.method==="PUT")return storeMacroState(env,await readJson(request,50000));
+        if(request.method==="PUT")return storeMacroState(env,await readJson(request,MACRO_FASTLANE_BODY_MAX_BYTES));
       }
       if(request.method==="PUT"&&url.pathname==="/v1/public-news-r2-snapshot"&&!url.search)
         return publishPublicNewsR2Snapshot(env,await readJson(request,PUBLIC_NEWS_R2_MAX_BYTES));

@@ -1,6 +1,7 @@
 import {describe,it,expect} from "vitest";
 import type {StatelessIntelligenceSignal} from "./stateless-intelligence-model";
-import {isConcretePublicIntelligence,concreteIntelligenceHeadline,concreteGeomacroAnalysis,isConcreteHomeFind,intelligenceRequiredSourceCredits} from "./intelligence-concrete-publication";
+import {isConcretePublicIntelligence,concreteIntelligenceHeadline,concreteGeomacroAnalysis,isConcreteHomeFind,intelligenceRequiredSourceCredits,intelligenceDisplayRejection} from "./intelligence-concrete-publication";
+import {projectSourceNeutralOsintSignal} from "../../scripts/lib/derived-news-readback-policy.mjs";
 const sample=(category:StatelessIntelligenceSignal["category"]):StatelessIntelligenceSignal=>{
  const nouns={
   geopolitics:["United Nations announced new sanctions on cross-border trade","sanctions and trade restrictions"],
@@ -26,6 +27,38 @@ describe("actual-event Intelligence publication",()=>{
    expect(concreteGeomacroAnalysis(item).length).toBeGreaterThan(45);
   }
  });
+ it("accepts country-anchored source-free Control Plane D1 teasers in all three categories",()=>{
+  const topics={geopolitics:"foreign policy",macro:"monetary policy",rare_earth:"rare-earth supply"} as const;
+  for(const category of ["geopolitics","macro","rare_earth"] as const){
+   const teaser:StatelessIntelligenceSignal={
+    id:category+"-1234abcd",category,
+    title:"Geomacro finds an official event signal for USA",
+    what_changed:"WHAT CHANGED: An eligible official observation was recorded for USA.",
+    why_it_matters:"WHY IT MATTERS: This source-free public observation supports "+topics[category]+" risk monitoring for USA.",
+    topic:topics[category],geography:"USA",development_type:"official update",
+    published_at:"2026-11-23T08:00:00.000Z",date_precision:"exact",
+    observed_release_count:1,sources_credited:[],status:"official_release_observed_unscored",
+    same_event_corrob_verified:false,severity:null,
+   };
+   expect(intelligenceDisplayRejection(teaser),category).toBeNull();
+   expect(isConcretePublicIntelligence(teaser),category).toBe(true);
+   expect(concreteIntelligenceHeadline(teaser)).toBe("Official event signal · USA");
+  }
+ });
+ it("rejects generic event teasers without a matching country anchor",()=>{
+  const teaser:StatelessIntelligenceSignal={
+   id:"macro-1234abcd",category:"macro",
+   title:"Geomacro finds an official event signal",
+   what_changed:"WHAT CHANGED: An eligible official observation was recorded.",
+   why_it_matters:"WHY IT MATTERS: This source-free public observation supports macro risk monitoring.",
+   topic:"monetary policy",geography:null,development_type:"official update",
+   published_at:"2026-11-23T08:00:00.000Z",date_precision:"exact",
+   observed_release_count:1,sources_credited:[],status:"official_release_observed_unscored",
+   same_event_corrob_verified:false,severity:null,
+  };
+  expect(isConcretePublicIntelligence(teaser)).toBe(false);
+  expect(isConcretePublicIntelligence({...teaser,title:"Geomacro finds an official event signal for USA",geography:"CAN"})).toBe(false);
+ });
  it("rejects unsupported unverified feed rows and candidates, while retaining credited concrete originals",()=>{
   const s=sample("geopolitics");
   expect(isConcretePublicIntelligence({...s,status:"osint_feed_observed_unverified"})).toBe(false);
@@ -35,20 +68,28 @@ describe("actual-event Intelligence publication",()=>{
   expect(isConcretePublicIntelligence({...s,title:"Geomacro finds geopolitical publisher candidate source-feed observation"})).toBe(false);
   expect(isConcretePublicIntelligence({...s,what_changed:"A monitored feed contains a dated item on a geopolitical publisher candidate."})).toBe(false);
  });
- it("admits three-domain concrete OSINT reports while rejecting anonymous publisher candidates",()=>{
+ it("admits three-category country/topic classified transformative OSINT briefs",()=>{
   for(const category of ["geopolitics","macro","rare_earth"] as const){
     const basis=sample(category);
-    const report={...basis,status:"osint_feed_observed_unverified" as const,
+    const report=projectSourceNeutralOsintSignal({...basis,status:"osint_feed_observed_unverified" as const,
       development_type:"unverified OSINT feed observation",date_precision:"exact" as const,
+      geography:category==="geopolitics"?"United States":category==="macro"?"Japan":"Chile",
+      country_iso3:category==="geopolitics"?"USA":category==="macro"?"JPN":"CHL",
+      corridor:null,event_direction:"tightening",
       sources_credited:["Monitored feed: news.google.com (aggregator; original publisher not verified)"],
-      what_changed:"A monitored source feed reports: "+basis.what_changed+
-        " This report has not been independently verified."};
-    expect(isConcretePublicIntelligence(report),category).toBe(true);
-    expect(concreteIntelligenceHeadline(report)).toBe(basis.title.replace(/^Geomacro finds /u,""));
-    expect(isConcretePublicIntelligence({...report,
-      title:"Geomacro finds macro publisher candidate source-feed observation"})).toBe(false);
-    expect(isConcretePublicIntelligence({...report,
-      sources_credited:["Monitored feed: news.un.org"]})).toBe(false);
+      title:"Private source headline is never projected",
+      what_changed:"A dated structured observation classifies the relevant event."});
+    expect(report).not.toBeNull();
+    expect(isConcretePublicIntelligence(report!),category).toBe(true);
+    expect(concreteIntelligenceHeadline(report!)).toMatch(/^GeoMacro (Geopolitics|Macro\/FX|Critical Minerals) Brief · .+ — .+ \([A-Z]{3}\)$/u);
+    expect(report!.what_changed).toContain("WHAT CHANGED: GeoMacro's dated observation records");
+    expect(report!.why_it_matters).toMatch(/Risk: .* → Downstream effect: .* → Price impact channel: .*Action Posture: (CONTINUE|REDUCE_LIMIT|REQUIRE_APPROVAL|PAUSE)/u);
+    expect(concreteGeomacroAnalysis(report!)).toBe(report!.why_it_matters);
+    expect(JSON.stringify(report)).not.toMatch(/unverified .* watch signal|This report has not been independently verified|It does not establish production, shipment, or price impact|news\.google\.com|https?:\/\//iu);
+    const restrictedCredit={...report!,sources_credited:["Monitored feed: news.un.org"]};
+    expect(isConcretePublicIntelligence(restrictedCredit)).toBe(true);
+    expect(concreteIntelligenceHeadline(restrictedCredit)).toBe(concreteIntelligenceHeadline(report!));
+    expect(JSON.stringify(concreteGeomacroAnalysis(restrictedCredit))).not.toContain("news.un.org");
   }
  });
  it("shows first-party governmental original facts without blanketing every publisher by credit",()=>{
@@ -83,103 +124,29 @@ describe("actual-event Intelligence publication",()=>{
      what_changed:"United Nations "+action+" in its dated statement."} as never)).toBe(true);
   });
 
- it("distinguishes humanitarian security from election statements, even within geopolitics",()=>{
-   const msf={...sample("geopolitics"),
-     title:"Geomacro finds MSF called for stronger security measures to protect its work in Central Darfur",
-     what_changed:"A monitored source feed reports: MSF called for stronger security measures to protect its work in Central Darfur. This report has not been independently verified.",
-     status:"osint_feed_observed_unverified" as const,
-     development_type:"unverified OSINT feed observation",
-     sources_credited:["Monitored feed: news.google.com (aggregator; original publisher not verified)"],
-     topic:"geopolitical security"};
-   const brazil={...msf,
-     id:"geopolitics-12345679",
-     title:"Geomacro finds Trump said Brazil election was a disgrace",
-     what_changed:"A monitored source feed reports: Trump said Brazil election was a disgrace. This report has not been independently verified."};
-   const security=concreteGeomacroAnalysis(msf);
-   const election=concreteGeomacroAnalysis(brazil);
-   expect(isConcretePublicIntelligence(msf)).toBe(true);
-   expect(isConcretePublicIntelligence(brazil)).toBe(true);
-   expect(security).toContain("relief workers");
-   expect(security).toContain("Central Darfur");
-   expect(election).toContain("electoral misconduct");
-   expect(election).toContain("Brazil election");
-   expect(election).not.toBe(security);
-   expect(election).not.toContain("continuity of access");
-   expect(security).not.toContain("political legitimacy");
-   expect(election).toContain("independently unverified");
- });
- it("explains distinct macro and minerals events without invented outcomes",()=>{
-   const rates={...sample("macro"),
-     title:"Geomacro finds Federal Reserve raised interest rates",
-     what_changed:"Federal Reserve raised interest rates in a dated release."};
-   const prices={...sample("macro"),
-     title:"Geomacro finds Statistics Canada reported consumer price inflation",
-     what_changed:"Statistics Canada reported consumer price inflation in its release."};
-   const controls={...sample("rare_earth"),
-     title:"Geomacro finds European Union announced lithium export controls",
-     what_changed:"European Union announced lithium export controls in its dated release."};
-   const exploration={...sample("rare_earth"),
-     title:"Geomacro finds Canada announced a new mineral exploration project",
-     what_changed:"Canada announced a new mineral exploration project in its dated release."};
-   expect(concreteGeomacroAnalysis(rates)).toContain("borrowing costs");
-   expect(concreteGeomacroAnalysis(prices)).toContain("purchasing-power");
-   expect(concreteGeomacroAnalysis(controls)).toContain("shipments");
-   expect(concreteGeomacroAnalysis(exploration)).toContain("viable production");
-   expect(concreteGeomacroAnalysis(rates)).not.toBe(concreteGeomacroAnalysis(prices));
-   expect(concreteGeomacroAnalysis(controls)).not.toBe(concreteGeomacroAnalysis(exploration));
-   for(const story of [rates,prices,controls,exploration]){
-     const explanation=concreteGeomacroAnalysis(story);
-     expect(explanation).toContain(story.title.replace("Geomacro finds ",""));
-     expect(explanation).not.toMatch(/https?:\/\/|www\./u);
-   }
- });
-
- it("turns specific currently observed macro stories into different causal watchpoints",()=>{
-  const headlines=[
-   ["Mahama said Ghana is in talks with Russia over first nuclear power station","power-infrastructure","commissioning"],
-   ["PM approved expansion of Jinnah and Allama Iqbal airports, eyes making Karachi air cargo hub","freight capacity","cargo handling"],
-   ["Herculis Tokens SA announced XAUH Gold-Backed Token Offering With Swiss Bullion Reserves and Multi-Chain Access","reserve backing","central-bank reserve"],
-   ["Sterling Financial reported 37.1% growth in nine-month profit before tax to 97.28bn","firm-level profitability","comparable figures"],
-   ["European Central Bank held key interest rates steady as energy prices cloud inflation and growth outlook","policy-rate decision","asset-price"],
-  ] as const;
-  const tails:string[]=[];
-  for(const [headline,subject,limit] of headlines){
-   const story={...sample("macro"),title:"Geomacro finds "+headline,
-    what_changed:"A monitored source feed reports: "+headline+". This report has not been independently verified.",
-    topic:"macro economics",status:"osint_feed_observed_unverified" as const,
+ it("projects concrete country, topic, direction and price-channel briefs without source text",()=>{
+  for(const [category,country,iso3,topic] of [
+   ["geopolitics","Yemen","YEM","Maritime Transit & Freight"],
+   ["macro","Japan","JPN","Monetary Policy & FX Liquidity"],
+   ["rare_earth","Chile","CHL","Copper Supply & Processing"],
+  ] as const){
+   const source={...sample(category),status:"osint_feed_observed_unverified" as const,
     development_type:"unverified OSINT feed observation",
-    sources_credited:["Monitored feed: news.google.com (aggregator; original publisher not verified)"]};
-   const analysis=concreteGeomacroAnalysis(story);
-   expect(analysis).toContain("independently unverified");
-   expect(analysis).toContain(subject);
-   expect(analysis).toContain(limit);
-   tails.push(analysis.split("”, ")[1]??"");
+    geography:country,country_iso3:iso3,corridor:category==="geopolitics"?"Bab el-Mandeb":null,
+    event_direction:"tightening",topic,
+    title:"Restricted publisher headline must not appear",
+    what_changed:"Structured country, topic, direction and dated-event dimensions are available.",
+    sources_credited:["Monitored feed: news.un.org"]};
+   const report=projectSourceNeutralOsintSignal(source);
+   expect(report).not.toBeNull();
+   expect(isConcretePublicIntelligence(report!),category).toBe(true);
+   expect(concreteIntelligenceHeadline(report!)).toMatch(/^GeoMacro (Geopolitics|Macro\/FX|Critical Minerals) Brief · .+ — .+$/u);
+   expect(report!.title).toContain(country);
+    expect(report!.title.toLocaleLowerCase()).toContain(topic.split(" ")[0].toLocaleLowerCase());
+   expect(report!.what_changed).toContain("WHAT CHANGED");
+   expect(report!.why_it_matters).toMatch(/Risk: .* → Downstream effect: .* → Price impact channel: .*Action Posture: (CONTINUE|REDUCE_LIMIT|REQUIRE_APPROVAL|PAUSE)/u);
+   expect(JSON.stringify(report)).not.toMatch(/restricted\.example|Restricted publisher headline|https?:\/\//u);
   }
-  expect(new Set(tails).size).toBe(headlines.length);
-  expect(tails.every(t=>!t.includes("affected indicator, economic channel and reporting period"))).toBe(true);
- });
- it("separates mineral access product, earnings, and copper output shortfall",()=>{
-  const headlines=[
-   ["Metals.io launched Copper, Unlocking Access to the Critical Metal at the Heart of Electrification","digital access","redemption"],
-   ["Teck Resources reported higher copper and zinc prices help boost Q3 profit","copper and zinc","operating costs"],
-   ["Glencore maintained guidance but quarterly copper output falls short","guidance-versus-output","actual period output"],
-   ["European Union announced lithium export controls","shipment permissions","implementation date"],
-  ] as const;
-  const tails:string[]=[];
-  for(const [headline,focus,limit] of headlines){
-   const story={...sample("rare_earth"),title:"Geomacro finds "+headline,
-    what_changed:"A monitored source feed reports: "+headline+". This report has not been independently verified.",
-    topic:"critical minerals",status:"osint_feed_observed_unverified" as const,
-    development_type:"unverified OSINT feed observation",
-    sources_credited:["Monitored feed: news.google.com (aggregator; original publisher not verified)"]};
-   const analysis=concreteGeomacroAnalysis(story);
-   expect(analysis).toContain("independently unverified");
-   expect(analysis).toContain(focus);
-   expect(analysis).toContain(limit);
-   tails.push(analysis.split("”, ")[1]??"");
-  }
-  expect(new Set(tails).size).toBe(headlines.length);
-  expect(tails.every(t=>!t.includes("affected material, supply-chain stage and geography"))).toBe(true);
  });
 
 });

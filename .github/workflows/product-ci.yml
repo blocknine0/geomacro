@@ -33,11 +33,41 @@ jobs:
       - name: Verify permanent workflow inventory and frozen Predge definitions
         run: node scripts/ops/verify-github-workflow-inventory.mjs
 
+      - name: Verify production-capable website Worker isolation and request forwarding
+        run: |
+          node --check scripts/ops/prepare-web-production.mjs
+          node --check scripts/ops/verify-web-production-staging.mjs
+          node --check scripts/ops/verify-web-production-bindings.mjs
+          node --check scripts/ops/verify-web-production-browser.mjs
+          node --check scripts/ops/audit-cloudflare-production-domain.mjs
+          node --test scripts/ops/audit-cloudflare-production-domain.test.mjs
+          node --check workers/web-production/entry.mjs
+          node --test scripts/ops/web-production-staging.test.mjs
+
+      - name: Setup Node 24 for D1-backed runtime contracts
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+
+      - name: Predge D1 identity, paid single-use license, and ICC P0 parser contracts (offline)
+        run: node --test scripts/tests/predge-addendum-v2-d1-identity.test.mjs scripts/tests/existing-source-runtime-activation.test.mjs scripts/tests/predge-paid-risk-gate-addendum-v2.test.mjs scripts/tests/predge-paid-pull-license.test.mjs scripts/tests/risk-stream-commercial-migration.test.mjs scripts/tests/predge-daily-delivery-ledger.test.mjs scripts/tests/reconcile-predge-daily-delivery.test.mjs scripts/tests/icc-official-news-rss.test.mjs scripts/tests/official-source-endpoint-replacements.test.mjs scripts/tests/hot50-two-lane-rights.test.mjs scripts/tests/risk-stream-attester-bridge.test.mjs scripts/ops/publish-telegram-private-research-json.test.mjs scripts/tests/predge-pilot-check-v2.test.mjs
+
+      - name: Progressive metadata projection and Hot50 feed failover contracts (offline)
+        run: |
+          node --check scripts/ops/supplement-hot50-global-search-facts.mjs
+          node --check workers/control-plane/src/store-risk-gate.mjs
+          node --test scripts/tests/store-risk-gate-recharge.test.mjs
+          node --check workers/control-plane/src/public-http-etag.mjs
+          node --experimental-strip-types --check scripts/ops/phase2i-source-only-raw-tick.ts
+          node --test scripts/tests/public-http-etag.test.mjs
+          node --test scripts/tests/geomacro-news-severity-gri.test.mjs
+          node --test scripts/tests/progressive-risk-gate.test.mjs scripts/tests/predge-paid-risk-gate-addendum-v2.test.mjs scripts/tests/store-risk-gate-recharge.test.mjs scripts/tests/hot50-global-search-facts.test.mjs scripts/tests/phase2i-progressive-fact-projection-contract.test.mjs scripts/tests/auxiliary-osint-projection.test.mjs scripts/tests/private-osint-three-category-live-receipt.test.mjs scripts/lib/private-osint-15m-collector.test.mjs scripts/lib/hot-50-direct-20m-sources.test.mjs scripts/lib/hot-50-four-lane-source-crosswalk.test.mjs
+
       - name: Verify $5 Cloudflare paid-capacity guard fails closed before any real billing (offline)
         run: node --test scripts/tests/cloudflare-five-usd-spend-guard.test.mjs scripts/tests/cloudflare-workers-paid-plan-proof.test.mjs scripts/tests/plan-d1-bundled-work.test.mjs scripts/tests/p1-source-queue-budget.test.mjs scripts/tests/p1-source-fanout.test.mjs
 
       - name: Protected canary candidate imports and Workers Paid monthly release contract (offline)
-        run: node --test scripts/tests/optimized-worker-candidate.test.mjs scripts/tests/verify-protected-worker-promotion.test.mjs scripts/tests/d1-step3-headroom.test.mjs
+        run: node --test scripts/tests/optimized-worker-candidate.test.mjs scripts/tests/canary-additive-binding-parity.test.mjs scripts/tests/predge-mutual-trial-migration-0132.test.mjs scripts/tests/verify-protected-worker-promotion.test.mjs scripts/tests/canonical-canary-stage2-only.test.mjs scripts/tests/d1-step3-headroom.test.mjs
 
       - name: Owner-dispatch production exact-SHA review authority and anti-replay (offline)
         run: |
@@ -77,6 +107,9 @@ jobs:
       - name: Verify committed integrity-pinned public npm tarball registry before network
         run: node --test scripts/tests/bun-locked-registry-integrity.test.mjs
 
+      - name: Bun syntax check for production source-only intake (offline)
+        run: bun build --target=bun --no-bundle --outdir /tmp/phase2i-source-only-syntax-check scripts/ops/phase2i-source-only-raw-tick.ts
+
       - name: Verify committed lockfile and install dependencies
         # GitHub runners can inherit Lovable's npm mirror, which returned
         # provider HTTP 429 in production CI on 2026-10-23. Force the public
@@ -85,7 +118,7 @@ jobs:
         run: bun install --frozen-lockfile --registry=https://registry.npmjs.org/ --network-concurrency=8
 
       - name: Parse all GitHub Actions workflow YAML and protected Shadow checkout ref (offline)
-        run: node --test scripts/tests/github-workflow-yaml-parse.test.mjs
+        run: node --test scripts/tests/github-workflow-yaml-parse.test.mjs scripts/tests/private-global-osint-admission-workflows.test.mjs
 
       - name: Lovable mirror TypeScript source check (strict, GitHub authoritative)
         # Regression guard: app-only exclusions do NOT skip the separate Vitest suite.

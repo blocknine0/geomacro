@@ -1,10 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
+import {B2_DAILY_LIMITS} from "../../workers/control-plane/src/b2-account-quota.mjs";
 import {buildPhase2hPrivateRawRecords} from "../lib/phase2h-raw-original-records.mjs";
 import {
  assertB2FirstSourceEnv,stageB2FirstPrivateOriginals,acknowledgeB2FirstD1
 } from "../ops/phase2h-b2-first-private-raw.mjs";
+import {verifyPhase2hB2Lifecycle}
+ from "../ops/phase2h-verify-b2-72h-lifecycle.mjs";
 const now=new Date("2026-11-03T19:50:00.000Z");
 const env={
  GITHUB_ACTIONS:"true",GITHUB_REPOSITORY:"blocknine0/geomacro",
@@ -23,7 +26,7 @@ const rows=buildPhase2hPrivateRawRecords([{
 }],{now,derive:()=>[]}).records;
 const sufficient={
  ok:true,used:{total:0,GET:0,PUT:0,HEAD:0,NATIVE_AUTH:0},
-  limits:{total:4080,GET:2000,PUT:2000,HEAD:40,NATIVE_AUTH:40},
+  limits:B2_DAILY_LIMITS,
 };
 const verifiedLifecycle={
  phase2h_raw_prefix_verified:true,auto_deletion_paused:true,no_bucket_mutation:true,
@@ -94,7 +97,7 @@ test("quota hold cannot PUT B2 or manufacture verified storage",async()=>{
  let calls=0;
  const receipt=await stageB2FirstPrivateOriginals({
   rows,now,env,
-  governorFactory:()=>({status:async()=>({...sufficient,used:{...sufficient.used,total:4070}})}),
+  governorFactory:()=>({status:async()=>({...sufficient,used:{total:3000,GET:2000,PUT:960,HEAD:40,NATIVE_AUTH:0}})}),
   b2Factory:()=>{calls++;throw Error("UNEXPECTED_B2");},
  });
  assert.equal(receipt.storage_confirmed,false);
@@ -256,6 +259,54 @@ test("untrusted raw lifecycle error strings can never disclose provider details"
   rows,now,env,governorFactory,
   lifecycleVerifier:async()=>{throw Error("SECRET native raw HTTP bearer");},
  }),/^Error: PHASE2H_B2_FIRST_PROVIDER_LIFECYCLE_UNVERIFIED$/u);
+});
+
+test("lifecycle 403 with archive-read credentials retries the distinct primary pair with a fresh reservation",async()=>{
+ const reservations=[],credentials=[];
+ const lifecycleEnv={...env,
+  B2_ARCHIVE_READ_KEY_ID:"archive-read-key-id",
+  B2_ARCHIVE_READ_APPLICATION_KEY:"archive-read-application-secret",
+ };
+ const result=await verifyPhase2hB2Lifecycle({env:lifecycleEnv,
+  governor:{reserve:async kind=>{reservations.push(kind);}},
+  fetchImpl:async(_url,init)=>{
+   const credential=init.headers.Authorization.match(/Credential=([^/]+)/u)?.[1];
+   credentials.push(credential);
+   return credentials.length===1
+    ?new Response("<Error><Code>AccessDenied</Code></Error>",{status:403})
+    :new Response("<LifecycleConfiguration></LifecycleConfiguration>",{status:200});
+  },
+ });
+ assert.deepEqual(credentials,["archive-read-key-id",env.B2_KEY_ID]);
+ assert.deepEqual(reservations,["GET","GET"]);
+ assert.equal(result.provider_lifecycle_readback_verified,true);
+ assert.equal(result.no_bucket_mutation,true);
+ const deniedReservations=[];
+ await assert.rejects(verifyPhase2hB2Lifecycle({env:lifecycleEnv,
+  governor:{reserve:async kind=>{deniedReservations.push(kind);}},
+  fetchImpl:async()=>new Response("<Error><Code>AccessDenied</Code></Error>",{status:403}),
+ }),error=>error.message==="PHASE2H_B2_72H_PROVIDER_LIFECYCLE_HTTP_403");
+ assert.deepEqual(deniedReservations,["GET","GET"]);
+});
+
+test("lifecycle failures preserve exact HTTP and shared quota reason codes",async()=>{
+ const reasons=[
+  ["PHASE2H_B2_72H_PROVIDER_LIFECYCLE_HTTP_403",
+   "PHASE2H_B2_FIRST_PROVIDER_LIFECYCLE_HTTP_403"],
+  ["B2_GLOBAL_DAILY_QUOTA_EXHAUSTED",
+   "PHASE2H_B2_FIRST_B2_GLOBAL_DAILY_QUOTA_EXHAUSTED"],
+  ["B2_ACCOUNT_GLOBAL_QUOTA_D1_NETWORK_FAILED",
+   "PHASE2H_B2_FIRST_B2_ACCOUNT_GLOBAL_QUOTA_D1_NETWORK_FAILED"],
+ ];
+ for(const [input,expected] of reasons){
+  let puts=0;
+  await assert.rejects(stageB2FirstPrivateOriginals({
+   rows,now,env,governorFactory,
+   lifecycleVerifier:async()=>{throw Error(input);},
+   b2Factory:()=>{puts++;throw Error("UNEXPECTED_B2");},
+  }),error=>error.message===expected);
+  assert.equal(puts,0);
+ }
 });
 
 test("known provider-native lifecycle rejection remains a redacted actionable error",async()=>{

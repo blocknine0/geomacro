@@ -59,10 +59,7 @@ on:
       - "src/__tests__/day6-authorized-federico-pilot-once-static.test.ts"
       - ".github/workflows/day6-partner-assurance-final.yml"
 
-permissions:
-  contents: read
-  actions: write
-  issues: write
+permissions: read-all
 
 concurrency:
   # A stale long-running evidence refresh must never block the latest exact-main
@@ -73,6 +70,10 @@ concurrency:
 
 jobs:
   authorize-and-run:
+    permissions:
+      contents: read
+      actions: write
+      issues: write
     if: github.repository == 'blocknine0/geomacro' && github.run_attempt == 1 && !contains(github.event.head_commit.message, '[federico-diagnostics-only]')
     runs-on: ubuntu-latest
     timeout-minutes: 75

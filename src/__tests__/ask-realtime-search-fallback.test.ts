@@ -4,16 +4,15 @@ import { describe, expect, it } from "vitest";
 const read = (path: string) => readFileSync(path, "utf8");
 
 describe("Ask Geomacro realtime search fallback", () => {
-  it("runs current public search only after the primary intelligence answer is insufficient", () => {
+  it("runs independent public retrieval paths concurrently with bounded fallbacks", () => {
     const orchestrator = read("src/lib/ask-answer.server.ts");
-    expect(orchestrator).toContain("answerHybridQuestion(question)");
-    expect(orchestrator).toContain("if (!primary.insufficient_evidence) return primary");
-    expect(orchestrator).toContain("realtimeSearchAnswer(question, primary)");
-    expect(orchestrator).toContain("const official = await officialUnscoredReleaseAnswer(question)");
-    expect(orchestrator.indexOf("const official = await officialUnscoredReleaseAnswer(question)"))
-      .toBeLessThan(orchestrator.indexOf("const primary = await answerHybridQuestion(question)"));
-    expect(orchestrator).toContain("if (official) return official");
-    expect(orchestrator).toContain("return realtime ?? primary");
+    expect(orchestrator).toContain("Promise.allSettled([");
+    expect(orchestrator).toContain('boundedAskAdapter("current_originals"');
+    expect(orchestrator).toContain('boundedAskAdapter("derived_intelligence"');
+    expect(orchestrator).toContain('boundedAskAdapter("indexed_discovery"');
+    expect(orchestrator).toContain("realtimeSearchAnswer(question,");
+    expect(orchestrator).toContain("allowBrowserFallback:false");
+    expect(orchestrator).toContain("return candidates[0]??noCurrentPublisherNewsAnswer()");
   });
 
   it("offers publisher-observation-only responses without inventing signed or scored risk", () => {
@@ -22,9 +21,10 @@ describe("Ask Geomacro realtime search fallback", () => {
     const shared = read("src/lib/ask-shared-derived-journal.server.ts");
     const verifier = read("workers/control-plane/src/website-derived-intelligence.mjs");
     // Original-source fallback moved into the shared D1-first reader.
-    expect(orchestrator).toContain("collectSharedOfficialNews(categories)");
+    expect(orchestrator).toContain("collectSharedOfficialNews(categories,{allowLiveFallback:false");
     expect(shared).toContain("readStatelessWebsiteIntelligence(category)");
-    expect(shared).toContain("fetchAllDerivedNews()");
+    expect(shared).toContain("fetchRiskStreamPublicTeasers()");
+    expect(shared).not.toContain("fetchAllDerivedNews()");
     expect(shared).toContain("const CLOCK_24H=24*60*60_000");
     expect(shared).toContain("Promise.allSettled(");
     expect(shared).toContain("verifyDerivedStory(s,now)");
@@ -34,7 +34,7 @@ describe("Ask Geomacro realtime search fallback", () => {
     expect(shared).toContain('s.status==="official_release_observed_unscored"');
     expect(verifier).toContain("s.same_event_corrob_verified!==false");
     expect(verifier).toContain("s.severity!==null");
-    expect(orchestrator).toContain("selectOfficialNewsCategories(question)");
+    expect(orchestrator).toContain("selectOfficialNewsRequest(question)");
     expect(orchestrator).toContain("what (?:has )?changed today");
     expect(orchestrator).toContain("signals.map(signal => signal.category)");
     expect(orchestrator).toContain("latest_original_published_at: latestOriginal");
@@ -54,19 +54,20 @@ describe("Ask Geomacro realtime search fallback", () => {
     expect(orchestrator).toContain("live:official:");
     // Published Ask UI remains locked; the typed JSON response states the
     // observation is unscored and the rendered summary says so explicitly.
-    expect(orchestrator).toContain("not independently corroborated risk assessments");
+    expect(orchestrator).toContain("not a corroborated risk assessment");
   });
 
   it("keeps broad current-news fallback bounded and model-free when no official release qualifies", () => {
     const orchestrator = read("src/lib/ask-answer.server.ts");
     const search = read("src/lib/ask-realtime-search.server.ts");
-    expect(orchestrator).toContain("if (selectOfficialNewsCategories(question).length > 0)");
+    expect(orchestrator).toContain("const newsRequest=selectOfficialNewsRequest(question)");
     expect(orchestrator).toContain("noCurrentPublisherNewsAnswer()");
-    expect(orchestrator).toContain("realtimeSearchAnswer(question, unavailable, { deterministicOnly: true })");
-    expect(orchestrator).toContain("?? unavailable");
+    expect(orchestrator).toContain("noCurrentPublisherNewsAnswer(newsRequest.scopeLabel)");
+    expect(orchestrator).toContain("allowLiveFallback:false");
+    expect(orchestrator).not.toContain("realtimeSearchAnswer(question,unavailable,");
     expect(orchestrator).toContain("insufficient_evidence: true");
     expect(orchestrator).toContain("signed_gro_generated: false");
-    expect(search).toContain("options: { deterministicOnly?: boolean } = {}");
+    expect(search).toContain("options: { deterministicOnly?: boolean; allowBrowserFallback?: boolean } = {}");
     expect(search).toContain("options.deterministicOnly");
     expect(search).toContain("? deterministicStructuredAnswer(hits)");
     expect(search).toContain(": await structureWithGroundedModel(question, hits)");
@@ -74,11 +75,15 @@ describe("Ask Geomacro realtime search fallback", () => {
 
   it("uses a bounded current-web path with broad three-domain coverage", () => {
     const fallback = read("src/lib/ask-realtime-search.server.ts");
+    const plan = read("src/lib/ask-realtime-query-plan.ts");
+    const taxonomy = read("scripts/lib/global-risk-query-taxonomy.mjs");
     expect(fallback).toContain("api.gdeltproject.org/api/v2/doc/doc");
     expect(fallback).toContain("timespan,");
-    expect(fallback).toContain('category: "GEOPOLITICS"');
-    expect(fallback).toContain('category: "MACRO"');
-    expect(fallback).toContain('category: "CRITICAL_MINERALS"');
+    expect(fallback).toContain("plan.topicBuckets.map");
+    expect(plan).toContain("selectGlobalRiskQueryBucket");
+    expect(taxonomy).toContain('"GEOPOLITICS"');
+    expect(taxonomy).toContain('"MACRO_FX"');
+    expect(taxonomy).toContain('"CRITICAL_MINERALS"');
     expect(fallback).toContain("Promise.allSettled");
     expect(fallback).toContain("SEARCH_TIMEOUT_MS = 7_000");
   });

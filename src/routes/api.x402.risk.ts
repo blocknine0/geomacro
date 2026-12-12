@@ -3,6 +3,7 @@ import { ZodError } from "zod";
 import { agenticDemoRequestSchema } from "../lib/agentic-demo-contract";
 import { runAgenticPreflightDemo } from "../lib/agentic-demo-service.server";
 import { allowPublicDemoRequest } from "../lib/public-demo-rate-limit.server";
+import { paidX402CommercialAccess } from "../lib/risk-gate-commercial-access";
 import {
   assertCoinbasePaymentBinding,
   bazaarExtensionOutcome,
@@ -23,7 +24,17 @@ import {
   verifyCoinbaseX402,
   type CoinbaseSettleResult,
   type CoinbaseX402Config,
+  COINBASE_X402_ARC_MAINNET_NETWORK,
+  COINBASE_X402_MAINNET_NETWORK,
+  COINBASE_X402_POLYGON_MAINNET_NETWORK,
+  COINBASE_X402_TIER_PRICING,
+  type CoinbaseX402MainnetNetwork,
+  type CoinbaseX402Tier,
 } from "../lib/coinbase-x402.server";
+import {
+  NO_CARD_X402_MAINNET_FACILITATORS,
+  NO_CARD_X402_TIER_PRICING,
+} from "../lib/no-card-x402-payment-adapter.server";
 
 const MAX_BODY_BYTES = 8 * 1024;
 const corsHeaders = {
@@ -63,6 +74,7 @@ function finalPaidResponse(prepared: Record<string, unknown>, settlement: Coinba
     : {};
   return {
     ...prepared,
+    commercial_access: paidX402CommercialAccess(true),
     payment: {
       ...previous,
       required: true,
@@ -92,35 +104,53 @@ export const Route = createFileRoute("/api/x402/risk")({
     handlers: {
       OPTIONS: async () => new Response(null, { status: 204, headers: corsHeaders }),
       GET: async ({ request }) => {
-        let config: CoinbaseX402Config | null;
-        try { config = getCoinbaseX402Config(); } catch (error) {
-          return json({ ok: false, service: "Geomacro Coinbase x402 Risk Pre-flight", configured: false, error: error instanceof Error ? error.message : "Invalid x402 configuration", execution_authorized: false }, 503);
-        }
-        if (!config) return json({ ok: false, service: "Geomacro Coinbase x402 Risk Pre-flight", configured: false, execution_authorized: false }, 503);
-        return json({
+        let discoveryConfig: CoinbaseX402Config | null = null;
+        try { discoveryConfig = getCoinbaseX402Config(); } catch { /* Keyless rails do not depend on CDP configuration. */ }
+        const isTestnet=discoveryConfig?.environment === "testnet";
+        const discoveryResponse={
           ok: true,
-          service: "Geomacro Coinbase x402 Risk Pre-flight",
-          role: config.environment === "production" ? "legacy_testnet_acceptance_only" : "base_sepolia_acceptance",
+          service: "Geomacro x402 Risk Pre-flight",
+          coinbase_cdp_configured: discoveryConfig !== null,
+          role: isTestnet ? "base_sepolia_acceptance_only" : "mainnet_pricing_reference_only",
           x402_version: 2,
           endpoint: new URL("/api/x402/risk", request.url).toString(),
-          production_endpoint: new URL("/api/v1/intelligence/query", request.url).toString(),
+          production_endpoint: "https://geomacro.live/api/v1/intelligence/query",
           availability_endpoint: new URL("/api/x402/risk/availability", request.url).toString(),
-          environment: config.environment,
-          network: config.network,
+          environment: discoveryConfig?.environment ?? "production",
+          network: discoveryConfig?.network ?? COINBASE_X402_MAINNET_NETWORK,
           asset: "USDC",
-          // Production is never quoted a legacy flat price here: all
-          // paid amounts derive from an independently verified capability.
-          price_usdc: config.environment === "production" ? null : config.priceUsdc,
-          pricing_model: config.environment === "production"
-            ? "SERVER_VERIFIED_CAPABILITY_AND_VARIANT" : "LEGACY_TESTNET_ONLY",
+          price_usdc: isTestnet ? discoveryConfig?.priceUsdc ?? null : null,
+          pricing_model: isTestnet ? "TESTNET_ACCEPTANCE_ONLY" : "FIXED_TIERED_MAINNET_USDC",
+          pricing: isTestnet && discoveryConfig
+            ? { TESTNET: discoveryConfig.priceUsdc }
+            : NO_CARD_X402_TIER_PRICING,
+          mainnet_networks: NO_CARD_X402_MAINNET_FACILITATORS.map(rail=>({
+            name:rail.name,network:rail.network,native_usdc_contract:rail.native_usdc_contract,
+            recipient:rail.recipient,primary_facilitators:rail.primary_facilitators,
+            optional_facilitators:rail.optional_facilitators,pricing:rail.pricing,
+          })),
+          facilitator_policy:{primary:"free_keyless",coinbase_cdp:{optional:true,required:false}},
+          output_contract: {
+            agent_decision: { audience: "machine", description: "Risk Gate action decision; execution_authorized remains false." },
+            analyst_brief: { audience: "human", description: "Plain-language reasoning and risk context." },
+          },
           pricing_catalog: "/api/v1/pricing",
-          facilitator: "Coinbase CDP",
+          facilitator: "Free/keyless network rails",
+          optional_facilitator: { id:"coinbase_cdp",name:"Coinbase CDP",optional:true,required:false },
           bazaar_discovery: true,
-          current_subject_scope: config.environment === "production"
-            ? { payable_here: false, note: "Production purchases use the governed adaptive intelligence endpoint." }
+          current_subject_scope: !isTestnet
+            ? { payable_here: false, minimum_countries: 47, categories: ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"], note: "Production purchases use the governed adaptive intelligence endpoint." }
             : { countries: ["USA", "CHN"], corridors: ["USA>CHN", "CHN>USA"] },
           execution_authorized: false,
-        });
+        };
+        const config=discoveryConfig;
+        if (config) {
+          return json({
+            ...discoveryResponse,
+            price_usdc: config.environment === "production" ? null : config.priceUsdc,
+          });
+        }
+        return json({ ...discoveryResponse, price_usdc: null });
       },
       POST: async ({ request }) => {
         let rawBody: unknown;
@@ -133,11 +163,7 @@ export const Route = createFileRoute("/api/x402/risk")({
         try { config = getCoinbaseX402Config(); } catch (error) {
           return json({ ok: false, error: { code: "COINBASE_X402_CONFIGURATION_INVALID", message: error instanceof Error ? error.message : "Invalid x402 configuration" }, execution_authorized: false }, 503);
         }
-        if (!config) return json({ ok: false, error: { code: "COINBASE_X402_NOT_CONFIGURED", message: "Coinbase x402 is not enabled." }, execution_authorized: false }, 503);
-
-        // The legacy acceptance resource can never take real mainnet USDC.
-        // Production is exclusively routed through /api/v1/intelligence/query,
-        // where query-specific coverage/licensing/freshness checks run before 402.
+        if (!config) return json({ ok: false, error: "X402_UNCONFIGURED" }, 503);
         if (config.environment === "production") {
           return json({
             ok: false,
@@ -145,11 +171,19 @@ export const Route = createFileRoute("/api/x402/risk")({
             payment_required_now: false,
             error: {
               code: "LEGACY_X402_PRODUCTION_DISABLED",
-              message: "Use /api/v1/intelligence/query after a successful /api/x402/risk/availability check.",
+              message: "Use /api/v1/intelligence/query for governed production purchases.",
             },
-            production_endpoint: new URL("/api/v1/intelligence/query", request.url).toString(),
+            production_endpoint: "https://geomacro.live/api/v1/intelligence/query",
             execution_authorized: false,
           }, 410);
+        }
+        const requestOptions = rawBody && typeof rawBody === "object" && !Array.isArray(rawBody)
+          ? rawBody as Record<string, unknown>
+          : {};
+        const tier = (requestOptions.tier ?? "BASIC") as CoinbaseX402Tier;
+        const network = (requestOptions.network ?? COINBASE_X402_MAINNET_NETWORK) as CoinbaseX402MainnetNetwork;
+        if (!Object.hasOwn(COINBASE_X402_TIER_PRICING, tier) || ![COINBASE_X402_MAINNET_NETWORK, COINBASE_X402_POLYGON_MAINNET_NETWORK, COINBASE_X402_ARC_MAINNET_NETWORK].includes(network)) {
+          return json({ ok: false, error: { code: "X402_TIER_OR_NETWORK_INVALID", message: "Select BASIC, STANDARD, or COMPLEX and a supported Mainnet network." }, execution_authorized: false }, 400);
         }
 
         if (!allowPublicDemoRequest(request, { namespace: "coinbase-x402-risk", windowMs: 60_000, maxPerClient: 30, maxGlobal: 300 })) {
@@ -166,20 +200,11 @@ export const Route = createFileRoute("/api/x402/risk")({
           throw error;
         }
 
-        // Strong invariant: a valid business request receives a 402 only if the
-        // exact legacy product can be prepared now. Premium payload is not sent.
-        try { await proveLegacyDeliverable(body); } catch (error) {
-          return json({
-            ok: false,
-            chargeable: false,
-            payment_required_now: false,
-            error: { code: "RISK_RESOURCE_UNAVAILABLE", message: "Requested risk context is not currently deliverable; no payment is requested." },
-            execution_authorized: false,
-          }, 422);
-        }
-
+        // Challenge before any Risk Gate calculation. An unpaid request never
+        // invokes the data-producing preflight and receives no gate fields.
         const paymentHeader = request.headers.get("payment-signature");
         if (!paymentHeader) return paymentRequiredResponse(request, config);
+
         if (!config.apiKeyId || !config.apiKeySecret) return json({ ok: false, error: { code: "CDP_API_CREDENTIALS_MISSING", message: "Coinbase CDP settlement credentials are not configured." }, execution_authorized: false }, 503);
 
         let paymentPayload: Record<string, unknown>;
@@ -191,7 +216,7 @@ export const Route = createFileRoute("/api/x402/risk")({
         }
 
         const paymentFingerprint = coinbasePaymentFingerprint(paymentPayload);
-        const requestFingerprint = coinbaseRequestFingerprint(body);
+        const requestFingerprint = coinbaseRequestFingerprint({ ...body, tier, network: config.network });
         let claim;
         try { claim = await claimCoinbaseX402Delivery({ paymentFingerprint, requestFingerprint, clientRequestId: body.client_request_id ?? null, config }); } catch (error) {
           console.error("[coinbase-x402] delivery claim failed", error);
@@ -234,6 +259,7 @@ export const Route = createFileRoute("/api/x402/risk")({
                 asset: "USDC",
                 asset_contract: config.asset,
                 network: config.network,
+                tier: config.tier,
                 amount_atomic: config.amountAtomic,
                 amount_usdc: config.priceUsdc,
                 payer: verified.payer ?? null,

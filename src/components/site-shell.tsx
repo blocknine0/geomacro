@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ChevronDown, Languages, Menu, Pause, Play, Twitter } from "lucide-react";
+import { ChevronDown, Languages, Menu, Pause, Play } from "lucide-react";
 import { IntelligenceBackground } from "@/components/intelligence-background";
 import { Wordmark } from "@/components/wordmark";
 import { Button } from "@/components/ui/button";
@@ -25,14 +25,15 @@ import {
 const PRIMARY_NAV = [
   { to: "/", label: "Home" },
   { to: "/intelligence", label: "Intelligence" },
-  { to: "/risk-indices", label: "Risk Indices" },
   { to: "/ask-geomacro", label: "Ask Geomacro" },
   { to: "/pricing", label: "Store & API" },
 ] as const;
 
 const EXPLORE_NAV = [
   { to: "/institutional", label: "For teams", description: "Risk, treasury and supply-chain workflows" },
-  { to: "/ecosystem", label: "Ecosystem & Partnerships", description: "Integrations, partnerships and commercial ecosystem" },
+  { to: "/corridors", label: "Corridors & Minerals", description: "Live chokepoints, critical minerals & catalyst calendar" },
+  { to: "/ecosystem", label: "Ecosystem & Partnerships", description: "Verified directories, MCP registries and integrations" },
+  { to: "/blog", label: "Daily Proof & Blog", description: "Timestamped Risk Gate proof and buyer comparison" },
   { to: "/research", label: "Research & Evidence", description: "Methodology, coverage evidence and limitations" },
   { to: "/docs", label: "Documentation", description: "Product architecture and technical reference" },
   { to: "/about", label: "About & Trust", description: "Product boundaries, privacy and trust disclosures" },
@@ -289,7 +290,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <p className="mt-4 max-w-sm text-sm leading-6">
                 What changed. Why it matters. Geopolitics, Macro / FX and Critical Minerals.
               </p>
-              <p className="mt-4 font-mono text-[11px]">© {new Date().getFullYear()} Geomacro</p>
+              <p className="mt-4 font-mono text-[11px]">© {new Date().getFullYear()} Geomacro · Operated by Pallab Das</p>
             </div>
 
             <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
@@ -298,7 +299,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <div className="mt-3 flex flex-col gap-2.5">
                   <Link to="/" className="hover:text-foreground">Home</Link>
                   <Link to="/intelligence" className="hover:text-foreground">Intelligence</Link>
-                  <Link to="/risk-indices" className="hover:text-foreground">Risk Indices</Link>
                   <Link to="/ask-geomacro" className="hover:text-foreground">Ask Geomacro</Link>
                   <Link to="/pricing" className="hover:text-foreground">Store & API</Link>
                 </div>
@@ -313,7 +313,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <div>
                 <p className="font-medium text-foreground">Evidence</p>
                 <div className="mt-3 flex flex-col gap-2.5">
-                  <Link to="/research" className="hover:text-foreground">Research & Evidence</Link>
+                  <Link to="/blog" className="hover:text-foreground">Daily Proof &amp; Blog</Link>
+                  <Link to="/research" className="hover:text-foreground">Research &amp; Evidence</Link>
                   <Link to="/docs" className="hover:text-foreground">Documentation</Link>
                   <Link to="/roadmap" className="hover:text-foreground">Roadmap</Link>
                 </div>
@@ -323,9 +324,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <div className="mt-3 flex flex-col gap-2.5">
                   <Link to="/ecosystem" className="hover:text-foreground">Ecosystem</Link>
                   <Link to="/about" className="hover:text-foreground">About & Trust</Link>
-                  <Link to="/contact" className="hover:text-foreground">Contact</Link>
-                  <a href="https://x.com/GeomacroLive" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-foreground">
-                    <Twitter className="h-3.5 w-3.5" /> X
+                  <Link to="/security" className="hover:text-foreground">Security</Link>
+                  <Link to="/status" className="hover:text-foreground">Status</Link>
+                  <a href="https://x.com/GeomacroLive" target="_blank" rel="noreferrer" className="hover:text-foreground">
+                    X (@GeomacroLive)
                   </a>
                 </div>
               </div>
@@ -334,11 +336,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
           <div className="border-t border-border/50">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 font-mono text-[10px] text-muted-foreground sm:px-6">
-              <span className="min-w-0 max-w-full leading-relaxed">Intelligence findings have no added publication delay · Risk Indices retain their 60-minute delay · API keys coming soon</span>
+              <span className="min-w-0 max-w-full leading-relaxed">GeoMacro Intelligence · Ed25519-Signed Risk Gates · Store &amp; API pricing available · Not affiliated with BCA Research</span>
               <nav aria-label="Legal and trust information" className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
-                <Link to="/about" hash="privacy" className="whitespace-nowrap hover:text-foreground">Privacy</Link>
-                <Link to="/about" hash="product-use" className="whitespace-nowrap hover:text-foreground">Product use</Link>
-                <Link to="/about" className="whitespace-nowrap hover:text-foreground">Trust</Link>
+                <Link to="/terms" className="whitespace-nowrap hover:text-foreground">Terms</Link>
+                <Link to="/privacy" className="whitespace-nowrap hover:text-foreground">Privacy</Link>
+                <Link to="/refund" className="whitespace-nowrap hover:text-foreground">Refund Policy</Link>
+                <Link to="/about" hash="privacy" className="whitespace-nowrap hover:text-foreground">Trust &amp; Data</Link>
               </nav>
             </div>
           </div>

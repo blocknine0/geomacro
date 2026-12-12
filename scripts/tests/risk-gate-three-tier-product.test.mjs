@@ -43,9 +43,9 @@ test("exactly three immutable names, prices, decimal atomic amounts",()=>{
  assert.deepEqual(Object.keys(RISK_GATE_PRODUCT_TIERS),[
   "basic_focused","standard","complex_full"]);
  assert.deepEqual(Object.values(RISK_GATE_PRODUCT_TIERS).map(x=>x.usd_per_call),[
-  "0.10","0.15","0.25"]);
+  "0.05","0.15","0.25"]);
  assert.deepEqual(Object.values(RISK_GATE_PRODUCT_TIERS).map(x=>x.usdc_atomic),[
-  "100000","150000","250000"]);
+  "50000","150000","250000"]);
  const catalog=readFileSync("src/lib/capability-pricing-catalog.ts","utf8");
  for(const x of Object.values(RISK_GATE_PRODUCT_TIERS)){
   assert(catalog.includes(x.legacy_variant+':"'+x.usd_per_call+'"'));
@@ -55,7 +55,7 @@ test("Basic single unverified observation creates bounded indicative score and f
  const r=render("basic_focused");
  assert.equal(r.schema,RISK_GATE_PRODUCT_SCHEMA);
  assert.equal(r.status,"READY");
- assert.equal(r.price.usd_per_call,"0.10");
+ assert.equal(r.price.usd_per_call,"0.05");
  assert.equal(r.indicative_risk_score_0_100,10);
  assert.equal(r.confidence.level,"LOW");
  assert.equal(r.confidence.verification,"PROVISIONAL");

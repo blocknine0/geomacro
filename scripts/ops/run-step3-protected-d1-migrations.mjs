@@ -16,7 +16,8 @@ import {existsSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from "node:
 import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
-import {checkD1PaidMonthlyHeadroom,D1_PAID_HEADROOM_HOLD}
+import {checkD1PaidMonthlyHeadroom,D1_PAID_HEADROOM_HOLD,
+ D1_PAID_MONTHLY_POLICY}
  from "../lib/d1-workers-paid-monthly-governor.mjs";
 import {runShadowBillableProbe}
  from "./verify-d1-publisher-billable-shadow.mjs";
@@ -36,6 +37,8 @@ import {inspectPointerProofCount,verifyRealPhase2hPointerRows}
  from "../lib/d1-step3-crypto-proof.mjs";
 import {seedShadowArchivedPointer}
  from "../lib/d1-step3-shadow-pointer-seed.mjs";
+import {verifyShadowRetentionBoundPointers}
+ from "../lib/d1-step3-shadow-retention-proof.mjs";
 import {shadowArchivedSourceQuery,verifyRealShadowB2Parity,
  verifyRealShadowDualWorkers} from "../lib/d1-step3-real-shadow-proofs.mjs";
 import {
@@ -60,16 +63,25 @@ import {auditStep30211WithoutRowidCounter}
  from "../lib/d1-step3-0211-counter-integrity.mjs";
 import {auditStep30211SpoolSource}
  from "../lib/d1-step3-0211-spool-integrity.mjs";
+import {withStep3ConcurrentDriftRetry,withStep3ReadOnlyQueryRetry}
+ from "../lib/d1-step3-concurrent-drift-retry.mjs";
 import {STEP3_MIGRATIONS,step3SqlManifests,
  step3SizeProbeSQL,validateStep3SizeProbe,step3NativeHistorySQL,
  classifyStep3NativeHistory,step30212PendingSourcePreflightSQL,
  validateStep30212PendingSourcePreflight,step3SchemaSQL,
- verifyStep3Schema,verifyStep3Explain,
+ verifyStep3Schema,verifyStep3Explain,deriveStep3SourceRowBudget,
+ step3SourceRowBudgetFailure,STEP3_SOURCE_READ_COST_PER_ROW,
+ STEP3_SOURCE_WRITE_COST_PER_ROW,
  compareImmutableBaseline} from "../lib/d1-step3-migration-contract.mjs";
 
 const ROOT="artifacts/release",LOG=ROOT+"/d1-step3-migration-execution.json";
 const SIGNED_PRODUCTION_PATH=ROOT+"/step3-production-physical-pass.json";
 const HOLD_FILE="config/d1-hotspot-v2-canary.hold";
+// One physical-integrity proof family may consume no more read rows than the
+// already reviewed per-migration paid estimate. Fresh account-wide headroom
+// and the independent monthly reserve are rechecked before/after each step.
+const STEP3_MAX_MIGRATION_READ_ROWS=
+ D1_PAID_MONTHLY_POLICY.maximum_approved_migration_estimated_rows_read;
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
 const SHA=/^[a-f0-9]{40}$/u;
 const fail=code=>{throw Error("STEP3_"+code)};
@@ -185,8 +197,8 @@ export function parseStep3WranglerQuery(raw,{maxRows=60}={}){
  return {rows:data[0].results,readRows:data[0].meta.rows_read};
 }
 function q(config,sql,{maxRows=60}={}){
- return parseStep3WranglerQuery(wrangler(config,[
-  "d1","execute","DB","--remote","--json","--command",sql]),{maxRows});
+ return withStep3ReadOnlyQueryRetry(()=>parseStep3WranglerQuery(wrangler(config,[
+  "d1","execute","DB","--remote","--json","--command",sql]),{maxRows}),{backoffMs:[2000,2000]});
 }
 function writeD1Sql(config,sql){
  let data;
@@ -218,9 +230,9 @@ function ensureLedger(config,manifests,report){
  save(report);
  return map;
 }
-async function refreshedGate(report,stage){
- const estimate=report.operation_kind==="production"?
-   report.large_0212_production_cost_envelope:null;
+async function refreshedGate(report,stage,estimateOverride=null){
+ const estimate=estimateOverride??(report.operation_kind==="production"?
+   report.large_0212_production_cost_envelope:null);
  let x,attempts=0;
  // Retry network and service errors only; never admit missing provider
  // measurements, truncated groups, stale readings or insufficient headroom.
@@ -241,21 +253,73 @@ async function refreshedGate(report,stage){
   reason:x.reason??null,provider_error:x.provider_error??null,
   attempts,day:x.day_utc,rows_read:x.observed_rows_read,
   rows_written:x.observed_rows_written,
+  // Keep the source-budget contract's canonical names in the signed
+  // rehearsal receipt. The short aliases below are retained for existing
+  // diagnostics and consumers; deriveStep3SourceRowBudget reads these full
+  // names and must never infer them from absent fields.
+  remaining_rows_read:x.remaining_rows_read,
+  remaining_rows_written:x.remaining_rows_written,
   read_remaining:x.remaining_rows_read,
-  write_remaining:x.remaining_rows_written};
+  write_remaining:x.remaining_rows_written,
+  paced_remaining_rows_read:Math.max(0,
+   x.monthly_paced_ceiling_read-x.observed_rows_read),
+  paced_remaining_rows_written:Math.max(0,
+   x.monthly_paced_ceiling_written-x.observed_rows_written),
+  reserved_migration_rows_read:x.reserved_migration_rows_read,
+  reserved_migration_rows_written:x.reserved_migration_rows_written};
  save(report);
  if(x.status!=="PASS")throw Error(D1_PAID_HEADROOM_HOLD);
  return x;
 }
-function boundedInputs(config,step,report){
+async function rejectExceededSourceBudget(config,report,migrationId,items,
+ probeProviderRowsRead){
+ await refreshedGate(report,"BEFORE_EXACT_SOURCE_ROW_DIAGNOSTIC_"+migrationId);
+ const details=[];
+ for(const item of items){
+  const count=q(config,"SELECT COUNT(*) AS source_rows FROM \""+
+   item.source_table+"\"",{maxRows:1});
+  const exact=count.rows[0]?.source_rows;
+  if(count.rows.length!==1||!Number.isSafeInteger(exact)||exact<0)
+   fail("MIGRATION_SOURCE_ROW_COUNT_UNVERIFIED");
+  details.push({...step3SourceRowBudgetFailure({
+   migrationId,sourceTable:item.source_table,sourceRows:exact,
+   budget:item.budget}),
+   probe_provider_rows_read:probeProviderRowsRead,
+   exact_count_provider_rows_read:count.readRows});
+ }
+ report.source_row_budget_exceeded=details;
+ save(report);
+ await refreshedGate(report,"AFTER_EXACT_SOURCE_ROW_DIAGNOSTIC_"+migrationId);
+ throw Error("STEP3_MIGRATION_SOURCE_ROWS_EXCEED_STAGED_INDEX_BUDGET");
+}
+async function boundedInputs(config,step,report){
  if(!step.sizeTables.length)return;
- const sql=step3SizeProbeSQL(step.sizeTables);
+ const admission=deriveStep3SourceRowBudget(step.id,report.latest_headroom);
+ const cap=admission.budget;
+ const sql=step3SizeProbeSQL(step.sizeTables,cap);
  const r=q(config,sql,{maxRows:1});
- const x=validateStep3SizeProbe(step.sizeTables,r.rows);
+ const row=r.rows[0];
+ const exceeded=Array.isArray(r.rows)&&r.rows.length===1?
+  step.sizeTables.map((table,index)=>({table,index}))
+   .filter(({index})=>row?.["over_"+index]===1):[];
+ if(exceeded.length){
+  await rejectExceededSourceBudget(config,report,step.id,
+   exceeded.map(item=>({source_table:item.table,budget:cap})),r.readRows);
+ }
+ const x=validateStep3SizeProbe(step.sizeTables,r.rows,cap);
  report.bounded_inputs??=[];
+ const estimated_rows_read=cap*step.sizeTables.length*
+  STEP3_SOURCE_READ_COST_PER_ROW;
+ const estimated_rows_written=cap*step.sizeTables.length*
+  STEP3_SOURCE_WRITE_COST_PER_ROW;
  report.bounded_inputs.push({...x,migration:step.id,
+  budget:cap,budget_admission:admission,
+  estimated_rows_read,estimated_rows_written,
   provider_rows_read:r.readRows});
  save(report);
+ await refreshedGate(report,"STAGED_INDEX_BUDGET_ADMITTED_"+step.id,{
+  estimated_rows_read,estimated_rows_written
+ });
 }
 function baseline(config){
  const r=q(config,"SELECT record_id,raw_sha256 FROM phase2h_private_raw_news "+
@@ -326,14 +390,14 @@ function checkIndexAndSchema(config,step,report){
   for(const table of step.integrityTables){
    mark("D1_SUPPORTED_QUICK_FK_ALL_INDEX_AND_UNIQUE_PROOF",table);
    if(!readOnly(table))fail("INTEGRITY_TABLE_SCOPE_INVALID");
-   const p=auditStep30204IndexLineage(table,(sql,maxRows)=>{
+   const p=withStep3ConcurrentDriftRetry(()=>auditStep30204IndexLineage(table,(sql,maxRows)=>{
     const r=q(config,sql,{maxRows});
     report.composite_integrity_rows_read??=0;
     report.composite_integrity_rows_read+=r.readRows;
-    if(report.composite_integrity_rows_read>3000000)
+    if(report.composite_integrity_rows_read>STEP3_MAX_MIGRATION_READ_ROWS)
      fail("SUPPORTED_0204_INDEX_AUDIT_READ_CAP_EXCEEDED");
     return r.rows;
-   });
+   }));
    integrity.push(p);
   }
   // On HOLD, preserve only non-sensitive provider index metadata in the
@@ -364,17 +428,18 @@ function checkIndexAndSchema(config,step,report){
    const r=q(config,sql,{maxRows});
    report.counter_0211_rows_read??=0;
    report.counter_0211_rows_read+=r.readRows;
-   // Full-volume SQLite-side set parity may touch every source row
-   // for each of 7 indexes, but the backend's actual billed reads are
-   // metered and capped. An unexpectedly costly query fails Stage 2.
-   if(report.counter_0211_rows_read>3000000)
+   // The reviewed 0211 source-row ceiling is an admission bound, not a
+   // provider-read allowance. Keep metering the actual rows_read for every
+   // query against the approved migration cap; unexpectedly costly work fails Stage 2.
+   if(report.counter_0211_rows_read>STEP3_MAX_MIGRATION_READ_ROWS)
     fail("SUPPORTED_0211_COUNTER_AUDIT_READ_CAP_EXCEEDED");
    return r.rows;
   };
   mark("SUPPORTED_0211_WITHOUT_ROWID_P0B_DAILY_COUNTER");
   const counter=auditStep30211WithoutRowidCounter(checked);
   mark("SUPPORTED_0211_REVIEWED_SPOOL_INDEX_LINEAGE");
-  const spool=auditStep30211SpoolSource(checked);
+  const spool=withStep3ConcurrentDriftRetry(()=>
+   auditStep30211SpoolSource(checked));
   if(spool.reviewed_exact_index_ddl_verified!==true||
      spool.candidate_unique_autoindex_verified!==true||
      ![
@@ -493,7 +558,7 @@ function checkIndexAndSchema(config,step,report){
    report.census_0212_rows_read+=r.readRows;
    // Exhaustive D1-side set equality may scan large source/index trees;
    // never let an unbounded operation exhaust the monthly admission.
-   if(report.census_0212_rows_read>3000000)
+   if(report.census_0212_rows_read>STEP3_MAX_MIGRATION_READ_ROWS)
     fail("SUPPORTED_0212_CENSUS_AUDIT_READ_CAP_EXCEEDED");
    return r.rows;
   };
@@ -528,7 +593,8 @@ function checkIndexAndSchema(config,step,report){
    "website_derived_intelligence"
   ];
   const lineageInputs=lineageTables.map(table=>
-   auditStep30204IndexLineage(table,checked));
+   withStep3ConcurrentDriftRetry(()=>
+    auditStep30204IndexLineage(table,checked)));
   report.provider_0212_index_lineage_registry=lineageInputs.map(p=>({
    table:p.table,index_count:p.total_existing_indexes,
    index_names:p.index_proofs.map(x=>x.index).sort(),
@@ -689,7 +755,7 @@ function migrateOne(privateDir,config,manifest,report,dbId,ledger){
  return {id:manifest.id,applied_now:action==="APPLY_REVIEWED_SQL",
   migration_history_and_schema_valid:true,ledger_status:"VERIFIED"};
 }
-async function verifyHmacNewPointers(config,env){
+async function verifyHmacNewPointers(config,env,{shadow=false}={}){
  // 10 real R2 pointers max. Never COUNT the full growing pointer table.
  const sql="SELECT record_id,category,original_published_at,"+
   "first_ingested_at,raw_sha256,object_sha256,object_key,"+
@@ -709,7 +775,13 @@ async function verifyHmacNewPointers(config,env){
  // a shadow key, a rotated value, or fake cryptographic readback.
  if(!/^[a-f0-9]{64}$/iu.test(env.PHASE2H_R2_REFERENCE_HMAC_KEY??""))
   fail("NONEMPTY_PRODUCTION_POINTER_REQUIRES_EXISTING_HMAC");
- const proof=await verifyRealPhase2hPointerRows({rows:result.rows,env});
+ // Production retains its original strict all-Worker-200 verifier.
+ // Shadow alone additionally verifies expired pointers with authenticated
+ // Worker 410 PLUS exact private-R2 bytes and the original pointer HMAC.
+ // No pointer is skipped and the fresh B2-ACK source remains mandatory.
+ const proof=shadow?
+  await verifyShadowRetentionBoundPointers({rows:result.rows,env}):
+  await verifyRealPhase2hPointerRows({rows:result.rows,env});
  return {...proof,
   all_hmac_and_r2_bytes_verified:
    proof.cryptographic_readback_verified===true};
@@ -782,21 +854,40 @@ export async function applyStep3Migrations({env=process.env}={}){
     });
     save(state);
    }else if(manifest.id==="0212"){
-    // The 0212 source is genuinely >3000 rows in production. Admit only a
-    // reviewed one-time bounded 24k-source envelope; the entire existing
-    // SQL hash, seven-index audit, pending-hour parity, and 30% Paid
-    // reserve are unchanged. If unverified, stop BEFORE checkpoint/DDL.
-    const source=q(config,step30212PendingSourcePreflightSQL(),{maxRows:1});
-    if(source.readRows>200000)
+    // Bound 0212 by the exact full-index proof ceiling, further reduced by
+    // fresh paid monthly/paced headroom and its independent read/write cost
+    // estimate. Stop before checkpoint/DDL if any source table exceeds it.
+    const sourceAdmission=deriveStep3SourceRowBudget("0212",state.latest_headroom);
+    const relatedAdmission=deriveStep3SourceRowBudget("0204",state.latest_headroom);
+    const source=q(config,step30212PendingSourcePreflightSQL({
+     sourceCap:sourceAdmission.budget,
+     relatedSourceCap:relatedAdmission.budget
+    }),{maxRows:1});
+    if(source.readRows>1000000)
      fail("0212_PREFLIGHT_PROVIDER_READ_COST_EXCEEDED");
+    const observed=source.rows[0];
+    const exceeded=[
+     {key:"raw_rows",table:"phase2h_private_raw_news",budget:sourceAdmission.budget},
+     {key:"osint_rows",table:"private_osint_news_25h",budget:relatedAdmission.budget},
+     {key:"website_rows",table:"website_derived_intelligence",budget:relatedAdmission.budget}
+    ].filter(x=>observed?.[x.key]===x.budget+1);
+    if(exceeded.length)
+     await rejectExceededSourceBudget(config,state,"0212",
+      exceeded.map(x=>({source_table:x.table,budget:x.budget})),source.readRows);
     state.large_0212_production_cost_envelope=
-     validateStep30212PendingSourcePreflight(source.rows);
+     validateStep30212PendingSourcePreflight(source.rows,{
+      sourceCap:sourceAdmission.budget,
+      relatedSourceCap:relatedAdmission.budget
+     });
+    state.large_0212_source_budget={source:sourceAdmission,
+     related_sources:relatedAdmission};
     state.large_0212_preflight_provider_rows_read=source.readRows;
     save(state);
     await refreshedGate(state,"LARGE_0212_ESTIMATED_COST_AFTER_SOURCE_PROBE");
    }else{
-    // Any other pending migration retains the strict 3k bound.
-    boundedInputs(config,manifest,state);
+    // Remaining pending migrations use a fresh paid-headroom budget capped
+    // by the matching complete source-index integrity proof ceiling.
+    await boundedInputs(config,manifest,state);
    }
   }
   // Missing production HMAC is admissible ONLY for an entirely new
@@ -957,6 +1048,18 @@ export async function applyStep3Migrations({env=process.env}={}){
  * Finishes NOT_YET_VERIFIED until two actually deployed shadow-bound Worker
  * versions have completed authenticated legacy/new read/write/rollback tests.
  */
+/** Read-only bounded gate. A candidate is NOT a B2 verification: it only
+ * prevents costly shadow DDL/checkpoint work when the required source is absent.
+ * The actual seed still enforces original bytes, B2 GET, HMAC and R2 readback.
+ */
+export function step3ShadowB2AcknowledgedCandidateSql(now=Date.now()){
+ if(!Number.isFinite(now)||now<0)throw Error("STEP3_SHADOW_PREFLIGHT_CLOCK_INVALID");
+ return "SELECT record_id,b2_object_sha256,b2_archived_at FROM "+
+  "phase2h_private_raw_news INDEXED BY idx_phase2h_retention_first_ingested "+
+  "WHERE b2_object_sha256 IS NOT NULL AND b2_archived_at IS NOT NULL "+
+  "AND first_ingested_at >= '"+new Date(now-70*3600_000).toISOString()+"' "+
+  "ORDER BY first_ingested_at DESC,record_id DESC LIMIT 1";
+}
 export async function rehearseStep3Shadow({env=process.env}={}){
  const report=receipt(),manifests=step3SqlManifests();
  report.operation_kind="shadow";
@@ -1012,8 +1115,27 @@ export async function rehearseStep3Shadow({env=process.env}={}){
    /^geomacro-d1-publisher-shadow(?:-[a-z0-9-]+)?$/u.test(x.name??""));
   if(matching.length!==1)fail("SHADOW_REAL_DATABASE_ID_NOT_MATCHED");
   report.real_shadow_database_identity_verified=true;
-  for(const m of manifests)boundedInputs(config,m,report);
+  for(const m of manifests){
+   await refreshedGate(report,"BEFORE_STAGED_INDEX_BUDGET_"+m.id);
+   await boundedInputs(config,m,report);
+  }
   report.original_immutable_sample_sha256=baseline(config);
+  // FAIL-CLOSED BEFORE any recovery R2 checkpoint or shadow DDL; merely
+  // finding a row does NOT replace the separate real original/B2 proof.
+  await refreshedGate(report,"SHADOW_BEFORE_REAL_ARCHIVED_ORIGINAL_PREFLIGHT");
+  const archivedCandidate=q(config,
+   step3ShadowB2AcknowledgedCandidateSql(),{maxRows:1});
+  report.shadow_archived_original_preflight={
+   status:archivedCandidate.rows.length===1?
+    "CANDIDATE_METADATA_PRESENT_NOT_B2_PROOF":"NO_ELIGIBLE_B2_ACKNOWLEDGED_ROW",
+   rows_read:archivedCandidate.readRows,shadow_only:true,production_sql_mutated:false,
+   original_b2_bytes_verified:false,shadow_pointer_hmac_verified:false
+  };
+  if(archivedCandidate.rows.length!==1){
+   report.real_archived_pointer_seed={
+    status:"NOT_YET_VERIFIED",code:"NO_REAL_B2_ACKNOWLEDGED_SHADOW_RECORD",r2_puts:0};
+   fail("SHADOW_REAL_ARCHIVED_POINTER_NOT_VERIFIED");
+  }
   const checkpoint=await captureDurableD1Checkpoint({
    env,dbId:shadow,migrationSha:sha256MigrationSet(manifests)
   });
@@ -1075,7 +1197,7 @@ export async function rehearseStep3Shadow({env=process.env}={}){
   const shadowHost=env.GEOMACRO_STEP3_SHADOW_VERIFIED_WORKER_HOST;
   const pointerProof=await verifyHmacNewPointers(config,{
    ...env,GEOMACRO_STEP3_VERIFIED_WORKER_HOST:shadowHost
-  });
+  },{shadow:true});
   report.post_migration_hmac={...pointerProof,
    b2_physical_parity:report.b2_archive_proof.status};
   report.post_migration_readback_explicit_PASS=

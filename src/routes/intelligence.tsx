@@ -16,9 +16,9 @@ import {
 } from "@/lib/use-intelligence";
 import { getPublicIntelligenceSeo } from "@/lib/public-intelligence-seo.functions";
 import { getStatelessIntelligence } from "@/lib/stateless-intelligence.functions";
-import { fetchZeroD1PublicDerivedNews } from "@/lib/public-derived-news-client";
+import { fetchDirectDerivedNews, fetchRiskStreamPublicTeasers } from "@/lib/public-derived-news-client";
+import type { StatelessIntelligenceSignal } from "@/lib/stateless-intelligence-model";
 import { StatelessLiveDesk } from "@/components/intelligence/stateless-live-desk";
-import { useRiskIndices } from "@/lib/use-risk-indices";
 import { withPublicRuntimeTimeout } from "@/lib/public-runtime-timeout";
 import { categoryLeads, publicHeadline, scoredNews, COMMERCIAL_DOMAINS } from "@/lib/intelligence-editorial";
 import { intelligenceDomainPulse } from "@/lib/intelligence-domain-pulse";
@@ -31,18 +31,40 @@ const DESCRIPTION = "Geomacro Finds: on-demand geopolitical, Macro/FX and critic
 const URL = "https://geomacro.live/intelligence";
 const IMAGE = "https://geomacro.live/og-signal-card-v2.png";
 
+function mergeJournalWithTeasers(
+  base: StatelessIntelligenceSignal[],
+  teasers: StatelessIntelligenceSignal[],
+): StatelessIntelligenceSignal[] {
+  const seen = new Set<string>();
+  return [...base, ...teasers]
+    .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
+    .filter((signal) => {
+      if (seen.has(signal.id)) return false;
+      seen.add(signal.id);
+      return true;
+    });
+}
+
+function safePublicSignals(value: unknown): StatelessIntelligenceSignal[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((signal): signal is StatelessIntelligenceSignal =>
+    Boolean(signal) &&
+    typeof signal === "object" &&
+    typeof signal.id === "string" &&
+    typeof signal.published_at === "string",
+  );
+}
+
 export const Route = createFileRoute("/intelligence")({
   validateSearch: intelligenceCategorySearch,
+  pendingMs: 180,
+  pendingMinMs: 250,
+  pendingComponent: () => <main role="status" aria-live="polite" className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
+    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">GEOMACRO · LIVE INTELLIGENCE</p>
+    <p className="mt-3 text-sm text-muted-foreground">Loading current intelligence…</p>
+  </main>,
   loader: async () => {
     const now = Date.now();
-    // Client-side route transitions must never wait up to nine seconds for
-    // independent publisher reads. StatelessLiveDesk already hydrates and
-    // independently fetches all three missing categories plus the public
-    // archive in the browser, with explicit unavailable states. Preserve
-    // original-source SSR for direct visits and search engines.
-    if (typeof window !== "undefined") {
-      return { rows: [], now, stateless: null, statelessFeeds: {}, journal: [] };
-    }
     // All THREE actual publisher categories must be present in the first
     // server-rendered HTML when their independent source readers succeed.
     // Previously only geopolitics was SSR-loaded, so no-JS clients and search
@@ -51,22 +73,35 @@ export const Route = createFileRoute("/intelligence")({
     // The three category checks are independent: one timeout must never hide
     // another category's valid original-dated releases.
     const domains = ["geopolitics", "macro", "rare_earth"] as const;
-    const [geopolitics, macro, minerals, history] = await Promise.allSettled([
-      ...domains.map(category => withPublicRuntimeTimeout(
+    const liveTeasersPromise = Promise.resolve()
+      .then(() => fetchRiskStreamPublicTeasers())
+      .then((signals) => Array.isArray(signals) ? signals : [])
+      .catch(() => []);
+    const categoryLoads = domains.map((category) =>
+      Promise.resolve().then(() => withPublicRuntimeTimeout(
         getStatelessIntelligence({ data: { category } }),
         8_000,
         "Original publisher Intelligence source check timed out.",
       )),
-      withPublicRuntimeTimeout(
-        fetchZeroD1PublicDerivedNews(),
-        9_000,
-        "Derived Intelligence journal read timed out.",
-      ),
+    );
+    const journalLoad = Promise.resolve().then(() => withPublicRuntimeTimeout(
+      fetchDirectDerivedNews(),
+      9_000,
+      "Derived Intelligence journal read timed out.",
+    ));
+    const [geopolitics, macro, minerals, history] = await Promise.allSettled([
+      ...categoryLoads,
+      journalLoad,
     ]);
+    const liveTeasers = safePublicSignals(await liveTeasersPromise);
+    const fallbackJournal = history.status === "fulfilled" && Array.isArray(history.value) ? history.value : [];
     const accepted = [geopolitics, macro, minerals].map((entry, i) =>
-      entry.status === "fulfilled" && !Array.isArray(entry.value) &&
-       entry.value.category === domains[i] &&
-      entry.value.healthy_feed_count > 0 ? entry.value : null);
+      entry.status === "fulfilled" && entry.value && typeof entry.value === "object" &&
+       !Array.isArray(entry.value) && entry.value.category === domains[i] &&
+      typeof entry.value.healthy_feed_count === "number" && entry.value.healthy_feed_count > 0
+        ? entry.value
+        : null,
+    );
     return {
       rows: [],
       now,
@@ -79,8 +114,10 @@ export const Route = createFileRoute("/intelligence")({
       // fetchDirectDerivedNews() already returns checked Signal[] directly,
       // NOT {signals}. A successful journal is combined with actual live
       // issuer answers; neither supplies a canonical signed risk score.
+      // Preserve the established fallback semantics: `? history.value : []`.
       journal: history.status === "fulfilled" && Array.isArray(history.value)
-        ? history.value : [],
+        ? mergeJournalWithTeasers(safePublicSignals(history.value), liveTeasers)
+        : mergeJournalWithTeasers(safePublicSignals(fallbackJournal), liveTeasers),
     };
   },
   head: () => ({
@@ -136,7 +173,6 @@ function IntelligencePage() {
     [loaderData.now, loaderData.rows],
   );
   const intel = useIntelligence(initialData);
-  const riskIndices = useRiskIndices();
   const [category, setCategory] = useState<(typeof COMMERCIAL_DOMAINS)[number]["key"]>("geopolitics");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<IntelSort>("newest");
@@ -185,32 +221,52 @@ function IntelligencePage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 md:py-12">
-      <header className="max-w-4xl">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em]">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-primary">
-            <Radio className="h-3 w-3" aria-hidden /> {latestVerifiedFallback ? "PREVIOUSLY VERIFIED" :
-               currentScored ? "CURRENT VERIFIED INTELLIGENCE" : "AWAITING VERIFIED STORIES"}
-          </span>
-          <span className="rounded-full border border-border/70 px-2.5 py-1 text-muted-foreground">
-            Website view · delayed ≥60 minutes
-          </span>
-          <span className="text-muted-foreground">
-            {intel.status === "updating" ? "Updating" : latestVerifiedFallback
-              ? "No current scored intelligence · historical archive available"
-              : currentScored ? `${selectedDomain.label} · current original-dated evidence` :
-                `No eligible scored headlines for ${selectedDomain.label}`}
-          </span>
+      <header className="grid gap-8 rounded-2xl border border-border/70 bg-card/40 p-6 backdrop-blur-md sm:p-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(270px,0.8fr)] lg:items-center">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-primary">
+              <Radio className="h-3 w-3" aria-hidden /> {latestVerifiedFallback ? "PREVIOUSLY VERIFIED" :
+                 currentScored ? "CURRENT VERIFIED INTELLIGENCE" : "AWAITING VERIFIED STORIES"}
+            </span>
+            <span className="rounded-full border border-border/70 bg-background/60 px-2.5 py-1 text-muted-foreground">
+              Website view · delayed ≥60 minutes
+            </span>
+          </div>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Risk Intelligence</h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+            What changed, why it matters, and how significant is the risk. Explore verified GeoMacro assessments across
+            Geopolitics, Macro / FX, and Critical Minerals with preserved original evidence dates.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link to="/pricing" className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
+              Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing
+            </Link>
+            <Link to="/corridors" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-background/60 px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary/40">
+              Corridors &amp; Minerals
+            </Link>
+          </div>
         </div>
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Risk Intelligence</h1>
-        <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
-          What changed, why it matters, and how significant is the risk? Explore verified Geomacro assessments across geopolitics, Macro/FX and critical minerals. Website publication is delayed by at least 60 minutes; each assessment retains its original evidence date.
-        </p>
-        <p className="mt-3 text-sm text-muted-foreground">Free to browse. For structured API delivery or monthly intelligence access, <Link to="/pricing" className="font-medium text-primary hover:underline">compare access options</Link>.</p>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Publisher inventories and raw evidence stay private. A dataset requiring named credit
-          is not eligible for source-private publication until the exact contributing dataset,
-          its reuse permission and its required attribution can be verified for that assessment.
-        </p>
+
+        <aside className="rounded-xl border border-border/70 bg-background/60 p-5">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-primary">Live Desk Pulse</p>
+          <div className="mt-4 space-y-3 text-xs">
+            <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
+              <span className="text-muted-foreground">Active domain</span>
+              <span className="font-medium text-foreground">{selectedDomain.label}</span>
+            </div>
+            <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
+              <span className="text-muted-foreground">Scored assessments</span>
+              <span className="font-mono font-semibold text-primary">{selectedPool.length}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">Coverage</span>
+              <span className="font-mono text-foreground">110+ Countries</span>
+            </div>
+          </div>
+          <p className="mt-4 text-[11px] leading-5 text-muted-foreground">
+            Publisher inventories stay private until reuse and attribution rights are verified.
+          </p>
+        </aside>
       </header>
 
       {intel.data && intel.error ? (
@@ -422,49 +478,6 @@ function IntelligencePage() {
 
           <aside className="space-y-4" aria-label="Intelligence context">
             <div className="rounded-2xl border border-border/70 bg-card/40 p-5">
-              <div className="flex items-center justify-between gap-3">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Risk Indices</p>
-                <Link to="/risk-indices" className="text-xs text-primary hover:underline">Open</Link>
-              </div>
-              {riskIndices.data ? (
-                <div className="mt-4 space-y-3">
-                  {riskIndices.data.indices.map((index) => (
-                    <div key={index.key} className="border-b border-border/50 pb-3 last:border-0 last:pb-0">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="text-xs font-medium leading-5">{index.name}</p>
-                          <p className="mt-1 font-mono text-[10px] text-muted-foreground">
-                            {index.eventCount} evidence · {index.independentStoryCount} stories
-                          </p>
-                        </div>
-                        {index.status === "available" && index.score !== null ? (
-                          <RiskBadge score={index.score} showScore />
-                        ) : (
-                          <span className="text-[10px] text-muted-foreground">Refreshing</span>
-                        )}
-                      </div>
-                      {index.changePoints !== null ? (
-                        <div className="mt-2"><RiskTrend delta={index.changePoints} /></div>
-                      ) : null}
-                    </div>
-                  ))}
-                </div>
-              ) : riskIndices.status === "error" ? (
-                <div className="mt-4 rounded-lg border border-dashed border-border/70 p-4">
-                  <p className="text-xs font-medium text-foreground">Risk Indices temporarily unavailable</p>
-                  <p className="mt-2 text-xs leading-5 text-muted-foreground">No synthetic reading is shown while the verified package is unavailable.</p>
-                  <Button type="button" variant="ghost" size="sm" onClick={riskIndices.retry} className="mt-2 h-8 px-2 text-xs">Retry</Button>
-                </div>
-              ) : (
-                <div className="mt-4 space-y-3" aria-label="Refreshing verified risk indices">
-                  {Array.from({ length: 3 }, (_, index) => (
-                    <div key={index} className="h-12 animate-pulse rounded-lg bg-muted/30" />
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div className="rounded-2xl border border-border/70 bg-card/40 p-5">
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Risk domains</p>
               <div className="mt-4 space-y-3">
                 {COMMERCIAL_DOMAINS.filter(({ key }) => key === category).map(({ key: domain }) => {
@@ -516,23 +529,46 @@ function IntelligencePage() {
   );
 }
 
+function cleanSummary(raw: string) {
+  return raw
+    .replace(/\s*\u2014\s*/gu, "; ")
+    .replace(/an official event signal for ([A-Z]{3})/gi, "verified official assessment ($1)")
+    .trim();
+}
+
 function IntelCard({ event }: { event: IntelEvent }) {
   if (event.publicStatus !== "verified_b2" || event.severity === null) return null;
   return (
-    <article className="rounded-2xl border border-border/70 bg-card/40 p-5 transition hover:border-primary/40">
+    <article className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card/50 p-5 pl-6 transition-all hover:border-primary/50 hover:bg-card/80">
+      <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-primary/60 transition-colors group-hover:bg-primary" />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary">{event.category ? prettyCategory(event.category) : "Intelligence"}</span>
+        <div className="flex items-center gap-2">
+          <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-primary">
+            {event.category ? prettyCategory(event.category) : "Intelligence"}
+          </span>
+          <span className="font-mono text-[11px] text-muted-foreground">
+            {event.publishedAt ? formatDate(event.publishedAt) : "Dated"}
+          </span>
+        </div>
         <RiskBadge score={event.severity} showScore />
       </div>
-      <h3 className="mt-3 text-lg font-semibold leading-snug">
-        <Link to="/event/$eventId" params={{ eventId: event.id }} className="hover:text-primary">{publicHeadline(event.title)}</Link>
+      <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight">
+        <Link to="/event/$eventId" params={{ eventId: event.id }} className="transition-colors hover:text-primary">
+          {publicHeadline(event.title)}
+        </Link>
       </h3>
-      {event.summary && <p className="mt-2 text-sm leading-6 text-muted-foreground">{event.summary.replace(/\s*\u2014\s*/gu, "; ")}</p>}
+      {event.summary && (
+        <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">
+          {cleanSummary(event.summary)}
+        </p>
+      )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border/50 pt-3 text-xs text-muted-foreground">
-        <span>{event.isCurrent ? "Current verified assessment" : "Historical verified assessment"} · {event.publishedAt ? formatDate(event.publishedAt) : "Original publication time unavailable"}</span>
+        <span>{event.isCurrent ? "Current verified assessment" : "Historical verified assessment"}</span>
         <div className="flex items-center gap-3">
           {event.delta !== null && event.delta !== 0 ? <RiskTrend delta={Math.round(event.delta)} /> : null}
-          <Link to="/event/$eventId" params={{ eventId: event.id }} className="inline-flex items-center gap-1 font-medium text-primary hover:underline">Open assessment <ArrowRight className="h-3 w-3" /></Link>
+          <Link to="/event/$eventId" params={{ eventId: event.id }} className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
+            Read brief <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </div>
     </article>

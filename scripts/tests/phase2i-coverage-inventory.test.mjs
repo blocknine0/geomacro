@@ -30,13 +30,13 @@ test("preflight HTTP 200 without a source timestamp cannot become current WORKIN
  }
  assert.ok(sources.some(s=>s.legacy_preflight_200));
 });
-test("non-English item publication preserved; RSS pubDate and Atom published only",()=>{
+test("non-English item publication preserved; RSS pubDate and Atom published/updated/dc:date supported",()=>{
  const rss='<rss version="2.0"><channel><item><title>মুদ্রাস্ফীতি বৃদ্ধি</title><pubDate>Fri, 30 Oct 2026 08:10:00 GMT</pubDate></item></channel></rss>';
  const p=parseFeed(rss,"rss",fixed);
  assert.equal(p.ok,true);assert.equal(p.recent_native_dated_items,1);
  assert.equal(p.last_source_native_publication_time,"Fri, 30 Oct 2026 08:10:00 GMT");
  assert.equal(p.last_source_native_publication_at,"2026-10-30T08:10:00.000Z");
- assert.equal(parseFeed('<feed><entry><updated>2026-10-30T08:00:00Z</updated></entry></feed>',"atom",fixed).native_dated_items,0);
+ assert.equal(parseFeed('<feed><entry><updated>2026-10-30T08:00:00Z</updated></entry></feed>',"atom",fixed).native_dated_items,1);
  assert.equal(parseFeed('<!DOCTYPE html><rss></rss>',"rss",fixed).ok,false);
 });
 test("real-shaped bounded HTTP-200 is a transport proof, not event country or rights",async()=>{

@@ -8,8 +8,11 @@ import {licensedSha,canonicalLicensedJson,issueGeoMacroCommercialLicense}
  from "./risk-stream-commercial-license.mjs";
 import {commercialDeliveryIsEnabled,stageLicensedCommercialDelivery}
  from "./risk-stream-commercial-outbox.mjs";
+import {approvedLegalAnchor,hasIndependentApprovedRolePair} from "./risk-stream-approved-role-pairs.mjs";
+import {resignExpiredRiskStreamGro} from "./risk-stream-gro-resigner.mjs";
 
 const HEX=/^[a-f0-9]{64}$/u;
+const PREDGE_PULL_CLIENT_ID="predge-paid-risk-gate-addendum-v2";
 const enc=new TextEncoder();
 const deny=code=>{throw Error("COMMERCIAL_ISSUER_"+code)};
 const iso=now=>new Date(now).toISOString();
@@ -33,6 +36,49 @@ const categoryRoles=Object.freeze({
  MACRO_FX:["OFFICIAL_STATISTICS","MARKET_PRICE"],
  CRITICAL_MINERALS:["TRADE_CUSTOMS","INDEPENDENT_INDUSTRY"]
 });
+// This is a reviewer-approved derived-content redistribution license for the
+// Addendum v2 buyer. The requested Basic, Standard, or Complex product tier
+// is selected and priced by the paid endpoint; it is not the license's own
+// STANDARD provenance marker.
+export async function stagePredgePullLicense(env,{groId,envelope,approval,now}){
+ if(approval?.customer_entitlement_verified!==true||
+    approval?.go_live_approved!==true||approval?.canary_hold_cleared!==true||
+    !HEX.test(approval?.signed_release_receipt_sha256??"")||
+    !Number.isFinite(Date.parse(approval?.customer_entitlement_expires_at))||
+    Date.parse(approval.customer_entitlement_expires_at)<=now||
+    Date.parse(approval.customer_entitlement_expires_at)>Date.parse(envelope?.payload?.expires_at))
+  deny("PREDGE_PULL_ENTITLEMENT_OR_RELEASE_UNVERIFIED");
+ const p=envelope?.payload,proof=envelope?.license_proof;
+ if(p?.tier!=="STANDARD"||p?.authorized_redistribution!==true||
+    p?.original_publisher_text_included!==false||
+    p?.execution_authorized!==false||p?.charged!==false||
+    !proof?.authorized_redistribution||!HEX.test(proof?.payload_sha256??"")||
+    !Array.isArray(approval?.eligible_tiers)||approval.eligible_tiers.length<1||
+    !approval.eligible_tiers.every(x=>["basic_focused","standard","complex_full"].includes(x))||
+    !Array.isArray(p?.eligible_derived_score?.eligible_tiers)||
+    JSON.stringify(approval.eligible_tiers)!==JSON.stringify(p.eligible_derived_score.eligible_tiers))
+  deny("PREDGE_PULL_LICENSE_INVALID");
+ const licenseId=await licensedSha(PREDGE_PULL_CLIENT_ID+"\n"+groId+"\n"+proof.payload_sha256);
+ const json=JSON.stringify(envelope),createdAt=iso(now);
+ await env.DB.prepare("INSERT OR IGNORE INTO risk_stream_predge_pull_licenses "+
+  "(license_id,client_id,gro_id,country_iso3,category,license_envelope_json,"+
+  "release_approval_json,license_payload_sha256,release_receipt_sha256,created_at,"+
+  "expires_at,entitlement_expires_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
+  .bind(licenseId,PREDGE_PULL_CLIENT_ID,groId,
+  p.subject.id,p.category,json,JSON.stringify(approval),proof.payload_sha256,
+  approval.signed_release_receipt_sha256,createdAt,p.expires_at,
+  approval.customer_entitlement_expires_at).run();
+ const saved=await env.DB.prepare("SELECT license_id,license_envelope_json,"+
+  "release_approval_json,license_payload_sha256,release_receipt_sha256,entitlement_expires_at FROM risk_stream_predge_pull_licenses "+
+  "WHERE client_id=? AND gro_id=? LIMIT 1").bind(PREDGE_PULL_CLIENT_ID,groId).first();
+ if(saved?.license_id!==licenseId||saved.license_envelope_json!==json||
+    saved.release_approval_json!==JSON.stringify(approval)||
+    saved.license_payload_sha256!==proof.payload_sha256||
+    saved.release_receipt_sha256!==approval.signed_release_receipt_sha256||
+    saved.entitlement_expires_at!==approval.customer_entitlement_expires_at)
+  deny("PREDGE_PULL_LICENSE_D1_READBACK_FAILED");
+ return "PREDGE_PULL_LICENSE_STAGED";
+}
 export function commercialIssuerEnabled(env){
  return commercialDeliveryIsEnabled(env)&&
   typeof env.GEOMACRO_LICENSE_ED25519_PRIVATE_KEY_PKCS8_B64==="string"&&
@@ -76,14 +122,21 @@ async function verifyInternalGro(db,groId,env,now){
     p.execution_authorized!==false||p.certified_risk_index!==false||
     p.evidence_and_confidence?.source_rights_and_origins!=="DUAL_MACHINE_ATTESTED"||
     p.evidence_and_confidence?.raw_sources_not_republished!==true||
+    p.evidence_and_confidence?.raw_source_redacted!==true||
+    p.eligible_derived_score?.raw_source_redacted!==true||
+    p.eligible_derived_score?.licensed_source_text_included!==false||
+    p.eligible_derived_score?.derived_only!==true||
+    p.eligible_derived_score?.independent_accuracy_certified!==false||
     p.subject?.type!=="COUNTRY"||p.subject?.id!==row.country_iso3||
     p.category!==row.category||p.event_fingerprint!==row.event_fingerprint||
     !categoryRoles[p.category]||
-    !Array.isArray(p.source_originals)||p.source_originals.length!==2||
-    new Set(p.source_originals).size!==2||
-    !p.source_originals.every(x=>HEX.test(x))||
-    Date.parse(row.expires_at)<=now||Date.parse(p.expires_at)<=now)
+    !Array.isArray(p.source_originals)||p.source_originals.length<1||p.source_originals.length>3||
+    new Set(p.source_originals).size!==p.source_originals.length||
+    !p.source_originals.every(x=>HEX.test(x)))
   deny("INTERNAL_GRO_NOT_ELIGIBLE");
+ if(!Number.isFinite(Date.parse(row.expires_at))||!Number.isFinite(Date.parse(p.expires_at))||
+    row.expires_at!==p.expires_at)deny("INTERNAL_GRO_NOT_ELIGIBLE");
+ if(Date.parse(row.expires_at)<=now)deny("INTERNAL_GRO_EXPIRED");
  const evidence=await db.prepare(
   "SELECT e.observation_id,e.original_verified,e.publisher_root_domain,"+
   "e.parent_media_entity,e.source_role,s.enabled,s.commercial_rights_approved,"+
@@ -94,22 +147,40 @@ async function verifyInternalGro(db,groId,env,now){
   .bind(JSON.stringify(p.source_originals),p.event_fingerprint,
    p.category,p.subject.id).all();
  const rows=evidence?.results??[];
- if(rows.length!==2||rows.some(e=>e.original_verified!==1||
-    e.enabled!==1||e.commercial_rights_approved!==1||
-    !Number.isFinite(Date.parse(e.rights_expire_at))||
-    Date.parse(e.rights_expire_at)<=now)||
-    new Set(rows.map(e=>e.publisher_root_domain)).size!==2||
-    new Set(rows.map(e=>e.parent_media_entity)).size!==2||
-    rows.map(e=>e.source_role).sort().join("|")!==
-      [...categoryRoles[p.category]].sort().join("|"))
+ if(rows.length!==p.source_originals.length||rows.some(e=>!approvedLegalAnchor(e,p.category,now))||
+    new Set(rows.map(e=>e.publisher_root_domain)).size!==rows.length||
+    new Set(rows.map(e=>e.parent_media_entity)).size!==rows.length)
   deny("INDEPENDENT_ORIGINAL_RIGHTS_NOT_CURRENT");
+ const independentPair=hasIndependentApprovedRolePair(rows,p.category,now);
+ // Redacted radar observations must never supply the second independently
+ // verified licensed original or upgrade Basic to Standard by themselves.
+ const cross= p.evidence_and_confidence?.cross_category_synthesis?.verified===true&&
+    Array.isArray(p.evidence_and_confidence.cross_category_synthesis.categories)&&
+    p.evidence_and_confidence.cross_category_synthesis.categories.length>=2||
+    p.evidence_and_confidence?.strategic_corridor_synthesis?.verified===true&&
+    Array.isArray(p.evidence_and_confidence.strategic_corridor_synthesis.source_observation_ids)&&
+    p.evidence_and_confidence.strategic_corridor_synthesis.source_observation_ids.length>=2;
+ const expectedTiers=["basic_focused",...(independentPair?["standard"]:[]),
+   ...(independentPair||cross?["complex_full"]:[])];
+ if(JSON.stringify(p.eligible_derived_score?.eligible_tiers)!==JSON.stringify(expectedTiers))
+  deny("GRO_TIER_EVIDENCE_INVALID");
  return {row,p};
 }
 export async function issueReviewedCommercialCandidate(env,sourceGroId,{
  now=Date.now(),requestReview
 }={}){
  if(!commercialIssuerEnabled(env))deny("PROTECTED_RELEASE_OR_REVIEWER_MISSING");
- const {row,p}=await verifyInternalGro(env.DB,sourceGroId,env,now);
+ let verified;
+ try{verified=await verifyInternalGro(env.DB,sourceGroId,env,now)}
+ catch(error){
+  if(!String(error?.message??"").endsWith("INTERNAL_GRO_EXPIRED"))throw error;
+  try{
+   const refreshed=await resignExpiredRiskStreamGro(env,sourceGroId,{now});
+   sourceGroId=refreshed.gro_id;
+   verified=await verifyInternalGro(env.DB,sourceGroId,env,now);
+  }catch{deny("SOURCE_GRO_EXPIRED_OR_EVIDENCE_REVOKED")}
+ }
+ const {row,p}=verified;
  // The authorized candidate is a separate immutable signed GRO. The original
  // no-funds GRO is never overwritten or silently upgraded.
  const candidatePayload={...p,customer_delivery_authorized:true,
@@ -118,10 +189,14 @@ export async function issueReviewedCommercialCandidate(env,sourceGroId,{
  const candidateHash=await licensedSha(candidateJson);
  const authorizedGroId=await licensedSha("geomacro.authorized-gro.v1\n"+sourceGroId);
  const input={schema:"geomacro.commercial-review-request.v1",
+  client_id:PREDGE_PULL_CLIENT_ID,
   source_gro_id:sourceGroId,source_gro_sha256:row.payload_sha256,
   proposed_gro_id:authorizedGroId,proposed_gro_sha256:candidateHash,
   country_iso3:p.subject.id,category:p.category,
   original_observation_ids:p.source_originals,
+  source_gro_payload_json:row.payload_json,
+  source_gro_signature_b64:row.signature_b64,
+  eligible_derived_score:p.eligible_derived_score??null,
   original_content_not_transmitted:true,no_funds:true};
  const reviewer=requestReview??(async body=>{
   const response=await env.GEOMACRO_RELEASE_REVIEWER.fetch(
@@ -145,7 +220,8 @@ export async function issueReviewedCommercialCandidate(env,sourceGroId,{
      approval.client_id!==g.client_id||
      approval.eligible_derived_score_sha256!==
        await licensedSha(canonicalLicensedJson(score))||
-     approval.validated_gro_sha256!==candidateHash)
+     approval.validated_gro_sha256!==candidateHash||
+     JSON.stringify(approval.eligible_tiers)!==JSON.stringify(score?.eligible_tiers))
    deny("REVIEW_NOT_BOUND_TO_SOURCE_CLIENT_SCORE");
   // This validates independent reviewer Ed25519 approval, signed candidate
   // hash, entitlements, score, rights and expiry BEFORE any database mutation.
@@ -161,7 +237,7 @@ export async function issueReviewedCommercialCandidate(env,sourceGroId,{
    releasePublicSpkiB64:env.GEOMACRO_RELEASE_REVIEW_PUBLIC_KEY_SPKI_B64,
    eligibleDerivedScore:score,approval,now
   });
-  envelopes.push({client_id:g.client_id,license,signature});
+  envelopes.push({client_id:g.client_id,license,signature,approval});
  }
  const signature=envelopes[0].signature;
  const inserted=await env.DB.prepare(
@@ -179,21 +255,28 @@ export async function issueReviewedCommercialCandidate(env,sourceGroId,{
   deny("REVIEWED_GRO_IMMUTABILITY_READBACK_FAILED");
  let staged=0;
  for(const g of envelopes){
-  const result=await stageLicensedCommercialDelivery(env,{
-   client:{client_id:g.client_id},groId:authorizedGroId,
-   envelope:g.license,now});
-  if(!["COMMERCIAL_JOB_STAGED","COMMERCIAL_JOB_IDEMPOTENT"].includes(result.status))
-   deny("COMMERCIAL_OUTBOX_READBACK_NOT_VERIFIED");
+  if(g.client_id===PREDGE_PULL_CLIENT_ID){
+   await stagePredgePullLicense(env,{groId:authorizedGroId,envelope:g.license,
+    approval:g.approval,now});
+  }else{
+   const result=await stageLicensedCommercialDelivery(env,{
+    client:{client_id:g.client_id},groId:authorizedGroId,
+    envelope:g.license,now});
+   if(!["COMMERCIAL_JOB_STAGED","COMMERCIAL_JOB_IDEMPOTENT"].includes(result.status))
+    deny("COMMERCIAL_OUTBOX_READBACK_NOT_VERIFIED");
+  }
   staged++;
  }
  return {status:"SIGNED_LICENSED_JOBS_DURABLE",source_gro_id:sourceGroId,
   authorized_gro_id:authorizedGroId,licensed_clients:staged,paid:false};
 }
-export async function runCommercialIssuerTick(env,{now=Date.now(),max=5,
+export async function runCommercialIssuerTick(env,{now=Date.now(),max=25,
  requestReview}={}){
  if(!commercialIssuerEnabled(env))
   return {status:"HOLD_COMMERCIAL_ISSUER_NOT_ENABLED",issued:0};
- if(!Number.isInteger(max)||max<1||max>10)deny("INVALID_BATCH_LIMIT");
+ // A fixed upper bound keeps each sequential reviewer/rights/readback pass
+ // within a small Paid-D1 work unit; callers may request fewer jobs.
+ if(!Number.isInteger(max)||max<1||max>25)deny("INVALID_BATCH_LIMIT");
  const nowIso=iso(now);
  const due=await env.DB.prepare(
   "SELECT source_gro_id,attempts FROM risk_stream_commercial_issuer_jobs "+

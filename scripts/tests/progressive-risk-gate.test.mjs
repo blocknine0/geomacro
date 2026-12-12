@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
 import {generateKeyPairSync,webcrypto,verify as verifyEd25519,createHash,createHmac} from "node:crypto";
-import {admitProgressiveRiskFacts} from "../../workers/control-plane/src/news-intake-policy.mjs";
+import {admitProgressiveRiskFacts,projectUnverifiedProgressiveObservations} from "../../workers/control-plane/src/news-intake-policy.mjs";
 import {
   readProgressiveFacts,progressiveTierMatrix,provisionalRiskGate,
-  signProgressiveDecision,canonicalProgressiveJson,sevenDayRollupIsReady,
+  generateProgressiveRiskGateDecision,signProgressiveDecision,canonicalProgressiveJson,sevenDayRollupIsReady,
 } from "../../workers/control-plane/src/progressive-risk-gate.mjs";
 
 if(!globalThis.crypto)Object.defineProperty(globalThis,"crypto",{value:webcrypto});
@@ -17,14 +17,35 @@ function fixture(){
  const sqlite=new DatabaseSync(":memory:");
  sqlite.exec(readFileSync(new URL("../../workers/control-plane/migrations/0201_progressive_risk_gate_facts.sql",import.meta.url),"utf8"));
  sqlite.exec(`CREATE TABLE unverified_observations (
-   event_id TEXT, entity_type TEXT, entity_id TEXT, event_at TEXT,
-   status TEXT, fact_basis TEXT, original_page_fetched INTEGER,
-   independent_source_count INTEGER, source_host TEXT
+   observation_id TEXT PRIMARY KEY CHECK(length(observation_id)=64),
+   event_id TEXT NOT NULL CHECK(length(event_id)=64),
+   entity_type TEXT NOT NULL CHECK(entity_type IN ('COUNTRY','CORRIDOR')),
+   entity_id TEXT NOT NULL,
+   category TEXT NOT NULL DEFAULT 'GEOPOLITICS' CHECK(category IN ('GEOPOLITICS','MACRO_FX','CRITICAL_MINERALS')),
+   event_at TEXT NOT NULL,source_id TEXT NOT NULL,source_host TEXT NOT NULL,
+   title_sha256 TEXT NOT NULL CHECK(length(title_sha256)=64),
+   impact_factor REAL CHECK(impact_factor IS NULL OR impact_factor BETWEEN 0 AND 100),
+   fact_basis TEXT NOT NULL CHECK(fact_basis IN ('ARTICLE_FULL_TEXT','SEARCH_TITLE_ONLY')),
+   original_page_fetched INTEGER NOT NULL CHECK(original_page_fetched IN (0,1)),
+   status TEXT NOT NULL DEFAULT 'OBSERVED' CHECK(status IN ('OBSERVED','CORROBORATED')),
+   independent_source_count INTEGER NOT NULL DEFAULT 1 CHECK(independent_source_count BETWEEN 1 AND 40),
+   discovered_at TEXT NOT NULL,UNIQUE(event_id,source_host)
  )`);
  return {sqlite,env:{DB:{prepare(query){return {bind(...args){const stmt=sqlite.prepare(query);return {
    run:async()=>stmt.run(...args),first:async()=>stmt.get(...args),
    all:async()=>({results:stmt.all(...args)})
  };}}}}}};
+}
+function insertLegacyObservation(sqlite,event,host,{status="OBSERVED",factBasis="SEARCH_TITLE_ONLY",pageFetched=false,sourceCount=1,category="GEOPOLITICS"}={}){
+ const eventId=createHash("sha256").update(event).digest("hex");
+ const observationId=createHash("sha256").update(event+"\n"+host).digest("hex");
+ const titleSha=createHash("sha256").update(event+"\n"+host+"\ntitle-metadata").digest("hex");
+ sqlite.prepare(`INSERT INTO unverified_observations
+  (observation_id,event_id,entity_type,entity_id,category,event_at,source_id,source_host,
+   title_sha256,impact_factor,fact_basis,original_page_fetched,status,
+   independent_source_count,discovered_at)
+  VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(observationId,eventId,"COUNTRY","IND",
+   category,at,host,host,titleSha,null,factBasis,pageFetched?1:0,status,sourceCount,at);
 }
 function fact(publisher,clock_basis="ORIGINAL_PUBLICATION"){
  return {
@@ -52,6 +73,70 @@ test("two publisher-native observations promote one event without duplicate writ
    assert.equal(matrix.complex.status,"LOCKED");
  }finally{sqlite.close()}
 });
+test("country category filters isolate all three Hot50 facts lanes",async()=>{
+ const {sqlite,env}=fixture();
+ try{
+  const macro={...fact("statistics.example"),derived_category:"macro",
+   event_fingerprint:"b".repeat(64),canonical_source_url:"https://statistics.example/release"};
+  await admitProgressiveRiskFacts(env,[fact("reuters.com"),fact("aninews.in"),macro],NOW);
+  const geo=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW,"geopolitics");
+  const critical=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW,"critical_minerals");
+  const macroFacts=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW,"macro");
+  assert.equal(geo.distinct_events,1);
+  assert.equal(geo.standard_ready,true);
+  assert.equal(critical.distinct_events,0);
+  assert.equal(critical.standard_ready,false);
+  assert.equal(macroFacts.distinct_events,1);
+  await assert.rejects(()=>readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW,"unknown"),/PROGRESSIVE_CATEGORY_INVALID/u);
+ }finally{sqlite.close()}
+});
+
+test("progressive Basic and Standard decisions expose category, confidence, drivers and policy ladder",()=>{
+ const parsed={request_id:"policy-ladder-test",subject:{type:"country",id:"IND"},
+  category:"rare_earth",policy:{policy_id:"policy-v1",policy_version:"1",
+   continue_max_score:10,reduce_limit_max_score:30,require_approval_max_score:70,
+   minimum_confidence_for_auto_continue:0.5,
+   require_commercial_verification_for_continue:false}};
+ const basic=provisionalRiskGate(parsed,{distinct_events:1,
+  corroboration_sources_count:1,corroborated_events:0,standard_ready:false},NOW);
+ assert.equal(basic.affected_domain,"critical_minerals");
+ assert.equal(basic.risk.confidence,0.35);
+ assert.ok(basic.top_drivers.length>0);
+ assert.equal(basic.top_drivers[0].driver,"critical_minerals");
+ assert.equal(typeof basic.top_drivers[0].score_contribution,"number");
+ assert.equal(basic.primary_driver,"critical_minerals");
+ assert.equal(basic.decision,"REDUCE_LIMIT");
+ assert.equal(basic.recommended_action,"REDUCE_EXPOSURE");
+ assert.equal(basic.risk_metric_semantics,"OBSERVATION_DENSITY_PROXY");
+ assert.equal(basic.execution_authorized,false);
+ const standard=provisionalRiskGate({...parsed,category:"macro"},{distinct_events:2,
+  corroboration_sources_count:2,corroborated_events:1,standard_ready:true},NOW);
+ assert.equal(standard.affected_domain,"macro_fx");
+ assert.equal(standard.risk.confidence,0.72);
+ assert.ok(standard.top_drivers.length>0);
+ assert.equal(standard.primary_driver,"monetary_policy");
+ assert.equal(standard.decision,"REQUIRE_APPROVAL");
+ assert.equal(standard.risk_metric_semantics,"CORROBORATED_OBSERVATION_PROXY");
+ assert.equal(standard.execution_authorized,false);
+ const noData=provisionalRiskGate(parsed,{distinct_events:0,corroboration_sources_count:0},NOW);
+ assert.equal(noData.risk.confidence,0);
+ assert.deepEqual(noData.top_drivers,[]);
+ assert.equal(noData.decision,"PAUSE");
+});
+test("native publisher pairs split across categories cannot satisfy the same-cell Standard gate",async()=>{
+ const {sqlite,env}=fixture();
+ try{
+  insertLegacyObservation(sqlite,"same-event-id","reuters.com",{
+   status:"CORROBORATED",factBasis:"ARTICLE_FULL_TEXT",pageFetched:true,category:"GEOPOLITICS"});
+  insertLegacyObservation(sqlite,"same-event-id","aninews.in",{
+   status:"CORROBORATED",factBasis:"ARTICLE_FULL_TEXT",pageFetched:true,category:"MACRO_FX"});
+  const unscoped=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW);
+  const geo=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW,"geopolitics");
+  assert.equal(unscoped.standard_ready,false);
+  assert.equal(geo.standard_ready,false);
+  assert.equal(geo.corroboration_sources_count,0);
+ }finally{sqlite.close()}
+});
 test("Complex cannot become active or billable without Standard, current signed GRO and verified seven-day history",()=>{
  const facts={standard_ready:true,corroboration_sources_count:2};
  for(const [standard,gro,history] of [
@@ -67,6 +152,19 @@ test("Complex cannot become active or billable without Standard, current signed 
  assert.equal(ready.complex.active,true);
  assert.equal(ready.complex.status,"ACTIVE");
  assert.equal(Object.hasOwn(ready.complex,"missing"),false);
+});
+
+test("reviewer-approved independent current evidence enables paid Complex without changing the free seven-day gate",()=>{
+ const facts={standard_ready:true,corroboration_sources_count:2};
+ assert.equal(progressiveTierMatrix(facts,true,false).complex.active,false);
+ const paid=progressiveTierMatrix(facts,false,false,true);
+ assert.equal(paid.complex.active,true);
+ assert.equal(paid.complex.commercial_independent_evidence_approved,true);
+ const free=generateProgressiveRiskGateDecision({request_id:"free",subject:{type:"country",id:"IND"},policy:{policy_id:"p",policy_version:"v"}},facts,"complex_full",false,false,NOW,false);
+ assert.equal(free.tierReady,false);
+ const commercial=generateProgressiveRiskGateDecision({request_id:"paid",subject:{type:"country",id:"IND"},policy:{policy_id:"p",policy_version:"v"}},facts,"complex_full",false,false,NOW,true);
+ assert.equal(commercial.tierReady,true);
+ assert.equal(commercial.result.execution_authorized,false);
 });
 
 test("Google-index attribution never becomes verified source corroboration",async()=>{
@@ -85,8 +183,7 @@ test("Google-index attribution never becomes verified source corroboration",asyn
 test("existing continuously polled news index produces Basic without a signed GRO",async()=>{
  const {sqlite,env}=fixture();
  try{
-   sqlite.prepare("INSERT INTO unverified_observations(event_id,entity_type,entity_id,event_at,status,fact_basis,original_page_fetched,independent_source_count,source_host) VALUES (?,?,?,?,?,?,?,?,?)")
-     .run("index-event-1","COUNTRY","IND",at,"OBSERVED","SEARCH_TITLE_ONLY",0,1,"reuters.com");
+   insertLegacyObservation(sqlite,"index-event-1","reuters.com");
    const observed=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW);
    assert.equal(observed.distinct_events,1);
    const provisional=provisionalRiskGate({
@@ -101,9 +198,8 @@ test("existing continuously polled news index produces Basic without a signed GR
 test("native original-page corroboration from the existing 20m collector auto-promotes Standard",async()=>{
  const {sqlite,env}=fixture();
  try{
-   const add=sqlite.prepare("INSERT INTO unverified_observations(event_id,entity_type,entity_id,event_at,status,fact_basis,original_page_fetched,independent_source_count,source_host) VALUES (?,?,?,?,?,?,?,?,?)");
-   add.run("native-event-1","COUNTRY","IND",at,"CORROBORATED","ARTICLE_FULL_TEXT",1,2,"reuters.com");
-   add.run("native-event-1","COUNTRY","IND",at,"CORROBORATED","ARTICLE_FULL_TEXT",1,2,"aninews.in");
+   insertLegacyObservation(sqlite,"native-event-1","reuters.com",{status:"CORROBORATED",factBasis:"ARTICLE_FULL_TEXT",pageFetched:true,sourceCount:2});
+   insertLegacyObservation(sqlite,"native-event-1","aninews.in",{status:"CORROBORATED",factBasis:"ARTICLE_FULL_TEXT",pageFetched:true,sourceCount:2});
    const observed=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW);
    assert.equal(observed.corroboration_sources_count,2);
    assert.equal(observed.standard_ready,true);
@@ -113,23 +209,22 @@ test("native original-page corroboration from the existing 20m collector auto-pr
 test("a single claimed two-publisher counter never promotes Standard without two true page rows for the same event",async()=>{
  const {sqlite,env}=fixture();
  try{
-  const add=sqlite.prepare("INSERT INTO unverified_observations(event_id,entity_type,entity_id,event_at,status,fact_basis,original_page_fetched,independent_source_count,source_host) VALUES (?,?,?,?,?,?,?,?,?)");
   // One real original page with a forged or stale second-publisher count.
-  add.run("shared-event","COUNTRY","IND",at,"CORROBORATED","ARTICLE_FULL_TEXT",1,2,"reuters.com");
+  insertLegacyObservation(sqlite,"shared-event","reuters.com",{status:"CORROBORATED",factBasis:"ARTICLE_FULL_TEXT",pageFetched:true,sourceCount:2});
   let r=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW);
   assert.equal(r.distinct_events,1);
   assert.equal(r.standard_ready,false);
   assert.equal(r.corroboration_sources_count,0);
   // An index-only repost from another host is not an original-page proof.
-  add.run("shared-event","COUNTRY","IND",at,"CORROBORATED","SEARCH_TITLE_ONLY",0,2,"index.example");
+  insertLegacyObservation(sqlite,"shared-event","index.example",{status:"CORROBORATED",sourceCount:2});
   r=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW);
   assert.equal(r.standard_ready,false);
   // A real page from a different event still cannot corroborate this event.
-  add.run("other-event","COUNTRY","IND",at,"CORROBORATED","ARTICLE_FULL_TEXT",1,2,"bbc.com");
+  insertLegacyObservation(sqlite,"other-event","bbc.com",{status:"CORROBORATED",factBasis:"ARTICLE_FULL_TEXT",pageFetched:true,sourceCount:2});
   r=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW);
   assert.equal(r.standard_ready,false);
   // Only a second genuine page FROM ANOTHER publisher for the SAME event.
-  add.run("shared-event","COUNTRY","IND",at,"CORROBORATED","ARTICLE_FULL_TEXT",1,2,"apnews.com");
+  insertLegacyObservation(sqlite,"shared-event","apnews.com",{status:"CORROBORATED",factBasis:"ARTICLE_FULL_TEXT",pageFetched:true,sourceCount:2});
   r=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW);
   assert.equal(r.standard_ready,true);
   assert.equal(r.corroboration_sources_count,2);
@@ -232,4 +327,32 @@ test("Ed25519 signature binds complete canonical progressive decision payload",a
    Buffer.from(signed.decision_signature_b64,"base64")),true);
  assert.equal(verifyEd25519(null,Buffer.from(canonical.replace("PAUSE","CONTINUE")),publicKey,
    Buffer.from(signed.decision_signature_b64,"base64")),false);
+});
+
+test("D1 projection persists unverified metadata but cannot satisfy Standard rights/corroboration gates",async()=>{
+ const {sqlite,env}=fixture();
+ try{
+  const candidate={
+   country_iso3:"IND",derived_category:"geopolitics",
+   event_fingerprint:"b".repeat(64),publisher_domain:"example.gov.in",
+   canonical_source_url:"https://example.gov.in/news/release-1",
+   event_clock:at,clock_basis:"INDEX_OBSERVED",
+   extracted_entities:["IND"],source_id:"example.gov.in",
+   title_sha256:"c".repeat(64),fact_basis:"SEARCH_TITLE_ONLY",
+   original_page_fetched:false,rights_verified:false,commercial_eligible:false,
+  };
+  const receipt=await projectUnverifiedProgressiveObservations(env,[candidate],NOW);
+  assert.equal(receipt.accepted,1);
+  assert.equal(receipt.unverified_observations,1);
+  assert.equal(receipt.rights_verified,false);
+  assert.equal(receipt.commercial_eligible,false);
+  assert.equal(receipt.standard_corroboration_admitted,false);
+  const row=sqlite.prepare("SELECT status,fact_basis,original_page_fetched,independent_source_count FROM unverified_observations").get();
+  assert.deepEqual({...row},{status:"OBSERVED",fact_basis:"SEARCH_TITLE_ONLY",
+   original_page_fetched:0,independent_source_count:1});
+  const facts=await readProgressiveFacts(env.DB,{type:"country",id:"IND"},NOW);
+  assert.equal(facts.distinct_events,1);
+  assert.equal(facts.standard_ready,false);
+  assert.equal(progressiveTierMatrix(facts,false,false).standard.status,"PENDING");
+ }finally{sqlite.close()}
 });

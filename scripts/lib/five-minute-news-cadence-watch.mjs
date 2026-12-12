@@ -34,7 +34,7 @@ export function actualSourceIntakeReceipt(log,started,completed){
     !Array.isArray(c.body.categories)||c.body.categories.length!==3||
     [...c.body.categories].sort().join(',')!=='geopolitics,macro,rare_earth'||
     r.body.source_checkpoint_acknowledged!==true||
-    ![5,10,15,30,60].includes(r.body.interval_minutes)||
+    ![5,10,15,20,30,60].includes(r.body.interval_minutes)||
     ![3,5,10,25,50].includes(r.body.max_new_rows)||
     !Number.isSafeInteger(r.body.retained_new_rows)||r.body.retained_new_rows<0||
     r.body.retained_new_rows>r.body.max_new_rows)return null;

@@ -10,8 +10,10 @@ import {parseAustraliaCriticalMineralsHtml} from '../../global-intelligence/adap
 import {parseCochilcoAnuarioHtml} from '../../global-intelligence/adapters/cochilco-minerals.mjs';
 import {parseOpcwNewsHtml} from '../../global-intelligence/adapters/opcw-news.mjs';
 import {parseIcjCasesHtml} from '../../global-intelligence/adapters/icj-cases.mjs';
-import {parseIccNewsHtml} from '../../global-intelligence/adapters/icc-news.mjs';
-import {ICC_OFFICIAL_NEWS_RSS,parseIccOfficialNewsRss}
+import {parseIccNewsRss,ICC_NEWS_RSS_URL,ICC_NEWS_REQUEST_HEADERS} from '../../global-intelligence/adapters/icc-news.mjs';
+import {parseWorldBankPinkSheetReleaseMetadata} from '../../global-intelligence/adapters/world-bank-commodity-prices.mjs';
+import {parseUnctadPublisherReleaseMetadata,parseUnctadPublisherReleaseCalendarHtml} from '../../global-intelligence/adapters/unctadstat.mjs';
+import {ICC_OFFICIAL_NEWS_RSS,parseIccOfficialNewsRss,parseIccOfficialNewsItems}
  from '../lib/icc-official-news-rss.mjs';
 import {MOFCOM_MINISTRY_ANNOUNCEMENTS_2026,
  parseMofcomMinistryMineralAnnouncementIndex}
@@ -22,7 +24,7 @@ const PARSERS=Object.freeze({uk_sanctions_list:parseUkSanctionsXml,
  china_mofcom_trade_controls:parseMofcomExportControlHtml,
  australia_critical_minerals:parseAustraliaCriticalMineralsHtml,
  cochilco_minerals:parseCochilcoAnuarioHtml,opcw_news:parseOpcwNewsHtml,
- icj_cases:parseIcjCasesHtml,icc_news:parseIccNewsHtml});
+ icj_cases:parseIcjCasesHtml,icc_news:parseIccNewsRss});
 const DOMAINS=['GEOPOLITICS','MACRO','CRITICAL_MINERALS'];
 export const P0_MAX_BYTES=2*1024*1024;
 // Protected live readback observed the exact UK XML at 22,051,272 bytes.
@@ -39,7 +41,11 @@ export function existingPrivateP0Sources(){
  return sources.map(([id,s])=>{
    const url=new URL(s.machine_endpoint??s.dataset_surface??s.discovery_url);
    if(url.protocol!=='https:'||url.username||url.password||url.port)throw Error('P0_PRIVATE_ENDPOINT_INVALID');
-   return {id,category:s.category,url:url.href};
+   const metadataUrl=s.publisher_metadata_endpoint?new URL(s.publisher_metadata_endpoint):null;
+   if(metadataUrl&&(metadataUrl.protocol!=='https:'||metadataUrl.hostname!=='www.worldbank.org'||
+      metadataUrl.username||metadataUrl.password||metadataUrl.port))
+     throw Error('P0_PRIVATE_METADATA_ENDPOINT_INVALID');
+   return {id,category:s.category,url:id==='icc_news'?ICC_NEWS_RSS_URL:url.href,publisherMetadataUrl:metadataUrl?.href??null};
  });
 }
 async function boundedBody(response,maxBytes=P0_MAX_BYTES){
@@ -67,9 +73,22 @@ export async function observeExistingPrivateP0Sources({fetchImpl=fetch,now=new D
    let mayUseRelatedMinistryIndex=false;
    let mayUseCourtRss=false;
    try{
-     totalHttpRequests++;
-     const response=await fetchImpl(source.url,{method:'GET',redirect:'error',
-       signal:AbortSignal.timeout(15000),headers:{'user-agent':'Geomacro-Private-P0-Discovery/1.0'}});
+     const isUnctad=source.id==='unctadstat_global';
+     const timeoutMs=isUnctad?25000:15000;
+     const maxAttempts=isUnctad?2:1;
+     let response;
+     for(let attempt=0;attempt<maxAttempts;attempt++){
+       totalHttpRequests++;
+       try{
+         response=await fetchImpl(source.url,{method:'GET',redirect:'error',
+           signal:AbortSignal.timeout(timeoutMs),headers:source.id==='icc_news'?{
+            ...ICC_NEWS_REQUEST_HEADERS,accept:'application/rss+xml,application/xml;q=0.9,text/xml;q=0.8'
+           }:{'user-agent':'GeoMacro-P0-Source-Discovery/1.0 (+https://geomacro.live)','accept':'*/*'}});
+         break;
+       }catch(error){
+         if(!(isUnctad&&attempt+1<maxAttempts&&error?.name==='TimeoutError'))throw error;
+       }
+     }
      if(!response.ok){
        row.reason='HTTP_'+response.status;
        mayUseRelatedMinistryIndex=[500,502,503,504].includes(response.status);
@@ -83,51 +102,87 @@ export async function observeExistingPrivateP0Sources({fetchImpl=fetch,now=new D
          isEuDataset?EU_SANCTIONS_MAX_BYTES:P0_MAX_BYTES);
        const type=response.headers.get('content-type')??'';
        if(source.id==='world_bank_commodity_prices'){
-         if(bytes.length<100||bytes[0]!==0x50||bytes[1]!==0x4b)throw Error('FORMAT_NOT_VERIFIED');
-         // ZIP signature is transport only, never parsed commodity data.
-         row.status='DATASET_TRANSPORT_ONLY';
+         if(bytes.length<100||bytes[0]!==0x50||bytes[1]!==0x4b)throw Error('WORLD_BANK_XLSX_SIGNATURE_INVALID');
+         if(!/spreadsheet|excel|octet-stream/iu.test(type))throw Error('WORLD_BANK_XLSX_MIME_INVALID');
+         if(!source.publisherMetadataUrl)throw Error('WORLD_BANK_PUBLISHER_METADATA_ENDPOINT_NOT_CONFIGURED');
+         totalHttpRequests++;
+         let metadataResponse;
+         try{metadataResponse=await fetchImpl(source.publisherMetadataUrl,{method:'GET',redirect:'error',
+           signal:AbortSignal.timeout(12000),headers:{'user-agent':'GeoMacro-P0-Source-Discovery/1.0 (+https://geomacro.live)','accept':'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8'}});}
+         catch{throw Error('WORLD_BANK_PUBLISHER_METADATA_NETWORK_FAILED')}
+         if(!metadataResponse.ok||metadataResponse.redirected===true||
+            (metadataResponse.url&&metadataResponse.url!==source.publisherMetadataUrl)){
+           try{await metadataResponse.body?.cancel();}catch{}
+           throw Error('WORLD_BANK_PUBLISHER_METADATA_HTTP_'+(Number.isInteger(metadataResponse.status)?metadataResponse.status:0));
+         }
+         if(!/html/iu.test(metadataResponse.headers.get('content-type')??'')){
+           try{await metadataResponse.body?.cancel();}catch{}
+           throw Error('WORLD_BANK_PUBLISHER_METADATA_MIME_INVALID');
+         }
+         const metadataBytes=await boundedBody(metadataResponse,P0_MAX_BYTES);
+         const metadataText=new TextDecoder('utf-8',{fatal:true}).decode(metadataBytes);
+         const clock=parseWorldBankPinkSheetReleaseMetadata(metadataText);
+         row.status='MACHINE_DATA_METADATA_PARSED';row.parsed_candidate_count=1;
+         row.dataset_transport_verified=true;row.native_release_clock_verified=true;
+         row.publisher_release_at_utc=clock.published_at;row.reason=null;
        }else{
          const xml=source.id==='uk_sanctions_list'||source.id==='eu_sanctions_consolidated';
-         if(!(xml?/xml/iu:/html/iu).test(type))throw Error('FORMAT_NOT_VERIFIED');
+         const unctad=source.id==='unctadstat_global';
+       const icc=source.id==='icc_news';
+         if(unctad&&!/json|html/iu.test(type))throw Error('UNCTAD_MACHINE_METADATA_MIME_INVALID');
+         if(icc&&!/(?:rss|xml)/iu.test(type))throw Error('ICC_OFFICIAL_RSS_MIME_INVALID');
+         if(xml&&!/xml/iu.test(type))throw Error('FORMAT_NOT_VERIFIED');
+         if(!xml&&!unctad&&!icc&&!/html/iu.test(type))throw Error('FORMAT_NOT_VERIFIED');
          const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-         if(source.id==='unctadstat_global'){
-           if(!/<(?:html|!doctype)/iu.test(text))throw Error('FORMAT_NOT_VERIFIED');
-           row.status='HTML_CONTEXT_ONLY';
+         if(unctad){
+           let clock;
+           if(/json/iu.test(type)){
+             let payload;try{payload=JSON.parse(text)}catch{throw Error('UNCTAD_MACHINE_JSON_INVALID')}
+             clock=parseUnctadPublisherReleaseMetadata(payload);
+           }else clock=parseUnctadPublisherReleaseCalendarHtml(text,{asOf:now});
+           row.status='MACHINE_DATA_METADATA_PARSED';row.parsed_candidate_count=1;
+           row.native_release_clock_verified=true;row.publisher_release_at_utc=clock.published_at;
+           row.reason=null;
+         }else if(icc){
+           const parsed=parseIccNewsRss(text,{retrievedAt:now.toISOString()});
+           row.status='PRIVATE_CANDIDATES_PARSED';row.parsed_candidate_count=parsed.length;
+           row.reason=null;row.official_first_party_rss_verified=true;
+           row.current_original_publication_verified=false;
+           row.publisher_native_rss_dates_observed=parsed.filter(x=>x.published_at).length;
+           row.commercial_eligible=false;
          }else{
            if(xml&&/<!DOCTYPE|<!ENTITY/iu.test(text))throw Error('FORMAT_NOT_VERIFIED');
            let parsed;
            try{parsed=PARSERS[source.id](text,{retrievedAt:now.toISOString(),observedAt:now.toISOString()});}
-           catch{
-             // A changed news landing-page DOM may hide the ICC news anchors;
-             // the SAME court explicitly publishes a separate RSS feed.
-             // Do not let format, denial or unrelated parser failures retry.
-             mayUseCourtRss=source.id==='icc_news';
-             throw Error('PARSER_NOT_VERIFIED');
-           }
+           catch{throw Error('PARSER_NOT_VERIFIED')}
            const count=Array.isArray(parsed)?parsed.length:Number(parsed?.value_numeric);
            if(!Number.isSafeInteger(count)||count<1)throw Error('PARSER_NOT_VERIFIED');
            row.status='PRIVATE_CANDIDATES_PARSED';row.parsed_candidate_count=count;
          }
        }
-     }
+      }
    }catch(error){
-     const allowed=['BODY_SIZE_LIMIT','BODY_EMPTY','FORMAT_NOT_VERIFIED','PARSER_NOT_VERIFIED'];
-     row.reason=allowed.includes(error?.message)?error.message:'NETWORK_OR_REDIRECT_UNAVAILABLE';
+     const allowed=['BODY_SIZE_LIMIT','BODY_EMPTY','FORMAT_NOT_VERIFIED','PARSER_NOT_VERIFIED','ICC_NEWS_LISTING_PARSE_FAILED'];
+     const failure=error?.message??'';
+     row.reason=allowed.includes(failure)?failure:
+       (/^(?:ICC_(?:ARTICLE|OFFICIAL_RSS|NEWS)_[A-Z0-9_]+|UNCTAD_[A-Z0-9_]+|WORLD_BANK_[A-Z0-9_]+)$/u.test(failure)?failure:
+       (error?.name==='TimeoutError'?'UPSTREAM_TIMEOUT':
+       (error?.name==='TypeError'?'UPSTREAM_NETWORK_ERROR':'NETWORK_OR_REDIRECT_UNAVAILABLE')));
      // Only a transport-level failure may trigger a second, *different*
      // first-party MOFCOM surface, never denied/quota or malformed content.
      mayUseRelatedMinistryIndex=error?.name==='AbortError' ||
        error?.name==='TimeoutError' || error?.name==='TypeError';
    }
    if(source.id==='icc_news'&&row.status==='UNAVAILABLE'&&
-      row.reason==='PARSER_NOT_VERIFIED'&&mayUseCourtRss){
+      ['PARSER_NOT_VERIFIED','ICC_NEWS_LISTING_PARSE_FAILED'].includes(row.reason)&&mayUseCourtRss){
      totalHttpRequests++;
      row.official_rss_alternate_attempted=true;
      row.primary_news_html_parser_still_unverified=true;
      try{
        const alt=await fetchImpl(ICC_OFFICIAL_NEWS_RSS,{
          method:'GET',redirect:'error',signal:AbortSignal.timeout(12000),
-         headers:{'user-agent':'Geomacro-Private-P0-Discovery/1.0',
-          accept:'application/rss+xml,application/xml,text/xml'}
+         headers:{'user-agent':'GeoMacro-P0-Source-Discovery/1.0 (+https://geomacro.live)',
+          accept:'application/rss+xml,application/xml;q=0.9,text/xml;q=0.8'}
        });
        if(!alt.ok||alt.redirected===true||
           (alt.url&&alt.url!==ICC_OFFICIAL_NEWS_RSS)){
@@ -139,15 +194,28 @@ export async function observeExistingPrivateP0Sources({fetchImpl=fetch,now=new D
        const bytes=await boundedBody(alt,P0_MAX_BYTES);
        const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
        const receipt=parseIccOfficialNewsRss(text);
-       row.status='ICC_OFFICIAL_RSS_REFERENCE_ONLY';
+       const items=parseIccOfficialNewsItems(text);
+       if(!receipt.first_party_official_rss_verified||
+          receipt.publisher_native_feed_clock_verified!==true||
+          items.length<1)
+         throw Error('ICC_OFFICIAL_RSS_NATIVE_DATES_UNAVAILABLE');
+       row.status='PRIVATE_CANDIDATES_PARSED';
+       row.parsed_candidate_count=items.length;
        row.reason=null;
-       row.official_first_party_rss_leads=receipt.first_party_original_link_leads;
+       row.official_rss_alternate_available=true;
+       row.primary_news_html_parser_still_unverified=true;
        row.original_article_html_readback_verified=false;
        row.current_original_publication_verified=false;
+       row.publisher_native_feed_clock_verified=true;
+       row.native_publication_at_utc=items[0].publishedAt;
+       row.official_first_party_rss_leads=receipt.first_party_original_link_leads;
+       row.feed_date_assertion_count=receipt.feed_date_assertion_count;
        row.commercial_eligible=false;
-     }catch{
+     }catch(error){
        row.official_rss_alternate_unavailable=true;
-       // Preserve the primary failure; no leaked publisher bytes/errors.
+       row.icc_fallback_reason=/^ICC_(?:OFFICIAL_RSS|ARTICLE)_[A-Z0-9_]+$/u.test(error?.message??'')?error.message:
+         (typeof row.reason==='string'?row.reason:'ICC_FALLBACK_UNAVAILABLE');
+       // Preserve sanitized source-native failure codes; no publisher content.
      }
    }
    if(source.id==='china_mofcom_trade_controls'&&
@@ -190,7 +258,7 @@ export async function observeExistingPrivateP0Sources({fetchImpl=fetch,now=new D
    status:unavailable?'PRIVATE_DISCOVERY_PARTIALLY_DEGRADED':'PRIVATE_DISCOVERY_OBSERVED',
    source_count:results.length,http_requests:totalHttpRequests,unavailable,
    related_index_reference_is_not_primary_source_restoration:true,
-   parsed_sources:results.filter(r=>r.status==='PRIVATE_CANDIDATES_PARSED').length,
+   parsed_sources:results.filter(r=>r.status==='PRIVATE_CANDIDATES_PARSED'||r.status==='MACHINE_DATA_METADATA_PARSED').length,
    per_domain:Object.fromEntries(DOMAINS.map(d=>[d,{
      attempted:results.filter(r=>r.category===d).length,
      available:results.filter(r=>r.category===d&&r.status!=='UNAVAILABLE').length}])),

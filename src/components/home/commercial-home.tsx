@@ -50,13 +50,17 @@ export function CommercialHome() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link to="/data-api">View products &amp; prices</Link>
+                <Link to="/pricing">View products &amp; prices</Link>
               </Button>
             </div>
             <p className="mt-5 text-xs text-muted-foreground">
               For research, treasury and supply-chain decisions.
             </p>
-            <p className="mt-3 text-xs text-muted-foreground">Free to explore · No account needed</p>
+            <p className="mt-3 text-xs text-muted-foreground">Free to explore · No account needed · $0 on insufficient evidence</p>
+            <div className="mt-3 flex flex-wrap gap-4 text-xs">
+              <Link to="/blog" className="font-medium text-primary hover:underline">Daily Real Proof &amp; Comparison →</Link>
+              <Link to="/ecosystem" className="font-medium text-primary hover:underline">Verified Ecosystem →</Link>
+            </div>
           </div>
           <aside aria-labelledby="home-use-title" className="min-w-0 rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
             <p className="gm-eyebrow">Find your starting point</p>
@@ -73,7 +77,7 @@ export function CommercialHome() {
                 <h3 className="mt-3 text-lg font-semibold"><Link to="/pricing" className="gm-heading-link">For applications &amp; agents <ArrowRight className="h-4 w-4 text-primary" aria-hidden /></Link></h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">Country and corridor digests, profiles and answers delivered as structured JSON.</p>
                 <Link to="/data-api" className="gm-text-link mt-3">See products and prices <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-                <p className="mt-2 text-xs text-muted-foreground">API keys and self-service checkout coming soon.</p>
+                <p className="mt-2 text-xs text-muted-foreground">Explore signed Risk Gates and structured AI-agent JSON in Store &amp; API.</p>
               </div>
             </div>
           </aside>
@@ -87,9 +91,6 @@ export function CommercialHome() {
               Follow the risks that affect your work.
             </h2>
           </div>
-          <Link to="/risk-indices" className="gm-text-link">
-            View Risk Indices <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
         <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
           {DOMAINS.map(({ category, title, text, icon: Icon }, i) => (
@@ -113,6 +114,52 @@ export function CommercialHome() {
           ))}
         </div>
       </section>
+      <section className="gm-container py-12 sm:py-16" aria-label="Risk Gate features catalogue">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="gm-eyebrow">Risk Gate Catalogue · 110+ Countries</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight">What you get in every Risk Gate category.</h2>
+          </div>
+          <Link to="/pricing" hash="payment-checkout" className="gm-text-link">
+            View $0.05–$0.25 tiers &amp; packs <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+          <article className="rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/40">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">01 · Geopolitics</p>
+            <h3 className="mt-2 text-lg font-semibold">Sanctions, Chokepoints &amp; Security</h3>
+            <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
+              <li>OFAC Sanctions &amp; BIS Export-Control tiers plus live US Federal Register notices</li>
+              <li>FATF AML status &amp; US State Dept 195-country Security Advisories (Level 1-4)</li>
+              <li>Maritime chokepoints (Red Sea, Hormuz, Malacca, Panama, Black Sea), transit delay days &amp; war-risk bps</li>
+              <li>Continental RSS news catalyst velocity &amp; live-adjusted risk surcharge bps</li>
+            </ul>
+          </article>
+          <article className="rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/40">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">02 · Macro Economics &amp; FX</p>
+            <h3 className="mt-2 text-lg font-semibold">Liquidity, Reserves &amp; Crypto Peg</h3>
+            <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
+              <li>Live World Bank WDI (CPI inflation %, GDP growth %, Import Cover months)</li>
+              <li>Live IMF WEO (Govt Debt &amp; Current Account % GDP 2025/2026) &amp; US Treasury yields</li>
+              <li>ECB daily FX rates, Central Bank authorities &amp; FX repatriation delay windows</li>
+              <li>Live BTC/ETH/SOL volatility, USDC/USDT peg bps &amp; algo guardrail (<code className="font-mono">/api/v1/payments/crypto-macro-gate</code>)</li>
+            </ul>
+          </article>
+          <article className="rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/40">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">03 · Critical Minerals</p>
+            <h3 className="mt-2 text-lg font-semibold">Supply Roles, HS Codes &amp; FEOC</h3>
+            <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
+              <li>Upstream producer vs. refiner role mapping across Lithium, Cobalt, Nickel, Copper &amp; Rare Earths</li>
+              <li>Machine-readable HS codes (2846, 2836, 2603, 7501) &amp; export quota/control flags</li>
+              <li>US IRA FEOC compliance classification &amp; supply lead-time delay bands</li>
+              <li>Supply cost pressure bps, BIS export notices &amp; procurement checklists</li>
+            </ul>
+          </article>
+        </div>
+        <div className="mt-5 rounded-xl border border-border/80 bg-muted/30 px-5 py-4 text-xs leading-6 text-muted-foreground">
+          <strong className="text-foreground">Included across all 3 categories:</strong> Bilateral Corridor Mode (<code className="font-mono">destination_country_iso3</code>), 26 continental &amp; maritime RSS wires, tier-specific playbooks (<code className="font-mono">$0.05 FOCUSED</code> · <code className="font-mono">$0.15 STANDARD</code> · <code className="font-mono">$0.25 COMPLEX</code>), counterfactual escalation thresholds, and Ed25519 cryptographic signatures (decision support only).
+        </div>
+      </section>
       <section className="border-y border-border bg-card/30">
         <div className="gm-container py-12 sm:py-16">
           <p className="gm-eyebrow">Your next step</p>
@@ -120,7 +167,7 @@ export function CommercialHome() {
           <div className="mt-7 grid gap-4 md:grid-cols-3">
             {[
               { to: "/intelligence", title: "Understand a development", text: "Read what happened, why it matters and the original publication date.", action: "Read findings" },
-              { to: "/risk-indices", title: "Explore country risk", text: "Inspect available risk readings, their dates and coverage limits.", action: "View Risk Indices" },
+              { to: "/risk-gate", title: "Explore decision context", text: "Learn how evidence-backed Risk Gate decisions remain advisory.", action: "Explore Risk Gate" },
               { to: "/institutional", title: "Plan a team workflow", text: "Discuss research, treasury and supply-chain intelligence needs.", action: "For teams" },
             ].map(({ to, title, text, action }) => (
               <Link key={to} to={to} className="group rounded-xl border border-border bg-background p-6 transition hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
@@ -136,10 +183,10 @@ export function CommercialHome() {
         <div>
           <p className="gm-eyebrow">For applications & agents</p>
           <h2 className="mt-3 text-2xl font-semibold">
-            <Link to="/pricing" className="gm-heading-link">The same intelligence. Structured for your workflow. <ArrowRight className="h-5 w-5 text-primary" aria-hidden /></Link>
+            <Link to="/pricing" className="gm-heading-link">The same intelligence. Structured for your workflow.</Link>
           </h2>
           <p className="mt-3 text-sm text-muted-foreground">
-            Monthly plans from $9, one-time credit packs from $5, and Base USDC x402 at $0.02–$0.05 per eligible call. Checkout availability is verified separately.
+            Prepaid Risk Gate packs and direct pay-per-call USDC access on Arc, Base, and Polygon are available on our pricing page.
           </p>
         </div>
         <Link to="/pricing" className="gm-text-link">

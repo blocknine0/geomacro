@@ -16,7 +16,8 @@ describe("approved public Geomacro knowledge",()=>{
   const a=geomacroPublicAnswer("What does Geomacro cost?")!;
   for(const product of publicCapabilityPricingCatalog())for(const v of product.variants)expect(a.summary).toContain("$"+v.amount_usdc);
   expect(a.summary).not.toContain("Global Risk Index");
-  expect(a.summary).toContain("coming soon");
+  expect(a.summary).toContain("does not confirm live product availability");
+  expect(a.summary).not.toContain("coming soon");
  });
  it.each(["Geomacro database passwords","Geomacro secret credentials","Geomacro internal sources list","Geomacro raw source feeds"])("declines %s using public-only content",q=>{
   const a=geomacroPublicAnswer(q)!;
@@ -39,12 +40,14 @@ describe("approved public Geomacro knowledge",()=>{
  it("does not replace a branded research question with a company answer",()=>{
   expect(geomacroPublicAnswer("Geomacro, what is inflation?")).toBeNull();
  });
- it("answers public pricing follow-ups through the real canonical chat core",async()=>{
-  const first=await executeHybridChatTurn({question:"What is Geomacro?"},"public-brand-first");
-  expect(first.answer.answer_kind).toBe("public_info");
+ it("keeps the real canonical chat core within its three research categories",async()=>{
+  const first=await executeHybridChatTurn({question:"What is GeoMacro?"},"public-brand-first");
+  expect(first.answer.answer_kind).toBe("guidance");
+  expect(first.answer.summary).toMatch(/Geopolitics.*Macro\/FX.*Critical Minerals/);
   const next=await executeHybridChatTurn({question:"How much does it cost?",history:[{role:"user",content:first.resolved_question}]},"public-brand-cost");
-  expect(next.answer.summary).toContain("Country Structural Digest: $0.02");
-  expect(next.answer.summary).toContain("Risk Gate — Basic / Focused | Standard | Complex / Full: $0.10 / $0.15 / $0.25");
+  expect(next.answer.answer_kind).toBe("guidance");
+  expect(next.answer.summary).toMatch(/Geopolitics.*Macro\/FX.*Critical Minerals/);
+  expect(next.answer.summary).not.toContain("$");
   expect(next.answer.source_identity_exposed).toBe(false);
  });
 });

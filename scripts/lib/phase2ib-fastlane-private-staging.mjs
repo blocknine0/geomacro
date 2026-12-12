@@ -12,7 +12,7 @@ const count=records=>Object.fromEntries(CATEGORIES.map(category=>[
  category,records.filter(x=>x.category===category).length,
 ]));
 const validBudget=x=>Number.isSafeInteger(x)&&[3,5,10,25,50].includes(x);
-const validCadence=x=>Number.isSafeInteger(x)&&[5,10,15,30,60].includes(x);
+const validCadence=x=>Number.isSafeInteger(x)&&[5,10,15,20,30,60].includes(x);
 
 export function planPhase2iFastlanePrivateStage(candidates,{
  now=new Date(),maxRows,intervalMinutes,derive

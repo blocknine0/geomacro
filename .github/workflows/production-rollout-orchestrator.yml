@@ -8,10 +8,14 @@ on:
       - ".github/workflows/production-rollout-orchestrator.yml"
       - "scripts/lib/d1-step3-receipt-admission.mjs"
       - "scripts/ops/run-step3-protected-d1-migrations.mjs"
+      - "scripts/lib/d1-step3-concurrent-drift-retry.mjs"
+      - "scripts/tests/d1-step3-concurrent-drift-retry.test.mjs"
       - "scripts/ops/run-step3-local-workerd-rehearsal.mjs"
       - "scripts/tests/d1-step3-receipt-admission.test.mjs"
       - "scripts/lib/d1-step3-real-shadow-proofs.mjs"
       - "scripts/lib/d1-step3-shadow-pointer-seed.mjs"
+      - "scripts/lib/d1-step3-shadow-retention-proof.mjs"
+      - "scripts/tests/d1-step3-shadow-retention-proof.test.mjs"
       - "scripts/lib/d1-step3-0213-safe-resume.mjs"
       - "scripts/tests/d1-step3-0213-safe-resume.test.mjs"
       - "scripts/tests/d1-step3-shadow-pointer-seed.test.mjs"
@@ -76,10 +80,12 @@ jobs:
       - run: npm install --prefix scripts/ops --no-save --ignore-scripts --package-lock=false miniflare@3
       - run: >-
           node --test
+          scripts/tests/d1-step3-concurrent-drift-retry.test.mjs
           scripts/tests/d1-step3-receipt-admission.test.mjs
           scripts/tests/d1-step3-dual-worker-expand-contract.test.mjs
           scripts/tests/d1-step3-real-shadow-proofs.test.mjs
           scripts/tests/d1-step3-shadow-pointer-seed.test.mjs
+          scripts/tests/d1-step3-shadow-retention-proof.test.mjs
           scripts/tests/step3-hot50-physical-parity-wiring.test.mjs
           scripts/tests/step3-orchestrator-dedicated-billing-read.test.mjs
           scripts/tests/seed-step3-shadow-nonfact-index-fixture.test.mjs

@@ -57,7 +57,15 @@ export async function signProgressiveDecision(payload, env) {
     decision_signature_b64:btoa(String.fromCharCode(...signature)),
   };
 }
-export async function readProgressiveFacts(db, subject, now=Date.now()) {
+export async function readProgressiveFacts(db, subject, now=Date.now(), requestedCategory=null) {
+  const categoryMap={geopolitics:"geopolitics",macro:"macro",macro_fx:"macro",
+    critical_minerals:"rare_earth",rare_earth:"rare_earth"};
+  const category=typeof requestedCategory==="string"?
+    categoryMap[requestedCategory.toLowerCase()]:null;
+  if(requestedCategory!==null&&requestedCategory!==undefined&&!category)
+    throw Error("PROGRESSIVE_CATEGORY_INVALID");
+  const observationCategory=category==="geopolitics"?"GEOPOLITICS":
+    category==="macro"?"MACRO_FX":category==="rare_earth"?"CRITICAL_MINERALS":null;
   const ids = subject.type === "country" ? [subject.id] :
     subject.type === "corridor" ? subject.id.split(">") : [];
   if (!ids.length || ids.length > 2 || ids.some(x => !ISO3.test(x)))
@@ -79,31 +87,33 @@ export async function readProgressiveFacts(db, subject, now=Date.now()) {
         MAX(event_clock) AS last_event_clock
       FROM progressive_risk_gate_facts
       WHERE country_iso3 IN (${whereIds}) AND event_clock>=? AND event_clock<=?
+        ${category?"AND category=?":""}
       GROUP BY country_iso3,category,event_fingerprint
     )`;
   // Existing continuously refreshed Google/Reuters/ANI/AP discovery index
   // supplies Basic without a second writer, queue or a new publisher pull.
   // Those Google-index observations are NOT independent original proof.
   const [row,indexRow] = await Promise.all([
-    db.prepare(query).bind(...ids,cutoff,ceiling).first(),
+    db.prepare(query).bind(...ids,cutoff,ceiling,...(category?[category]:[])).first(),
     // A single row's independent_source_count is not proof of two originals.
     // Count two ACTUAL independently fetched publisher pages for the SAME
     // event_id; never let Google index copies or a forged counter grant Standard.
     db.prepare(`WITH native_events AS (
-      SELECT event_id,MAX(event_at) AS latest_event_clock,
+      SELECT event_id,entity_id,category,MAX(event_at) AS latest_event_clock,
         COUNT(DISTINCT CASE WHEN status='CORROBORATED'
           AND fact_basis='ARTICLE_FULL_TEXT' AND original_page_fetched=1
           THEN source_host END) AS native_original_hosts
       FROM unverified_observations
       WHERE entity_type='COUNTRY' AND entity_id IN (${whereIds})
         AND event_at>=? AND event_at<=?
-      GROUP BY event_id
+        ${observationCategory?"AND category=?":""}
+      GROUP BY entity_id,category,event_id
     )
     SELECT COUNT(*) AS index_events,MAX(latest_event_clock) AS latest_index_clock,
       COALESCE(MAX(CASE WHEN native_original_hosts>=2
         THEN native_original_hosts ELSE 0 END),0) AS native_corroborated_publisher_count
     FROM native_events`)
-      .bind(...ids,cutoff,ceiling).first()
+      .bind(...ids,cutoff,ceiling,...(observationCategory?[observationCategory]:[])).first()
   ]);
   const events = Math.max(0,Number(row?.unique_events ?? 0),
     Number(indexRow?.index_events ?? 0));
@@ -126,11 +136,14 @@ export async function readProgressiveFacts(db, subject, now=Date.now()) {
     standard_ready: (countries === ids.length && sourceCount >= 2) || legacyNative>=2,
   };
 }
-export function progressiveTierMatrix(facts, signedGroReady, sevenDayRollupReady) {
+export function progressiveTierMatrix(facts, signedGroReady, sevenDayRollupReady,
+ commercialEvidenceApproved=false) {
   const standard = facts.standard_ready === true;
-  // Progressive delivery is monotone in verified authority, not in the
-  // presence of a signed object alone. An absent 7-day history is HOLD.
-  const complex = standard && signedGroReady === true && sevenDayRollupReady === true;
+  // The free/progressive complex tier still requires a verified seven-day
+  // chain. Paid Addendum Complex may instead use the separately signed
+  // reviewer result that proves two independent current licensed originals.
+  const complex = standard && ((signedGroReady === true && sevenDayRollupReady === true) ||
+    commercialEvidenceApproved === true);
   return {
     basic:{active:true,status:"ACTIVE"},
     standard:{
@@ -142,6 +155,7 @@ export function progressiveTierMatrix(facts, signedGroReady, sevenDayRollupReady
       active:complex,status:complex?"ACTIVE":"LOCKED",
       signed_gro_ready:Boolean(signedGroReady),
       seven_day_rollup_ready:Boolean(sevenDayRollupReady),
+      commercial_independent_evidence_approved:commercialEvidenceApproved===true,
       ...(!complex ? {missing:[
         ...(!standard?["TWO_DISTINCT_PUBLISHERS_SAME_EVENT_WITHIN_72H"]:[]),
         ...(!signedGroReady?["CURRENT_VERIFIED_SIGNED_GRO"]:[]),
@@ -156,9 +170,50 @@ export function provisionalRiskGate(parsed,facts,now=Date.now()) {
   // with zero observations is a conservative policy sentinel, not incident severity.
   const proxyScore = hasFacts ?
     Math.min(100,Math.round(100 * (1-Math.exp(-0.20*facts.distinct_events)))):100;
-  const decision = hasFacts?"REQUIRE_APPROVAL":"PAUSE";
-  const action = hasFacts?"REQUIRE_HUMAN_APPROVAL":"BLOCK";
-  const reason = hasFacts?"discovery_only_provisional":"no_current_evidence";
+  const corroborated=facts.standard_ready===true&&facts.corroboration_sources_count>=2;
+  const confidence=!hasFacts?0:corroborated?
+    Math.min(0.85,Number((0.60+0.05*facts.corroboration_sources_count+
+      0.02*(facts.corroborated_events??0)).toFixed(2))):
+    Math.min(0.55,Number((0.30+0.05*facts.distinct_events).toFixed(2)));
+  const category=String(parsed.category??"").toLowerCase();
+  const affectedDomain=({geopolitics:"geopolitics",macro:"macro_fx",macro_fx:"macro_fx",
+    critical_minerals:"critical_minerals",rare_earth:"critical_minerals"})[category]??
+    (category.includes("macro")?"macro_fx":category.includes("mineral")||category.includes("earth")?
+      "critical_minerals":"geopolitics");
+  const driversByDomain={geopolitics:["conflict","sanctions","political_instability"],
+    macro_fx:["monetary_policy","inflation","macro_stress"],
+    critical_minerals:["critical_minerals","rare_earth_supply","shipping_logistics"]};
+  const entityValues=Array.isArray(facts.driver_evidence)?facts.driver_evidence:
+    Array.isArray(facts.extracted_entities)?facts.extracted_entities:[];
+  const entityText=entityValues.join(" ").toLowerCase();
+  const domainDrivers=driversByDomain[affectedDomain];
+  const matched=domainDrivers.filter(driver=>entityText.includes(driver));
+  const driverNames=hasFacts?(matched.length?matched:[domainDrivers[0]]):[];
+  const drivers=driverNames.map(driver=>({driver,
+    score_contribution:Number((proxyScore/driverNames.length).toFixed(2)),
+    delta_contribution:null}));
+  let decision="PAUSE";
+  if(hasFacts){
+    const p=parsed.policy;
+    if(proxyScore<=p.continue_max_score)decision="CONTINUE";
+    else if(proxyScore<=p.reduce_limit_max_score)decision="REDUCE_LIMIT";
+    else if(proxyScore<=p.require_approval_max_score)decision="REQUIRE_APPROVAL";
+    if(decision==="CONTINUE"&&confidence<p.minimum_confidence_for_auto_continue)
+      decision="REQUIRE_APPROVAL";
+    if(decision==="CONTINUE"&&p.require_commercial_verification_for_continue)
+      decision="REQUIRE_APPROVAL";
+  }
+  const actions={CONTINUE:"CONTINUE",REDUCE_LIMIT:"REDUCE_EXPOSURE",
+    REQUIRE_APPROVAL:"REQUIRE_HUMAN_APPROVAL",PAUSE:"BLOCK"};
+  const action=actions[decision];
+  const mitigation=decision==="CONTINUE"?
+    {exposure_cap_ratio:1,settlement_delay_hours:0}:
+    decision==="REDUCE_LIMIT"?{exposure_cap_ratio:0.5,settlement_delay_hours:24}:
+    decision==="REQUIRE_APPROVAL"?{exposure_cap_ratio:0,settlement_delay_hours:24}:
+    {exposure_cap_ratio:0,settlement_delay_hours:0};
+  const reason=!hasFacts?"no_current_evidence":
+    decision==="CONTINUE"?"risk_score_continue":decision==="REDUCE_LIMIT"?
+      "risk_score_reduce_limit":decision==="PAUSE"?"risk_score_pause":"discovery_only_provisional";
   const at = new Date(now).toISOString();
   return {
     schema_version:"risk-gate-1.0",request_id:parsed.request_id,
@@ -175,22 +230,39 @@ export function provisionalRiskGate(parsed,facts,now=Date.now()) {
     risk:{
       object_id:"derived-observation:"+parsed.subject.id+":"+at,
       score:proxyScore,label:hasFacts?"WATCH":"CRITICAL",
-      previous_score:null,delta:null,confidence:0,
+      previous_score:null,delta:null,confidence,
       verification_status:"INCOMPLETE",commercial_eligibility_status:"UNVERIFIED",
       generated_at:at,expires_at:new Date(now+3*3600000).toISOString(),
       methodology_version:"discovery-activity-proxy-v1"
     },
-    top_drivers:[],
+    top_drivers:drivers,
     policy:{policy_id:parsed.policy.policy_id,policy_version:parsed.policy.policy_version},
-    primary_driver:"INSUFFICIENT_VERIFIED_CAUSAL_EVIDENCE",
-    affected_domain:"geopolitics",severity_score:proxyScore,
+    primary_driver:drivers[0]?.driver??"INSUFFICIENT_VERIFIED_CAUSAL_EVIDENCE",
+    affected_domain:affectedDomain,severity_score:proxyScore,
     intraday_override:false,flash_check_available:false,
-    suggested_mitigation:{exposure_cap_ratio:0,settlement_delay_hours:24},
-    risk_metric_semantics:hasFacts?"OBSERVATION_DENSITY_PROXY":"NO_DATA_POLICY_SENTINEL",
+    suggested_mitigation:mitigation,
+    risk_metric_semantics:!hasFacts?"NO_DATA_POLICY_SENTINEL":
+      corroborated?"CORROBORATED_OBSERVATION_PROXY":"OBSERVATION_DENSITY_PROXY",
     observation_count:facts.distinct_events,
     corroboration_sources_count:facts.corroboration_sources_count,
     execution_authorized:false
   };
+}
+/** Shared Basic/Standard decision builder used by partner and Store adapters.
+ * It consumes only admitted fact counts; it never promotes raw source rights. */
+export function generateProgressiveRiskGateDecision(parsed,facts,tier,
+ signedGroReady=false,sevenDayRollupReady=false,now=Date.now(),
+ commercialEvidenceApproved=false){
+ const tierActivationMatrix=progressiveTierMatrix(facts,Boolean(signedGroReady),
+  Boolean(sevenDayRollupReady),Boolean(commercialEvidenceApproved));
+ const tierReady=tier==="basic_focused"?facts.distinct_events>0:
+  tier==="standard"?tierActivationMatrix.standard.active===true:
+  tier==="complex_full"?tierActivationMatrix.complex.active===true:false;
+ let result=provisionalRiskGate(parsed,facts,now);
+ if(!tierReady)result={...result,decision:"PAUSE",recommended_action:"BLOCK",
+  reason_codes:["INSUFFICIENT_EVIDENCE"],primary_driver:"INSUFFICIENT_EVIDENCE",
+  execution_authorized:false};
+ return {result,tierReady,tierActivationMatrix};
 }
 export async function sevenDayRollupIsReady(env, subject, now=Date.now(),fetcher=fetch) {
   if(subject?.type!=="country"||!ISO3.test(subject.id)||

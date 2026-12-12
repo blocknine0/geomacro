@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "stage": "orchestrator_wrapper",
+  "failure_class": "PIPELINE_FAILURE",
+  "cycle_started_at": "2026-12-09T12:08:30.267Z",
+  "message": "GDELT_GAL_SUPABASE_FREE_TIER_RESTRICTED_NO_WRITES"
+}

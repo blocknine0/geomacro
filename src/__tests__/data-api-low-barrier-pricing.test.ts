@@ -2,30 +2,49 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import {
   GEOMACRO_AGENT_MICROPAYMENT,
-  GEOMACRO_ONE_TIME_PACKS,
-  GEOMACRO_SUBSCRIPTIONS,
   GEOMACRO_LOW_BARRIER_VERSION,
 } from "../lib/low-barrier-pricing";
 import {
   GEOMACRO_CAPABILITY_PRICING_VERSION,
   publicCapabilityPricingCatalog,
 } from "../lib/capability-pricing-catalog";
+import { encodeUsdcPackTransferCalldata, USDC_PACK_RECIPIENT } from "../lib/usdc-pack-checkout";
 
 const page = readFileSync("src/routes/pricing.tsx", "utf8");
 const alias = readFileSync("src/routes/data-api.tsx", "utf8");
 const store = readFileSync("src/components/low-barrier-pricing.tsx", "utf8");
+const riskGateSetup = readFileSync("src/components/structured-product-setup.tsx", "utf8");
+const paymentPreview = readFileSync("src/components/dual-rail-checkout.tsx", "utf8");
+const checkoutHelpers = readFileSync("src/lib/usdc-pack-checkout.ts", "utf8");
 
 describe("unified Store & API: one authoritative low-barrier pricing catalog", () => {
-  it("renders new-sale plans and packs from the same versioned catalog as Store", () => {
-    expect(GEOMACRO_SUBSCRIPTIONS.map((p) => [p.price_usd, p.credits_per_30_days]))
-      .toEqual([[9, 1000], [29, 5000], [99, 25000]]);
-    expect(GEOMACRO_ONE_TIME_PACKS.map((p) => [p.price_usd, p.credits]))
-      .toEqual([[5, 100], [15, 500], [30, 1500]]);
+  it("shows only the three monthly Risk Gate Packs with published call equivalents", () => {
     expect(page).toContain("GEOMACRO_LOW_BARRIER_VERSION");
     expect(page).toContain("data-store-api-unified={GEOMACRO_LOW_BARRIER_VERSION}");
-    expect(store).toContain("GEOMACRO_SUBSCRIPTIONS.map");
-    expect(store).toContain("GEOMACRO_ONE_TIME_PACKS.map");
+    expect(store).toContain('aria-label="Monthly Risk Gate packs"');
+    expect(store).toContain('id: "risk-gate-small", name: "Small", priceUsd: 15, credits: 1_800, basic: 360, standard: 120, complex: 72');
+    expect(store).toContain('id: "risk-gate-standard", name: "Standard", priceUsd: 30, credits: 4_000, basic: 800, standard: 266, complex: 160');
+    expect(store).toContain('id: "risk-gate-best", name: "Best", priceUsd: 60, credits: 9_000, basic: 1_800, standard: 600, complex: 360');
+    expect(store).toContain("Unused credits never expire; your balance rolls over month to month.");
+    expect(store).toContain("direct mainnet USDC pay-per-call");
+    expect(store).toContain("on Arc, Base, or Polygon");
+    expect(store).toContain("Insufficient evidence costs $0");
+    expect(store).not.toContain("GEOMACRO_SUBSCRIPTIONS.map");
+    expect(store).not.toContain("GEOMACRO_ONE_TIME_PACKS.map");
     expect(page).toContain("<LowBarrierPricing />");
+    expect(store).toContain("1 credit = $0.01 USD");
+    expect(page).toContain("Pricing by eligible delivery is listed in the catalog below.");
+    expect(readFileSync("src/components/category-api-pricing.tsx", "utf8")).toContain("$0.15");
+    expect(riskGateSetup).toContain('fetch("/api/v1/risk-gate"');
+    expect(riskGateSetup).toContain('value: "GEOPOLITICS"');
+    expect(riskGateSetup).toContain('value: "MACRO_FX"');
+    expect(riskGateSetup).toContain('value: "CRITICAL_MINERALS"');
+    expect(riskGateSetup).toContain("country_iso3: riskGateCountry.trim().toUpperCase()");
+    expect(riskGateSetup).toContain('mode: "prepare"');
+    expect(riskGateSetup).not.toContain("structuredProductSetup");
+    expect(paymentPreview).toContain("Crypto USDC");
+    expect(paymentPreview).toContain("AI Agents Keyless Pay-Per-Call USDC");
+    expect(paymentPreview).toContain("/api/v1/payments/usdc-risk-gate");
     expect(alias).toContain('redirect({ to: "/pricing", replace: true })');
     expect(GEOMACRO_LOW_BARRIER_VERSION).toBe("geomacro.low-barrier.v1");
   });
@@ -42,26 +61,39 @@ describe("unified Store & API: one authoritative low-barrier pricing catalog", (
     const rows = publicCapabilityPricingCatalog();
     expect(rows.every((row) => row.capability !== "gri_read")).toBe(true);
     expect(rows.every((row) => row.variants.every((v) =>
-      Number(v.amount_usdc) >= 0.02 && Number(v.amount_usdc) <= (row.capability==="risk_gate_bundle"?0.25:0.05),
+      Number(v.amount_usdc) >= 0.02 && Number(v.amount_usdc) <= (row.capability==="risk_gate_bundle"?0.30:0.05),
     ))).toBe(true);
     expect(rows.find((r) => r.capability === "risk_gate_bundle")?.launch_status)
       .toBe("COMING_SOON");
   });
-  it("never presents an unverified card link or merchant settlement as active", () => {
+  it("keeps USDC checkout gated and removes the PayPal rail", () => {
     const inline = readFileSync("src/components/dual-rail-checkout.tsx", "utf8");
     expect(store).toContain("<LockedDualRailCheckout selection={selection} />");
     expect(store).not.toContain("Card to crypto");
     expect(store).not.toContain("Pay by card. Merchant receives USDC.");
     expect(inline).toContain('id="payment-checkout"');
-    expect(inline).toContain("PayPal / card checkout · Locked");
-    expect(inline).toContain("Manual transfer / QR · Locked");
+    expect(inline).not.toContain("PayPal");
+    expect(inline).toContain("checkout_enabled");
+    expect(inline).toContain("eth_sendTransaction");
+    expect(inline).toContain("Base Mainnet");
+    expect(inline).toContain("Polygon PoS Mainnet");
+    expect(inline).toContain("Arc Mainnet");
+    expect(checkoutHelpers).toContain("0x95ba71d21c41bda8bba9533f96d25f793e4137b5");
+    expect(inline).toContain("eth_sendTransaction");
     expect(inline).not.toContain("createOrder(");
-    expect(inline).not.toContain("sendTransaction(");
-    expect(page).toContain("Paid API requests become available only when the live payment and delivery service confirms activation.");
+    expect(page).toContain("execution_authorized: false");
     expect(page).not.toContain("<CapabilityPriceSchedule />");
     expect(page).not.toContain('id="api-products"');
     expect(page).not.toContain('id="product-catalog"');
     expect(page).not.toContain("What every delivery includes.");
     expect(page).not.toMatch(/checkout\.stripe\.com|buy\.stripe\.com|payment_authorized:\s*true/);
+  });
+  it("encodes an exact native USDC transfer to the fixed settlement wallet", () => {
+    expect(USDC_PACK_RECIPIENT).toBe("0x95ba71d21c41bda8bba9533f96d25f793e4137b5");
+    expect(encodeUsdcPackTransferCalldata(15)).toBe(
+      "0xa9059cbb" + USDC_PACK_RECIPIENT.slice(2).padStart(64, "0") + "0".repeat(58) + "e4e1c0",
+    );
+    expect(encodeUsdcPackTransferCalldata(30).slice(-64)).toBe((30_000_000n).toString(16).padStart(64, "0"));
+    expect(() => encodeUsdcPackTransferCalldata(0)).toThrow("USDC_PACK_AMOUNT_INVALID");
   });
 });

@@ -13,7 +13,11 @@ describe("store catalog and launch availability", () => {
       createElement(CategoryApiPricing),createElement(CapabilityPriceSchedule),createElement(StructuredProductSetup)));
     expect((html.match(/data-price-usdc=/g)??[])).toHaveLength(12);
     expect((html.match(/data-capability="intelligence_query"/g)??[])).toHaveLength(1);
-    expect(html).not.toMatch(/<option[^>]*>[^<]*USDC/);
+    expect(html).toContain("Focused · FOCUSED · 0.05 USDC / 5 credits");
+    expect(html).toContain("Standard · 0.05 USDC / 5 credits");
+    expect(html).toContain("Complex multi-source · 0.25 USDC / 25 credits");
+    expect(html).toContain("/api/v1/risk-gate");
+    expect(html).toContain("Check preparation · no charge");
   });
   it("shows API outputs without repeating the Store price schedule", () => {
     const html=renderToStaticMarkup(createElement(CapabilityPriceSchedule,{compact:true}));
@@ -37,17 +41,19 @@ describe("store catalog and launch availability", () => {
   it("keeps enquiry actions distinct from payment and labels pilot scope", () => {
     const html = renderToStaticMarkup(createElement(CapabilityPriceSchedule));
     expect((html.match(/mailto:contact@geomacro.live/g) ?? [])).toHaveLength(7);
-    expect(html).toContain("Self-service checkout coming soon");
+    expect(html).toContain("Published product · enquire for current access");
     expect(html).toContain("Private pilot");
     expect(html).toContain("physical routes are not modeled");
     expect(html).not.toContain('data-capability="gri_read"');
     expect(html).not.toContain("Buy now");
     expect(html).not.toContain("Connect wallet");
   });
-  it("states API key and checkout availability before the catalog", () => {
+  it("states the live mainnet API access paths before the catalog", () => {
     const html = renderToStaticMarkup(createElement(ApiKeysNotice));
-    expect(html).toContain("API keys");
-    expect(html).toContain("Coming soon");
-    expect(html).toContain("Self-service access and checkout are not open yet.");
+    expect(html).toContain("Live mainnet access for agents");
+    expect(html).toContain("POST https://geomacro.live/api/v1/payments/usdc-risk-gate");
+    expect(html).toContain("POST https://geomacro.live/api/v1/risk-gate");
+    expect(html).toContain("GET https://geomacro.live/v1/risk-stream/commercial-public-key");
+    expect(html).not.toMatch(/API keys.*coming soon/iu);
   });
 });

@@ -40,7 +40,7 @@ function ContactPage() {
         },
         {
           title: "API & agents",
-          text: "Share the application or agent workflow you are building. API keys are coming soon.",
+          text: "Share the application or agent workflow you are building, and the Store & API product you need.",
           href: "mailto:contact@geomacro.live?subject=Geomacro%20integration",
           label: "Email integrations",
         },
@@ -49,6 +49,12 @@ function ContactPage() {
           text: "Include the page, time and issue you saw so we can investigate.",
           href: "mailto:contact@geomacro.live?subject=Geomacro%20support",
           label: "Email support",
+        },
+        {
+          title: "Strategic acquisition & IP licensing",
+          text: "Discuss full asset and IP acquisition, white-label deployment, or strategic distribution partnerships.",
+          href: "mailto:pallab@geomacro.live?subject=Geomacro%20Strategic%20Acquisition%20%2F%20IP%20Licensing",
+          label: "Email founder directly",
         },
         {
           title: "Partnerships",

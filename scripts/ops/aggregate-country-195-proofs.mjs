@@ -20,9 +20,9 @@ async function github(path){
   Authorization:"Bearer "+TOKEN,Accept:"application/vnd.github+json",
   "X-GitHub-Api-Version":"2022-11-28"},
   signal:AbortSignal.timeout(15000)});
- if(!res.ok||Number(res.headers.get("content-length")||0)>1000000)
+ if(!res.ok||Number(res.headers.get("content-length")||0)>5000000)
   throw Error("COUNTRY_195_GITHUB_METADATA_UNAVAILABLE");
- const raw=await res.text();if(raw.length>1000000)throw Error("COUNTRY_195_GITHUB_METADATA_OVERSIZE");
+ const raw=await res.text();if(raw.length>5000000)throw Error("COUNTRY_195_GITHUB_METADATA_OVERSIZE");
  return JSON.parse(raw);
 }
 function locate(dir,depth=0){

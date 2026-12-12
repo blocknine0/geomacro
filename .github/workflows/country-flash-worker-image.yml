@@ -17,6 +17,8 @@ concurrency:
   group: country-flash-worker-image-${{ github.ref }}
   cancel-in-progress: true
 
+permissions: read-all
+
 jobs:
   build:
     runs-on: ubuntu-latest

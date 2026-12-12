@@ -6,6 +6,7 @@ import {privateWebsiteRetentionPriority,privateWebsiteRetentionNewestFirst} from
 import {verifyDerivedStory} from "../../workers/control-plane/src/website-derived-intelligence.mjs";
 import {collectCriticalMineralsFastlane} from "../lib/critical-minerals-fastlane.mjs";
 import {collectMacroFastlane} from "../lib/macro-fastlane-collector.mjs";
+import {persistMacroFastlaneState} from "../lib/macro-fastlane-state-publisher.mjs";
 import {stagePhase2iFastlanePrivateOriginals} from "../lib/phase2ib-fastlane-private-staging.mjs";
 import {deriveStatelessSignals} from "../../src/lib/stateless-intelligence-model";
 /**
@@ -27,13 +28,6 @@ if(ROOT.length<32)throw Error("FIVE_MIN_NEWS_PROTECTED_D1_AUTH_REQUIRED");
 const token=createHmac("sha256",ROOT).update("geomacro-control-plane-v1").digest("hex");
 const controlPlaneOrigin="https://geomacro-control-plane.daspallab202391.workers.dev";
 const endpoint=controlPlaneOrigin+"/v1/website-derived-news";
-const canonicalRead:typeof fetch=async(input,init)=>{
- if(String(input)!==controlPlaneOrigin+'/v1/public/website-derived-news-bundle')throw Error('FASTLANE_CANONICAL_BUNDLE_REQUIRED');
- const headers=new Headers(init?.headers);headers.set('Authorization','Bearer '+token);
- const response=await fetch(controlPlaneOrigin+'/v1/internal/website-derived-news-bundle',{...init,headers,cache:'no-store',redirect:'error'});
- if(response.headers.get('X-GeoMacro-Origin-Readback')!=='d1-canonical')throw Error('FASTLANE_CANONICAL_ORIGIN_NOT_VERIFIED');
- return response;
-};
 const categories=["geopolitics","macro","rare_earth"] as const;
 const workerPolicy=await requireDerivedNewsWorkerPolicy({
  fetchImpl:globalThis.fetch,url:controlPlaneOrigin+"/health",
@@ -43,7 +37,7 @@ console.log(JSON.stringify(workerPolicy));
 const runAt=Date.now();
 const intakeInterval=Number(process.env.GEOMACRO_SOURCE_INTAKE_INTERVAL_MINUTES??5);
 const intakeMaxRows=Number(process.env.GEOMACRO_SOURCE_INTAKE_MAX_NEW_ROWS??50);
-if(![5,10,15,30,60].includes(intakeInterval)||![3,5,10,25,50].includes(intakeMaxRows))throw Error('SOURCE_INTAKE_BUDGET_INVALID');
+if(![5,10,15,20,30,60].includes(intakeInterval)||![3,5,10,25,50].includes(intakeMaxRows))throw Error('SOURCE_INTAKE_BUDGET_INVALID');
 const macroStateUrl=controlPlaneOrigin+"/v1/internal/macro-fastlane";
 let previousMacroState={};
 try{
@@ -65,7 +59,10 @@ if(!intakeIsDue(policyBody.policy,intakeInterval,runAt,(previousMacroState as {e
 // Fail closed if the bounded journal reader is unavailable.
 // Repair the bounded journal before reading: unrelated prior writers can
 // leave a 601st row, which the strict bundle correctly refuses to serve.
-const baseline=await readIntakeBaseline({fetchImpl:canonicalRead,readAll:fetchAllDerivedNews,now:Date.now(),repair:async()=>{
+const baseline=await readIntakeBaseline({fetchImpl:globalThis.fetch,
+ bundleUrl:controlPlaneOrigin+"/v1/internal/website-derived-news-bundle",
+ readAll:(fetchImpl,now)=>fetchAllDerivedNews(fetchImpl,now,{fresh:true,canonicalOriginToken:token}),
+ now:Date.now(),repair:async()=>{
  const initialSweep=await fetch(endpoint,{method:"PUT",redirect:"error",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({schema:"geomacro.website-derived-news-batch.v1",signals:[]}),signal:AbortSignal.timeout(12000)});
  if(!initialSweep.ok)throw Error("FASTLANE_INITIAL_RETENTION_SWEEP_FAILED");
 }});
@@ -84,7 +81,7 @@ macroReport.signals=deriveStatelessSignals(macro.candidates,runAt,{maxSignals:40
 for(const shared of macroReport.primary_publisher_status??[]){
  if(["fed_press","ecb_press"].includes(shared.id))macro.state.source_checks=[...macro.state.source_checks.filter(c=>c.id!==shared.id),{id:shared.id,state:shared.reachable?"OK":"UNAVAILABLE",candidates:shared.native_candidate_count}];
 }
-console.log(JSON.stringify(macro.receipt));
+console.log("%s", JSON.stringify(macro.receipt));
 const mineral=await collectCriticalMineralsFastlane({now:runAt,state:previousMacroState,reusedCandidates:privateOriginals,
  macroNeedsFallback:macro.state.source_checks.some(c=>!["OK","NOT_MODIFIED"].includes(c.state))||!macro.candidates.some(c=>runAt-Date.parse(c.publishedAt)<=60*60000)});
 macro.state.mineral_cursors=mineral.cursors;
@@ -94,7 +91,7 @@ for(const category of ["macro","rare_earth"] as const){
  const report=reports.find(r=>r.category===category);
  if(report)report.signals=[...new Map([...report.signals,...mineral.signals.filter(s=>s.category===category)].map(s=>[s.id,s])).values()].sort((a,b)=>b.published_at.localeCompare(a.published_at)).slice(0,60);
 }
-console.log(JSON.stringify(mineral.receipt));
+console.log("%s", JSON.stringify(mineral.receipt));
 // Phase 2I-B: original source candidates were previously kept only in memory.
 // Reuse the existing protected Phase 2H endpoint, never B2 or a new pipeline.
 // Share precisely the current admission's bounded source-intake row budget.
@@ -190,9 +187,10 @@ if(allPublished.length){
   // journal bundle unreadable. It preserves native clocks and archive history.
   const prune=await fetch(endpoint,{method:"PUT",redirect:"error",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({schema:"geomacro.website-derived-news-batch.v1",signals:[]}),signal:AbortSignal.timeout(12000)});
   if(!prune.ok)throw Error("JOURNAL_RETENTION_SWEEP_FAILED");
-  // Read the SAME journal via its strict 250/500-page complete verified reader;
-  // don't report delivered only because D1 returned HTTP 200 on PUT.
-  const records=await fetchAllDerivedNews(canonicalRead,Date.now());
+  // Read the SAME journal through the authenticated one-query canonical D1
+  // bundle; don't fall back to public/page routes for write acceptance.
+  const records=await fetchAllDerivedNews(globalThis.fetch,Date.now(),
+   {fresh:true,canonicalOriginToken:token});
   const ids=new Set(records.map(s=>s.id));
   const retentionWithheld=allPublished.filter(s=>!ids.has(s.id)).length;
   if(retentionWithheld)console.log(JSON.stringify({schema:"geomacro.news-retention-held.v1",rows_not_retained:retentionWithheld,claimed_delivered:false}));
@@ -239,8 +237,24 @@ if(journalVerified){
   for(const cursor of Object.values(macro.state.mineral_cursors) as {etag:string|null}[])cursor.etag=null;
   console.log(JSON.stringify({schema:'geomacro.source-intake-deferred-records.v1',rows:pending.length-publishPending.length,feed_etags_advanced:false}));
  }
- const response=await fetch(macroStateUrl,{method:"PUT",redirect:"error",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(macro.state),signal:AbortSignal.timeout(12000)});
- if(!response.ok){failure=true;console.error("::error::MACRO_BUNDLE_STATE_WRITE_FAILED");}
+ try{
+  // State timestamps and the lease are evaluated against the server's PUT
+  // time, not this job's start time. Keep both inside the validator window.
+  const statePutAt=Date.now();
+  macro.state.checked_at=new Date(statePutAt).toISOString();
+  macro.state.quota_lease_until=new Date(statePutAt+12*60000).toISOString();
+  if(macro.state.fx_reference&&statePutAt-Date.parse(macro.state.fx_reference.reference_date+'T00:00:00Z')>8*86400000)macro.state.fx_reference=null;
+  const verified=await persistMacroFastlaneState({
+   fetchImpl:globalThis.fetch,url:macroStateUrl,token,state:macro.state,
+  });
+  console.log(JSON.stringify(verified));
+ }catch(error){
+  // Emit only the stable diagnostic code, never state, article text, URLs or
+  // bearer. A failed PUT/readback never advances the intake success clock.
+  failure=true;
+  const code=String((error as Error)?.message??'MACRO_STATE_UNKNOWN');
+  console.error('::error::MACRO_BUNDLE_STATE_WRITE_FAILED:'+ (/^[A-Za-z0-9_.\[\]-]{5,160}$/.test(code)?code:'MACRO_STATE_UNKNOWN'));
+ }
  // The existing Predge continuity monitor reads these authenticated source
  // checkpoints. Refresh only after actual publication and complete readback.
  try{

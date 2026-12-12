@@ -6,13 +6,34 @@ import {createHash} from "node:crypto";
 import {cryptoIndividualRecord,validCryptoIndividual,CRYPTO_NEWS_SCHEMA}
  from "../../lib/crypto-news-individual-structured.mjs";
 import {collectDirectCorridorSourceIntake} from "../lib/direct-global-corridor-ingestion.mjs";
+import {DIRECT_CORRIDOR_SUPPLEMENTAL_NATIVE_FEEDS}
+ from "../lib/direct-corridor-official-news-feeds.mjs";
 import {buildPrivateCorridorStructuredResearch} from "../lib/corridor-derived-structured-research.mjs";
+export function writeOptionalRiskStreamNormalizedOriginals(receipt,{
+ enabled=process.env.GEOMACRO_RISK_STREAM_NORMALIZED_EXPORT_ENABLED,
+ directory="artifacts/direct-corridor-intake"
+}={}){
+ if(enabled!=="true")return null;
+ const records=receipt?.normalized_originals;
+ if(!Array.isArray(records)||records.length<1||records.length>100)
+  throw Error("RISK_STREAM_NORMALIZED_EXPORT_INPUT_MISSING");
+ if(records.some(record=>!record||typeof record!=="object"||
+   record.feed_origin==="GDELT_INDEX"||typeof record.raw_payload!=="string"||
+   !record.event_identity||!record.source_id||!record.source_url||
+   !["confirms","disputes","retracts"].includes(record.reporting_position)))
+  throw Error("RISK_STREAM_NORMALIZED_EXPORT_INVALID");
+ mkdirSync(directory,{recursive:true,mode:0o700});
+ const output=directory+"/risk-stream-normalized-originals.jsonl";
+ writeFileSync(output,records.map(record=>JSON.stringify(record)).join("\n")+"\n",
+  {mode:0o600,flag:"wx"});
+ return output;
+}
 export async function runDirectCorridorIntake({
  observe=collectDirectCorridorSourceIntake
 }={}){
  const receipt=await observe();
- if(receipt.source_count!==37||receipt.source_link_occurrences!==39||
-    receipt.unique_linked_sources!==37||receipt.source_checks?.length!==37||
+ if(receipt.source_count!==77||receipt.source_link_occurrences!==39||
+    receipt.unique_linked_sources!==37||receipt.source_checks?.length!==77||
     receipt.source_checks.reduce((sum,s)=>sum+s.reference_count,0)!==39)
    throw Error("DIRECT_CORRIDOR_UPLOADED_LINK_PARITY_FAILURE");
  if(receipt.channel!=="CORRIDOR_ONLY"||
@@ -22,7 +43,11 @@ export async function runDirectCorridorIntake({
     receipt.supabase_writes!==0||receipt.chargeable!==false)
    throw Error("DIRECT_CORRIDOR_OUTPUT_BOUNDARY_INVALID");
  // Fail closed if any candidate breaks publisher provenance, age or isolation.
- if(receipt.native_news_sources_polled!==10||
+ if(!Number.isSafeInteger(receipt.original_directory_rss_polled)||
+    !Array.isArray(receipt.supplemental_native_feed_checks)||
+    receipt.supplemental_native_feed_checks.length!==DIRECT_CORRIDOR_SUPPLEMENTAL_NATIVE_FEEDS.length||
+    receipt.native_news_sources_polled!==receipt.original_directory_rss_polled+
+      DIRECT_CORRIDOR_SUPPLEMENTAL_NATIVE_FEEDS.length||
     !Number.isSafeInteger(receipt.news_candidate_count)||
     receipt.news_candidate_count<0||receipt.news_candidate_count>160||
     receipt.news_candidate_count!==receipt.news_candidates?.length||
@@ -77,7 +102,8 @@ export async function runDirectCorridorIntake({
    checked_at:receipt.checked_at,items:cryptoRecords,
    website_intelligence_enabled:false,commercial_rights_verified:false
  },null,2)+"\n",{mode:0o600});
- writeFileSync(dir+"/receipt.json",JSON.stringify(receipt,null,2)+"\n",{mode:0o600});
+ const safeReceipt={...receipt};delete safeReceipt.normalized_originals;
+ writeFileSync(dir+"/receipt.json",JSON.stringify(safeReceipt,null,2)+"\n",{mode:0o600});
  writeFileSync(dir+"/news-candidates.json",JSON.stringify({
    schema:"geomacro.corridor-native-news-candidates.v1",
    channel:"CORRIDOR_ONLY",checked_at:receipt.checked_at,
@@ -101,6 +127,10 @@ export async function runDirectCorridorIntake({
  },null,2)+"\n",{mode:0o600});
  writeFileSync(dir+"/structured-research.json",JSON.stringify(structured,null,2)+"\n",
    {mode:0o600});
+ // Optional handoff for the private Risk Stream emitter. This lane currently
+ // supplies discovery metadata only; it must never synthesize event claims
+ // from headlines or treat them as first-party originals.
+ writeOptionalRiskStreamNormalizedOriginals(receipt,{directory:dir});
  const summary={
    schema:receipt.schema,channel:receipt.channel,checked_at:receipt.checked_at,
    source_count:receipt.source_count,source_link_occurrences:receipt.source_link_occurrences,

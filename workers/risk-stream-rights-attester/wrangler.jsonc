@@ -1,0 +1,14 @@
+{
+  "name": "geomacro-risk-stream-rights-attester",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-14",
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "SOURCE_REGISTRY_READONLY",
+      "database_name": "geomacro-control-plane",
+      "database_id": "db057ca9-9f6e-4957-ac28-144f3b798f9b"
+    }
+  ]
+}

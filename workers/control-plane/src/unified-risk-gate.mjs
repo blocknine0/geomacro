@@ -17,7 +17,7 @@ import {composeRiskGateThreeTierResponse,RISK_GATE_PRODUCT_TIERS}
  from "./risk-gate-three-tier-product.mjs";
 import {RISK_GATE_CORRIDOR_MEMBERS,RISK_GATE_CORRIDOR_WEIGHTS}
  from "./risk-gate-corridor-members.mjs";
-import {activeRiskTargets,hot50RiskGateEnabled,isHot50RiskCountry,HOT50_RISK_SQL}
+import {activeRiskTargets,hot50RiskGateEnabled,isHot50RiskCountry,HOT50_RISK_SQL,HOT100_RISK_SQL}
  from "./risk-gate-hot50-scope.mjs";
 export const UNIFIED_SCHEMA="geomacro.unified-risk-gate.v1";
 export const UNIFIED_SNAPSHOT_EPOCH="v2";
@@ -625,7 +625,7 @@ export async function runUnifiedRiskSevenDayRollup(env,{
   const from=iso(Date.parse(today+"T00:00:00.000Z")-6*DAY).slice(0,10);
   const quarantined=[];
   const rows=await signedSnapshotRows(env,
-   (hot50RiskGateEnabled(env)?HOT50_RISK_SQL:"entity_type='COUNTRY'")+" AND day_utc>=? AND day_utc<=?",[from,today],quarantined);
+   (hot50RiskGateEnabled(env)?(env?.RISK_GATE_COUNTRY_SCOPE==="HOT100"?HOT100_RISK_SQL:HOT50_RISK_SQL):"entity_type='COUNTRY'")+" AND day_utc>=? AND day_utc<=?",[from,today],quarantined);
   const days=[...new Set(rows.map(x=>x.day_utc))].sort();
   if(!days.length&&quarantined.length)return {ok:false,
    error:"RISK_GATE_7D_ROLLUP_FAILED",diagnostic:"RISK_GATE_7D_NO_VALID_SNAPSHOTS",
@@ -697,7 +697,7 @@ export async function syncUnifiedRiskSupabase(env,{
      "ORDER BY entity_type,entity_id LIMIT 12 OFFSET ?")
      .bind(day,page*12).all())?.results??[]:
     (await env.DB.prepare(select+
-     "WHERE supabase_synced_at IS NULL "+(hot50RiskGateEnabled(env)?"AND "+HOT50_RISK_SQL+" ":"")+"ORDER BY generated_at LIMIT 12").all())?.results??[];
+     "WHERE supabase_synced_at IS NULL "+(hot50RiskGateEnabled(env)?"AND "+(env?.RISK_GATE_COUNTRY_SCOPE==="HOT100"?HOT100_RISK_SQL:HOT50_RISK_SQL)+" ":"")+"ORDER BY generated_at LIMIT 12").all())?.results??[];
   if(canonicalPage&&(
    rows.length!==pageTargets.length||
    rows.some((r,i)=>r.entity_type!==pageTargets[i].type||
@@ -1168,7 +1168,7 @@ export async function scheduledUnifiedRisk(env,now=Date.now(),opts={}){
    const day=iso(now).slice(0,10);
    // Recovery is scoped to the owner's exact 50 countries. A 195+12
    // read is unnecessary here; global source intelligence stays separate.
-   const recoveryWhere=" WHERE day_utc=?"+(scoped?" AND "+HOT50_RISK_SQL:"");
+   const recoveryWhere=" WHERE day_utc=?"+(scoped?" AND "+(env?.RISK_GATE_COUNTRY_SCOPE==="HOT100"?HOT100_RISK_SQL:HOT50_RISK_SQL):"");
    const [completed,attempts]=await Promise.all([
     env.DB.prepare("SELECT entity_type,entity_id FROM unified_risk_snapshots"+recoveryWhere).bind(day).all(),
     env.DB.prepare("SELECT entity_type,entity_id,attempt_count,next_retry_at FROM unified_risk_generation_attempts"+recoveryWhere).bind(day).all()

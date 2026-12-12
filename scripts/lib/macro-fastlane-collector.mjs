@@ -1,9 +1,10 @@
 import {GLOBAL_MACRO_TOPIC_PATTERN} from "../../src/lib/global-macro-news-policy.ts";
 import {ECB_DAILY_FX_URL,parseEcbDailyFxReference} from "./ecb-fx-reference.mjs";
-import {MACRO_NEWS_SOURCES,planMacroSources,pinnedMacroArticle,boundedMacroGet,normalizeMetalQuote,normalizeXausMetalQuotes,macroPreciousTopic} from './macro-fx-metals.mjs';
+import {MACRO_NEWS_SOURCES,planMacroSources,pinnedMacroArticle,boundedMacroGet,normalizeMetalQuote,normalizeXausMetalQuotes,macroPreciousTopic,macroDigitalAssetTopic} from './macro-fx-metals.mjs';
 import {MACRO_CALENDARS,parseMacroCalendar} from './macro-release-calendar.mjs';
 import {verifiedPublisherPageDate} from './official-original-article-date.mjs';
 const clean=s=>String(s??'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/<[^>]*>/g,' ').replace(/&(?:amp|quot|apos|#39);/g,e=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&#39;':"'"})[e]).replace(/\s+/g,' ').trim();
+const normalizeLastModified=value=>{if(typeof value!=='string'||value.length>200)return null;const ms=Date.parse(value);return Number.isFinite(ms)?new Date(ms).toUTCString():null;};
 const tag=(s,name)=>new RegExp('<(?:atom:)?'+name+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/(?:atom:)?'+name+'>','i').exec(s)?.[1]??'';
 const relevant=t=>macroPreciousTopic(t)||GLOBAL_MACRO_TOPIC_PATTERN.test(t)||/\b(?:monetary|interest rates?|policy rates?|federal funds|FOMC|repo|inflation|consumer price|producer price|employment|payroll|foreign exchange|currency|exchange rate|financial stability|liquidity|balance of payments|reserve assets?|gold reserves?|manufacturing|industrial demand|solar demand|positioning|commitments of traders)\b/i.test(t);
 export function parseMacroFeed(xml,spec,now){
@@ -17,7 +18,10 @@ export function parseMacroFeed(xml,spec,now){
   const title=clean(tag(item,'title'));
   const cmeNews=spec.id==='cme_news'&&/\b(?:CME Group|CME|futures?|markets?|FX|trading)\b/i.test(title)&&
     /\b(?:ADV|volume|FX|futures?|options?|rates?|trading|metals?|clearing|exchange|commodities|market|treasury)\b/i.test(title);
-  if(title.length<12||title.length>300||!(spec.official_communication===true||relevant(title)||cmeNews))continue;
+  // A general SEC release is not crypto news merely because the issuer
+  // maintains the feed; require a literal digital-asset subject.
+  if(spec.crypto_only===true&&!macroDigitalAssetTopic(title))continue;
+  if(title.length<12||title.length>300||!(spec.official_communication===true||relevant(title)||macroDigitalAssetTopic(title)||cmeNews))continue;
   const rawLink=isAtom?/<(?:atom:)?link\b[^>]*href=["']([^"']+)["']/i.exec(item)?.[1]:clean(tag(item,'link'));
   const articleUrl=pinnedMacroArticle(rawLink,spec);if(!articleUrl||seen.has(articleUrl))continue;
   const clock=clean(spec.id==='snb_monetary'?tag(item,'dc:date'):tag(item,isAtom?'published':'pubDate'));
@@ -34,7 +38,8 @@ export function macroIndexLeads(html,spec){
   const articleUrl=pinnedMacroArticle(link,spec),name=clean(title);
   const issuerTopic=spec.id==='cftc_news'&&/\b(?:CFTC|commodity|futures|swaps?|traders?|derivatives?|market|clearing|FX|forex|positioning)\b/i.test(name)||
    spec.id==='cme_news'&&/\b(?:CME|futures|rates?|clearing|FX|forex|metals?|derivatives?|treasur(?:y|ies))\b/i.test(name);
-  if(!articleUrl||seen.has(articleUrl)||name.length<12||name.length>300||!(spec.official_communication===true||relevant(name)||issuerTopic))continue;
+   const cryptoRegulator=spec.id==='cftc_news'&&macroDigitalAssetTopic(name);
+  if(!articleUrl||seen.has(articleUrl)||name.length<12||name.length>300||!(spec.official_communication===true||relevant(name)||issuerTopic||cryptoRegulator))continue;
   seen.add(articleUrl);leads.push({articleUrl,title:name});if(leads.length===2)break;
  }
  return leads;
@@ -42,7 +47,10 @@ export function macroIndexLeads(html,spec){
 export async function collectMacroFastlane({now=Date.now(),fetchImpl=fetch,state={},reusedCandidates=[],reusedIds=[],sourceIds=null,release=false,prices=true,calendars=true,quoteClock=()=>now}={}){
  const sources=sourceIds?MACRO_NEWS_SOURCES.filter(s=>sourceIds.includes(s.id)):planMacroSources(now,{release,reusedIds});
  if(sources.length>9)throw Error('MACRO_SOURCE_BUDGET_EXCEEDED');
- const candidates=[...reusedCandidates.filter(x=>x.category==='macro')],checks=[],cursors={...state.cursors};let requests=0;
+ const validMacroIds=new Set(MACRO_NEWS_SOURCES.map(source=>source.id));
+ const candidates=[...reusedCandidates.filter(x=>x.category==='macro')],checks=[],cursors=Object.fromEntries(
+  Object.entries(state.cursors??{}).filter(([id])=>validMacroIds.has(id))
+ );let requests=0;
  const get=async(url,options={})=>{requests++;return boundedMacroGet(url,{fetchImpl,...options});};
  // Serialize the three BLS feeds: the issuer throttles parallel reads.
  const read=async spec=>{
@@ -51,7 +59,7 @@ export async function collectMacroFastlane({now=Date.now(),fetchImpl=fetch,state
   // windows can retry denied transport once per five minutes, never each second.
   if(old?.retry_after>now){checks.push({id:spec.id,state:'COOLDOWN',candidates:0});return;}
   try{
-   const data=await get(spec.url,{accept:spec.media==='html'?'text/html':'application/atom+xml,application/rss+xml,application/xml,text/xml',etag:old?.etag,maxBytes:spec.media==='html'?1024*1024:384*1024});
+   const data=await get(spec.url,{accept:spec.media==='html'?'text/html':'application/atom+xml,application/rss+xml,application/xml,text/xml',etag:old?.etag,lastModified:old?.last_modified,maxBytes:spec.media==='html'?1024*1024:384*1024});
    if(data.notModified){checks.push({id:spec.id,state:'NOT_MODIFIED',candidates:0});return;}
    let rows=[];
    if(spec.media==='html'){
@@ -66,7 +74,7 @@ export async function collectMacroFastlane({now=Date.now(),fetchImpl=fetch,state
      }catch{/* a failed original never becomes a verified article */}
     }
    }else rows=parseMacroFeed(data.text,spec,now);
-   candidates.push(...rows);cursors[spec.id]={etag:data.etag,retry_after:0,checked_at:now};
+   candidates.push(...rows);cursors[spec.id]={etag:data.etag,last_modified:normalizeLastModified(data.lastModified),retry_after:0,checked_at:now};
    checks.push({id:spec.id,state:'OK',candidates:rows.length});
   }catch(e){
    const reason=/^(?:ACCESS_DENIED|RATE_LIMITED|HTTP_\d+|OVERSIZE|REDIRECT|FEED_SHAPE_INVALID)$/.test(e?.message)?e.message:'UNAVAILABLE';
@@ -119,7 +127,7 @@ export async function collectMacroFastlane({now=Date.now(),fetchImpl=fetch,state
  const quoteNow=quoteClock();
  const history=[...(state.quotes??[]),...quotes].filter(q=>Date.parse(q.observed_at)>=quoteNow-90*60000&&Date.parse(q.observed_at)<=quoteNow);
  const uniqueQuotes=[...new Map(history.map(q=>[q.instrument+'|'+q.observed_at,q])).values()].slice(-40);
- const sourceChecks=[...new Map([...(state.source_checks??[]),...checks].map(c=>[c.id,c])).values()];
+ const sourceChecks=[...new Map([...(Array.isArray(state.source_checks)?state.source_checks:[]).filter(c=>c&&validMacroIds.has(c.id)),...checks].map(c=>[c.id,c])).values()];
  return {candidates,polledChecks:checks,state:{mineral_cursors:state.mineral_cursors??{},mineral_checks:state.mineral_checks??[],...(state.mineral_regions?.length?{mineral_regions:state.mineral_regions}:{}),schema:'geomacro.macro-fastlane-state.v1',checked_at:new Date(now).toISOString(),cursors,events,quotes:uniqueQuotes,fx_reference:fxReference,fx_checked_at:fxCheckedAt,
   calendar_checked_at:calendarChecks.length?now:state.calendar_checked_at??0,calendar_checks:calendarChecks.length?calendarChecks:state.calendar_checks??[],source_checks:sourceChecks,price_checks:priceChecks,
   quota_lease_until:new Date(now+12*60000).toISOString()},receipt:{schema:'geomacro.macro-fastlane-run.v1',category:'macro',lanes:['forex','precious_metals'],source_checks:sourceChecks,price_checks:priceChecks,calendar_checks:calendarChecks,ecb_reference_available:fxReference!==null,upstream_requests:requests,shared_originals:reusedCandidates.length,raw_content_persisted:false,real_time_price_latency_verified:false,github_cron_sla_verified:false}};

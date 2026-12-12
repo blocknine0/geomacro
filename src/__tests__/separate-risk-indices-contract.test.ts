@@ -11,12 +11,12 @@ describe("separate public risk indices contract", () => {
     const workspace = read("src/components/risk-indices/risk-indices-workspace.tsx");
     const worker = read("workers/control-plane/src/geomacro-news-severity-gri.mjs");
     const hook = read("src/lib/use-risk-indices.ts");
-    expect(workspace).toContain('index.series?.["7D"]');
-    expect(workspace).toContain('index.series?.["30D"]');
-    expect(workspace).not.toContain('index.observedSeverity?.[window]');
+    expect(workspace).toContain('<ObservedBars index={index} window={window} snapshotAsOf={data.snapshotAsOf} />');
+    expect(workspace).toContain('index.observedSeverity?.[window]');
     expect(worker).toContain('observedSeveritySeries(news,now,"72H")');
     expect(worker).toContain('observedSeveritySeries(news,now,"48H")');
-    expect(hook).toContain('const pending = readCurrentReviewedSignedIndices().then(data => {');
+    expect(hook).toContain("readCurrentReviewedSignedIndices()");
+    expect(hook).toContain("readGeoMacroCertifiedNewsRisk()");
     expect(hook).toContain('GEOMACRO_NEWS_GRI_HISTORY_BUCKET_INVALID');
   });
 
@@ -75,8 +75,8 @@ describe("separate public risk indices contract", () => {
     expect(edge).toContain('status: rawScore === null ? "unavailable" : "available"');
     expect(projection).toContain('status: "unavailable"');
     expect(projection).toContain("score: null");
-    expect(workspace).toContain("No triage, cached historic or artificial zero score is substituted.");
-    expect(workspace).toContain("No current reviewed GRI; no numeric replacement is inferred.");
+    expect(workspace).toContain("No unrelated GRI or invented severity fallback is being displayed.");
+    expect(workspace).toContain("No zero-risk estimate is inferred.");
   });
 
   it("keeps the legacy Supabase Edge Function read-only and bounded for explicit recovery only", () => {
@@ -102,7 +102,7 @@ describe("separate public risk indices contract", () => {
 
     expect(indicesEdgeReader).toContain("geomacro-risk-indices.daspallab202391.workers.dev/risk-indices");
     expect(indicesEdgeReader).toContain("backblaze-b2-risk-indices-edge");
-    expect(publicIndices).toContain("readRiskIndicesEdge");
+    expect(publicIndices).toContain("readGeoMacroNewsSeverityRiskIndices");
     expect(publicIndices).not.toContain("readGlobalRiskEdge");
     expect(publicIndices).not.toContain("riskIndicesFromGlobalRisk");
     expect(indicesHook).toContain("RISK_INDICES_EDGE_URL");
@@ -138,7 +138,8 @@ describe("separate public risk indices contract", () => {
     expect(globalRiskRoute).toContain("GlobalRiskDomainIndices");
     expect(globalRiskRoute).not.toContain("GlobalRiskWorkspace");
     expect(globalRiskRoute).not.toContain("RiskIndicesWorkspace");
-    expect(riskIndicesRoute).toContain("RiskIndicesWorkspace");
+    expect(riskIndicesRoute).toContain("throw notFound()");
+    expect(riskIndicesRoute).not.toContain("RiskIndicesWorkspace");
     expect(riskIndicesRoute).not.toContain("GlobalRiskDomainIndices");
     expect(globalRiskWorkspace).toContain("useGlobalRisk");
     expect(globalRiskWorkspace).toContain("Three risks. Three separate indices.");
@@ -149,12 +150,13 @@ describe("separate public risk indices contract", () => {
     expect(continuity).toContain("RISK_DOMAIN_${domain.toUpperCase()}_HISTORY_MISSING");
   });
 
-  it("routes public certified Risk Indices through current Ed25519-reviewed GRI, not news triage", () => {
+  it("prefers reviewed GRI and keeps the Ed25519 self-certified proxy explicitly separate", () => {
     const hook=read("src/lib/use-risk-indices.ts");
     const worker=read("workers/control-plane/src/geomacro-news-severity-gri.mjs");
     const signed=read("workers/control-plane/src/reviewed-risk-indices-delivery.mjs");
     const view=read("src/components/risk-indices/risk-indices-workspace.tsx");
-    expect(hook).toContain("const pending = readCurrentReviewedSignedIndices().then(data => {");
+    expect(hook).toContain("readCurrentReviewedSignedIndices()");
+    expect(hook).toContain("readGeoMacroCertifiedNewsRisk()");
     expect(hook).toContain("readCachedCertifiedNewsRisk(forceRefresh)");
     expect(hook).toContain("riskIndicesRefreshDelay(false, refreshMs)");
     expect(hook).toContain("GEOMACRO_CERTIFIED_NEWS_GRI_URL");
@@ -162,8 +164,8 @@ describe("separate public risk indices contract", () => {
     expect(worker).toContain("source_event_facts_independently_verified:false");
     expect(worker).toContain("independent_third_party_certified:false");
     expect(signed).toContain("EXISTING_PROTECTED_GRI_V1_2_PUBLISHER");
-    expect(view).toContain("Reviewer-gated GRI v1.2");
-    expect(view).not.toContain("GeoMacro self-certified");
+    expect(view).toContain("A GeoMacro self-certified calculation");
+    expect(view).toContain("not independently certified event facts");
   });
 
   it("keeps public surfaces fail-closed without synthetic risk values", () => {
@@ -179,7 +181,8 @@ describe("separate public risk indices contract", () => {
       expect(surface).not.toContain("Risk index store unavailable");
     }
 
-    expect(read("src/routes/intelligence.tsx")).toContain("useRiskIndices");
+    expect(read("src/routes/intelligence.tsx")).not.toContain("useRiskIndices");
+    expect(read("src/routes/intelligence.tsx")).toContain("Risk domains");
     expect(read("src/routes/institutional.tsx")).toContain("Risk & strategy");
   });
 });

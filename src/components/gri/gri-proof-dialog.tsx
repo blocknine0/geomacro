@@ -392,7 +392,7 @@ function WhyPanel({ proof }: { proof: GriProofPackage }) {
                   <span>Prev {fmt(e.previousContribution, 4)}</span>
                   <span>Now {fmt(e.currentContribution, 4)}</span>
                   <span>
-                    Severity {e.previousSeverity ?? "—"} → {e.currentSeverity ?? "—"}
+                    Severity {e.previousSeverity ?? "-"} → {e.currentSeverity ?? "-"}
                   </span>
                   {safeUrl(e.sourceUrl) ? (
                     <a
@@ -1100,7 +1100,7 @@ function ValidationPanel({ proof }: { proof: GriProofPackage }) {
             label="Test share"
             value={
               run.train_fraction === null
-                ? "—"
+                ? "-"
                 : `${Math.round((1 - Number(run.train_fraction)) * 100)}%`
             }
           />
@@ -1216,13 +1216,13 @@ function KV({ label, value }: { label: string; value: string }) {
   );
 }
 function fmt(value: number | null, digits = 2) {
-  return value === null || !Number.isFinite(value) ? "—" : value.toFixed(digits);
+  return value === null || !Number.isFinite(value) ? "-" : value.toFixed(digits);
 }
 function signed(value: number, digits = 2) {
   return `${value > 0 ? "+" : ""}${value.toFixed(digits)}`;
 }
 function pct(value: number | null) {
-  return value === null ? "—" : `${(value * 100).toFixed(3)}%`;
+  return value === null ? "-" : `${(value * 100).toFixed(3)}%`;
 }
 function rate(value: number | null) {
   return value === null ? "n/a" : `${(value * 100).toFixed(1)}%`;

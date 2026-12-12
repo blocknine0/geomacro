@@ -39,7 +39,7 @@ export type SignedProgressiveRiskGateEnvelope = {
   request_hash: string;
   tier: ProgressiveRiskGateTier;
   tier_activation_matrix: RiskGateTierActivationMatrix;
-  price_per_call_usd: 0.10 | 0.15 | 0.25;
+  price_per_call_usd: 0.15 | 0.20 | 0.30;
   risk_gate: RiskGateResponse;
   context: {
     subject: RiskGateRequest["subject"];
@@ -194,7 +194,7 @@ export type RiskGateResponse = {
     settlement_delay_hours: number;
   };
   tier_activation_matrix?: RiskGateTierActivationMatrix;
-  risk_metric_semantics?: "OBSERVATION_DENSITY_PROXY" | "NO_DATA_POLICY_SENTINEL";
+  risk_metric_semantics?: "OBSERVATION_DENSITY_PROXY" | "CORROBORATED_OBSERVATION_PROXY" | "NO_DATA_POLICY_SENTINEL";
   observation_count?: number;
   corroboration_sources_count?: number;
   execution_authorized: false;

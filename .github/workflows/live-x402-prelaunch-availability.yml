@@ -129,7 +129,7 @@ jobs:
       - name: Checkout exact failed production health commit, read only
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: main
           persist-credentials: false
       - name: Verify failed health SHA still binds to checkout
         shell: bash

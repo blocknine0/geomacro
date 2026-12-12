@@ -1,7 +1,7 @@
 // Public static-only coherent-snapshot guard. It never touches D1, B2,
 // partner endpoints, source identities, signing, payment or original dates.
 const GUARDED=new Set(["/latest.json","/coverage-72h.json","/daily-highlights.json"]);
-const MAX_BYTES=2_000_000,MAX_AGE=6*60*60_000;
+const MAX_BYTES=4_000_000,MAX_AGE=6*60*60_000;
 const denied=()=>Response.json({
  ok:false,error:"PUBLIC_ARCHIVE_COHORT_UNVERIFIED",
  free_website_only:true,paid_eligible:false
@@ -17,7 +17,7 @@ export function checkPublicStaticCohort(latest,coverage,now=Date.now()){
     latest.delivery_scope!=="free_website_only"||
     latest.chargeable!==false||latest.scored!==false||
     latest.supabase_dependency!==false||latest.retention_hours!==72||
-    !Array.isArray(latest.signals)||latest.signals.length>250||
+    !Array.isArray(latest.signals)||latest.signals.length>475||
     coverage?.schema!=="geomacro.free-derived-archive-eligibility.v1"||
     coverage.retention_hours!==72||coverage.free_website_only!==true||
     coverage.signed_or_scored!==false||
@@ -96,15 +96,45 @@ export async function serveGuardedPublicStaticAsset(request,env,now=Date.now()){
   });
  }catch{return denied();}
 }
+// Historical public derived-only shards are read by the Website browser from
+// another origin. Static Assets are asset-first unless run_worker_first lists
+// these routes, so the immutable archive must be explicitly CORS-readable.
+// Do not grant CORS or modify responses for the unrelated PREDGE snapshots.
+const PUBLIC_ARCHIVE_MONTH_RE=/^\/archive\/[0-9]{4}-(?:0[1-9]|1[0-2])\/(?:geopolitics|macro|rare_earth)\.json$/u;
+export function isPublicImmutableArchiveAsset(path){
+ return path==="/index.json"||PUBLIC_ARCHIVE_MONTH_RE.test(path);
+}
+export async function servePublicImmutableArchiveAsset(request,env){
+ const path=new URL(request.url).pathname;
+ if(!isPublicImmutableArchiveAsset(path))return denied();
+ const original=await env.ASSETS.fetch(request);
+ const headers=new Headers(original.headers);
+ headers.set("Access-Control-Allow-Origin","*");
+ headers.set("X-Content-Type-Options","nosniff");
+ headers.set("Referrer-Policy","no-referrer");
+ return new Response(request.method==="HEAD"?null:original.body,{
+  status:original.status,statusText:original.statusText,headers
+ });
+}
 export default {
  async fetch(request,env){
+  const path=new URL(request.url).pathname;
+  if(request.method==="OPTIONS"&&(GUARDED.has(path)||isPublicImmutableArchiveAsset(path)))
+   return new Response(null,{status:204,headers:{
+    "Access-Control-Allow-Origin":"*",
+    "Access-Control-Allow-Methods":"GET, HEAD, OPTIONS",
+    "Access-Control-Allow-Headers":"Cache-Control, Pragma, Accept, Content-Type",
+    "Access-Control-Max-Age":"86400",
+    "Cache-Control":"no-store",
+    "X-Content-Type-Options":"nosniff"}});
   if(request.method!=="GET"&&request.method!=="HEAD")
    return Response.json({ok:false,error:"METHOD_NOT_ALLOWED"},{
     status:405,headers:{"Cache-Control":"no-store"}});
-  const path=new URL(request.url).pathname;
   if(GUARDED.has(path))
    return serveGuardedPublicStaticAsset(request,env);
-  // Includes the historical/PREDGE static snapshot path: unchanged handler.
+  if(isPublicImmutableArchiveAsset(path))
+   return servePublicImmutableArchiveAsset(request,env);
+  // The unrelated public PREDGE snapshot route is unchanged.
   return env.ASSETS.fetch(request);
  }
 };

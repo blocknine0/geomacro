@@ -5,9 +5,7 @@ on:
     # Cloudflare D1 and GeoMacro's atomic B2 daily counters reset at UTC day boundary.
     - cron: "10 0 * * *"
 
-permissions:
-  actions: write
-  contents: read
+permissions: read-all
 
 concurrency:
   group: geomacro-d1-quota-deploy-recovery
@@ -15,6 +13,9 @@ concurrency:
 
 jobs:
   retry-quota-blocked-deployment:
+    permissions:
+      actions: write
+      contents: read
     if: github.repository == 'blocknine0/geomacro' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5

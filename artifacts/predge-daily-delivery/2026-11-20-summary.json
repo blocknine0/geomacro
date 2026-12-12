@@ -1,0 +1,753 @@
+{
+  "day_utc": "2026-11-20",
+  "created_total": 2695,
+  "sent_to_predge_total": 0,
+  "delivered_total": 0,
+  "failed_total": 0,
+  "tier_breakdown": {
+    "BASIC": {
+      "created": 2675,
+      "sent_to_predge": 0,
+      "delivered": 0,
+      "failed": 0,
+      "expected_geomacro_net_usd": 0
+    },
+    "STANDARD": {
+      "created": 0,
+      "sent_to_predge": 0,
+      "delivered": 0,
+      "failed": 0,
+      "expected_geomacro_net_usd": 0
+    },
+    "COMPLEX": {
+      "created": 20,
+      "sent_to_predge": 0,
+      "delivered": 0,
+      "failed": 0,
+      "expected_geomacro_net_usd": 0
+    }
+  },
+  "created_by_country_category": {
+    "ARE:GEOPOLITICS": {
+      "country_iso3": "ARE",
+      "category": "GEOPOLITICS",
+      "created_total": 3,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "ARG:GEOPOLITICS": {
+      "country_iso3": "ARG",
+      "category": "GEOPOLITICS",
+      "created_total": 5,
+      "tier_breakdown": {
+        "BASIC": 5,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "AUS:GEOPOLITICS": {
+      "country_iso3": "AUS",
+      "category": "GEOPOLITICS",
+      "created_total": 53,
+      "tier_breakdown": {
+        "BASIC": 53,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "AUS:MACRO_FX": {
+      "country_iso3": "AUS",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "BEL:GEOPOLITICS": {
+      "country_iso3": "BEL",
+      "category": "GEOPOLITICS",
+      "created_total": 11,
+      "tier_breakdown": {
+        "BASIC": 11,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "BGD:GEOPOLITICS": {
+      "country_iso3": "BGD",
+      "category": "GEOPOLITICS",
+      "created_total": 18,
+      "tier_breakdown": {
+        "BASIC": 18,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "BOL:GEOPOLITICS": {
+      "country_iso3": "BOL",
+      "category": "GEOPOLITICS",
+      "created_total": 2,
+      "tier_breakdown": {
+        "BASIC": 2,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "BRA:GEOPOLITICS": {
+      "country_iso3": "BRA",
+      "category": "GEOPOLITICS",
+      "created_total": 20,
+      "tier_breakdown": {
+        "BASIC": 20,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "BRA:MACRO_FX": {
+      "country_iso3": "BRA",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "CAN:GEOPOLITICS": {
+      "country_iso3": "CAN",
+      "category": "GEOPOLITICS",
+      "created_total": 82,
+      "tier_breakdown": {
+        "BASIC": 82,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "CAN:MACRO_FX": {
+      "country_iso3": "CAN",
+      "category": "MACRO_FX",
+      "created_total": 3,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "CHE:GEOPOLITICS": {
+      "country_iso3": "CHE",
+      "category": "GEOPOLITICS",
+      "created_total": 13,
+      "tier_breakdown": {
+        "BASIC": 13,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "CHE:MACRO_FX": {
+      "country_iso3": "CHE",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "CHL:GEOPOLITICS": {
+      "country_iso3": "CHL",
+      "category": "GEOPOLITICS",
+      "created_total": 1,
+      "tier_breakdown": {
+        "BASIC": 1,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "CHN:GEOPOLITICS": {
+      "country_iso3": "CHN",
+      "category": "GEOPOLITICS",
+      "created_total": 139,
+      "tier_breakdown": {
+        "BASIC": 139,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "CHN:MACRO_FX": {
+      "country_iso3": "CHN",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "DEU:GEOPOLITICS": {
+      "country_iso3": "DEU",
+      "category": "GEOPOLITICS",
+      "created_total": 40,
+      "tier_breakdown": {
+        "BASIC": 40,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "EGY:GEOPOLITICS": {
+      "country_iso3": "EGY",
+      "category": "GEOPOLITICS",
+      "created_total": 17,
+      "tier_breakdown": {
+        "BASIC": 17,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "ESP:GEOPOLITICS": {
+      "country_iso3": "ESP",
+      "category": "GEOPOLITICS",
+      "created_total": 29,
+      "tier_breakdown": {
+        "BASIC": 29,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "FRA:GEOPOLITICS": {
+      "country_iso3": "FRA",
+      "category": "GEOPOLITICS",
+      "created_total": 40,
+      "tier_breakdown": {
+        "BASIC": 40,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "GBR:CRITICAL_MINERALS": {
+      "country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "created_total": 5,
+      "tier_breakdown": {
+        "BASIC": 5,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "GBR:GEOPOLITICS": {
+      "country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "created_total": 157,
+      "tier_breakdown": {
+        "BASIC": 157,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "GBR:MACRO_FX": {
+      "country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "IDN:GEOPOLITICS": {
+      "country_iso3": "IDN",
+      "category": "GEOPOLITICS",
+      "created_total": 9,
+      "tier_breakdown": {
+        "BASIC": 9,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "IDN:MACRO_FX": {
+      "country_iso3": "IDN",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "IND:GEOPOLITICS": {
+      "country_iso3": "IND",
+      "category": "GEOPOLITICS",
+      "created_total": 108,
+      "tier_breakdown": {
+        "BASIC": 108,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "IND:MACRO_FX": {
+      "country_iso3": "IND",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "IRN:GEOPOLITICS": {
+      "country_iso3": "IRN",
+      "category": "GEOPOLITICS",
+      "created_total": 107,
+      "tier_breakdown": {
+        "BASIC": 107,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "IRQ:GEOPOLITICS": {
+      "country_iso3": "IRQ",
+      "category": "GEOPOLITICS",
+      "created_total": 15,
+      "tier_breakdown": {
+        "BASIC": 15,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "ISR:GEOPOLITICS": {
+      "country_iso3": "ISR",
+      "category": "GEOPOLITICS",
+      "created_total": 108,
+      "tier_breakdown": {
+        "BASIC": 108,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "ITA:GEOPOLITICS": {
+      "country_iso3": "ITA",
+      "category": "GEOPOLITICS",
+      "created_total": 8,
+      "tier_breakdown": {
+        "BASIC": 8,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "JPN:GEOPOLITICS": {
+      "country_iso3": "JPN",
+      "category": "GEOPOLITICS",
+      "created_total": 20,
+      "tier_breakdown": {
+        "BASIC": 20,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "JPN:MACRO_FX": {
+      "country_iso3": "JPN",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "KOR:CRITICAL_MINERALS": {
+      "country_iso3": "KOR",
+      "category": "CRITICAL_MINERALS",
+      "created_total": 2,
+      "tier_breakdown": {
+        "BASIC": 2,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "KOR:GEOPOLITICS": {
+      "country_iso3": "KOR",
+      "category": "GEOPOLITICS",
+      "created_total": 11,
+      "tier_breakdown": {
+        "BASIC": 11,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "KOR:MACRO_FX": {
+      "country_iso3": "KOR",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "MEX:GEOPOLITICS": {
+      "country_iso3": "MEX",
+      "category": "GEOPOLITICS",
+      "created_total": 18,
+      "tier_breakdown": {
+        "BASIC": 18,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "MEX:MACRO_FX": {
+      "country_iso3": "MEX",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "MMR:GEOPOLITICS": {
+      "country_iso3": "MMR",
+      "category": "GEOPOLITICS",
+      "created_total": 31,
+      "tier_breakdown": {
+        "BASIC": 31,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "MNG:GEOPOLITICS": {
+      "country_iso3": "MNG",
+      "category": "GEOPOLITICS",
+      "created_total": 2,
+      "tier_breakdown": {
+        "BASIC": 2,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "MYS:GEOPOLITICS": {
+      "country_iso3": "MYS",
+      "category": "GEOPOLITICS",
+      "created_total": 32,
+      "tier_breakdown": {
+        "BASIC": 32,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "MYS:MACRO_FX": {
+      "country_iso3": "MYS",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "NGA:GEOPOLITICS": {
+      "country_iso3": "NGA",
+      "category": "GEOPOLITICS",
+      "created_total": 96,
+      "tier_breakdown": {
+        "BASIC": 96,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "NLD:GEOPOLITICS": {
+      "country_iso3": "NLD",
+      "category": "GEOPOLITICS",
+      "created_total": 20,
+      "tier_breakdown": {
+        "BASIC": 20,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "NOR:GEOPOLITICS": {
+      "country_iso3": "NOR",
+      "category": "GEOPOLITICS",
+      "created_total": 5,
+      "tier_breakdown": {
+        "BASIC": 5,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "NOR:MACRO_FX": {
+      "country_iso3": "NOR",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "OMN:GEOPOLITICS": {
+      "country_iso3": "OMN",
+      "category": "GEOPOLITICS",
+      "created_total": 3,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "PAK:GEOPOLITICS": {
+      "country_iso3": "PAK",
+      "category": "GEOPOLITICS",
+      "created_total": 37,
+      "tier_breakdown": {
+        "BASIC": 37,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "PER:GEOPOLITICS": {
+      "country_iso3": "PER",
+      "category": "GEOPOLITICS",
+      "created_total": 1,
+      "tier_breakdown": {
+        "BASIC": 1,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "PHL:GEOPOLITICS": {
+      "country_iso3": "PHL",
+      "category": "GEOPOLITICS",
+      "created_total": 17,
+      "tier_breakdown": {
+        "BASIC": 17,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "PHL:MACRO_FX": {
+      "country_iso3": "PHL",
+      "category": "MACRO_FX",
+      "created_total": 3,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "POL:GEOPOLITICS": {
+      "country_iso3": "POL",
+      "category": "GEOPOLITICS",
+      "created_total": 60,
+      "tier_breakdown": {
+        "BASIC": 60,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "POL:MACRO_FX": {
+      "country_iso3": "POL",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "QAT:GEOPOLITICS": {
+      "country_iso3": "QAT",
+      "category": "GEOPOLITICS",
+      "created_total": 6,
+      "tier_breakdown": {
+        "BASIC": 6,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "RUS:CRITICAL_MINERALS": {
+      "country_iso3": "RUS",
+      "category": "CRITICAL_MINERALS",
+      "created_total": 1,
+      "tier_breakdown": {
+        "BASIC": 1,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "RUS:GEOPOLITICS": {
+      "country_iso3": "RUS",
+      "category": "GEOPOLITICS",
+      "created_total": 198,
+      "tier_breakdown": {
+        "BASIC": 198,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "SAU:GEOPOLITICS": {
+      "country_iso3": "SAU",
+      "category": "GEOPOLITICS",
+      "created_total": 25,
+      "tier_breakdown": {
+        "BASIC": 25,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "SGP:GEOPOLITICS": {
+      "country_iso3": "SGP",
+      "category": "GEOPOLITICS",
+      "created_total": 3,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "SGP:MACRO_FX": {
+      "country_iso3": "SGP",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "SWE:GEOPOLITICS": {
+      "country_iso3": "SWE",
+      "category": "GEOPOLITICS",
+      "created_total": 10,
+      "tier_breakdown": {
+        "BASIC": 10,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "SWE:MACRO_FX": {
+      "country_iso3": "SWE",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "THA:GEOPOLITICS": {
+      "country_iso3": "THA",
+      "category": "GEOPOLITICS",
+      "created_total": 12,
+      "tier_breakdown": {
+        "BASIC": 12,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "THA:MACRO_FX": {
+      "country_iso3": "THA",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "TUR:GEOPOLITICS": {
+      "country_iso3": "TUR",
+      "category": "GEOPOLITICS",
+      "created_total": 21,
+      "tier_breakdown": {
+        "BASIC": 21,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "TUR:MACRO_FX": {
+      "country_iso3": "TUR",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "UKR:CRITICAL_MINERALS": {
+      "country_iso3": "UKR",
+      "category": "CRITICAL_MINERALS",
+      "created_total": 2,
+      "tier_breakdown": {
+        "BASIC": 2,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "UKR:GEOPOLITICS": {
+      "country_iso3": "UKR",
+      "category": "GEOPOLITICS",
+      "created_total": 140,
+      "tier_breakdown": {
+        "BASIC": 139,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "USA:GEOPOLITICS": {
+      "country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "created_total": 830,
+      "tier_breakdown": {
+        "BASIC": 830,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "USA:MACRO_FX": {
+      "country_iso3": "USA",
+      "category": "MACRO_FX",
+      "created_total": 7,
+      "tier_breakdown": {
+        "BASIC": 6,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    },
+    "VNM:GEOPOLITICS": {
+      "country_iso3": "VNM",
+      "category": "GEOPOLITICS",
+      "created_total": 3,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "ZAF:GEOPOLITICS": {
+      "country_iso3": "ZAF",
+      "category": "GEOPOLITICS",
+      "created_total": 14,
+      "tier_breakdown": {
+        "BASIC": 14,
+        "STANDARD": 0,
+        "COMPLEX": 0
+      }
+    },
+    "ZAF:MACRO_FX": {
+      "country_iso3": "ZAF",
+      "category": "MACRO_FX",
+      "created_total": 4,
+      "tier_breakdown": {
+        "BASIC": 3,
+        "STANDARD": 0,
+        "COMPLEX": 1
+      }
+    }
+  },
+  "expected_geomacro_net_usd": 0
+}

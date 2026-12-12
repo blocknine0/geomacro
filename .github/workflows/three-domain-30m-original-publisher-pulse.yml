@@ -53,6 +53,9 @@ on:
       - "src/__tests__/federal-reserve-native-cdata-pubdate.test.ts"
       - "src/__tests__/fed-native-cdata-original-article-link.test.ts"
       - "scripts/ops/write-30min-source-pulse-d1.mjs"
+      - "scripts/ops/plan-d1-bundled-work.mjs"
+      - "scripts/tests/plan-d1-bundled-work.test.mjs"
+      - "scripts/lib/d1-owner-daily-envelope.mjs"
       - "scripts/lib/auto-private-scoring-trigger.mjs"
       - "scripts/lib/private-classifier-retry-ledger.mjs"
       - "scripts/lib/private-classifier-retry-ledger.test.mjs"
@@ -103,6 +106,9 @@ on:
       - "src/__tests__/federal-reserve-native-cdata-pubdate.test.ts"
       - "src/__tests__/fed-native-cdata-original-article-link.test.ts"
       - "scripts/ops/write-30min-source-pulse-d1.mjs"
+      - "scripts/ops/plan-d1-bundled-work.mjs"
+      - "scripts/tests/plan-d1-bundled-work.test.mjs"
+      - "scripts/lib/d1-owner-daily-envelope.mjs"
       - "scripts/lib/auto-private-scoring-trigger.mjs"
       - "scripts/lib/private-classifier-retry-ledger.mjs"
       - "scripts/lib/private-classifier-retry-ledger.test.mjs"
@@ -188,7 +194,9 @@ jobs:
         id: budget
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_BILLING_READ_TOKEN: ${{ secrets.CLOUDFLARE_BILLING_READ_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID || secrets.D1_DATABASE_ID }}
         run: node scripts/ops/plan-d1-bundled-work.mjs
       - name: Report held source slot without fictitious zero original events
         if: steps.budget.outputs.research != 'true'

@@ -31,7 +31,7 @@ const PROTOCOL_VERSION_META_KEY = "io.modelcontextprotocol/protocolVersion";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": [
     "Content-Type",
     "Accept",
@@ -140,22 +140,52 @@ function requestId(value: unknown): JsonRpcId {
     : null;
 }
 
+const SUPPORTED_PROTOCOL_VERSIONS = new Set([
+  GEOMACRO_MCP_PROTOCOL_VERSION,
+  "2025-11-25",
+  "2025-06-18",
+  "2025-03-26",
+  "2024-11-05",
+]);
+
+function validateOriginAndAccept(request: Request, id: JsonRpcId) {
+  const origin = request.headers.get("origin");
+  if (origin !== null) {
+    let parsed: URL | null = null;
+    try {
+      parsed = new URL(origin);
+    } catch {
+      parsed = null;
+    }
+    if (!parsed || (parsed.protocol !== "https:" && parsed.protocol !== "http:")) {
+      return rpcError(id, -32020, "Invalid Origin header", undefined, 403);
+    }
+  }
+
+  return null;
+}
+
 function validateModernHeaders(request: Request, body: Record<string, unknown>) {
+  const id = requestId(body);
+  const originOrAcceptErr = validateOriginAndAccept(request, id);
+  if (originOrAcceptErr) return originOrAcceptErr;
+
   const version = request.headers.get("mcp-protocol-version");
-  if (version !== GEOMACRO_MCP_PROTOCOL_VERSION) {
+  if (version !== null && version !== "" && !SUPPORTED_PROTOCOL_VERSIONS.has(version)) {
     return rpcError(
-      requestId(body),
+      id,
       -32022,
       "Unsupported MCP protocol version",
-      { supported: [GEOMACRO_MCP_PROTOCOL_VERSION] },
+      { supported: [...SUPPORTED_PROTOCOL_VERSIONS] },
       400,
     );
   }
 
   const method = typeof body.method === "string" ? body.method : "";
-  if (request.headers.get("mcp-method") !== method) {
+  const headerMethod = request.headers.get("mcp-method");
+  if (headerMethod !== null && headerMethod !== method) {
     return rpcError(
-      requestId(body),
+      id,
       -32020,
       "Mcp-Method header does not match JSON-RPC method",
       undefined,
@@ -168,10 +198,10 @@ function validateModernHeaders(request: Request, body: Record<string, unknown>) 
   const envelopeVersion = meta[PROTOCOL_VERSION_META_KEY];
   if (
     envelopeVersion !== undefined &&
-    envelopeVersion !== GEOMACRO_MCP_PROTOCOL_VERSION
+    (typeof envelopeVersion !== "string" || !SUPPORTED_PROTOCOL_VERSIONS.has(envelopeVersion))
   ) {
     return rpcError(
-      requestId(body),
+      id,
       -32020,
       "MCP protocol version envelope does not match transport header",
       undefined,
@@ -181,9 +211,10 @@ function validateModernHeaders(request: Request, body: Record<string, unknown>) 
 
   if (method === "tools/call") {
     const name = typeof params.name === "string" ? params.name : "";
-    if (!name || request.headers.get("mcp-name") !== name) {
+    const headerName = request.headers.get("mcp-name");
+    if (!name || (headerName !== null && headerName !== name)) {
       return rpcError(
-        requestId(body),
+        id,
         -32020,
         "Mcp-Name header does not match tools/call params.name",
         undefined,
@@ -195,6 +226,73 @@ function validateModernHeaders(request: Request, body: Record<string, unknown>) 
   return null;
 }
 
+const MCP_TOOL_USAGE_GUIDANCE: Record<string, string> = {
+  store_product_query: "Use only when you already know the exact Geomacro capability and variant SKU plus structured subjects. If the SKU is unknown or the buyer has a natural-language question, use paid_structured_answer and omit product. Paid via canonical x402 USDC; read-only and never authorizes execution.",
+  paid_structured_answer: "Preferred first call for free-form multilingual or cross-domain questions when the product SKU is unknown. Send question and optional subjects/topics; omit product so Geomacro can select the exact eligible SKU. Example: assess India's geopolitical, macro/FX and critical-minerals exposure. For a known exact SKU use store_product_query; for a single domain use its category tool; for a non-executing pre-payment gate use risk_gate_decision_context. Returns an x402 challenge only for an eligible product; read-only and never authorizes execution.",
+  answer_question: "Use when asking a concise English natural-language question (up to 1000 chars) naming one or more unambiguous countries without choosing a SKU. Do not use for directional trade corridors (use corridor_risk) or pre-payment policy gates (use risk_gate_decision_context). Paid via x402 USDC; never charges when unavailable.",
+  geopolitics_query: "Geomacro Geopolitics Agent: use when asking a focused geopolitics or conflict question for a single country (ISO3). Do not use for cross-domain summaries (use country_risk or three_domain_state) or cross-border corridors (use corridor_risk). Live retrieval is no-charge until commercially verified; published_only uses x402 USDC.",
+  macro_fx_query: "Geomacro Macro / FX Agent: use when asking a focused macroeconomic, inflation, or currency question for a single country (ISO3). Do not use for cross-domain summaries (use country_risk or three_domain_state) or cross-border corridors (use corridor_risk). Live retrieval is no-charge until commercially verified; published_only uses x402 USDC.",
+  critical_minerals_query: "Geomacro Critical Minerals Agent: use when asking a focused critical-minerals or supply-chain question for a single country (ISO3). Do not use for cross-domain summaries (use country_risk or three_domain_state) or cross-border corridors (use corridor_risk). Live retrieval is no-charge until commercially verified; published_only uses x402 USDC.",
+  country_risk: "Use when you need the current derived risk state for a single country across selected domains without writing a free-form question. Do not use for bilateral corridors (use corridor_risk) or change attribution (use change_since_last_verified or why_changed). Paid via x402 USDC; never returns raw upstream data.",
+  corridor_risk: "Use when assessing directional cross-border risk from an origin country to a destination country (trade, supply chain, or settlement corridor). Do not use for single-country queries (use country_risk). Paid via x402 USDC; read-only.",
+  change_since_last_verified: "Use when checking what materially changed since the previous published verified state for a country or corridor. Do not use if you only need the current baseline snapshot (use country_risk or three_domain_state) or causal drivers (use why_changed). Paid via x402 USDC.",
+  why_changed: "Use when investigating the specific drivers and causes behind the latest verified risk-state change for a country or corridor. Do not use for current static risk levels (use country_risk) or pre-payment policy gates (use risk_gate_decision_context). Paid via x402 USDC.",
+  three_domain_state: "Use when you want a unified snapshot across all three Geomacro domains (geopolitics, macro/FX, and critical minerals) for a country or corridor. Do not use when filtering to a single domain (use country_risk or a category *_query tool). Paid via x402 USDC.",
+  risk_gate_decision_context: "Use before a treasury, vendor, or agent payment or exposure review to obtain a policy-aware, non-executing Risk Gate decision context (CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE). Do not use for general news summaries. Paid via x402 USDC (live endpoint: POST https://geomacro.live/api/v1/payments/usdc-risk-gate at $0.05 FOCUSED, $0.15 STANDARD, $0.25 COMPLEX on Base, Polygon, and Arc; prepaid packs at https://geomacro.live/pricing); execution_authorized is always false.",
+  verify_risk_object: "Use when verifying the Ed25519 signature and integrity of a signed Geomacro Risk Object already in your possession. Free (no payment required) and read-only; verifies cryptographic authenticity only and never authorizes execution.",
+};
+
+const MCP_PARAM_DESCRIPTIONS: Record<string, string> = {
+  question: "Natural-language risk intelligence question naming the target country, corridor, or topic.",
+  language: "Optional BCP47 response language code (for example, en, es, fr).",
+  country_iso3: "Uppercase 3-letter ISO 3166-1 alpha-3 country code (for example, USA, IND, CHN, DEU).",
+  origin_country_iso3: "Origin uppercase 3-letter ISO 3166-1 alpha-3 country code.",
+  destination_country_iso3: "Destination uppercase 3-letter ISO 3166-1 alpha-3 country code (must differ from origin).",
+  domains: "Risk domains to include: geopolitics, macro, and/or critical_minerals.",
+  topics: "Risk topic filters to narrow analysis scope.",
+  subjects: "Target countries or directional corridors for analysis.",
+  subject: "Target entity: either a single country (type=country) or a directional corridor (type=corridor).",
+  type: "Subject selector type (country or corridor).",
+  max_age_seconds: "Optional maximum acceptable intelligence age in seconds before rejecting stale state.",
+  detail: "Response verbosity level: compact (summary), standard (default), or full (detailed drivers).",
+  client_request_id: "Optional caller-supplied idempotency key (4 to 128 characters) for tracking or retries.",
+  fulfillment_mode: "Use live_on_demand (default) for fresh verified retrieval or published_only for cached signed intelligence.",
+  product: "Optional exact Geomacro Store SKU (capability and variant); omit it on paid_structured_answer to let Geomacro select the eligible product from the question.",
+  capability: "Target Geomacro Store capability identifier.",
+  variant: "Exact capability variant required when a product SKU is supplied.",
+  issued_after: "Optional ISO 8601 lower-bound timestamp for source freshness.",
+  policy_preset: "Risk tolerance preset: balanced (default), cautious, or strict.",
+  action_type: "Intended downstream action type being evaluated by the Risk Gate.",
+  amount_usdc: "Optional transaction exposure amount in USDC (positive number) for sizing context.",
+  risk_object: "Complete signed Geomacro Risk Object JSON payload supplied by the caller.",
+  schema_version: "Schema version identifier for the query payload.",
+  intent: "Structured query intent (single_subject, corridor, change_since, or risk_gate).",
+  evidence: "Evidence requirement mode.",
+  delivery_tier: "Target signed delivery tier.",
+  change: "Change-comparison baseline configuration.",
+  risk_gate_context: "Policy preset and action context for Risk Gate evaluation.",
+};
+
+function enrichSchemaDescriptions(node: unknown, propName?: string): unknown {
+  if (Array.isArray(node)) return node.map((item) => enrichSchemaDescriptions(item));
+  if (!isRecord(node)) return node;
+  const out: Record<string, unknown> = { ...node };
+  if (propName && typeof out.description !== "string" && MCP_PARAM_DESCRIPTIONS[propName]) {
+    out.description = MCP_PARAM_DESCRIPTIONS[propName];
+  }
+  if (isRecord(out.properties)) {
+    const nextProps: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(out.properties)) {
+      nextProps[k] = enrichSchemaDescriptions(v, k);
+    }
+    out.properties = nextProps;
+  }
+  if (out.items) out.items = enrichSchemaDescriptions(out.items);
+  if (Array.isArray(out.oneOf)) out.oneOf = out.oneOf.map((x) => enrichSchemaDescriptions(x));
+  if (Array.isArray(out.anyOf)) out.anyOf = out.anyOf.map((x) => enrichSchemaDescriptions(x));
+  return out;
+}
+
 function publicTools() {
   return GEOMACRO_AGENT_TOOLS.map((tool) => ({
     name: tool.name,
@@ -202,8 +300,8 @@ function publicTools() {
       .split("_")
       .map((part) => part[0]?.toUpperCase() + part.slice(1))
       .join(" "),
-    description: tool.description,
-    inputSchema: tool.inputSchema,
+    description: MCP_TOOL_USAGE_GUIDANCE[tool.name] ?? tool.description,
+    inputSchema: enrichSchemaDescriptions(tool.inputSchema),
     outputSchema: tool.outputSchema,
     annotations: {
       readOnlyHint: true,
@@ -451,13 +549,19 @@ export const geomacroMcpHandlers = {
   GET: async () =>
     json(
       {
-        ok: false,
-        error: "MCP Streamable HTTP uses POST for server/discover, tools/list and tools/call.",
+        ok: true,
+        name: "geomacro",
+        version: GEOMACRO_MCP_SERVER_VERSION,
+        transport: "streamable-http",
         protocol_version: GEOMACRO_MCP_PROTOCOL_VERSION,
+        post_endpoint: "https://geomacro.live" + GEOMACRO_MCP_PATH,
+        x402_risk_gate: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+        tools_count: GEOMACRO_AGENT_TOOLS.length,
         execution_authorized: false,
+        note: "Send JSON-RPC 2.0 requests (initialize, tools/list, tools/call) via POST to this endpoint.",
       },
-      405,
-      { Allow: "POST, OPTIONS" },
+      200,
+      { Allow: "GET, POST, OPTIONS" },
     ),
   POST: async ({ request }: { request: Request }) => {
     let raw: unknown;
@@ -480,12 +584,38 @@ export const geomacroMcpHandlers = {
     const id = requestId(raw);
     const params = isRecord(raw.params) ? raw.params : {};
 
+    if (raw.method === "initialize") {
+      const requestedVersion =
+        typeof params.protocolVersion === "string" &&
+        SUPPORTED_PROTOCOL_VERSIONS.has(params.protocolVersion)
+          ? params.protocolVersion
+          : GEOMACRO_MCP_PROTOCOL_VERSION;
+      return rpcResult(id, {
+        protocolVersion: requestedVersion,
+        capabilities: { tools: { listChanged: false } },
+        serverInfo: {
+          name: "geomacro",
+          version: GEOMACRO_MCP_SERVER_VERSION,
+        },
+        instructions:
+          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. For a free-form question or unknown product SKU, start with paid_structured_answer and omit product; use store_product_query only when the exact capability and variant are already known. Check current prices and eligibility at GET https://geomacro.live/api/v1/pricing and GET https://geomacro.live/api/v1/agent?view=openapi. For live pay-per-call USDC Risk Gate ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX on Base, Polygon and Arc; $0 on insufficient evidence), use POST https://geomacro.live/api/v1/payments/usdc-risk-gate. No tool authorizes trading, payments or financial execution."
+      });
+    }
+
+    if (raw.method === "notifications/initialized" || raw.method.startsWith("notifications/")) {
+      return new Response(null, { status: 202, headers: corsHeaders });
+    }
+
+    if (raw.method === "ping") {
+      return rpcResult(id, {});
+    }
+
     if (raw.method === "server/discover") {
       return rpcResult(id, {
         supportedVersions: [GEOMACRO_MCP_PROTOCOL_VERSION],
         capabilities: { tools: { listChanged: false } },
         instructions:
-          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. Paid intelligence tools route through the canonical x402 intelligence API. No tool authorizes trading, payments or financial execution.",
+          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. For natural-language discovery, start with paid_structured_answer and omit product; store_product_query requires an exact capability and variant. Check GET https://geomacro.live/api/v1/pricing for current price and launch status. Paid calls use the canonical x402 API. No tool authorizes trading or financial execution.",
         ttlMs: 3_600_000,
         cacheScope: "public",
       });
@@ -493,6 +623,7 @@ export const geomacroMcpHandlers = {
 
     if (raw.method === "tools/list") {
       return rpcResult(id, {
+        resultType: "complete",
         tools: publicTools(),
         ttlMs: 3_600_000,
         cacheScope: "public",

@@ -14,9 +14,11 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArenaRouteImport } from './routes/arena'
 import { Route as AskGeomacroRouteImport } from './routes/ask-geomacro'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BridgeRouteImport } from './routes/bridge'
 import { Route as BridgeSwapRouteImport } from './routes/bridge-swap'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CorridorsRouteImport } from './routes/corridors'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DataApiRouteImport } from './routes/data-api'
 import { Route as DemoRouteImport } from './routes/demo'
@@ -30,14 +32,20 @@ import { Route as OnchainRouteImport } from './routes/onchain'
 import { Route as PipelineRouteImport } from './routes/pipeline'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundRouteImport } from './routes/refund'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as ReviewRouteImport } from './routes/review'
 import { Route as RiskGateRouteImport } from './routes/risk-gate'
 import { Route as RiskIndicesRouteImport } from './routes/risk-indices'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as SecurityRouteImport } from './routes/security'
+import { Route as StatusRouteImport } from './routes/status'
 import { Route as TameionRouteImport } from './routes/tameion'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TestnetAccessRouteImport } from './routes/testnet-access'
 import { Route as TestnetConsoleRouteImport } from './routes/testnet-console'
+import { Route as ApiA2aRouteImport } from './routes/api.a2a'
 import { Route as ApiEarlyWarningRouteImport } from './routes/api.early-warning'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
 import { Route as ApiMcpRouteImport } from './routes/api.mcp'
@@ -46,6 +54,8 @@ import { Route as ApiResearchRiskGateRouteImport } from './routes/api.research-r
 import { Route as ApiRiskGateRouteImport } from './routes/api.risk-gate'
 import { Route as ApiRiskGateReadinessRouteImport } from './routes/api.risk-gate-readiness'
 import { Route as ApiRiskObjectKeysRouteImport } from './routes/api.risk-object-keys'
+import { Route as AvChatRouteImport } from './routes/av.chat'
+import { Route as CountriesIso3RouteImport } from './routes/countries.$iso3'
 import { Route as DocsSlugRouteImport } from './routes/docs_.$slug'
 import { Route as DocsGriArchitectureRouteImport } from './routes/docs_.gri-architecture'
 import { Route as EventEventIdRouteImport } from './routes/event.$eventId'
@@ -59,13 +69,20 @@ import { Route as ApiTameionConfirmRouteImport } from './routes/api.tameion.conf
 import { Route as ApiTameionDecisionRouteImport } from './routes/api.tameion.decision'
 import { Route as ApiTestnetTesterSplatRouteImport } from './routes/api/testnet-tester/$'
 import { Route as ApiV1AgentRouteImport } from './routes/api.v1.agent'
+import { Route as ApiV1CatalystsRouteImport } from './routes/api.v1.catalysts'
 import { Route as ApiV1FindsRouteImport } from './routes/api.v1.finds'
 import { Route as ApiV1PricingRouteImport } from './routes/api.v1.pricing'
+import { Route as ApiV1RiskGateRouteImport } from './routes/api.v1.risk-gate'
 import { Route as ApiX402IntelligenceRouteImport } from './routes/api.x402.intelligence'
 import { Route as ApiX402RiskRouteImport } from './routes/api.x402.risk'
+import { Route as V1RiskStreamCommercialPublicKeyRouteImport } from './routes/v1.risk-stream.commercial-public-key'
 import { Route as ApiGoatPilotArtifactRouteImport } from './routes/api.goat.pilot.artifact'
 import { Route as ApiGoatPilotOrderRouteImport } from './routes/api.goat.pilot.order'
 import { Route as ApiGoatPilotStatusRouteImport } from './routes/api.goat.pilot.status'
+import { Route as ApiV1CorridorsAirspaceRouteImport } from './routes/api.v1.corridors.airspace'
+import { Route as ApiV1CorridorsChokepointsRouteImport } from './routes/api.v1.corridors.chokepoints'
+import { Route as ApiV1CorridorsGateRouteImport } from './routes/api.v1.corridors.gate'
+import { Route as ApiV1CorridorsMineralsRouteImport } from './routes/api.v1.corridors.minerals'
 import { Route as ApiV1CustomerAccountRouteImport } from './routes/api.v1.customer.account'
 import { Route as ApiV1CustomerAuthRouteImport } from './routes/api.v1.customer.auth'
 import { Route as ApiV1CustomerKeysRouteImport } from './routes/api.v1.customer.keys'
@@ -78,14 +95,22 @@ import { Route as ApiV1IntelligenceMacroFxRouteImport } from './routes/api.v1.in
 import { Route as ApiV1IntelligenceProductsAvailabilityRouteImport } from './routes/api.v1.intelligence.products-availability'
 import { Route as ApiV1IntelligenceQueryRouteImport } from './routes/api.v1.intelligence.query'
 import { Route as ApiV1IntelligenceStructuredAnswerRouteImport } from './routes/api.v1.intelligence.structured-answer'
+import { Route as ApiV1PaymentsCryptoMacroGateRouteImport } from './routes/api.v1.payments.crypto-macro-gate'
 import { Route as ApiV1PaymentsNetworksRouteImport } from './routes/api.v1.payments.networks'
 import { Route as ApiV1PaymentsPaypalRouteImport } from './routes/api.v1.payments.paypal'
 import { Route as ApiV1PaymentsPreflightRouteImport } from './routes/api.v1.payments.preflight'
+import { Route as ApiV1PaymentsUsdcPackActivateRouteImport } from './routes/api.v1.payments.usdc-pack-activate'
+import { Route as ApiV1PaymentsUsdcRiskGateRouteImport } from './routes/api.v1.payments.usdc-risk-gate'
+import { Route as ApiV1PaymentsXlayerRiskGateRouteImport } from './routes/api.v1.payments.xlayer-risk-gate'
+import { Route as ApiV1SanctionsScreenRouteImport } from './routes/api.v1.sanctions.screen'
+import { Route as ApiV1WatchlistsEvaluateRouteImport } from './routes/api.v1.watchlists.evaluate'
 import { Route as ApiX402CircleIntelligenceRouteImport } from './routes/api.x402.circle_.intelligence'
 import { Route as ApiX402NeverminedIntelligenceRouteImport } from './routes/api.x402.nevermined_.intelligence'
 import { Route as ApiX402RiskAvailabilityRouteImport } from './routes/api.x402.risk_.availability'
+import { Route as V2PartnerPredgePaidRiskGateRouteImport } from './routes/v2.partner.predge.paid-risk-gate'
 import { Route as ApiV1PaymentsCryptoQuoteRouteImport } from './routes/api.v1.payments.crypto.quote'
 import { Route as ApiV1PaymentsCryptoVerifyRouteImport } from './routes/api.v1.payments.crypto.verify'
+import { Route as ApiV1PaymentsDodoWebhookRouteImport } from './routes/api.v1.payments.dodo.webhook'
 import { Route as ApiV1PaymentsPaypalCaptureOrderRouteImport } from './routes/api.v1.payments.paypal_.capture-order'
 import { Route as ApiV1PaymentsPaypalCreateOrderRouteImport } from './routes/api.v1.payments.paypal_.create-order'
 
@@ -114,6 +139,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BridgeRoute = BridgeRouteImport.update({
   id: '/bridge',
   path: '/bridge',
@@ -127,6 +157,11 @@ const BridgeSwapRoute = BridgeSwapRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CorridorsRoute = CorridorsRouteImport.update({
+  id: '/corridors',
+  path: '/corridors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -194,6 +229,16 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundRoute = RefundRouteImport.update({
+  id: '/refund',
+  path: '/refund',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
@@ -219,9 +264,24 @@ const RoadmapRoute = RoadmapRouteImport.update({
   path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatusRoute = StatusRouteImport.update({
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TameionRoute = TameionRouteImport.update({
   id: '/tameion',
   path: '/tameion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestnetAccessRoute = TestnetAccessRouteImport.update({
@@ -232,6 +292,11 @@ const TestnetAccessRoute = TestnetAccessRouteImport.update({
 const TestnetConsoleRoute = TestnetConsoleRouteImport.update({
   id: '/testnet-console',
   path: '/testnet-console',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiA2aRoute = ApiA2aRouteImport.update({
+  id: '/api/a2a',
+  path: '/api/a2a',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiEarlyWarningRoute = ApiEarlyWarningRouteImport.update({
@@ -272,6 +337,16 @@ const ApiRiskGateReadinessRoute = ApiRiskGateReadinessRouteImport.update({
 const ApiRiskObjectKeysRoute = ApiRiskObjectKeysRouteImport.update({
   id: '/api/risk-object-keys',
   path: '/api/risk-object-keys',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvChatRoute = AvChatRouteImport.update({
+  id: '/av/chat',
+  path: '/av/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountriesIso3Route = CountriesIso3RouteImport.update({
+  id: '/countries/$iso3',
+  path: '/countries/$iso3',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsSlugRoute = DocsSlugRouteImport.update({
@@ -340,6 +415,11 @@ const ApiV1AgentRoute = ApiV1AgentRouteImport.update({
   path: '/api/v1/agent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1CatalystsRoute = ApiV1CatalystsRouteImport.update({
+  id: '/api/v1/catalysts',
+  path: '/api/v1/catalysts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1FindsRoute = ApiV1FindsRouteImport.update({
   id: '/api/v1/finds',
   path: '/api/v1/finds',
@@ -348,6 +428,11 @@ const ApiV1FindsRoute = ApiV1FindsRouteImport.update({
 const ApiV1PricingRoute = ApiV1PricingRouteImport.update({
   id: '/api/v1/pricing',
   path: '/api/v1/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1RiskGateRoute = ApiV1RiskGateRouteImport.update({
+  id: '/api/v1/risk-gate',
+  path: '/api/v1/risk-gate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiX402IntelligenceRoute = ApiX402IntelligenceRouteImport.update({
@@ -360,6 +445,12 @@ const ApiX402RiskRoute = ApiX402RiskRouteImport.update({
   path: '/api/x402/risk',
   getParentRoute: () => rootRouteImport,
 } as any)
+const V1RiskStreamCommercialPublicKeyRoute =
+  V1RiskStreamCommercialPublicKeyRouteImport.update({
+    id: '/v1/risk-stream/commercial-public-key',
+    path: '/v1/risk-stream/commercial-public-key',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiGoatPilotArtifactRoute = ApiGoatPilotArtifactRouteImport.update({
   id: '/api/goat/pilot/artifact',
   path: '/api/goat/pilot/artifact',
@@ -373,6 +464,27 @@ const ApiGoatPilotOrderRoute = ApiGoatPilotOrderRouteImport.update({
 const ApiGoatPilotStatusRoute = ApiGoatPilotStatusRouteImport.update({
   id: '/api/goat/pilot/status',
   path: '/api/goat/pilot/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CorridorsAirspaceRoute = ApiV1CorridorsAirspaceRouteImport.update({
+  id: '/api/v1/corridors/airspace',
+  path: '/api/v1/corridors/airspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CorridorsChokepointsRoute =
+  ApiV1CorridorsChokepointsRouteImport.update({
+    id: '/api/v1/corridors/chokepoints',
+    path: '/api/v1/corridors/chokepoints',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1CorridorsGateRoute = ApiV1CorridorsGateRouteImport.update({
+  id: '/api/v1/corridors/gate',
+  path: '/api/v1/corridors/gate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CorridorsMineralsRoute = ApiV1CorridorsMineralsRouteImport.update({
+  id: '/api/v1/corridors/minerals',
+  path: '/api/v1/corridors/minerals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiV1CustomerAccountRoute = ApiV1CustomerAccountRouteImport.update({
@@ -443,6 +555,12 @@ const ApiV1IntelligenceStructuredAnswerRoute =
     path: '/api/v1/intelligence/structured-answer',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiV1PaymentsCryptoMacroGateRoute =
+  ApiV1PaymentsCryptoMacroGateRouteImport.update({
+    id: '/api/v1/payments/crypto-macro-gate',
+    path: '/api/v1/payments/crypto-macro-gate',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiV1PaymentsNetworksRoute = ApiV1PaymentsNetworksRouteImport.update({
   id: '/api/v1/payments/networks',
   path: '/api/v1/payments/networks',
@@ -456,6 +574,34 @@ const ApiV1PaymentsPaypalRoute = ApiV1PaymentsPaypalRouteImport.update({
 const ApiV1PaymentsPreflightRoute = ApiV1PaymentsPreflightRouteImport.update({
   id: '/api/v1/payments/preflight',
   path: '/api/v1/payments/preflight',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1PaymentsUsdcPackActivateRoute =
+  ApiV1PaymentsUsdcPackActivateRouteImport.update({
+    id: '/api/v1/payments/usdc-pack-activate',
+    path: '/api/v1/payments/usdc-pack-activate',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1PaymentsUsdcRiskGateRoute =
+  ApiV1PaymentsUsdcRiskGateRouteImport.update({
+    id: '/api/v1/payments/usdc-risk-gate',
+    path: '/api/v1/payments/usdc-risk-gate',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1PaymentsXlayerRiskGateRoute =
+  ApiV1PaymentsXlayerRiskGateRouteImport.update({
+    id: '/api/v1/payments/xlayer-risk-gate',
+    path: '/api/v1/payments/xlayer-risk-gate',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1SanctionsScreenRoute = ApiV1SanctionsScreenRouteImport.update({
+  id: '/api/v1/sanctions/screen',
+  path: '/api/v1/sanctions/screen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1WatchlistsEvaluateRoute = ApiV1WatchlistsEvaluateRouteImport.update({
+  id: '/api/v1/watchlists/evaluate',
+  path: '/api/v1/watchlists/evaluate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiX402CircleIntelligenceRoute =
@@ -475,6 +621,12 @@ const ApiX402RiskAvailabilityRoute = ApiX402RiskAvailabilityRouteImport.update({
   path: '/api/x402/risk/availability',
   getParentRoute: () => rootRouteImport,
 } as any)
+const V2PartnerPredgePaidRiskGateRoute =
+  V2PartnerPredgePaidRiskGateRouteImport.update({
+    id: '/v2/partner/predge/paid-risk-gate',
+    path: '/v2/partner/predge/paid-risk-gate',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiV1PaymentsCryptoQuoteRoute =
   ApiV1PaymentsCryptoQuoteRouteImport.update({
     id: '/api/v1/payments/crypto/quote',
@@ -485,6 +637,12 @@ const ApiV1PaymentsCryptoVerifyRoute =
   ApiV1PaymentsCryptoVerifyRouteImport.update({
     id: '/api/v1/payments/crypto/verify',
     path: '/api/v1/payments/crypto/verify',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1PaymentsDodoWebhookRoute =
+  ApiV1PaymentsDodoWebhookRouteImport.update({
+    id: '/api/v1/payments/dodo/webhook',
+    path: '/api/v1/payments/dodo/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiV1PaymentsPaypalCaptureOrderRoute =
@@ -506,9 +664,11 @@ export interface FileRoutesByFullPath {
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/bridge': typeof BridgeRoute
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
+  '/corridors': typeof CorridorsRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -522,14 +682,20 @@ export interface FileRoutesByFullPath {
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund': typeof RefundRoute
   '/research': typeof ResearchRoute
   '/review': typeof ReviewRoute
   '/risk-gate': typeof RiskGateRoute
   '/risk-indices': typeof RiskIndicesRoute
   '/roadmap': typeof RoadmapRoute
+  '/security': typeof SecurityRoute
+  '/status': typeof StatusRoute
   '/tameion': typeof TameionRoute
+  '/terms': typeof TermsRoute
   '/testnet-access': typeof TestnetAccessRoute
   '/testnet-console': typeof TestnetConsoleRoute
+  '/api/a2a': typeof ApiA2aRoute
   '/api/early-warning': typeof ApiEarlyWarningRoute
   '/api/health': typeof ApiHealthRoute
   '/api/mcp': typeof ApiMcpRoute
@@ -538,6 +704,8 @@ export interface FileRoutesByFullPath {
   '/api/risk-gate': typeof ApiRiskGateRoute
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
+  '/av/chat': typeof AvChatRoute
+  '/countries/$iso3': typeof CountriesIso3Route
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
@@ -551,13 +719,20 @@ export interface FileRoutesByFullPath {
   '/api/tameion/decision': typeof ApiTameionDecisionRoute
   '/api/testnet-tester/$': typeof ApiTestnetTesterSplatRoute
   '/api/v1/agent': typeof ApiV1AgentRoute
+  '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
+  '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
   '/api/x402/intelligence': typeof ApiX402IntelligenceRoute
   '/api/x402/risk': typeof ApiX402RiskRoute
+  '/v1/risk-stream/commercial-public-key': typeof V1RiskStreamCommercialPublicKeyRoute
   '/api/goat/pilot/artifact': typeof ApiGoatPilotArtifactRoute
   '/api/goat/pilot/order': typeof ApiGoatPilotOrderRoute
   '/api/goat/pilot/status': typeof ApiGoatPilotStatusRoute
+  '/api/v1/corridors/airspace': typeof ApiV1CorridorsAirspaceRoute
+  '/api/v1/corridors/chokepoints': typeof ApiV1CorridorsChokepointsRoute
+  '/api/v1/corridors/gate': typeof ApiV1CorridorsGateRoute
+  '/api/v1/corridors/minerals': typeof ApiV1CorridorsMineralsRoute
   '/api/v1/customer/account': typeof ApiV1CustomerAccountRoute
   '/api/v1/customer/auth': typeof ApiV1CustomerAuthRoute
   '/api/v1/customer/keys': typeof ApiV1CustomerKeysRoute
@@ -570,14 +745,22 @@ export interface FileRoutesByFullPath {
   '/api/v1/intelligence/products-availability': typeof ApiV1IntelligenceProductsAvailabilityRoute
   '/api/v1/intelligence/query': typeof ApiV1IntelligenceQueryRoute
   '/api/v1/intelligence/structured-answer': typeof ApiV1IntelligenceStructuredAnswerRoute
+  '/api/v1/payments/crypto-macro-gate': typeof ApiV1PaymentsCryptoMacroGateRoute
   '/api/v1/payments/networks': typeof ApiV1PaymentsNetworksRoute
   '/api/v1/payments/paypal': typeof ApiV1PaymentsPaypalRoute
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
+  '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
+  '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
+  '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
+  '/api/v1/sanctions/screen': typeof ApiV1SanctionsScreenRoute
+  '/api/v1/watchlists/evaluate': typeof ApiV1WatchlistsEvaluateRoute
   '/api/x402/circle/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk/availability': typeof ApiX402RiskAvailabilityRoute
+  '/v2/partner/predge/paid-risk-gate': typeof V2PartnerPredgePaidRiskGateRoute
   '/api/v1/payments/crypto/quote': typeof ApiV1PaymentsCryptoQuoteRoute
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
+  '/api/v1/payments/dodo/webhook': typeof ApiV1PaymentsDodoWebhookRoute
   '/api/v1/payments/paypal/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
   '/api/v1/payments/paypal/create-order': typeof ApiV1PaymentsPaypalCreateOrderRoute
 }
@@ -587,9 +770,11 @@ export interface FileRoutesByTo {
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/bridge': typeof BridgeRoute
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
+  '/corridors': typeof CorridorsRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -603,14 +788,20 @@ export interface FileRoutesByTo {
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund': typeof RefundRoute
   '/research': typeof ResearchRoute
   '/review': typeof ReviewRoute
   '/risk-gate': typeof RiskGateRoute
   '/risk-indices': typeof RiskIndicesRoute
   '/roadmap': typeof RoadmapRoute
+  '/security': typeof SecurityRoute
+  '/status': typeof StatusRoute
   '/tameion': typeof TameionRoute
+  '/terms': typeof TermsRoute
   '/testnet-access': typeof TestnetAccessRoute
   '/testnet-console': typeof TestnetConsoleRoute
+  '/api/a2a': typeof ApiA2aRoute
   '/api/early-warning': typeof ApiEarlyWarningRoute
   '/api/health': typeof ApiHealthRoute
   '/api/mcp': typeof ApiMcpRoute
@@ -619,6 +810,8 @@ export interface FileRoutesByTo {
   '/api/risk-gate': typeof ApiRiskGateRoute
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
+  '/av/chat': typeof AvChatRoute
+  '/countries/$iso3': typeof CountriesIso3Route
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
@@ -632,13 +825,20 @@ export interface FileRoutesByTo {
   '/api/tameion/decision': typeof ApiTameionDecisionRoute
   '/api/testnet-tester/$': typeof ApiTestnetTesterSplatRoute
   '/api/v1/agent': typeof ApiV1AgentRoute
+  '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
+  '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
   '/api/x402/intelligence': typeof ApiX402IntelligenceRoute
   '/api/x402/risk': typeof ApiX402RiskRoute
+  '/v1/risk-stream/commercial-public-key': typeof V1RiskStreamCommercialPublicKeyRoute
   '/api/goat/pilot/artifact': typeof ApiGoatPilotArtifactRoute
   '/api/goat/pilot/order': typeof ApiGoatPilotOrderRoute
   '/api/goat/pilot/status': typeof ApiGoatPilotStatusRoute
+  '/api/v1/corridors/airspace': typeof ApiV1CorridorsAirspaceRoute
+  '/api/v1/corridors/chokepoints': typeof ApiV1CorridorsChokepointsRoute
+  '/api/v1/corridors/gate': typeof ApiV1CorridorsGateRoute
+  '/api/v1/corridors/minerals': typeof ApiV1CorridorsMineralsRoute
   '/api/v1/customer/account': typeof ApiV1CustomerAccountRoute
   '/api/v1/customer/auth': typeof ApiV1CustomerAuthRoute
   '/api/v1/customer/keys': typeof ApiV1CustomerKeysRoute
@@ -651,14 +851,22 @@ export interface FileRoutesByTo {
   '/api/v1/intelligence/products-availability': typeof ApiV1IntelligenceProductsAvailabilityRoute
   '/api/v1/intelligence/query': typeof ApiV1IntelligenceQueryRoute
   '/api/v1/intelligence/structured-answer': typeof ApiV1IntelligenceStructuredAnswerRoute
+  '/api/v1/payments/crypto-macro-gate': typeof ApiV1PaymentsCryptoMacroGateRoute
   '/api/v1/payments/networks': typeof ApiV1PaymentsNetworksRoute
   '/api/v1/payments/paypal': typeof ApiV1PaymentsPaypalRoute
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
+  '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
+  '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
+  '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
+  '/api/v1/sanctions/screen': typeof ApiV1SanctionsScreenRoute
+  '/api/v1/watchlists/evaluate': typeof ApiV1WatchlistsEvaluateRoute
   '/api/x402/circle/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk/availability': typeof ApiX402RiskAvailabilityRoute
+  '/v2/partner/predge/paid-risk-gate': typeof V2PartnerPredgePaidRiskGateRoute
   '/api/v1/payments/crypto/quote': typeof ApiV1PaymentsCryptoQuoteRoute
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
+  '/api/v1/payments/dodo/webhook': typeof ApiV1PaymentsDodoWebhookRoute
   '/api/v1/payments/paypal/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
   '/api/v1/payments/paypal/create-order': typeof ApiV1PaymentsPaypalCreateOrderRoute
 }
@@ -669,9 +877,11 @@ export interface FileRoutesById {
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
+  '/blog': typeof BlogRoute
   '/bridge': typeof BridgeRoute
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
+  '/corridors': typeof CorridorsRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -685,14 +895,20 @@ export interface FileRoutesById {
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund': typeof RefundRoute
   '/research': typeof ResearchRoute
   '/review': typeof ReviewRoute
   '/risk-gate': typeof RiskGateRoute
   '/risk-indices': typeof RiskIndicesRoute
   '/roadmap': typeof RoadmapRoute
+  '/security': typeof SecurityRoute
+  '/status': typeof StatusRoute
   '/tameion': typeof TameionRoute
+  '/terms': typeof TermsRoute
   '/testnet-access': typeof TestnetAccessRoute
   '/testnet-console': typeof TestnetConsoleRoute
+  '/api/a2a': typeof ApiA2aRoute
   '/api/early-warning': typeof ApiEarlyWarningRoute
   '/api/health': typeof ApiHealthRoute
   '/api/mcp': typeof ApiMcpRoute
@@ -701,6 +917,8 @@ export interface FileRoutesById {
   '/api/risk-gate': typeof ApiRiskGateRoute
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
+  '/av/chat': typeof AvChatRoute
+  '/countries/$iso3': typeof CountriesIso3Route
   '/docs_/$slug': typeof DocsSlugRoute
   '/docs_/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
@@ -714,13 +932,20 @@ export interface FileRoutesById {
   '/api/tameion/decision': typeof ApiTameionDecisionRoute
   '/api/testnet-tester/$': typeof ApiTestnetTesterSplatRoute
   '/api/v1/agent': typeof ApiV1AgentRoute
+  '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
+  '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
   '/api/x402/intelligence': typeof ApiX402IntelligenceRoute
   '/api/x402/risk': typeof ApiX402RiskRoute
+  '/v1/risk-stream/commercial-public-key': typeof V1RiskStreamCommercialPublicKeyRoute
   '/api/goat/pilot/artifact': typeof ApiGoatPilotArtifactRoute
   '/api/goat/pilot/order': typeof ApiGoatPilotOrderRoute
   '/api/goat/pilot/status': typeof ApiGoatPilotStatusRoute
+  '/api/v1/corridors/airspace': typeof ApiV1CorridorsAirspaceRoute
+  '/api/v1/corridors/chokepoints': typeof ApiV1CorridorsChokepointsRoute
+  '/api/v1/corridors/gate': typeof ApiV1CorridorsGateRoute
+  '/api/v1/corridors/minerals': typeof ApiV1CorridorsMineralsRoute
   '/api/v1/customer/account': typeof ApiV1CustomerAccountRoute
   '/api/v1/customer/auth': typeof ApiV1CustomerAuthRoute
   '/api/v1/customer/keys': typeof ApiV1CustomerKeysRoute
@@ -733,14 +958,22 @@ export interface FileRoutesById {
   '/api/v1/intelligence/products-availability': typeof ApiV1IntelligenceProductsAvailabilityRoute
   '/api/v1/intelligence/query': typeof ApiV1IntelligenceQueryRoute
   '/api/v1/intelligence/structured-answer': typeof ApiV1IntelligenceStructuredAnswerRoute
+  '/api/v1/payments/crypto-macro-gate': typeof ApiV1PaymentsCryptoMacroGateRoute
   '/api/v1/payments/networks': typeof ApiV1PaymentsNetworksRoute
   '/api/v1/payments/paypal': typeof ApiV1PaymentsPaypalRoute
   '/api/v1/payments/preflight': typeof ApiV1PaymentsPreflightRoute
+  '/api/v1/payments/usdc-pack-activate': typeof ApiV1PaymentsUsdcPackActivateRoute
+  '/api/v1/payments/usdc-risk-gate': typeof ApiV1PaymentsUsdcRiskGateRoute
+  '/api/v1/payments/xlayer-risk-gate': typeof ApiV1PaymentsXlayerRiskGateRoute
+  '/api/v1/sanctions/screen': typeof ApiV1SanctionsScreenRoute
+  '/api/v1/watchlists/evaluate': typeof ApiV1WatchlistsEvaluateRoute
   '/api/x402/circle_/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined_/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk_/availability': typeof ApiX402RiskAvailabilityRoute
+  '/v2/partner/predge/paid-risk-gate': typeof V2PartnerPredgePaidRiskGateRoute
   '/api/v1/payments/crypto/quote': typeof ApiV1PaymentsCryptoQuoteRoute
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
+  '/api/v1/payments/dodo/webhook': typeof ApiV1PaymentsDodoWebhookRoute
   '/api/v1/payments/paypal_/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
   '/api/v1/payments/paypal_/create-order': typeof ApiV1PaymentsPaypalCreateOrderRoute
 }
@@ -752,9 +985,11 @@ export interface FileRouteTypes {
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
+    | '/blog'
     | '/bridge'
     | '/bridge-swap'
     | '/contact'
+    | '/corridors'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -768,14 +1003,20 @@ export interface FileRouteTypes {
     | '/pipeline'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
+    | '/refund'
     | '/research'
     | '/review'
     | '/risk-gate'
     | '/risk-indices'
     | '/roadmap'
+    | '/security'
+    | '/status'
     | '/tameion'
+    | '/terms'
     | '/testnet-access'
     | '/testnet-console'
+    | '/api/a2a'
     | '/api/early-warning'
     | '/api/health'
     | '/api/mcp'
@@ -784,6 +1025,8 @@ export interface FileRouteTypes {
     | '/api/risk-gate'
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
+    | '/av/chat'
+    | '/countries/$iso3'
     | '/docs/$slug'
     | '/docs/gri-architecture'
     | '/event/$eventId'
@@ -797,13 +1040,20 @@ export interface FileRouteTypes {
     | '/api/tameion/decision'
     | '/api/testnet-tester/$'
     | '/api/v1/agent'
+    | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
+    | '/api/v1/risk-gate'
     | '/api/x402/intelligence'
     | '/api/x402/risk'
+    | '/v1/risk-stream/commercial-public-key'
     | '/api/goat/pilot/artifact'
     | '/api/goat/pilot/order'
     | '/api/goat/pilot/status'
+    | '/api/v1/corridors/airspace'
+    | '/api/v1/corridors/chokepoints'
+    | '/api/v1/corridors/gate'
+    | '/api/v1/corridors/minerals'
     | '/api/v1/customer/account'
     | '/api/v1/customer/auth'
     | '/api/v1/customer/keys'
@@ -816,14 +1066,22 @@ export interface FileRouteTypes {
     | '/api/v1/intelligence/products-availability'
     | '/api/v1/intelligence/query'
     | '/api/v1/intelligence/structured-answer'
+    | '/api/v1/payments/crypto-macro-gate'
     | '/api/v1/payments/networks'
     | '/api/v1/payments/paypal'
     | '/api/v1/payments/preflight'
+    | '/api/v1/payments/usdc-pack-activate'
+    | '/api/v1/payments/usdc-risk-gate'
+    | '/api/v1/payments/xlayer-risk-gate'
+    | '/api/v1/sanctions/screen'
+    | '/api/v1/watchlists/evaluate'
     | '/api/x402/circle/intelligence'
     | '/api/x402/nevermined/intelligence'
     | '/api/x402/risk/availability'
+    | '/v2/partner/predge/paid-risk-gate'
     | '/api/v1/payments/crypto/quote'
     | '/api/v1/payments/crypto/verify'
+    | '/api/v1/payments/dodo/webhook'
     | '/api/v1/payments/paypal/capture-order'
     | '/api/v1/payments/paypal/create-order'
   fileRoutesByTo: FileRoutesByTo
@@ -833,9 +1091,11 @@ export interface FileRouteTypes {
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
+    | '/blog'
     | '/bridge'
     | '/bridge-swap'
     | '/contact'
+    | '/corridors'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -849,14 +1109,20 @@ export interface FileRouteTypes {
     | '/pipeline'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
+    | '/refund'
     | '/research'
     | '/review'
     | '/risk-gate'
     | '/risk-indices'
     | '/roadmap'
+    | '/security'
+    | '/status'
     | '/tameion'
+    | '/terms'
     | '/testnet-access'
     | '/testnet-console'
+    | '/api/a2a'
     | '/api/early-warning'
     | '/api/health'
     | '/api/mcp'
@@ -865,6 +1131,8 @@ export interface FileRouteTypes {
     | '/api/risk-gate'
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
+    | '/av/chat'
+    | '/countries/$iso3'
     | '/docs/$slug'
     | '/docs/gri-architecture'
     | '/event/$eventId'
@@ -878,13 +1146,20 @@ export interface FileRouteTypes {
     | '/api/tameion/decision'
     | '/api/testnet-tester/$'
     | '/api/v1/agent'
+    | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
+    | '/api/v1/risk-gate'
     | '/api/x402/intelligence'
     | '/api/x402/risk'
+    | '/v1/risk-stream/commercial-public-key'
     | '/api/goat/pilot/artifact'
     | '/api/goat/pilot/order'
     | '/api/goat/pilot/status'
+    | '/api/v1/corridors/airspace'
+    | '/api/v1/corridors/chokepoints'
+    | '/api/v1/corridors/gate'
+    | '/api/v1/corridors/minerals'
     | '/api/v1/customer/account'
     | '/api/v1/customer/auth'
     | '/api/v1/customer/keys'
@@ -897,14 +1172,22 @@ export interface FileRouteTypes {
     | '/api/v1/intelligence/products-availability'
     | '/api/v1/intelligence/query'
     | '/api/v1/intelligence/structured-answer'
+    | '/api/v1/payments/crypto-macro-gate'
     | '/api/v1/payments/networks'
     | '/api/v1/payments/paypal'
     | '/api/v1/payments/preflight'
+    | '/api/v1/payments/usdc-pack-activate'
+    | '/api/v1/payments/usdc-risk-gate'
+    | '/api/v1/payments/xlayer-risk-gate'
+    | '/api/v1/sanctions/screen'
+    | '/api/v1/watchlists/evaluate'
     | '/api/x402/circle/intelligence'
     | '/api/x402/nevermined/intelligence'
     | '/api/x402/risk/availability'
+    | '/v2/partner/predge/paid-risk-gate'
     | '/api/v1/payments/crypto/quote'
     | '/api/v1/payments/crypto/verify'
+    | '/api/v1/payments/dodo/webhook'
     | '/api/v1/payments/paypal/capture-order'
     | '/api/v1/payments/paypal/create-order'
   id:
@@ -914,9 +1197,11 @@ export interface FileRouteTypes {
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
+    | '/blog'
     | '/bridge'
     | '/bridge-swap'
     | '/contact'
+    | '/corridors'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -930,14 +1215,20 @@ export interface FileRouteTypes {
     | '/pipeline'
     | '/portfolio'
     | '/pricing'
+    | '/privacy'
+    | '/refund'
     | '/research'
     | '/review'
     | '/risk-gate'
     | '/risk-indices'
     | '/roadmap'
+    | '/security'
+    | '/status'
     | '/tameion'
+    | '/terms'
     | '/testnet-access'
     | '/testnet-console'
+    | '/api/a2a'
     | '/api/early-warning'
     | '/api/health'
     | '/api/mcp'
@@ -946,6 +1237,8 @@ export interface FileRouteTypes {
     | '/api/risk-gate'
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
+    | '/av/chat'
+    | '/countries/$iso3'
     | '/docs_/$slug'
     | '/docs_/gri-architecture'
     | '/event/$eventId'
@@ -959,13 +1252,20 @@ export interface FileRouteTypes {
     | '/api/tameion/decision'
     | '/api/testnet-tester/$'
     | '/api/v1/agent'
+    | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
+    | '/api/v1/risk-gate'
     | '/api/x402/intelligence'
     | '/api/x402/risk'
+    | '/v1/risk-stream/commercial-public-key'
     | '/api/goat/pilot/artifact'
     | '/api/goat/pilot/order'
     | '/api/goat/pilot/status'
+    | '/api/v1/corridors/airspace'
+    | '/api/v1/corridors/chokepoints'
+    | '/api/v1/corridors/gate'
+    | '/api/v1/corridors/minerals'
     | '/api/v1/customer/account'
     | '/api/v1/customer/auth'
     | '/api/v1/customer/keys'
@@ -978,14 +1278,22 @@ export interface FileRouteTypes {
     | '/api/v1/intelligence/products-availability'
     | '/api/v1/intelligence/query'
     | '/api/v1/intelligence/structured-answer'
+    | '/api/v1/payments/crypto-macro-gate'
     | '/api/v1/payments/networks'
     | '/api/v1/payments/paypal'
     | '/api/v1/payments/preflight'
+    | '/api/v1/payments/usdc-pack-activate'
+    | '/api/v1/payments/usdc-risk-gate'
+    | '/api/v1/payments/xlayer-risk-gate'
+    | '/api/v1/sanctions/screen'
+    | '/api/v1/watchlists/evaluate'
     | '/api/x402/circle_/intelligence'
     | '/api/x402/nevermined_/intelligence'
     | '/api/x402/risk_/availability'
+    | '/v2/partner/predge/paid-risk-gate'
     | '/api/v1/payments/crypto/quote'
     | '/api/v1/payments/crypto/verify'
+    | '/api/v1/payments/dodo/webhook'
     | '/api/v1/payments/paypal_/capture-order'
     | '/api/v1/payments/paypal_/create-order'
   fileRoutesById: FileRoutesById
@@ -996,9 +1304,11 @@ export interface RootRouteChildren {
   ArenaRoute: typeof ArenaRoute
   AskGeomacroRoute: typeof AskGeomacroRoute
   AuthRoute: typeof AuthRoute
+  BlogRoute: typeof BlogRoute
   BridgeRoute: typeof BridgeRoute
   BridgeSwapRoute: typeof BridgeSwapRoute
   ContactRoute: typeof ContactRoute
+  CorridorsRoute: typeof CorridorsRoute
   DashboardRoute: typeof DashboardRoute
   DataApiRoute: typeof DataApiRoute
   DemoRoute: typeof DemoRoute
@@ -1012,14 +1322,20 @@ export interface RootRouteChildren {
   PipelineRoute: typeof PipelineRoute
   PortfolioRoute: typeof PortfolioRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RefundRoute: typeof RefundRoute
   ResearchRoute: typeof ResearchRoute
   ReviewRoute: typeof ReviewRoute
   RiskGateRoute: typeof RiskGateRoute
   RiskIndicesRoute: typeof RiskIndicesRoute
   RoadmapRoute: typeof RoadmapRoute
+  SecurityRoute: typeof SecurityRoute
+  StatusRoute: typeof StatusRoute
   TameionRoute: typeof TameionRoute
+  TermsRoute: typeof TermsRoute
   TestnetAccessRoute: typeof TestnetAccessRoute
   TestnetConsoleRoute: typeof TestnetConsoleRoute
+  ApiA2aRoute: typeof ApiA2aRoute
   ApiEarlyWarningRoute: typeof ApiEarlyWarningRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiMcpRoute: typeof ApiMcpRoute
@@ -1028,6 +1344,8 @@ export interface RootRouteChildren {
   ApiRiskGateRoute: typeof ApiRiskGateRoute
   ApiRiskGateReadinessRoute: typeof ApiRiskGateReadinessRoute
   ApiRiskObjectKeysRoute: typeof ApiRiskObjectKeysRoute
+  AvChatRoute: typeof AvChatRoute
+  CountriesIso3Route: typeof CountriesIso3Route
   DocsSlugRoute: typeof DocsSlugRoute
   DocsGriArchitectureRoute: typeof DocsGriArchitectureRoute
   EventEventIdRoute: typeof EventEventIdRoute
@@ -1041,13 +1359,20 @@ export interface RootRouteChildren {
   ApiTameionDecisionRoute: typeof ApiTameionDecisionRoute
   ApiTestnetTesterSplatRoute: typeof ApiTestnetTesterSplatRoute
   ApiV1AgentRoute: typeof ApiV1AgentRoute
+  ApiV1CatalystsRoute: typeof ApiV1CatalystsRoute
   ApiV1FindsRoute: typeof ApiV1FindsRoute
   ApiV1PricingRoute: typeof ApiV1PricingRoute
+  ApiV1RiskGateRoute: typeof ApiV1RiskGateRoute
   ApiX402IntelligenceRoute: typeof ApiX402IntelligenceRoute
   ApiX402RiskRoute: typeof ApiX402RiskRoute
+  V1RiskStreamCommercialPublicKeyRoute: typeof V1RiskStreamCommercialPublicKeyRoute
   ApiGoatPilotArtifactRoute: typeof ApiGoatPilotArtifactRoute
   ApiGoatPilotOrderRoute: typeof ApiGoatPilotOrderRoute
   ApiGoatPilotStatusRoute: typeof ApiGoatPilotStatusRoute
+  ApiV1CorridorsAirspaceRoute: typeof ApiV1CorridorsAirspaceRoute
+  ApiV1CorridorsChokepointsRoute: typeof ApiV1CorridorsChokepointsRoute
+  ApiV1CorridorsGateRoute: typeof ApiV1CorridorsGateRoute
+  ApiV1CorridorsMineralsRoute: typeof ApiV1CorridorsMineralsRoute
   ApiV1CustomerAccountRoute: typeof ApiV1CustomerAccountRoute
   ApiV1CustomerAuthRoute: typeof ApiV1CustomerAuthRoute
   ApiV1CustomerKeysRoute: typeof ApiV1CustomerKeysRoute
@@ -1060,14 +1385,22 @@ export interface RootRouteChildren {
   ApiV1IntelligenceProductsAvailabilityRoute: typeof ApiV1IntelligenceProductsAvailabilityRoute
   ApiV1IntelligenceQueryRoute: typeof ApiV1IntelligenceQueryRoute
   ApiV1IntelligenceStructuredAnswerRoute: typeof ApiV1IntelligenceStructuredAnswerRoute
+  ApiV1PaymentsCryptoMacroGateRoute: typeof ApiV1PaymentsCryptoMacroGateRoute
   ApiV1PaymentsNetworksRoute: typeof ApiV1PaymentsNetworksRoute
   ApiV1PaymentsPaypalRoute: typeof ApiV1PaymentsPaypalRoute
   ApiV1PaymentsPreflightRoute: typeof ApiV1PaymentsPreflightRoute
+  ApiV1PaymentsUsdcPackActivateRoute: typeof ApiV1PaymentsUsdcPackActivateRoute
+  ApiV1PaymentsUsdcRiskGateRoute: typeof ApiV1PaymentsUsdcRiskGateRoute
+  ApiV1PaymentsXlayerRiskGateRoute: typeof ApiV1PaymentsXlayerRiskGateRoute
+  ApiV1SanctionsScreenRoute: typeof ApiV1SanctionsScreenRoute
+  ApiV1WatchlistsEvaluateRoute: typeof ApiV1WatchlistsEvaluateRoute
   ApiX402CircleIntelligenceRoute: typeof ApiX402CircleIntelligenceRoute
   ApiX402NeverminedIntelligenceRoute: typeof ApiX402NeverminedIntelligenceRoute
   ApiX402RiskAvailabilityRoute: typeof ApiX402RiskAvailabilityRoute
+  V2PartnerPredgePaidRiskGateRoute: typeof V2PartnerPredgePaidRiskGateRoute
   ApiV1PaymentsCryptoQuoteRoute: typeof ApiV1PaymentsCryptoQuoteRoute
   ApiV1PaymentsCryptoVerifyRoute: typeof ApiV1PaymentsCryptoVerifyRoute
+  ApiV1PaymentsDodoWebhookRoute: typeof ApiV1PaymentsDodoWebhookRoute
   ApiV1PaymentsPaypalCaptureOrderRoute: typeof ApiV1PaymentsPaypalCaptureOrderRoute
   ApiV1PaymentsPaypalCreateOrderRoute: typeof ApiV1PaymentsPaypalCreateOrderRoute
 }
@@ -1109,6 +1442,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/bridge': {
       id: '/bridge'
       path: '/bridge'
@@ -1128,6 +1468,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/corridors': {
+      id: '/corridors'
+      path: '/corridors'
+      fullPath: '/corridors'
+      preLoaderRoute: typeof CorridorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -1221,6 +1568,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund': {
+      id: '/refund'
+      path: '/refund'
+      fullPath: '/refund'
+      preLoaderRoute: typeof RefundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/research': {
       id: '/research'
       path: '/research'
@@ -1256,11 +1617,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/status': {
+      id: '/status'
+      path: '/status'
+      fullPath: '/status'
+      preLoaderRoute: typeof StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tameion': {
       id: '/tameion'
       path: '/tameion'
       fullPath: '/tameion'
       preLoaderRoute: typeof TameionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/testnet-access': {
@@ -1275,6 +1657,13 @@ declare module '@tanstack/react-router' {
       path: '/testnet-console'
       fullPath: '/testnet-console'
       preLoaderRoute: typeof TestnetConsoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/a2a': {
+      id: '/api/a2a'
+      path: '/api/a2a'
+      fullPath: '/api/a2a'
+      preLoaderRoute: typeof ApiA2aRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/early-warning': {
@@ -1331,6 +1720,20 @@ declare module '@tanstack/react-router' {
       path: '/api/risk-object-keys'
       fullPath: '/api/risk-object-keys'
       preLoaderRoute: typeof ApiRiskObjectKeysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/av/chat': {
+      id: '/av/chat'
+      path: '/av/chat'
+      fullPath: '/av/chat'
+      preLoaderRoute: typeof AvChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/countries/$iso3': {
+      id: '/countries/$iso3'
+      path: '/countries/$iso3'
+      fullPath: '/countries/$iso3'
+      preLoaderRoute: typeof CountriesIso3RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs_/$slug': {
@@ -1424,6 +1827,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1AgentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/catalysts': {
+      id: '/api/v1/catalysts'
+      path: '/api/v1/catalysts'
+      fullPath: '/api/v1/catalysts'
+      preLoaderRoute: typeof ApiV1CatalystsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/finds': {
       id: '/api/v1/finds'
       path: '/api/v1/finds'
@@ -1438,6 +1848,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/risk-gate': {
+      id: '/api/v1/risk-gate'
+      path: '/api/v1/risk-gate'
+      fullPath: '/api/v1/risk-gate'
+      preLoaderRoute: typeof ApiV1RiskGateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/x402/intelligence': {
       id: '/api/x402/intelligence'
       path: '/api/x402/intelligence'
@@ -1450,6 +1867,13 @@ declare module '@tanstack/react-router' {
       path: '/api/x402/risk'
       fullPath: '/api/x402/risk'
       preLoaderRoute: typeof ApiX402RiskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v1/risk-stream/commercial-public-key': {
+      id: '/v1/risk-stream/commercial-public-key'
+      path: '/v1/risk-stream/commercial-public-key'
+      fullPath: '/v1/risk-stream/commercial-public-key'
+      preLoaderRoute: typeof V1RiskStreamCommercialPublicKeyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/goat/pilot/artifact': {
@@ -1471,6 +1895,34 @@ declare module '@tanstack/react-router' {
       path: '/api/goat/pilot/status'
       fullPath: '/api/goat/pilot/status'
       preLoaderRoute: typeof ApiGoatPilotStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/corridors/airspace': {
+      id: '/api/v1/corridors/airspace'
+      path: '/api/v1/corridors/airspace'
+      fullPath: '/api/v1/corridors/airspace'
+      preLoaderRoute: typeof ApiV1CorridorsAirspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/corridors/chokepoints': {
+      id: '/api/v1/corridors/chokepoints'
+      path: '/api/v1/corridors/chokepoints'
+      fullPath: '/api/v1/corridors/chokepoints'
+      preLoaderRoute: typeof ApiV1CorridorsChokepointsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/corridors/gate': {
+      id: '/api/v1/corridors/gate'
+      path: '/api/v1/corridors/gate'
+      fullPath: '/api/v1/corridors/gate'
+      preLoaderRoute: typeof ApiV1CorridorsGateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/corridors/minerals': {
+      id: '/api/v1/corridors/minerals'
+      path: '/api/v1/corridors/minerals'
+      fullPath: '/api/v1/corridors/minerals'
+      preLoaderRoute: typeof ApiV1CorridorsMineralsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/customer/account': {
@@ -1557,6 +2009,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1IntelligenceStructuredAnswerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/payments/crypto-macro-gate': {
+      id: '/api/v1/payments/crypto-macro-gate'
+      path: '/api/v1/payments/crypto-macro-gate'
+      fullPath: '/api/v1/payments/crypto-macro-gate'
+      preLoaderRoute: typeof ApiV1PaymentsCryptoMacroGateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/payments/networks': {
       id: '/api/v1/payments/networks'
       path: '/api/v1/payments/networks'
@@ -1576,6 +2035,41 @@ declare module '@tanstack/react-router' {
       path: '/api/v1/payments/preflight'
       fullPath: '/api/v1/payments/preflight'
       preLoaderRoute: typeof ApiV1PaymentsPreflightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/payments/usdc-pack-activate': {
+      id: '/api/v1/payments/usdc-pack-activate'
+      path: '/api/v1/payments/usdc-pack-activate'
+      fullPath: '/api/v1/payments/usdc-pack-activate'
+      preLoaderRoute: typeof ApiV1PaymentsUsdcPackActivateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/payments/usdc-risk-gate': {
+      id: '/api/v1/payments/usdc-risk-gate'
+      path: '/api/v1/payments/usdc-risk-gate'
+      fullPath: '/api/v1/payments/usdc-risk-gate'
+      preLoaderRoute: typeof ApiV1PaymentsUsdcRiskGateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/payments/xlayer-risk-gate': {
+      id: '/api/v1/payments/xlayer-risk-gate'
+      path: '/api/v1/payments/xlayer-risk-gate'
+      fullPath: '/api/v1/payments/xlayer-risk-gate'
+      preLoaderRoute: typeof ApiV1PaymentsXlayerRiskGateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/sanctions/screen': {
+      id: '/api/v1/sanctions/screen'
+      path: '/api/v1/sanctions/screen'
+      fullPath: '/api/v1/sanctions/screen'
+      preLoaderRoute: typeof ApiV1SanctionsScreenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/watchlists/evaluate': {
+      id: '/api/v1/watchlists/evaluate'
+      path: '/api/v1/watchlists/evaluate'
+      fullPath: '/api/v1/watchlists/evaluate'
+      preLoaderRoute: typeof ApiV1WatchlistsEvaluateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/x402/circle_/intelligence': {
@@ -1599,6 +2093,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiX402RiskAvailabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/v2/partner/predge/paid-risk-gate': {
+      id: '/v2/partner/predge/paid-risk-gate'
+      path: '/v2/partner/predge/paid-risk-gate'
+      fullPath: '/v2/partner/predge/paid-risk-gate'
+      preLoaderRoute: typeof V2PartnerPredgePaidRiskGateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/payments/crypto/quote': {
       id: '/api/v1/payments/crypto/quote'
       path: '/api/v1/payments/crypto/quote'
@@ -1611,6 +2112,13 @@ declare module '@tanstack/react-router' {
       path: '/api/v1/payments/crypto/verify'
       fullPath: '/api/v1/payments/crypto/verify'
       preLoaderRoute: typeof ApiV1PaymentsCryptoVerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/payments/dodo/webhook': {
+      id: '/api/v1/payments/dodo/webhook'
+      path: '/api/v1/payments/dodo/webhook'
+      fullPath: '/api/v1/payments/dodo/webhook'
+      preLoaderRoute: typeof ApiV1PaymentsDodoWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/payments/paypal_/capture-order': {
@@ -1636,9 +2144,11 @@ const rootRouteChildren: RootRouteChildren = {
   ArenaRoute: ArenaRoute,
   AskGeomacroRoute: AskGeomacroRoute,
   AuthRoute: AuthRoute,
+  BlogRoute: BlogRoute,
   BridgeRoute: BridgeRoute,
   BridgeSwapRoute: BridgeSwapRoute,
   ContactRoute: ContactRoute,
+  CorridorsRoute: CorridorsRoute,
   DashboardRoute: DashboardRoute,
   DataApiRoute: DataApiRoute,
   DemoRoute: DemoRoute,
@@ -1652,14 +2162,20 @@ const rootRouteChildren: RootRouteChildren = {
   PipelineRoute: PipelineRoute,
   PortfolioRoute: PortfolioRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
+  RefundRoute: RefundRoute,
   ResearchRoute: ResearchRoute,
   ReviewRoute: ReviewRoute,
   RiskGateRoute: RiskGateRoute,
   RiskIndicesRoute: RiskIndicesRoute,
   RoadmapRoute: RoadmapRoute,
+  SecurityRoute: SecurityRoute,
+  StatusRoute: StatusRoute,
   TameionRoute: TameionRoute,
+  TermsRoute: TermsRoute,
   TestnetAccessRoute: TestnetAccessRoute,
   TestnetConsoleRoute: TestnetConsoleRoute,
+  ApiA2aRoute: ApiA2aRoute,
   ApiEarlyWarningRoute: ApiEarlyWarningRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiMcpRoute: ApiMcpRoute,
@@ -1668,6 +2184,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiRiskGateRoute: ApiRiskGateRoute,
   ApiRiskGateReadinessRoute: ApiRiskGateReadinessRoute,
   ApiRiskObjectKeysRoute: ApiRiskObjectKeysRoute,
+  AvChatRoute: AvChatRoute,
+  CountriesIso3Route: CountriesIso3Route,
   DocsSlugRoute: DocsSlugRoute,
   DocsGriArchitectureRoute: DocsGriArchitectureRoute,
   EventEventIdRoute: EventEventIdRoute,
@@ -1681,13 +2199,20 @@ const rootRouteChildren: RootRouteChildren = {
   ApiTameionDecisionRoute: ApiTameionDecisionRoute,
   ApiTestnetTesterSplatRoute: ApiTestnetTesterSplatRoute,
   ApiV1AgentRoute: ApiV1AgentRoute,
+  ApiV1CatalystsRoute: ApiV1CatalystsRoute,
   ApiV1FindsRoute: ApiV1FindsRoute,
   ApiV1PricingRoute: ApiV1PricingRoute,
+  ApiV1RiskGateRoute: ApiV1RiskGateRoute,
   ApiX402IntelligenceRoute: ApiX402IntelligenceRoute,
   ApiX402RiskRoute: ApiX402RiskRoute,
+  V1RiskStreamCommercialPublicKeyRoute: V1RiskStreamCommercialPublicKeyRoute,
   ApiGoatPilotArtifactRoute: ApiGoatPilotArtifactRoute,
   ApiGoatPilotOrderRoute: ApiGoatPilotOrderRoute,
   ApiGoatPilotStatusRoute: ApiGoatPilotStatusRoute,
+  ApiV1CorridorsAirspaceRoute: ApiV1CorridorsAirspaceRoute,
+  ApiV1CorridorsChokepointsRoute: ApiV1CorridorsChokepointsRoute,
+  ApiV1CorridorsGateRoute: ApiV1CorridorsGateRoute,
+  ApiV1CorridorsMineralsRoute: ApiV1CorridorsMineralsRoute,
   ApiV1CustomerAccountRoute: ApiV1CustomerAccountRoute,
   ApiV1CustomerAuthRoute: ApiV1CustomerAuthRoute,
   ApiV1CustomerKeysRoute: ApiV1CustomerKeysRoute,
@@ -1703,14 +2228,22 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1IntelligenceQueryRoute: ApiV1IntelligenceQueryRoute,
   ApiV1IntelligenceStructuredAnswerRoute:
     ApiV1IntelligenceStructuredAnswerRoute,
+  ApiV1PaymentsCryptoMacroGateRoute: ApiV1PaymentsCryptoMacroGateRoute,
   ApiV1PaymentsNetworksRoute: ApiV1PaymentsNetworksRoute,
   ApiV1PaymentsPaypalRoute: ApiV1PaymentsPaypalRoute,
   ApiV1PaymentsPreflightRoute: ApiV1PaymentsPreflightRoute,
+  ApiV1PaymentsUsdcPackActivateRoute: ApiV1PaymentsUsdcPackActivateRoute,
+  ApiV1PaymentsUsdcRiskGateRoute: ApiV1PaymentsUsdcRiskGateRoute,
+  ApiV1PaymentsXlayerRiskGateRoute: ApiV1PaymentsXlayerRiskGateRoute,
+  ApiV1SanctionsScreenRoute: ApiV1SanctionsScreenRoute,
+  ApiV1WatchlistsEvaluateRoute: ApiV1WatchlistsEvaluateRoute,
   ApiX402CircleIntelligenceRoute: ApiX402CircleIntelligenceRoute,
   ApiX402NeverminedIntelligenceRoute: ApiX402NeverminedIntelligenceRoute,
   ApiX402RiskAvailabilityRoute: ApiX402RiskAvailabilityRoute,
+  V2PartnerPredgePaidRiskGateRoute: V2PartnerPredgePaidRiskGateRoute,
   ApiV1PaymentsCryptoQuoteRoute: ApiV1PaymentsCryptoQuoteRoute,
   ApiV1PaymentsCryptoVerifyRoute: ApiV1PaymentsCryptoVerifyRoute,
+  ApiV1PaymentsDodoWebhookRoute: ApiV1PaymentsDodoWebhookRoute,
   ApiV1PaymentsPaypalCaptureOrderRoute: ApiV1PaymentsPaypalCaptureOrderRoute,
   ApiV1PaymentsPaypalCreateOrderRoute: ApiV1PaymentsPaypalCreateOrderRoute,
 }

@@ -19,9 +19,7 @@ on:
         default: false
         type: boolean
 
-permissions:
-  contents: read
-  actions: write
+permissions: read-all
 
 concurrency:
   group: geomacro-federico-acceptance-${{ github.run_id }}
@@ -29,6 +27,9 @@ concurrency:
 
 jobs:
   refresh:
+    permissions:
+      contents: read
+      actions: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

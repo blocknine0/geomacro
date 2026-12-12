@@ -171,11 +171,11 @@ test("collector captures the original RSS permalink ephemerally while keeping pr
  assert.equal(officialWebsiteCandidateFromOsint(observed[0],now)?.credit,"United Nations");
 });
 
-test("unverified native-dated source-feed observations become source-identified private-safe cards across all categories",()=>{
+test("country and topic classified OSINT becomes concrete source-neutral GeoMacro cards",()=>{
  const categories=["geopolitics","macro","rare_earth"];
  for(const category of categories){
   const row={
-   news_id:"news-"+"c".repeat(64),category,
+   news_id:"news-"+"c".repeat(64),category,country_iso3:"CAN",
    source_url:"https://news.google.com/rss/search?q=energy",
    title:category==="geopolitics"?"UN leaders discuss sanctions and security measures today":
     category==="macro"?"Central bank reports inflation and monetary policy data":
@@ -190,44 +190,54 @@ test("unverified native-dated source-feed observations become source-identified 
   assert.equal(signal.same_event_corrob_verified,false);
   assert.equal(signal.date_precision,"exact");
   assert.match(signal.sources_credited[0],/Monitored feed: news.google.com \(aggregator; original publisher not verified\)/u);
+  assert.match(signal.title,/^GeoMacro (Geopolitics|Macro\/FX|Critical Minerals) Brief · .+ — Canada \(CAN\)$/u);
+  assert.match(signal.what_changed,/^WHAT CHANGED: GeoMacro's dated observation records a/u);
+  assert.match(signal.why_it_matters,/Risk: .* → Downstream effect: .* → Price impact channel: .*Action Posture:/u);
+  assert.doesNotMatch(signal.title+signal.what_changed+signal.why_it_matters,/unverified .* watch signal|This report has not been independently verified|It does not establish production, shipment, or price impact/u);
   assert.ok(!JSON.stringify(signal).includes(row.title));
   assert.ok(!JSON.stringify(signal).includes(row.source_url));
-  assert.equal(signal.geography,null);
+  assert.equal(signal.geography,"Canada");
+  assert.equal(signal.country_iso3,"CAN");
   assert.equal(signal.development_type,"unverified OSINT feed observation");
   assert.equal(unverifiedWebsiteSignalFromOsint({...row,published_at:"2026-10-26T11:40:00.000Z"},now),null);
   assert.equal(unverifiedWebsiteSignalFromOsint({...row,news_id:"news-unsafe"},now),null);
  }
 });
 
-test("specific native-dated source reports use observed facts across three categories",()=>{
+test("summarizer callbacks cannot copy source headlines or prose into public watch cards",()=>{
  const examples=[
   ["geopolitics","United States announced a new security policy","United States announced a new security policy across border agencies."],
   ["macro","Federal Reserve announced new monetary policy measures","Federal Reserve announced new monetary policy measures affecting lending conditions."],
   ["rare_earth","Canada announced a new critical minerals project","Canada announced a new critical minerals project to develop mineral processing."],
  ];
  for(const [category,headline,change] of examples){
-  const row={news_id:"news-"+"b".repeat(64),category,
+  const row={news_id:"news-"+"b".repeat(64),category,country_iso3:"USA",
    source_url:"https://news.google.com/rss/search?q=economic",
-   title:"Named actor announces new action (source report)",
+   title:category==="geopolitics"?"United States announces new security sanctions":
+     category==="macro"?"Federal Reserve monetary policy and inflation update":
+     "United States copper mineral processing update",
    published_at:"2026-10-25T11:40:00.000Z"};
   const signal=unverifiedWebsiteSignalFromOsint(row,now,()=>({headline,change}));
   assert.ok(signal,category);
   assert.equal(signal.status,"osint_feed_observed_unverified");
-  assert.equal(signal.title,"Geomacro finds "+headline);
-  assert.match(signal.what_changed,/monitored source feed reports/u);
+  assert.match(signal.title,/^GeoMacro .* — United States \(USA\)$/u);
+  assert.match(signal.what_changed,/^WHAT CHANGED: GeoMacro's dated observation records a/u);
+  assert.doesNotMatch(signal.why_it_matters,/source host|publisher/u);
   assert.ok(!JSON.stringify(signal).includes(row.title));
+  assert.ok(!JSON.stringify(signal).includes(headline));
+  assert.ok(!JSON.stringify(signal).includes(change));
   assert.equal(signal.sources_credited.length,1);
   assert.equal(signal.same_event_corrob_verified,false);
  }
 });
 test("unverified source observations do not claim actor from source host",()=>{
- const row={news_id:"news-"+"a".repeat(64),source_url:"https://example.gov/rss",category:"macro",
+ const row={news_id:"news-"+"a".repeat(64),source_url:"https://example.gov/rss",category:"macro",country_iso3:"CAN",
   title:"A monthly central bank update reports financial conditions across regions",
   published_at:"2026-10-25T11:40:00.000Z"};
  const derived=unverifiedWebsiteSignalFromOsint(row,now,()=>null);
  assert.ok(derived);
  assert.match(derived.sources_credited[0],/Monitored feed: example.gov/u);
- assert.match(derived.what_changed,/have not been independently verified/u);
+ assert.match(derived.what_changed,/^WHAT CHANGED: GeoMacro's dated observation records a/u);
  assert.doesNotMatch(derived.title,/example.gov/u);
 });
 
@@ -297,14 +307,9 @@ test("concrete OSINT displaces generic feed candidates without growing the 600-r
   category:"geopolitics",status:"official_feed_candidate_unscored",
   published_at:new Date(at-n*60000).toISOString(),
  }));
- const signal={id:"rare_earth-abc12345",category:"rare_earth",
-    title:"Geomacro finds critical-mineral inputs source-feed observation",
-    published_at:new Date(at-36*3600000).toISOString(),date_precision:"exact",
-    status:"osint_feed_observed_unverified",development_type:"unverified OSINT feed observation",
-    topic:"critical-mineral inputs",geography:null,
-    what_changed:"A monitored source feed reports: Mining Ministry announced new mineral refinery plans. This report has not been independently verified.",
-    why_it_matters:"A mineral-related source-feed observation can guide checks of supply and production exposure. No actual supply impact is independently verified.",
-    observed_release_count:1,same_event_corrob_verified:false,severity:null,sources_credited:["Monitored feed: mining.example"]};
+ const signal=unverifiedWebsiteSignalFromOsint({news_id:"news-"+"c".repeat(64),category:"rare_earth",country_iso3:"CHL",
+   source_url:"https://example.gov/rss",title:"Chile confirms copper mine supply restrictions",published_at:new Date(at-36*3600000).toISOString()},at);
+ assert.ok(signal);
  assert.equal(privateWebsiteRetentionPriority(signal),1);
  assert.equal(privateWebsiteRetentionPriority(candidates[0]),0);
  assert.equal(privateWebsiteRetentionNewestFirst(signal,candidates[0]),-1);
@@ -329,8 +334,9 @@ test("concrete OSINT displaces generic feed candidates without growing the 600-r
 });
 
 test("generic OSINT record cannot gain priority over a concrete event",()=>{
- const actor={status:"osint_feed_observed_unverified",topic:"critical-mineral inputs",
-   what_changed:"A monitored source feed reports: The ministry announced a minerals plan."};
+ const actor=unverifiedWebsiteSignalFromOsint({news_id:"news-"+"a".repeat(64),category:"rare_earth",country_iso3:"CHL",
+  source_url:"https://example.gov/rss",title:"Chile confirms copper mine supply restrictions",published_at:"2026-10-25T11:25:00.000Z"},now);
+ assert.ok(actor);
  assert.equal(privateWebsiteRetentionPriority({...actor,topic:"minerals publisher candidate"}),0);
  assert.equal(privateWebsiteRetentionPriority({...actor,what_changed:"Dated item about minerals"}),0);
  assert.equal(privateWebsiteRetentionPriority(actor),1);

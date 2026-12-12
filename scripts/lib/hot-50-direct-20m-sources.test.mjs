@@ -1,18 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {hot50Direct20mPublisherRegistry,HOT50_DIRECT_20M_FREQUENCY_MINUTES,HOT50_RETIRED_REPROBES_PER_SLOT}
+import {hot50Direct20mPublisherRegistry,hot50Direct20mFailoverCategories,HOT50_DIRECT_20M_FREQUENCY_MINUTES,HOT50_RETIRED_REPROBES_PER_SLOT}
  from "./hot-50-direct-20m-sources.mjs";
 import {hot50FourLaneSourceCrosswalk} from "./hot-50-four-lane-source-crosswalk.mjs";
 import {PRIVATE_OSINT_RETIRED_SOURCE_IDS} from "./private-osint-retired-sources.mjs";
 
-test("all 124 catalogue pins remain auditable while retired endpoints never re-enter polling",()=>{
+test("all 225 catalogue pins remain auditable while retired endpoints never re-enter polling",()=>{
  const {registry,summary}=hot50Direct20mPublisherRegistry(new Date("2026-11-04T00:00:00Z"));
  const {snapshot}=hot50FourLaneSourceCrosswalk();
  assert.equal(HOT50_DIRECT_20M_FREQUENCY_MINUTES,20);
  assert.equal(snapshot.countries.length,50);
- assert.equal(summary.direct_pinned_country_entries,124);
- assert.ok(registry.length>0&&registry.length<=124);
+ assert.equal(summary.direct_pinned_country_entries,225);
+ assert.ok(registry.length>0&&registry.length<=225);
  assert.equal(new Set(registry.map(s=>s.url)).size,registry.length);
  assert.equal(new Set(registry.map(s=>s.id)).size,registry.length);
  assert.equal(summary.distinct_nonretired_direct_endpoints,
@@ -34,6 +34,43 @@ test("all 124 catalogue pins remain auditable while retired endpoints never re-e
   !new URL(s.url).hostname.endsWith("t.me")&&
   s.private_discovery_index_only===false&&
   s.private_hot50_direct_20m===true));
+});
+
+test("all Hot50 country-category discovery cells have non-retired configured lanes",()=>{
+ const {snapshot}=hot50FourLaneSourceCrosswalk();
+ const expected=["geopolitics","macro","rare_earth"];
+ assert.equal(snapshot.countries.length,50);
+ const cells=[];
+ for(const country of snapshot.countries){
+  assert.equal(country.google_news_category_watches.length,3,country.country_iso3);
+  for(const category of expected){
+   assert.ok(country.google_news_category_watches.includes(category),
+    `missing search discovery lane: ${country.country_iso3}/${category}`);
+   assert.equal(country.on_demand_gdelt_shared,true,
+    `missing shared GDELT lane: ${country.country_iso3}/${category}`);
+   const direct=country.direct_news_osint_feeds.filter(source=>source.categories.includes(category));
+   cells.push({country:country.country_iso3,category,direct_candidates:direct.length,
+    search_discovery:true,gdelt_discovery:true});
+  }
+ }
+ assert.equal(cells.length,150);
+ assert.equal(cells.filter(cell=>cell.direct_candidates===0).length,0);
+ assert.ok(cells.every(cell=>cell.search_discovery&&cell.gdelt_discovery));
+ // Historical crosswalk pins remain auditable, but the runtime registry above
+ // excludes retired URLs. This discovery matrix is not proof of live feed health,
+ // first-party publisher status, country-event attribution, rights or delivery.
+});
+
+test("empty or failed Hot50 primaries request existing global hub backups without rights promotion",()=>{
+ const {registry,fallback_registry,cell_failover_plan}=hot50Direct20mPublisherRegistry();
+ assert.equal(cell_failover_plan.length,150);
+ assert.equal(fallback_registry.length,6);
+ assert.ok(fallback_registry.every(x=>x.private_hot50_backup===true&&
+  x.rights_verified===false&&x.commercial_eligible===false&&
+  x.transport_verified_at_registration===false));
+ const categories=hot50Direct20mFailoverCategories(cell_failover_plan,registry,[]);
+ assert.ok(categories.includes("geopolitics"));
+ assert.ok(categories.includes("rare_earth"));
 });
 test("three consecutive 20m slots never re-probe any permanently removed endpoint",()=>{
  const seen=new Set();

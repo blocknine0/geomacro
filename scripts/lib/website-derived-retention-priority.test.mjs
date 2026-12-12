@@ -21,7 +21,13 @@ test("actual SQLite D1 pruning retains older actor/action OSINT over 600 newer g
   const concrete={
    id:"rare_earth-abcdef12",category:"rare_earth",topic:"critical-mineral inputs",
    status:"osint_feed_observed_unverified",
-   what_changed:"A monitored source feed reports: Ministry announced new mineral processing plans. This report has not been independently verified."
+   title:"GeoMacro Critical Minerals Brief · Critical-Mineral Inputs — Chile (CHL)",
+   what_changed:"WHAT CHANGED: GeoMacro's dated observation classifies mineral regulators and supply-chain operators activity in critical-mineral inputs for Chile as tightening or disruption pressure.",
+   why_it_matters:"WHY IT MATTERS — Risk: tightening critical-mineral inputs pressure in Chile → Downstream effect: processor access, conversion capacity and industrial input availability may shift → Price impact channel: critical-mineral benchmark and regional concentrate premiums. Action Posture: REDUCE_LIMIT.",
+   geography:"Chile",country_iso3:"CHL",corridor:null,event_direction:"tightening",
+   development_type:"unverified OSINT feed observation",date_precision:"exact",
+   published_at:new Date(now-36*3600000).toISOString(),observed_release_count:1,
+   sources_credited:["Monitored feed: monitored.example"],same_event_corrob_verified:false,severity:null
   };
   const older=new Date(now-36*3600000).toISOString();
   put.run(concrete.id,concrete.category,older,"exact",JSON.stringify(concrete),inserted);

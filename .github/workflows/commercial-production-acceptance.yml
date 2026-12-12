@@ -19,8 +19,7 @@ on:
       - 'bun.lock'
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: read-all
 
 concurrency:
   group: geomacro-commercial-production-acceptance
@@ -28,6 +27,8 @@ concurrency:
 
 jobs:
   acceptance:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: staging

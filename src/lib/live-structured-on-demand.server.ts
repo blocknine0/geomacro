@@ -27,6 +27,9 @@ const REVIEWED:Record<Category,Readonly<Record<string,{credit:string;rights:stri
   },
   "critical-minerals":{
     usgs_mcs_dataset_catalog:{credit:"U.S. Geological Survey",rights:"USGS_PRODUCED_PUBLIC_DOMAIN"},
+    bgs_world_mineral_statistics_period:{credit:"British Geological Survey (Open Government Licence v3)",rights:"BGS_OGL_V3"},
+    world_bank_mineral_rents_reference_period:{credit:"World Bank WDI (CC BY 4.0)",rights:"WDI_SOURCE_2_CC_BY_4_0"},
+    critical_minerals_federal_award:{credit:"USASpending.gov (U.S. Federal Public Domain)",rights:"US_FEDERAL_PUBLIC_DOMAIN"},
   },
 };
 const categories=new Set<string>(OPEN_CONTEXT_CATEGORIES);
@@ -176,11 +179,19 @@ export async function liveStructuredData(raw:unknown,dep:Dependencies={}){
        source_rights_scope:rights[item.observation_type].rights,
        score:null,
     }));
-  if(!observations.length)return {statusCode:422,body:{
-    ...denied(at,snapshot.status==="ALL_SOURCES_UNAVAILABLE"?
-       "SOURCE_FETCH_UNAVAILABLE":"NO_REVIEWED_OPEN_DATA_OBSERVATION"),
-    category:input.category,
-  }};
+  if(!observations.length){
+    // Only bounded source family COUNTS from the same already-completed fetch.
+    // No source IDs, response bodies, URLs or additional network requests.
+    const sourceCount=(x:unknown)=>Number.isSafeInteger(x)&&
+      Number(x)>=0&&Number(x)<=16?Number(x):null;
+    return {statusCode:422,body:{
+      ...denied(at,snapshot.status==="ALL_SOURCES_UNAVAILABLE"?
+         "SOURCE_FETCH_UNAVAILABLE":"NO_REVIEWED_OPEN_DATA_OBSERVATION"),
+      category:input.category,
+      source_families_attempted:sourceCount(snapshot.source_families_attempted),
+      source_families_readable:sourceCount(snapshot.source_families_readable),
+    }};
+  }
   return {statusCode:200,body:{
     schema:"geomacro.live-structured.v1",status:"LIVE_SOURCE_FETCHED",
     category:input.category,country_iso3:null,

@@ -2,8 +2,19 @@
   "openapi": "3.1.0",
   "info": {
     "title": "GEOMACRO Official APIs and AI Agent v1",
-    "version": "1.0.0-prelaunch",
-    "description": "One canonical intelligence engine; free-derived Finds and machine discovery are not commercially signed GROs. All payable operations remain fail-closed and priced by the approved canonical capability catalog."
+    "version": "1.0.0",
+    "description": "One canonical intelligence engine; free-derived Finds and machine discovery are not commercially signed GROs. All payable operations remain fail-closed and priced by the approved canonical capability catalog.",
+    "x-guidance": "Returns an Ed25519-signed, fail-closed Pre-Execution Risk Gate verdict across 100+ countries (GEOPOLITICS, MACRO_FX, CRITICAL_MINERALS). Input: ISO3 country_iso3, category, and tier. Output: risk score, advisory verdict (execution_authorized=false), watch triggers, and recent derived events. Call before executing cross-border payments, treasury transfers, or DeFi trades.",
+    "contact": {
+      "name": "GeoMacro",
+      "email": "contact@geomacro.live",
+      "url": "https://geomacro.live"
+    },
+    "termsOfService": "https://geomacro.live/terms",
+    "license": {
+      "name": "GeoMacro Commercial API License",
+      "url": "https://geomacro.live/terms"
+    }
   },
   "servers": [
     {
@@ -1139,7 +1150,6 @@
                       },
                       "arguments": {
                         "type": "object",
-                        "additionalProperties": false,
                         "properties": {
                           "question": {
                             "type": "string",
@@ -1159,7 +1169,8 @@
                         },
                         "required": [
                           "question"
-                        ]
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -1941,11 +1952,20 @@
                   }
                 },
                 "paid_structured_answer": {
-                  "summary": "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Risk Gate is Coming Soon; no raw news, direct execution or unsupported paid charge.",
+                  "summary": "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Keyless x402 v2 Risk Gate is live across Base, Polygon, Arc, and X Layer; no raw news, direct execution or unsupported paid charge.",
                   "value": {
                     "tool": "paid_structured_answer",
                     "arguments": {
                       "question": "What is the potential market impact of critical minerals supply in India?"
+                    }
+                  }
+                },
+                "answer_question": {
+                  "summary": "Turn a natural-language question mentioning one or more unambiguous countries into an exact priced Intelligence Query. Uses the canonical source, freshness, commercial-rights, signed-proof and x402 settlement gates; never accepts a client price and never charges when unavailable.",
+                  "value": {
+                    "tool": "answer_question",
+                    "arguments": {
+                      "question": "What is the inflation risk in Brazil?"
                     }
                   }
                 },
@@ -2065,15 +2085,6 @@
                       },
                       "action_type": "exposure_review",
                       "policy_preset": "balanced"
-                    }
-                  }
-                },
-                "answer_question": {
-                  "summary": "Turn a natural-language question mentioning one or more unambiguous countries into an exact priced Intelligence Query. Uses the canonical source, freshness, commercial-rights, signed-proof and x402 settlement gates; never accepts a client price and never charges when unavailable.",
-                  "value": {
-                    "tool": "answer_question",
-                    "arguments": {
-                      "question": "What is the inflation risk in Brazil?"
                     }
                   }
                 }
@@ -2615,6 +2626,103 @@
         "description": "Use optional product={capability,variant} for an exact Store contract. Structural products require delivery_tier=structural_baseline; full profiles require two or more dimensions. A newly qualified signed object requires a recent issued_after cutoff and an actual verified publisher output. No signer or raw source is created by this request."
       }
     },
+    "/api/v1/risk-gate": {
+      "post": {
+        "summary": "GEOMACRO Commercial Risk Gate API",
+        "operationId": "RequestasignedcommercialRiskGate",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "country_iso3",
+                  "category",
+                  "tier"
+                ],
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "prepare"
+                    ]
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "country_iso3": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "category": {
+                    "enum": [
+                      "GEOPOLITICS",
+                      "MACRO_FX",
+                      "CRITICAL_MINERALS"
+                    ]
+                  },
+                  "tier": {
+                    "enum": [
+                      "BASIC",
+                      "STANDARD",
+                      "COMPLEX",
+                      "basic_focused",
+                      "standard",
+                      "complex_full"
+                    ]
+                  }
+                }
+              },
+              "example": {
+                "request_id": "risk-gate-example-001",
+                "country_iso3": "IND",
+                "category": "MACRO_FX",
+                "tier": "STANDARD"
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "BearerApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Only when underlying independently verified contract permits it; 200 is not implied by discovery."
+          },
+          "400": {
+            "description": "Invalid or unsupported query"
+          },
+          "402": {
+            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer"
+          },
+          "409": {
+            "description": "Request conflict or recovery required; do not authorize a second payment"
+          },
+          "413": {
+            "description": "Request exceeds this endpoint's byte limit"
+          },
+          "415": {
+            "description": "application/json required"
+          },
+          "422": {
+            "description": "Not eligible or insufficient original evidence/rights"
+          },
+          "429": {
+            "description": "Rate limited; honor Retry-After if present and back off without auto-paying"
+          },
+          "503": {
+            "description": "Unavailable or unverified data runtime; no paid delivery"
+          }
+        },
+        "description": "One endpoint serves geopolitics, macro/FX and critical minerals. mode=prepare performs no-charge shape validation without credentials, evidence reads or settlement; a paid request omits mode and requires a funded customer API key, evidence eligibility and the existing fail-closed commercial checks."
+      }
+    },
     "/api/v1/intelligence/geopolitics": {
       "get": {
         "operationId": "discoverGeopoliticsCategory",
@@ -2653,7 +2761,7 @@
         ]
       },
       "post": {
-        "summary": "GEOMACRO Geopolitics API",
+        "summary": "Query geopolitics scoped intelligence",
         "operationId": "Querygeopoliticsscopedintelligence",
         "requestBody": {
           "required": true,
@@ -3118,7 +3226,7 @@
         ]
       },
       "post": {
-        "summary": "GEOMACRO Macro/FX API",
+        "summary": "Query macro FX scoped intelligence",
         "operationId": "QuerymacroFXscopedintelligence",
         "requestBody": {
           "required": true,
@@ -3584,7 +3692,7 @@
         ]
       },
       "post": {
-        "summary": "GEOMACRO Critical Minerals API",
+        "summary": "Query critical minerals scoped intelligence",
         "operationId": "Querycriticalmineralsscopedintelligence",
         "requestBody": {
           "required": true,
@@ -4588,14 +4696,139 @@
           }
         }
       }
+    },
+    "/api/v1/payments/usdc-risk-gate": {
+      "get": {
+        "summary": "Keyless x402 v2 Risk Gate challenge (Base, Polygon, Arc)",
+        "operationId": "getKeylessUsdcRiskGateChallenge",
+        "security": [],
+        "responses": {
+          "402": {
+            "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base (eip155:8453), Polygon (eip155:137), and Arc (eip155:5042) USDC accepts[]."
+          }
+        }
+      },
+      "post": {
+        "summary": "Keyless x402 v2 Risk Gate (Base, Polygon, Arc USDC) + mode=prepare preflight",
+        "operationId": "postKeylessUsdcRiskGate",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeylessRiskGateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed Risk Gate decision (with PAYMENT-SIGNATURE) or free REQUEST_SHAPE_VALID_NO_CHARGE quote (when mode='prepare').",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeylessRiskGateDecision"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, and Arc USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX)."
+          }
+        }
+      }
+    },
+    "/api/v1/payments/xlayer-risk-gate": {
+      "post": {
+        "summary": "Keyless x402 v2 Risk Gate on X Layer (eip155:196 USDt0 & USDC) + mode=prepare preflight",
+        "operationId": "postKeylessXlayerRiskGate",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeylessRiskGateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed Risk Gate decision (with PAYMENT-SIGNATURE) or free REQUEST_SHAPE_VALID_NO_CHARGE quote (when mode='prepare').",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeylessRiskGateDecision"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required on X Layer (eip155:196, USDt0 & USDC)."
+          }
+        }
+      }
+    },
+    "/api/v1/payments/crypto-macro-gate": {
+      "get": {
+        "tags": [
+          "Crypto & DeFi Guardrail",
+          "x402 Payments & Risk Gate"
+        ],
+        "summary": "Crypto-Macro Guardrail discovery & x402 v2 challenge (Base, Polygon, Arc, X Layer)",
+        "operationId": "getCryptoMacroGuardrailChallenge",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Endpoint capability metadata and live crypto-macro guardrail schema."
+          },
+          "402": {
+            "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base, Polygon, Arc, and X Layer USDC accepts[]."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Crypto & DeFi Guardrail",
+          "x402 Payments & Risk Gate"
+        ],
+        "summary": "Keyless x402 v2 Crypto-Macro Guardrail for AI Trading, DeFi & Polymarket Agents",
+        "operationId": "postCryptoMacroGuardrail",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeylessRiskGateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ed25519-signed decision with algo_trade_guardrail (KEEP_QUOTING | WIDEN_SPREAD_2X | PULL_QUOTES_PAUSE), Kraken BTC/ETH/SOL & USDC/USDT peg bps, ECB FX, IMF WEO, US Treasury yields, and 24h RSS news_risk_surcharge_bps.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeylessRiskGateDecision"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, Arc, and X Layer USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX)."
+          }
+        }
+      }
     }
   },
   "x-geomacro": {
     "official_api_display_names": {
       "intelligence": "GEOMACRO Intelligence API",
-      "geopolitics": "GEOMACRO Geopolitics API",
-      "macro_fx": "GEOMACRO Macro/FX API",
-      "critical_minerals": "GEOMACRO Critical Minerals API",
+      "risk_gate": "GEOMACRO Commercial Risk Gate API",
       "agent": "GEOMACRO AI Agent API"
     },
     "official_api_catalog": [
@@ -4606,22 +4839,10 @@
         "path": "/api/v1/intelligence/query"
       },
       {
-        "id": "geopolitics",
-        "name": "GEOMACRO Geopolitics API",
+        "id": "risk_gate",
+        "name": "GEOMACRO Commercial Risk Gate API",
         "method": "POST",
-        "path": "/api/v1/intelligence/geopolitics"
-      },
-      {
-        "id": "macro_fx",
-        "name": "GEOMACRO Macro/FX API",
-        "method": "POST",
-        "path": "/api/v1/intelligence/macro-fx"
-      },
-      {
-        "id": "critical_minerals",
-        "name": "GEOMACRO Critical Minerals API",
-        "method": "POST",
-        "path": "/api/v1/intelligence/critical-minerals"
+        "path": "/api/v1/risk-gate"
       },
       {
         "id": "agent",
@@ -4630,6 +4851,11 @@
         "path": "/api/v1/agent"
       }
     ],
+    "official_api_display_urls": {
+      "intelligence": "geomacro.live /api/v1/intelligence/query",
+      "risk_gate": "geomacro.live /api/v1/risk-gate",
+      "agent": "geomacro.live /api/v1/agent"
+    },
     "public_endpoint_catalog": [
       {
         "id": "intelligence",
@@ -4641,43 +4867,20 @@
           "POST"
         ],
         "purpose": "Country, corridor and multi-topic queries through the shared engine.",
-        "access": "GET discovery; POST requires per-request eligibility and x402."
+        "access": "GET discovery; POST requires per-request eligibility and x402.",
+        "display_url": "geomacro.live /api/v1/intelligence/query"
       },
       {
-        "id": "geopolitics",
-        "name": "GEOMACRO Geopolitics API",
+        "id": "risk_gate",
+        "name": "GEOMACRO Commercial Risk Gate API",
         "method": "POST",
-        "path": "/api/v1/intelligence/geopolitics",
+        "path": "/api/v1/risk-gate",
         "methods": [
-          "GET",
           "POST"
         ],
-        "purpose": "Country queries within this category; canonical evidence and payment checks.",
-        "access": "GET discovery; POST requires per-request eligibility and x402."
-      },
-      {
-        "id": "macro_fx",
-        "name": "GEOMACRO Macro/FX API",
-        "method": "POST",
-        "path": "/api/v1/intelligence/macro-fx",
-        "methods": [
-          "GET",
-          "POST"
-        ],
-        "purpose": "Country queries within this category; canonical evidence and payment checks.",
-        "access": "GET discovery; POST requires per-request eligibility and x402."
-      },
-      {
-        "id": "critical_minerals",
-        "name": "GEOMACRO Critical Minerals API",
-        "method": "POST",
-        "path": "/api/v1/intelligence/critical-minerals",
-        "methods": [
-          "GET",
-          "POST"
-        ],
-        "purpose": "Country queries within this category; canonical evidence and payment checks.",
-        "access": "GET discovery; POST requires per-request eligibility and x402."
+        "purpose": "One signed Risk Gate endpoint for geopolitics, macro/FX or critical minerals, selected by category.",
+        "access": "POST requires a customer API key, per-request evidence eligibility and commercial checks.",
+        "display_url": "geomacro.live /api/v1/risk-gate"
       },
       {
         "id": "agent",
@@ -4689,7 +4892,8 @@
           "POST"
         ],
         "purpose": "Discover tools; POST a tool and arguments envelope.",
-        "access": "GET discovery; POST requires per-request eligibility and x402."
+        "access": "GET discovery; POST requires per-request eligibility and x402.",
+        "display_url": "geomacro.live /api/v1/agent"
       },
       {
         "id": "availability",
@@ -4700,7 +4904,8 @@
         ],
         "path": "/api/v1/intelligence/availability",
         "purpose": "Structural baseline preflight. Legacy: one country/topic; explicit Store product: country/corridor digest or full multidimension profile.",
-        "access": "No funds; not current signed risk."
+        "access": "No funds; not current signed risk.",
+        "display_url": "geomacro.live /api/v1/intelligence/availability"
       },
       {
         "id": "pricing",
@@ -4710,7 +4915,8 @@
         ],
         "path": "/api/v1/pricing",
         "purpose": "Exact capability prices and output contracts.",
-        "access": "Public catalog; not a payment offer."
+        "access": "Public catalog; not a payment offer.",
+        "display_url": "geomacro.live /api/v1/pricing"
       },
       {
         "id": "networks",
@@ -4720,7 +4926,8 @@
         ],
         "path": "/api/v1/payments/networks",
         "purpose": "Base, Arc and Polygon native USDC rails.",
-        "access": "Discovery; activation checked separately."
+        "access": "Discovery; activation checked separately.",
+        "display_url": "geomacro.live /api/v1/payments/networks"
       },
       {
         "id": "price_preflight",
@@ -4730,7 +4937,8 @@
         ],
         "path": "/api/v1/payments/preflight",
         "purpose": "Preview a capability, variant and network amount.",
-        "access": "No funds; does not prove deliverability."
+        "access": "No funds; does not prove deliverability.",
+        "display_url": "geomacro.live /api/v1/payments/preflight"
       },
       {
         "id": "outputs",
@@ -4740,7 +4948,8 @@
         ],
         "path": "/api/intelligence/capabilities",
         "purpose": "view=outputs for fields or view=license for terms.",
-        "access": "Public discovery."
+        "access": "Public discovery.",
+        "display_url": "geomacro.live /api/intelligence/capabilities"
       },
       {
         "id": "finds",
@@ -4750,7 +4959,8 @@
         ],
         "path": "/api/v1/finds",
         "purpose": "Derived cards; domain=geopolitics, macro or rare_earth.",
-        "access": "No funds; unscored research, not a signed risk product."
+        "access": "No funds; unscored research, not a signed risk product.",
+        "display_url": "geomacro.live /api/v1/finds"
       },
       {
         "id": "live_structured",
@@ -4761,17 +4971,8 @@
         ],
         "path": "/api/v1/intelligence/live-structured",
         "purpose": "Official observations and open-data measurements by category, country or supported numeric question.",
-        "access": "No funds; reference periods may precede retrieval."
-      },
-      {
-        "id": "risk_indices",
-        "name": "Public Risk Indices",
-        "methods": [
-          "GET"
-        ],
-        "path": "/api/public/risk-indices",
-        "purpose": "Public category indices with publication delay and verification status.",
-        "access": "Website research; current values may be unavailable."
+        "access": "No funds; reference periods may precede retrieval.",
+        "display_url": "geomacro.live /api/v1/intelligence/live-structured"
       },
       {
         "id": "keys",
@@ -4781,7 +4982,8 @@
         ],
         "path": "/api/risk-object-keys",
         "purpose": "Public keys and key lifecycle metadata.",
-        "access": "Public verification metadata."
+        "access": "Public verification metadata.",
+        "display_url": "geomacro.live /api/risk-object-keys"
       },
       {
         "id": "health",
@@ -4791,7 +4993,8 @@
         ],
         "path": "/api/health",
         "purpose": "Runtime status; deep=1 checks product dependencies.",
-        "access": "Diagnostics; HTTP 200 alone is not a payable offer."
+        "access": "Diagnostics; HTTP 200 alone is not a payable offer.",
+        "display_url": "geomacro.live /api/health"
       },
       {
         "id": "mcp",
@@ -4801,7 +5004,8 @@
         ],
         "path": "/api/mcp",
         "purpose": "JSON-RPC initialize, tools/list and tools/call.",
-        "access": "Tool-specific proof verification or governed x402 delivery."
+        "access": "Tool-specific proof verification or governed x402 delivery.",
+        "display_url": "geomacro.live /api/mcp"
       },
       {
         "id": "a2a",
@@ -4811,17 +5015,18 @@
         ],
         "path": "/api/a2a",
         "purpose": "Agent card and protocol routes.",
-        "access": "Discovery; tasks follow their own authentication."
+        "access": "Discovery; tasks follow their own authentication.",
+        "display_url": "geomacro.live /api/a2a"
       }
     ],
     "branding_does_not_change_http_method": true,
-    "pricing_version": "geomacro.capability-usdc.v1",
+    "pricing_version": "geomacro.capability-usdc.v2",
     "pricing": [
       {
         "capability": "structural_country_digest",
         "variants": [
           {
-            "version": "geomacro.capability-usdc.v1",
+            "version": "geomacro.capability-usdc.v2",
             "capability": "structural_country_digest",
             "variant": "standard",
             "amount_usdc": "0.02",
@@ -4831,29 +5036,33 @@
             "included_signed_object_charge": "NOT_APPLICABLE"
           }
         ],
-        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT"
+        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT",
+        "launch_status": "ELIGIBILITY_GATED",
+        "new_sales_allowed": true
       },
       {
         "capability": "structural_corridor_digest",
         "variants": [
           {
-            "version": "geomacro.capability-usdc.v1",
+            "version": "geomacro.capability-usdc.v2",
             "capability": "structural_corridor_digest",
             "variant": "standard",
-            "amount_usdc": "0.05",
-            "amount_atomic": "50000",
+            "amount_usdc": "0.03",
+            "amount_atomic": "30000",
             "currency": "USDC",
             "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
             "included_signed_object_charge": "NOT_APPLICABLE"
           }
         ],
-        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT"
+        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT",
+        "launch_status": "ELIGIBILITY_GATED",
+        "new_sales_allowed": true
       },
       {
         "capability": "structural_country_profile",
         "variants": [
           {
-            "version": "geomacro.capability-usdc.v1",
+            "version": "geomacro.capability-usdc.v2",
             "capability": "structural_country_profile",
             "variant": "standard",
             "amount_usdc": "0.03",
@@ -4863,101 +5072,109 @@
             "included_signed_object_charge": "NOT_APPLICABLE"
           }
         ],
-        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT"
+        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT",
+        "launch_status": "ELIGIBILITY_GATED",
+        "new_sales_allowed": true
       },
       {
         "capability": "structural_corridor_profile",
         "variants": [
           {
-            "version": "geomacro.capability-usdc.v1",
+            "version": "geomacro.capability-usdc.v2",
             "capability": "structural_corridor_profile",
             "variant": "standard",
-            "amount_usdc": "0.08",
-            "amount_atomic": "80000",
+            "amount_usdc": "0.05",
+            "amount_atomic": "50000",
             "currency": "USDC",
             "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
             "included_signed_object_charge": "NOT_APPLICABLE"
           }
         ],
-        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT"
+        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT",
+        "launch_status": "ELIGIBILITY_GATED",
+        "new_sales_allowed": true
       },
       {
         "capability": "intelligence_query",
         "variants": [
           {
-            "version": "geomacro.capability-usdc.v1",
+            "version": "geomacro.capability-usdc.v2",
             "capability": "intelligence_query",
             "variant": "focused",
+            "amount_usdc": "0.02",
+            "amount_atomic": "20000",
+            "currency": "USDC",
+            "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
+            "included_signed_object_charge": "NOT_APPLICABLE"
+          },
+          {
+            "version": "geomacro.capability-usdc.v2",
+            "capability": "intelligence_query",
+            "variant": "standard",
+            "amount_usdc": "0.03",
+            "amount_atomic": "30000",
+            "currency": "USDC",
+            "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
+            "included_signed_object_charge": "NOT_APPLICABLE"
+          },
+          {
+            "version": "geomacro.capability-usdc.v2",
+            "capability": "intelligence_query",
+            "variant": "complex_multi_source",
             "amount_usdc": "0.05",
             "amount_atomic": "50000",
             "currency": "USDC",
             "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
             "included_signed_object_charge": "NOT_APPLICABLE"
-          },
-          {
-            "version": "geomacro.capability-usdc.v1",
-            "capability": "intelligence_query",
-            "variant": "standard",
-            "amount_usdc": "0.10",
-            "amount_atomic": "100000",
-            "currency": "USDC",
-            "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
-            "included_signed_object_charge": "NOT_APPLICABLE"
-          },
-          {
-            "version": "geomacro.capability-usdc.v1",
-            "capability": "intelligence_query",
-            "variant": "complex_multi_source",
-            "amount_usdc": "0.15",
-            "amount_atomic": "150000",
-            "currency": "USDC",
-            "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
-            "included_signed_object_charge": "NOT_APPLICABLE"
           }
         ],
-        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT"
+        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT",
+        "launch_status": "ELIGIBILITY_GATED",
+        "new_sales_allowed": true
       },
       {
         "capability": "signed_risk_object",
         "variants": [
           {
-            "version": "geomacro.capability-usdc.v1",
+            "version": "geomacro.capability-usdc.v2",
             "capability": "signed_risk_object",
             "variant": "existing_valid_signed",
+            "amount_usdc": "0.03",
+            "amount_atomic": "30000",
+            "currency": "USDC",
+            "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
+            "included_signed_object_charge": "NOT_APPLICABLE"
+          },
+          {
+            "version": "geomacro.capability-usdc.v2",
+            "capability": "signed_risk_object",
+            "variant": "newly_qualified_signed",
             "amount_usdc": "0.05",
             "amount_atomic": "50000",
             "currency": "USDC",
             "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
             "included_signed_object_charge": "NOT_APPLICABLE"
-          },
-          {
-            "version": "geomacro.capability-usdc.v1",
-            "capability": "signed_risk_object",
-            "variant": "newly_qualified_signed",
-            "amount_usdc": "0.10",
-            "amount_atomic": "100000",
-            "currency": "USDC",
-            "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
-            "included_signed_object_charge": "NOT_APPLICABLE"
           }
         ],
-        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT"
+        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT",
+        "launch_status": "ELIGIBILITY_GATED",
+        "new_sales_allowed": true
       },
       {
         "capability": "risk_gate_bundle",
         "variants": [
           {
-            "version": "geomacro.capability-usdc.v1",
+            "version": "geomacro.capability-usdc.v2",
             "capability": "risk_gate_bundle",
             "variant": "existing_proof_preflight",
-            "amount_usdc": "0.10",
-            "amount_atomic": "100000",
+            "amount_usdc": "0.05",
+            "amount_atomic": "50000",
             "currency": "USDC",
             "output_contract": "GEOMACRO_DERIVED_STRUCTURED_ONLY",
             "included_signed_object_charge": "INCLUDED_NO_DOUBLE_CHARGE"
           },
           {
-            "version": "geomacro.capability-usdc.v1",
+            "version": "geomacro.capability-usdc.v2",
             "capability": "risk_gate_bundle",
             "variant": "standard",
             "amount_usdc": "0.15",
@@ -4967,7 +5184,7 @@
             "included_signed_object_charge": "INCLUDED_NO_DOUBLE_CHARGE"
           },
           {
-            "version": "geomacro.capability-usdc.v1",
+            "version": "geomacro.capability-usdc.v2",
             "capability": "risk_gate_bundle",
             "variant": "complex_multi_source",
             "amount_usdc": "0.25",
@@ -4977,7 +5194,9 @@
             "included_signed_object_charge": "INCLUDED_NO_DOUBLE_CHARGE"
           }
         ],
-        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT"
+        "availability": "CHECK_LIVE_PROOF_BEFORE_PAYMENT",
+        "launch_status": "COMING_SOON",
+        "new_sales_allowed": false
       }
     ],
     "locked_pricing_endpoint": "/api/v1/pricing",
@@ -5286,7 +5505,143 @@
           }
         },
         "additionalProperties": true
+      },
+      "KeylessRiskGateRequest": {
+        "type": "object",
+        "required": [
+          "country_iso3",
+          "category"
+        ],
+        "properties": {
+          "country_iso3": {
+            "type": "string",
+            "description": "3-letter ISO-3 country code (aliases: country, countryIso3)."
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "GEOPOLITICS",
+              "MACRO_FX",
+              "MACRO",
+              "CRITICAL_MINERALS"
+            ]
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "BASIC",
+              "STANDARD",
+              "COMPLEX"
+            ],
+            "default": "BASIC"
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "base",
+              "polygon",
+              "arc",
+              "xlayer",
+              "eip155:8453",
+              "eip155:137",
+              "eip155:5042",
+              "eip155:196"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "prepare"
+            ],
+            "description": "Optional. Pass 'prepare' for a free HTTP 200 REQUEST_SHAPE_VALID_NO_CHARGE preflight quote without payment."
+          }
+        }
+      },
+      "KeylessRiskGateDecision": {
+        "type": "object",
+        "required": [
+          "ok",
+          "schema",
+          "risk_gate",
+          "decision_signed_payload",
+          "decision_signature_scheme",
+          "decision_signature_key_id",
+          "decision_payload_sha256",
+          "decision_signature_b64",
+          "execution_authorized"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "schema": {
+            "type": "string",
+            "const": "geomacro.progressive-risk-gate-decision.v1"
+          },
+          "risk_gate": {
+            "type": "object"
+          },
+          "tier_deliverables": {
+            "type": "object"
+          },
+          "analyst_brief": {
+            "type": "object"
+          },
+          "decision_signed_payload": {
+            "type": "object",
+            "description": "Canonical sorted-key JSON object signed by Ed25519."
+          },
+          "decision_signature_scheme": {
+            "type": "string",
+            "const": "Ed25519"
+          },
+          "decision_signature_key_id": {
+            "type": "string"
+          },
+          "decision_payload_sha256": {
+            "type": "string"
+          },
+          "decision_signature_b64": {
+            "type": "string"
+          },
+          "usdc_payment_proof": {
+            "type": "object"
+          },
+          "execution_authorized": {
+            "type": "boolean",
+            "const": false
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerApiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "GeoMacro customer API key"
       }
     }
-  }
+  },
+  "externalDocs": {
+    "description": "GeoMacro Documentation, Live Risk Gate & x402 Quickstart",
+    "url": "https://geomacro.live/docs"
+  },
+  "tags": [
+    {
+      "name": "x402 Payments & Risk Gate",
+      "description": "Keyless x402 v2 mainnet USDC pay-per-call risk gates on Base, Polygon, Arc, and X Layer."
+    },
+    {
+      "name": "Crypto & DeFi Guardrail",
+      "description": "Live Kraken BTC/ETH/SOL volatility, USDC/USDT peg deviation, and market-maker posture guardrails."
+    },
+    {
+      "name": "Intelligence & Risk Indices",
+      "description": "Canonical Geopolitics, Macro/FX, and Critical Minerals intelligence across 110+ countries."
+    },
+    {
+      "name": "Agent Discovery & MCP",
+      "description": "MCP, A2A, and OpenAPI machine discovery endpoints."
+    }
+  ]
 }

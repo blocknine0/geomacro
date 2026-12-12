@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createHash,generateKeyPairSync,sign} from "node:crypto";
-import {HOT50_STREAM_TARGETS,HOT50_STREAM_CATEGORIES,planHot50StreamCells,
+import {HOT50_STREAM_TARGETS,NEXT50_STREAM_TARGETS,HOT50_STREAM_CATEGORIES,
+ planHot50StreamCells,planNext50StreamCells,
  projectHot50StreamCell,probeHot50GlobalSearch,runHot50AutonomousStreamTick,
- verifyHot50SignedGroReadbacks,verifyHot50ComplexCell}
+ verifyHot50SignedGroReadbacks,verifyHot50ComplexCell,hot50ResearchTickStatus}
  from "../../workers/control-plane/src/risk-stream-autonomous-hot50.mjs";
 const now=Date.parse("2026-11-12T12:01:00Z"),at=new Date(now-1800000).toISOString();
 const digest=s=>createHash("sha256").update(s).digest("hex");
@@ -13,6 +14,12 @@ const roles={
  MACRO_FX:["OFFICIAL_STATISTICS","MARKET_PRICE"],
  CRITICAL_MINERALS:["TRADE_CUSTOMS","INDEPENDENT_INDUSTRY"]
 };
+test("daily GRO signing or D1 readback failure is visible as a research partial hold",()=>{
+ assert.equal(hot50ResearchTickStatus("GRO_SIGNATURE_READBACK_PASS"),
+  "HOT50_RESEARCH_TICK_D1_READBACK_PASS");
+ assert.equal(hot50ResearchTickStatus("GRO_SIGNING_OR_D1_READBACK_HELD"),
+  "HOT50_RESEARCH_TICK_PARTIAL_HOLD");
+});
 const sample=(category,source,role,root,atTime=at)=>({
  observation_id:digest(category+source),country_iso3:"USA",category,
  event_fingerprint:digest("one same real event "+category),
@@ -31,6 +38,28 @@ test("50 countries x 3 categories are complete, unique, rotating and bounded",()
   for(const x of planHot50StreamCells(now+i*60000))all.add(x.country_iso3+"|"+x.category);
  assert.equal(all.size,150);
  assert.throws(()=>planHot50StreamCells(now,11),/SCAN_PACE_INVALID/);
+});
+test("HOT100 covers 300 country-category cells and NEXT50 can use the global-search probe",async()=>{
+ assert.equal(NEXT50_STREAM_TARGETS.length,150);
+ assert.equal(new Set(NEXT50_STREAM_TARGETS.map(x=>x.country_iso3)).size,50);
+ const next=planNext50StreamCells(75*60000,3);
+ assert.equal(next.length,3);
+ assert(next.every(x=>NEXT50_STREAM_TARGETS.some(y=>y.country_iso3===x.country_iso3&&y.category===x.category)));
+ const target=NEXT50_STREAM_TARGETS[0];
+ const probe=await probeHot50GlobalSearch(target,{now,fetcher:async()=>new Response("<rss></rss>",{
+  status:200,headers:{"content-type":"application/rss+xml"}})});
+ assert.notEqual(probe.status,"SEARCH_CELL_UNAVAILABLE");
+});
+
+test("Telegram watch leads prioritize search without counting as evidence or GRO inputs",()=>{
+ const t=HOT50_STREAM_TARGETS.find(x=>x.country_iso3==="USA"&&x.category==="GEOPOLITICS");
+ const trigger={country_iso3:"USA",category:"geopolitics",published_at:at};
+ const r=projectHot50StreamCell(t,{telegramTriggers:[trigger]},now);
+ assert.equal(r.telegram_watch_trigger_count,1);
+ assert.equal(r.needs_search,true);
+ assert.equal(r.signal_count,0);
+ assert.equal(r.basic_status,"NO_SIGNALS");
+ assert.deepEqual(r.source_lanes,[]);
 });
 test("five discovery lanes and unsigned OSINT remain Basic research only",()=>{
  const t=HOT50_STREAM_TARGETS.find(x=>x.country_iso3==="USA"&&x.category==="GEOPOLITICS");
@@ -91,6 +120,15 @@ test("Google global search saves only hashes, publisher domains and clocks; neve
  assert.equal(r.status,"SEARCH_INDEX_LEADS_FOUND");
  assert.equal(r.leads.length,1);
  assert.equal(r.leads[0].publisher_root_domain,"example.org");
+ const next=await probeHot50GlobalSearch(target,{now:now+20*60000,fetcher:async()=>new Response(xml,{
+  status:200,headers:{"content-type":"application/rss+xml"}
+ })});
+ assert.notEqual(r.topic_bucket_id,next.topic_bucket_id);
+ assert.equal(r.leads[0].lead_id,next.leads[0].lead_id);
+ assert.ok(r.leads[0].topic_tags.length>0);
+ assert.equal(r.leads[0].topic_tags.length<=8,true);
+ assert.ok(Array.isArray(r.leads[0].affected_assets));
+ assert.equal(r.leads[0].affected_assets.length<=8,true);
  const serialized=JSON.stringify(r);
  assert.equal(serialized.includes("Sample fictional"),false);
  assert.equal(serialized.includes("original_publisher_text"),false);
@@ -144,6 +182,32 @@ test("full tick batches metadata-only discoveries and independently readbacks Ba
  assert.equal(receipt.commercial_release_unchanged,true);
  assert.equal(transientWrites,2);
  assert(transientReads>=2);
+});
+
+test("HOT100 tick includes three rotating NEXT50 cells and reports 300 total cells",async()=>{
+ const saved=new Map();
+ const db={prepare(sql){return {sql,args:[],bind(...args){this.args=args;return this;},
+  async all(){return {results:[]};},
+  async first(){return saved.get(this.args[0]+"|"+this.args[1])??null;}};},
+  async batch(statements){
+   for(const statement of statements){
+    if(statement.sql.includes("risk_stream_hot50_cell_snapshots(")){
+     const a=statement.args;saved.set(a[0]+"|"+a[1],{signal_count:a[3],
+      basic_status:a[7],standard_status:a[8],last_search_status:a[11],
+      original_publisher_text_included:0,commercial_release_authorized:0});
+    }
+   }
+   return statements.map(()=>({success:true}));
+  }};
+ const env={DB:db,RISK_STREAM_HOT50_AUTONOMOUS_ENABLED:"1",
+  RISK_STREAM_ACTIVE:"1",STREAM_INGESTION_ENABLED:"true",
+  RISK_GATE_COUNTRY_SCOPE:"HOT50",RISK_STREAM_HOT100_ENABLED:"1"};
+ const receipt=await runHot50AutonomousStreamTick(env,{now,perTick:1,
+  fetcher:async()=>new Response("",{status:429})});
+ assert.equal(receipt.cells_checked,4);
+ assert.equal(receipt.total_cells,300);
+ const nextKeys=planNext50StreamCells(now,3).map(x=>x.country_iso3+"|"+x.category);
+ assert(nextKeys.every(key=>saved.has(key)));
 });
 
 for(const category of categories)test(category+" actual Ed25519 GRO readback is pinned to the two independently attested source IDs",async()=>{

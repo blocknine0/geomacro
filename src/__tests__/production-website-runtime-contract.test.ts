@@ -34,7 +34,7 @@ describe("production website runtime contract", () => {
     expect(hook).not.toContain("GLOBAL_RISK_EDGE_URL");
     expect(edgeReader).toContain("backblaze-b2-risk-indices-edge");
     expect(edgeReader).toContain("geomacro-risk-indices.daspallab202391.workers.dev/risk-indices");
-    expect(api).toContain("readRiskIndicesEdge");
+    expect(api).toContain("readGeoMacroNewsSeverityRiskIndices");
     expect(api).not.toContain("readGlobalRiskEdge");
     expect(api).not.toContain("riskIndicesFromGlobalRisk");
     expect(api).not.toContain("readB2PublicRisk");
@@ -123,7 +123,8 @@ describe("production website runtime contract", () => {
     expect(intelligence).toContain("component: StatelessWebsiteIntelligencePage");
     expect(event).toContain("[event-route] preload failed; rendering unavailable state");
     expect(event).toContain("return null");
-    expect(intelligence).toContain("Risk Indices temporarily unavailable");
+    expect(intelligence).not.toContain("Risk Indices temporarily unavailable");
+    expect(intelligence).toContain("Risk domains");
   });
 
   it("binds final website acceptance to exact-source lock, evidence time and mirror parity", () => {

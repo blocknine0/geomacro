@@ -7,7 +7,7 @@ import {
 
 const NOW=Date.parse("2026-10-20T17:00:00.000Z");
 const TOKEN="f".repeat(64),RESEARCH_TOKEN="a".repeat(64);
-const base=JSON.parse(readFileSync("docs/partners/predge/risk-gate-request.json","utf8"));
+const base=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
 const corridor=JSON.parse(readFileSync("docs/partners/predge/risk-gate-corridor-request.json","utf8"));
 const signedTest=JSON.parse(readFileSync("docs/partners/predge/gro-signed-test-vector.json","utf8"));
 const canonical=v=>v===null||typeof v!=="object"?JSON.stringify(v):
@@ -60,10 +60,11 @@ const req=(payload=base,token=TOKEN)=>new Request(
 describe("Supabase-free Predge Risk Gate v1 migration",()=>{
  it("accepts exact supported external parser shapes, excludes spoofed hashes",()=>{
    expect(parseRequest(base,NOW)?.subject).toEqual({type:"country",id:"USA"});
-   expect(parseRequest(corridor,NOW)?.subject).toEqual({type:"corridor",id:"IND>ARE"});
+   expect(parseRequest({...corridor,tier:"standard"},NOW)?.subject).toEqual({type:"corridor",id:"IND>ARE"});
    expect(parseRequest({...base,subject:{type:"country",id:"USA"}},NOW)).toBeNull();
    expect(parseRequest({...base,content_hash:"a".repeat(64)},NOW)).toBeNull();
    expect(parseRequest({...base,context_sha256:"a".repeat(64)},NOW)).toBeNull();
+   expect(parseRequest({...base,tier:undefined} as unknown as typeof base,NOW)).toBeNull();
    expect(parseRequest({...base,policy:{...base.policy,continue_max_score:80}},NOW)).toBeNull();
  });
  it("rejects absent/reused/exposed/wrong tokens before any DB access",async()=>{
@@ -79,9 +80,14 @@ describe("Supabase-free Predge Risk Gate v1 migration",()=>{
  });
  it("missing GRO no longer triggers the legacy GRO-specific 503 branch",async()=>{
    const d=db(),e=env(d);
+   // This is the legacy free/pilot contract. The shared integration fixture is
+   // now explicitly Addendum v2 and must be rejected by the v1 endpoint before
+   // evidence lookup; give this test the legacy policy so it reaches the GRO
+   // infrastructure path it is intended to exercise.
+   const legacyPayload={...base,policy:{...base.policy,policy_id:"predge-free-pilot-review-only"}};
    // Fixture has no decision Ed25519 signer or HMAC audit secret, so its
    // protected runtime must fail for infrastructure, not missing GRO.
-   const response=await predgeRiskGateD1(req(),e,NOW);
+   const response=await predgeRiskGateD1(req(legacyPayload),e,NOW);
    const body=await response.json();
    expect(response.status).toBe(503);
    expect(body.error).not.toBe("CURRENT_SIGNED_GRO_UNAVAILABLE");
@@ -119,7 +125,7 @@ describe("Supabase-free Predge Risk Gate v1 migration",()=>{
    const sql=readFileSync("workers/control-plane/migrations/0020_predge_risk_gate_d1.sql","utf8");
    expect(route).toContain("forwardRiskGateToD1");
    expect(route).not.toContain("handleCommercialExternalRiskGateRequest");
-   expect(index).toContain("predgeRiskGateD1(request,env)");
+   expect(index).toContain('observedPredgeResponse(request,env,"v1",predgeRiskGateD1)');
    expect(worker).toContain("evaluateRiskGate(parsed,gro,new Date(now))");
    expect(worker.indexOf("if(!gro)return fail")).toBeLessThan(worker.indexOf("INSERT OR IGNORE INTO risk_gate_d1_requests"));
    expect(sql).toContain("risk_gate_d1_quota");

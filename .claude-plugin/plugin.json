@@ -1,0 +1,21 @@
+{
+  "name": "geomacro",
+  "version": "1.0.0",
+  "description": "Explainable pre-execution Risk Gate and global risk intelligence across Geopolitics, Macro / FX, and Critical Minerals (100+ countries, Ed25519-signed verdicts, MCP + x402).",
+  "author": {
+    "name": "GeoMacro",
+    "url": "https://geomacro.live"
+  },
+  "homepage": "https://geomacro.live/risk-gate",
+  "repository": "https://github.com/blocknine0/geomacro",
+  "license": "MIT",
+  "keywords": [
+    "risk-gate",
+    "geopolitics",
+    "macro-fx",
+    "critical-minerals",
+    "x402",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json"
+}

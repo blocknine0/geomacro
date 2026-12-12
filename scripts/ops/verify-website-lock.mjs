@@ -32,7 +32,10 @@ const GLOBAL_RISK_FROZEN_PATHS = [
 ];
 
 function git(args) {
-  return execFileSync("git", args, { encoding: "utf8" }).trim();
+  return execFileSync("git", args, {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "ignore"],
+  }).trim();
 }
 
 function requireCommit(commit, label) {
@@ -175,6 +178,56 @@ const approvedPricing = [
   config.approved_verified_historical_indices_20261106,
   // Founder-approved Store/API price-credit parity; exact two source blobs only.
   config.approved_store_api_credit_parity_20261108,
+  // Explicit 2026-11-14 owner-authorized retirement of only the public /risk-indices page.
+  // Exact immutable source blobs; all other website and Global Risk locks remain active.
+  config.approved_risk_indices_page_retirement_20261114,
+  config.approved_pricing_credit_risk_gate_20261116,
+  // PR #4175: pin only the exact Risk Gate monthly pack presentation blobs.
+  config.approved_pricing_risk_gate_packs_20261123,
+  // Pin the exact mainnet USDC checkout UI; the Worker acceptance gates remain separate.
+  config.approved_live_mainnet_usdc_checkout_20261124,
+  // Pin only the exact pricing tab and low-barrier presentation blobs.
+  config.approved_pricing_tabbed_sections_20261123,
+  // Owner-requested Intelligence freshness and Risk Gate conversion copy;
+  // authorize only the exact route and desk component blobs in this PR.
+  config.approved_intelligence_risk_gate_conversion_20261116,
+  // Source-neutral Private OSINT watch projection and explicit unverified card label.
+  config.approved_private_osint_website_projection_20261116,
+  config.approved_pricing_focused_packs_sync_20261204,
+  config.approved_ecosystem_blog_proof_20261207,
+  config.approved_blog_verified_share_x_conversion_20261209,
+  config.approved_ui_emdash_and_box_cleanup_20261211,
+  // Exact owner-authorized concrete Intelligence cards and Store & API CTA.
+  config.approved_concrete_intelligence_findings_20261116,
+  // Pin exact protected website blobs that were already on current main.
+  config.approved_current_main_website_blob_carryforward_20261116,
+  // PR #4072: approve only the exact Ask chat UI blobs; all other locks remain active.
+  config.approved_ask_conversational_ux_20261117,
+  // Exact 2026-11-16 owner-authorized transformative OSINT and Store/API copy;
+  // only the explicitly listed presentation blobs are admitted.
+  config.approved_transformative_osint_riskstream_conversion_20261116,
+  // Founder-requested recovery of the currently merged Intelligence presentation: exact immutable blobs only.
+  config.approved_intelligence_live_teaser_current_blobs_20261122,
+  // Exact authorized docs, route-loading, and customer-care presentation blobs.
+  config.approved_website_polish_docs_20261123,
+  // Exact authorized current pricing, agent access, Risk Gate, and footer presentation.
+  config.approved_pricing_agent_access_refresh_20261124,
+  config.approved_main_presentation_carryforward_20261125,
+  config.approved_transparent_customer_dashboard_20261125,
+  config.approved_seo_indexnow_20261126,
+  config.approved_risk_gate_live_copy_20261126,
+  config.approved_aeo_llms_robots_20261128,
+  config.approved_agent_diagnostics_20261129,
+  config.approved_openapi_json_20261129,
+  config.approved_llms_live_status_20261130,
+  config.approved_readme_mermaid_20261130,
+  config.approved_pricing_copy_live_20261130,
+  config.approved_hide_stale_sep16_banner_20261130,
+  config.approved_institutional_live_copy_20261201,
+  config.approved_centralize_pricing_redirect_20261202,
+  config.approved_x402_live_discovery_20261201,
+  config.approved_erc8004_registration_20261202,
+  config.approved_risk_gate_4chain_live_20261203,
 ];
 // Each explicit founder approval is limited to EXACT committed blob content,
 // not a wildcard route or a mutable baseline. Future UI changes require a

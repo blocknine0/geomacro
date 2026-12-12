@@ -32,6 +32,8 @@ const PATHS = new Set([
   "/v1/public/source-runtime-context",
   "/v1/public/source-pulse-30m",
   "/v1/public/intelligence-overlay",
+  "/v1/public/geomacro-certified-news-severity-gri",
+  "/v1/public/geomacro-news-severity-risk-indices",
 ]);
 const PAGED_NEWS_PATHS = new Set([
   "/v1/public/website-derived-news",
@@ -52,11 +54,17 @@ const HIGH_READ_DERIVED_PATHS=new Set([
   "/v1/public/website-derived-news-html",
   "/v1/public/derived-structural-72h",
 ]);
-const ttlForPath=pathname=>
-  pathname.startsWith("/api/v1/feed/")?60:
-  pathname==="/v1/public/website-derived-news-bundle"?PUBLIC_FREE_D1_BUNDLE_TTL_SECONDS:
-  HIGH_READ_DERIVED_PATHS.has(pathname)?PUBLIC_FREE_D1_DERIVED_TTL_SECONDS:
-  PUBLIC_FREE_D1_TTL_SECONDS;
+const BUNDLE_TTL_PATHS=new Set([
+  "/v1/public/website-derived-news-bundle",
+  "/v1/public/geomacro-certified-news-severity-gri",
+  "/v1/public/geomacro-news-severity-risk-indices",
+]);
+const ttlForPath=pathname=>{
+  if(pathname.startsWith("/api/v1/feed/"))return 60;
+  if(BUNDLE_TTL_PATHS.has(pathname))return PUBLIC_FREE_D1_BUNDLE_TTL_SECONDS;
+  if(HIGH_READ_DERIVED_PATHS.has(pathname))return PUBLIC_FREE_D1_DERIVED_TTL_SECONDS;
+  return PUBLIC_FREE_D1_TTL_SECONDS;
+};
 const UNIFIED_EVENT_QUERY=/^category=(conflict|macro_economics|commodities|sanctions|macro|geopolitics|critical_minerals|rare_earth)&min_credibility=(0\.1|0\.5|0\.7|1)$/u;
 // Per-isolate single-flight avoids the D1 read stampede between a cache miss
 // and the cache PUT. Cache API remains authoritative across requests/POPs.
@@ -109,7 +117,11 @@ export async function readPublicFreeD1Cached(request,calculate,{
   if(swr===true)return withPublicEdgeCache(request,calculate,{
     cache,waitUntil,eligible:eligiblePublicFreeD1CacheRequest,
     ttlSeconds:ttlForPath(new URL(request.url).pathname),
-    staleSeconds:ttlForPath(new URL(request.url).pathname)>=300?60:120,
+    staleSeconds:ttlForPath(new URL(request.url).pathname)>=300?60:
+      ["/v1/public/website-derived-news-immediate",
+       "/v1/public/website-derived-news-bundle",
+       "/v1/public/geomacro-certified-news-severity-gri",
+       "/v1/public/geomacro-news-severity-risk-indices"].includes(new URL(request.url).pathname)?300:120,
     tag:"geomacro-public-d1",
   });
   if(!eligiblePublicFreeD1CacheRequest(request)||!cache)

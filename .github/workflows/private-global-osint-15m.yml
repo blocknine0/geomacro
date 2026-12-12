@@ -22,6 +22,14 @@ on:
       - "scripts/lib/hot-50-country-watch.mjs"
       - "scripts/lib/hot-50-country-watch.test.mjs"
       - "config/hot-50-four-lane-source-crosswalk.v1.json"
+      - "config/hot50-pinned-backup-sources.v1.json"
+      - "scripts/lib/private-osint-15m-collector.test.mjs"
+      - "scripts/lib/private-osint-held-public-projection.mjs"
+      - "scripts/lib/private-osint-held-public-projection.test.mjs"
+      - "scripts/tests/private-osint-held-public-publication.test.mjs"
+      - "scripts/ops/private-osint-stage-held.ts"
+      - "scripts/ops/publish-permanent-derived-news-archive.mjs"
+      - "scripts/ops/publish-permanent-derived-news-archive.test.mjs"
       - "config/hot-50-new-official-atom-sources.v1.json"
       - "scripts/lib/hot-50-google-news-category.mjs"
       - "scripts/lib/hot-50-four-lane-source-crosswalk.mjs"
@@ -58,6 +66,12 @@ on:
       - "workers/control-plane/migrations/0028_private_osint_15m_durable.sql"
       - "scripts/ops/private-osint-15m-tick.ts"
       - "scripts/ops/phase2i-source-only-raw-tick.ts"
+      - "scripts/ops/collect-risk-stream-feed-extensions.mjs"
+      - "scripts/lib/rights-redacted-speed-radar.mjs"
+      - "scripts/ops/append-telegram-speed-radar.mjs"
+      - "scripts/tests/hot50-two-lane-rights.test.mjs"
+      - "scripts/tests/risk-stream-collector-candidate-sidecars.test.mjs"
+      - "scripts/tests/risk-stream-collector-handoff.test.mjs"
       - "scripts/ops/phase2i-source-queue-extra-drain.ts"
       - "scripts/tests/phase2i-idle-source-drain-contract.test.mjs"
       - "scripts/ops/preload-phase2i-encrypted-backlog.mjs"
@@ -171,6 +185,8 @@ on:
       - "scripts/lib/hot-50-country-watch.mjs"
       - "scripts/lib/hot-50-country-watch.test.mjs"
       - "config/hot-50-four-lane-source-crosswalk.v1.json"
+      - "config/hot50-pinned-backup-sources.v1.json"
+      - "scripts/lib/private-osint-15m-collector.test.mjs"
       - "config/hot-50-new-official-atom-sources.v1.json"
       - "scripts/lib/hot-50-google-news-category.mjs"
       - "scripts/lib/hot-50-four-lane-source-crosswalk.mjs"
@@ -285,11 +301,17 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "24"
+      - name: Public D1 cache and materialization regression tests
+        run: |
+          set -euo pipefail
+          node --test scripts/tests/three-domain-continuity-single-scan.test.mjs scripts/tests/news-product-factory.test.mjs scripts/tests/d1-quota-reset-recovery-workflow.test.mjs scripts/tests/public-free-d1-cache.test.mjs scripts/tests/public-news-r2-offload.test.mjs scripts/tests/attribute-d1-query-insights.test.mjs scripts/tests/private-osint-ring-cardinality.test.mjs scripts/tests/native-country-repair-worklist.test.mjs scripts/tests/check-derived-journal-overcap.test.mjs scripts/tests/materialized-public-news-pages.test.mjs scripts/tests/website-derived-cap-compaction.test.mjs scripts/tests/refresh-public-news-pages-under-quota.test.mjs scripts/tests/public-materialized-worker-import.test.mjs scripts/tests/verify-public-d1-materialization-live.test.mjs scripts/tests/materialized-origin-owner-route.test.mjs scripts/tests/summarize-d1-reads-insights.test.mjs scripts/tests/verify-private-source-directory-production.test.mjs
       - name: Offline source and privacy tests
         run: |
           set -euo pipefail
-          node --test scripts/tests/direct20m-source-health-proof.test.mjs
-          node --test scripts/tests/phase2i-source-only-governor.test.mjs
+          node --test scripts/tests/hot50-two-lane-rights.test.mjs scripts/tests/risk-stream-collector-candidate-sidecars.test.mjs scripts/tests/risk-stream-collector-handoff.test.mjs
+          node --test scripts/tests/direct20m-source-health-proof.test.mjs scripts/tests/private-osint-three-category-live-receipt.test.mjs
+          node --check scripts/ops/assert-private-osint-three-category-live-receipt.mjs
+          node --test scripts/tests/phase2i-source-only-governor.test.mjs scripts/tests/auxiliary-osint-projection.test.mjs
           node --test scripts/tests/source-only-website-handoff.test.mjs
           node --test scripts/tests/phase2i-osint-source-heartbeat.test.mjs
           node --check scripts/lib/phase2i-single-sweep-original-index.mjs
@@ -363,6 +385,8 @@ jobs:
       maintenance: ${{ steps.budget.outputs.maintenance }}
       source_intake: ${{ steps.budget.outputs.source_intake }}
       source_intake_max_new_rows: ${{ steps.budget.outputs.source_intake_max_new_rows }}
+      risk_stream_sidecar_admitted: ${{ steps.budget.outputs.risk_stream_sidecar_admitted }}
+      risk_stream_sidecar_observed_rows_written: ${{ steps.budget.outputs.risk_stream_sidecar_observed_rows_written }}
       state: ${{ steps.budget.outputs.state }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -377,7 +401,9 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_BILLING_READ_TOKEN: ${{ secrets.CLOUDFLARE_BILLING_READ_TOKEN }}
+          GEOMACRO_D1_PLAN_TIER: ${{ vars.GEOMACRO_D1_PLAN_TIER }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID || secrets.D1_DATABASE_ID }}
         run: node scripts/ops/plan-d1-bundled-work.mjs
       - name: Clearly mark held collector cycles without inventing source news
         if: steps.budget.outputs.critical != 'true' || steps.budget.outputs.research != 'true'
@@ -385,6 +411,65 @@ jobs:
           D1_ADMISSION_STATE: ${{ steps.budget.outputs.state }}
         run: |
           echo "::notice::D1_BUDGET_ADMISSION_${D1_ADMISSION_STATE}; held source jobs are not completed ingestion. No records or coverage counts invented."
+
+  risk-stream-sidecar:
+    # When source_intake is admitted, the bounded collect-source-intake-only
+    # job performs this same receipt-gated sidecar inline; do not run a second
+    # collector/emitter for one quota observation.
+    name: Paid-cap-admitted licensed Risk Stream candidates
+    needs: [verify, quota-admission]
+    if: >-
+      needs.quota-admission.result == 'success' &&
+      needs.quota-admission.outputs.risk_stream_sidecar_admitted == 'true' &&
+      needs.quota-admission.outputs.source_intake != 'true' &&
+      github.repository == 'blocknine0/geomacro' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "24"
+      - name: Verify live Risk Stream Queue consumer binding before collector admission
+        id: risk-stream-queue
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/ops/verify-risk-stream-queue-provider.mjs
+      - name: Collect source-rights-verified candidate sidecar
+        if: steps.risk-stream-queue.outputs.verified == 'true'
+        env:
+          GEOMACRO_RISK_STREAM_CANDIDATES_FILE: ${{ runner.temp }}/geomacro-risk-stream-candidates.jsonl
+          RELIEFWEB_APPROVED_APPNAME: ${{ secrets.RELIEFWEB_APPROVED_APPNAME }}
+        run: node scripts/ops/collect-risk-stream-feed-extensions.mjs --collector private --output "$GEOMACRO_RISK_STREAM_CANDIDATES_FILE"
+      - name: Dual-attest and admit licensed candidates under daily D1 cap
+        if: steps.risk-stream-queue.outputs.verified == 'true'
+        env:
+          GEOMACRO_RISK_STREAM_CANDIDATES_FILE: ${{ runner.temp }}/geomacro-risk-stream-candidates.jsonl
+          GEOMACRO_RISK_STREAM_D1_CAP_REQUIRED: "true"
+          GEOMACRO_RISK_STREAM_D1_CAP_ADMITTED: "true"
+          GEOMACRO_RISK_STREAM_D1_DAILY_WRITES: ${{ needs.quota-admission.outputs.risk_stream_sidecar_observed_rows_written }}
+          CONTROL_PLANE_URL: https://geomacro-control-plane.daspallab202391.workers.dev
+          CONTROL_PLANE_TOKEN: ${{ secrets.CONTROL_PLANE_TOKEN || secrets.GEOMACRO_COMMERCE_LEDGER_TOKEN }}
+          ROOT_LEDGER_TOKEN: ${{ secrets.GEOMACRO_COMMERCE_LEDGER_TOKEN }}
+          GEOMACRO_EXPECTED_CONTROL_PLANE_SOURCE_SHA: ${{ vars.GEOMACRO_STEP3_REVIEWED_SHA || github.sha }}
+          RISK_STREAM_MACHINE_FACTS_SPKI_B64: ${{ secrets.RISK_STREAM_MACHINE_FACTS_SPKI_B64 }}
+          RISK_STREAM_MACHINE_RIGHTS_SPKI_B64: ${{ secrets.RISK_STREAM_MACHINE_RIGHTS_SPKI_B64 }}
+          RISK_STREAM_QUEUE_PROVIDER_ID: ${{ steps.risk-stream-queue.outputs.queue_id }}
+          RISK_STREAM_QUEUE_PROVIDER_RECEIPT_SHA256: ${{ steps.risk-stream-queue.outputs.receipt_sha256 }}
+        run: node scripts/ops/emit-risk-stream-collector-sidecar.mjs
+      - name: Remove transient licensed candidate sidecar
+        if: always()
+        env:
+          GEOMACRO_RISK_STREAM_CANDIDATES_FILE: ${{ runner.temp }}/geomacro-risk-stream-candidates.jsonl
+          GEOMACRO_RISK_STREAM_RADAR_FILE: ${{ runner.temp }}/geomacro-risk-stream-radar.json
+        run: rm -f -- "$GEOMACRO_RISK_STREAM_CANDIDATES_FILE" "$GEOMACRO_RISK_STREAM_RADAR_FILE"
 
   live-source-probe:
     name: Read-only live OSINT category and 195x3 source-health probe
@@ -465,8 +550,10 @@ jobs:
           retention-days: 7
 
   collect-private:
-    # Only a human dispatch may run the legacy full 768-item research
-    # pipeline; daily scheduled ingestion uses five-row micro-bundles.
+    # Only a human dispatch with the research lane admitted may run the legacy
+    # full 768-item research pipeline. A CRITICAL_ONLY dispatch must use the
+    # bounded collect-source-intake-only path below, which carries the provider
+    # max-row admission and can emit the admitted Risk Stream sidecar.
     # Serialize D1 source writes with the five-minute fastlane; never
     # oversubscribe the same non-atomic Cloudflare Free budget in parallel.
     concurrency:
@@ -524,6 +611,8 @@ jobs:
       github.repository == 'blocknine0/geomacro' &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' &&
+        needs.quota-admission.outputs.research != 'true') ||
        (github.event_name == 'workflow_run' &&
         (github.event.workflow_run.name == 'Deploy D1 Control Plane' ||
          github.event.workflow_run.name == 'Website Derived News Continuity' ||
@@ -533,6 +622,7 @@ jobs:
         github.event.workflow_run.head_repository.full_name == 'blocknine0/geomacro'))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    # Production-scoped credentials and vars are required by the sidecar emitter below.
     environment: production
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -589,6 +679,7 @@ jobs:
           GEOMACRO_SOURCE_WEBSITE_HANDOFF: ${{ runner.temp }}/geomacro-source-website-handoff.json
           GEOMACRO_PHASE2I_PRIOR_QUEUE: ${{ runner.temp }}/phase2i-previous-source-queue.json
           GEOMACRO_PHASE2I_QUEUE_CIPHERTEXT: ${{ runner.temp }}/phase2i-ciphertext/queue.json
+          GEOMACRO_RISK_STREAM_RADAR_FILE: ${{ runner.temp }}/geomacro-risk-stream-radar.json
           GEOMACRO_PHASE2I_DURABLE_URL: ${{ vars.GEOMACRO_PHASE2I_DURABLE_URL }}
           GEOMACRO_PHASE2I_DURABLE_TOKEN: ${{ secrets.GEOMACRO_PHASE2I_DURABLE_TOKEN }}
           PHASE2I_PROVIDER_SOURCE_INTAKE: ${{ needs.quota-admission.outputs.source_intake }}
@@ -600,13 +691,56 @@ jobs:
         run: |
           set -euo pipefail
           bun scripts/ops/phase2i-source-only-raw-tick.ts
+      - name: Verify live Risk Stream Queue consumer binding before collector admission
+        id: risk-stream-queue
+        if: needs.quota-admission.outputs.risk_stream_sidecar_admitted == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/ops/verify-risk-stream-queue-provider.mjs
+      - name: Prioritize approved Lane A feeds from recent redacted Telegram watch metadata
+        if: needs.quota-admission.outputs.risk_stream_sidecar_admitted == 'true' && steps.risk-stream-queue.outputs.verified == 'true'
+        env:
+          CONTROL_PLANE_URL: https://geomacro-control-plane.daspallab202391.workers.dev
+          CONTROL_PLANE_TOKEN: ${{ secrets.CONTROL_PLANE_TOKEN || secrets.GEOMACRO_COMMERCE_LEDGER_TOKEN }}
+          GEOMACRO_RISK_STREAM_RADAR_FILE: ${{ runner.temp }}/geomacro-risk-stream-radar.json
+        run: node scripts/ops/append-telegram-speed-radar.mjs
+      - name: Build item-license-verified sidecar from standard Atom RSS or JSON entries
+        if: needs.quota-admission.outputs.risk_stream_sidecar_admitted == 'true' && steps.risk-stream-queue.outputs.verified == 'true'
+        env:
+          GEOMACRO_RISK_STREAM_CANDIDATES_FILE: ${{ runner.temp }}/geomacro-risk-stream-candidates.jsonl
+          GEOMACRO_RISK_STREAM_RADAR_FILE: ${{ runner.temp }}/geomacro-risk-stream-radar.json
+          RELIEFWEB_APPROVED_APPNAME: ${{ secrets.RELIEFWEB_APPROVED_APPNAME }}
+        run: node scripts/ops/collect-risk-stream-feed-extensions.mjs --collector private --radar-file "$GEOMACRO_RISK_STREAM_RADAR_FILE" --output "$GEOMACRO_RISK_STREAM_CANDIDATES_FILE"
+      - name: Emit only verified-original candidate sidecars through facts and rights attesters
+        if: needs.quota-admission.outputs.risk_stream_sidecar_admitted == 'true' && steps.risk-stream-queue.outputs.verified == 'true'
+        env:
+          GEOMACRO_RISK_STREAM_CANDIDATES_FILE: ${{ runner.temp }}/geomacro-risk-stream-candidates.jsonl
+          GEOMACRO_RISK_STREAM_D1_CAP_REQUIRED: "true"
+          GEOMACRO_RISK_STREAM_D1_CAP_ADMITTED: "true"
+          GEOMACRO_RISK_STREAM_D1_DAILY_WRITES: ${{ needs.quota-admission.outputs.risk_stream_sidecar_observed_rows_written }}
+          CONTROL_PLANE_URL: https://geomacro-control-plane.daspallab202391.workers.dev
+          CONTROL_PLANE_TOKEN: ${{ secrets.CONTROL_PLANE_TOKEN || secrets.GEOMACRO_COMMERCE_LEDGER_TOKEN }}
+          ROOT_LEDGER_TOKEN: ${{ secrets.GEOMACRO_COMMERCE_LEDGER_TOKEN }}
+          RISK_STREAM_MACHINE_FACTS_SPKI_B64: ${{ secrets.RISK_STREAM_MACHINE_FACTS_SPKI_B64 }}
+          RISK_STREAM_MACHINE_RIGHTS_SPKI_B64: ${{ secrets.RISK_STREAM_MACHINE_RIGHTS_SPKI_B64 }}
+          GEOMACRO_EXPECTED_CONTROL_PLANE_SOURCE_SHA: ${{ vars.GEOMACRO_STEP3_REVIEWED_SHA || github.sha }}
+          RISK_STREAM_QUEUE_PROVIDER_ID: ${{ steps.risk-stream-queue.outputs.queue_id }}
+          RISK_STREAM_QUEUE_PROVIDER_RECEIPT_SHA256: ${{ steps.risk-stream-queue.outputs.receipt_sha256 }}
+        run: node scripts/ops/emit-risk-stream-collector-sidecar.mjs
+      - name: Remove transient licensed candidate sidecar
+        if: always()
+        env:
+          GEOMACRO_RISK_STREAM_CANDIDATES_FILE: ${{ runner.temp }}/geomacro-risk-stream-candidates.jsonl
+          GEOMACRO_RISK_STREAM_RADAR_FILE: ${{ runner.temp }}/geomacro-risk-stream-radar.json
+        run: rm -f -- "$GEOMACRO_RISK_STREAM_CANDIDATES_FILE" "$GEOMACRO_RISK_STREAM_RADAR_FILE"
       - name: Record every actual source ID state and independently verified D1 ACK
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: geomacro-sourcewise-health-admitted-${{ github.run_id }}
           path: ${{ runner.temp }}/geomacro-direct20m-source-proof.json
-          retention-days: 2
+          retention-days: 7
           if-no-files-found: warn
       - name: Persist only AES-GCM ciphertext for the next admitted source cycle
         if: vars.GEOMACRO_PHASE2I_DURABLE_URL == ''
@@ -617,6 +751,13 @@ jobs:
           if-no-files-found: error
           retention-days: 3
           compression-level: 0
+      - name: Require all three source-category transport checks (not all feeds healthy)
+        # AFTER real source readback and AES-GCM ciphertext upload: a missing
+        # category may fail this run without destroying preserved source data.
+        # Denied/empty feeds remain honestly degraded, never fake live news.
+        run: |
+          set -euo pipefail
+          node scripts/ops/assert-private-osint-three-category-live-receipt.mjs < "$RUNNER_TEMP/geomacro-direct20m-source-proof.json"
       - name: Remove unencrypted prior queue from protected runner
         if: always()
         env:
@@ -705,9 +846,9 @@ jobs:
           const expectedDaily=JSON.parse(readFileSync(asset+'daily-highlights.json','utf8'));
           const base='https://geomacro-public-finds-archive.daspallab202391.workers.dev';
           const read=async path=>{
-            const response=await fetch(base+path,{
+            const response=await fetch(base+path+'?readback='+Date.now()+'-'+Math.random().toString(36).slice(2),{
               headers:{Accept:'application/json','Cache-Control':'no-cache'},
-              signal:AbortSignal.timeout(9_000),redirect:'error',
+              signal:AbortSignal.timeout(9_000),redirect:'error',cache:'no-store',
             });
             if(!response.ok)throw Error('SOURCE_WEBSITE_STATIC_HTTP_'+response.status);
             return response.json();
@@ -751,9 +892,11 @@ jobs:
 
 
   stage-private-sources-when-d1-held:
+    # A source_intake=true admission is handled by the bounded source-only job
+    # above; this D1-held fallback is only for cycles without that admission.
     name: Preserve actual native-dated source observations when canonical D1 is held
     concurrency:
-      group: geomacro-private-osint-held-publisher-fetch
+      group: geomacro-permanent-news-publication
       cancel-in-progress: false
     needs: [verify, quota-admission]
     if: >-
@@ -767,8 +910,10 @@ jobs:
         github.event.workflow_run.head_branch == 'main' &&
         github.event.workflow_run.head_repository.full_name == 'blocknine0/geomacro'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     environment: production
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -781,9 +926,80 @@ jobs:
         env:
           GEOMACRO_OSINT_SPOOL_ADMISSION: "HELD"
           GEOMACRO_COMMERCE_LEDGER_TOKEN: ${{ secrets.GEOMACRO_COMMERCE_LEDGER_TOKEN }}
+          GEOMACRO_OSINT_PUBLIC_CANDIDATES_FILE: ${{ runner.temp }}/geomacro-held-public-candidates.json
         run: |
           set -euo pipefail
           bun scripts/ops/private-osint-stage-held.ts
+      - name: Publish source-neutral Private OSINT cards to the existing static Website Intelligence archive
+        id: held-publication
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RUNNER_TEMP: ${{ runner.temp }}
+          GEOMACRO_PUBLIC_ARCHIVE_ZERO_D1: "1"
+          GEOMACRO_HELD_PUBLIC_CANDIDATES_FILE: ${{ runner.temp }}/geomacro-held-public-candidates.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$GEOMACRO_HELD_PUBLIC_CANDIDATES_FILE" || {
+            echo "::error::HELD_OSINT_PUBLIC_CANDIDATE_SIDECAR_MISSING"
+            exit 2
+          }
+          test -n "${CLOUDFLARE_API_TOKEN:-}" && test "${#CLOUDFLARE_ACCOUNT_ID}" -eq 32 || {
+            echo "::error::HELD_OSINT_PUBLIC_ARCHIVE_DEPLOY_CREDENTIALS_MISSING"
+            exit 2
+          }
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          archive_ref="refs/remotes/origin/geomacro-permanent-finds-archive"
+          git -c http.extraheader="$auth_header" fetch origin "refs/heads/geomacro-permanent-finds-archive:$archive_ref"
+          archive_dir="$RUNNER_TEMP/geomacro-held-permanent-finds-archive"
+          git worktree add --detach "$archive_dir" "$archive_ref"
+          assets_dir="$GITHUB_WORKSPACE/workers/public-finds-archive/assets"
+          node scripts/ops/publish-permanent-derived-news-archive.mjs \
+            "$archive_dir" "$assets_dir" "$GEOMACRO_HELD_PUBLIC_CANDIDATES_FILE"
+          result_file="$RUNNER_TEMP/permanent-derived-news-archive-result.json"
+          test -s "$result_file" || {
+            echo "::error::HELD_OSINT_PUBLIC_ARCHIVE_RECEIPT_MISSING"
+            exit 2
+          }
+          jq -e '.zero_d1_mode == true and .d1_reads_performed == 0 and .d1_used_for_public_reads == false and .payments == 0' "$result_file" >/dev/null || {
+            echo "::error::HELD_OSINT_PUBLIC_ARCHIVE_ZERO_D1_CONTRACT_FAILED"
+            exit 2
+          }
+          deploy_needed="$(jq -r '.deploy_needed == true' "$result_file")"
+          git -C "$archive_dir" add data
+          if ! git -C "$archive_dir" diff --cached --quiet; then
+            git -C "$archive_dir" config user.name "github-actions[bot]"
+            git -C "$archive_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git -C "$archive_dir" commit -m "Append source-neutral held Private OSINT cards"
+            git -C "$archive_dir" -c http.extraheader="$auth_header" push origin HEAD:refs/heads/geomacro-permanent-finds-archive
+          fi
+          if [[ "$deploy_needed" == "true" ]]; then
+            cd workers/public-finds-archive
+            npx -y wrangler@4.136.3 deploy --config wrangler.jsonc
+          else
+            echo "::notice::HELD_OSINT_PUBLIC_ARCHIVE_ALREADY_EXACT"
+          fi
+          cd "$GITHUB_WORKSPACE"
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {verifyConvergedPublicStaticArchiveReadback} from './scripts/lib/verify-public-static-archive-readback.mjs';
+          const expectedDir=process.env.RUNNER_TEMP+'/geomacro-held-permanent-finds-archive/data/';
+          const readExpected=name=>JSON.parse(readFileSync(expectedDir+name,'utf8'));
+          const read=async path=>{
+            const response=await fetch('https://geomacro-public-finds-archive.daspallab202391.workers.dev'+path+
+              '?readback='+Date.now()+'-'+Math.random().toString(36).slice(2),
+              {method:'GET',redirect:'error',cache:'no-store',headers:{Accept:'application/json','Cache-Control':'no-cache'},signal:AbortSignal.timeout(5000)});
+            if(!response.ok)throw Error('HELD_OSINT_STATIC_ARCHIVE_READBACK_HTTP_'+response.status);
+            return response.json();
+          };
+          const verified=await verifyConvergedPublicStaticArchiveReadback({
+            read,expectedIndex:readExpected('index.json'),expectedLatest:readExpected('latest.json'),
+            expectedCoverage:readExpected('coverage-72h.json'),attempts:5,delayMs:1200
+          });
+          console.log(JSON.stringify({...verified,zero_d1_mode:true,public_source_text_included:false}));
+          NODE
       - name: Optional dedicated R2 private AES-GCM escrow with independent byte readback
         if: ${{ vars.GEOMACRO_PRIVATE_OSINT_R2_BUCKET != '' }}
         id: r2_mirror
@@ -806,7 +1022,7 @@ jobs:
         with:
           name: geomacro-sourcewise-health-held-${{ github.run_id }}
           path: ${{ runner.temp }}/geomacro-direct20m-source-proof.json
-          retention-days: 2
+          retention-days: 7
           if-no-files-found: warn
       - name: Retain only encrypted original-clock observations, never plaintext
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -816,6 +1032,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 2
           compression-level: 0
+      - name: Require honest three-category source health during D1 quota HOLD
+        # No new source GET, B2 operation, D1 or payment. This cannot turn a
+        # quota-held original into a D1-acknowledged observation.
+        run: |
+          set -euo pipefail
+          node scripts/ops/assert-private-osint-three-category-live-receipt.mjs < "$RUNNER_TEMP/geomacro-direct20m-source-proof.json"
 
   replay-quota-held-encrypted-spool:
     name: Recover one encrypted held-source batch into verified canonical D1

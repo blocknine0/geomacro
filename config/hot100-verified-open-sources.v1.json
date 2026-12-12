@@ -1,0 +1,1028 @@
+{
+  "schema": "geomacro.hot100-verified-open-sources.v1",
+  "note": "Live HTTP 200 zero-redirect official open-license (Public Domain / CC BY / NLOD / official central-bank) sources mapped to ISO3 countries for Hot-100 coverage.",
+  "sources": [
+    {
+      "source_id": "us_fed_press_monetary_pd",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_bis_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau",
+      "format": "rss"
+    },
+    {
+      "source_id": "rba_fx_ccby",
+      "owner_country_iso3": "AUS",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.rba.gov.au/rss/rss-cb-exchange-rates.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "ind_rbi_press_rss",
+      "owner_country_iso3": "IND",
+      "category": "MACRO_FX",
+      "feed_url": "https://rbi.org.in/pressreleases_rss.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "jpn_mof_ccby_rss",
+      "owner_country_iso3": "JPN",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.mof.go.jp/english/news.rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "nor_ssb_nlod_rss",
+      "owner_country_iso3": "NOR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.ssb.no/rss/?lang=en",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_boe_news_ogl_rss",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bankofengland.co.uk/rss/news",
+      "format": "rss"
+    },
+    {
+      "source_id": "can_news_releases_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?sort=publishedDate&orderBy=desc&publishedDate%3E=2026-01-01&pick=20&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "nzl_rbnz_ccby_rss",
+      "owner_country_iso3": "NZL",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.rbnz.govt.nz/feeds/news",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_gbr_ccby3",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/united-kingdom/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ind_ccby3",
+      "owner_country_iso3": "IND",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/south-asia/india/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_bra_ccby3",
+      "owner_country_iso3": "BRA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/brazil/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_deu_ccby3",
+      "owner_country_iso3": "DEU",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/germany/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_jpn_ccby3",
+      "owner_country_iso3": "JPN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/japan/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_nga_ccby3",
+      "owner_country_iso3": "NGA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/nigeria/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_zaf_ccby3",
+      "owner_country_iso3": "ZAF",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/south-africa/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_kor_ccby3",
+      "owner_country_iso3": "KOR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/south-korea/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_can_ccby3",
+      "owner_country_iso3": "CAN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/north-america/canada/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_aus_ccby3",
+      "owner_country_iso3": "AUS",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/oceania/australia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_mex_ccby3",
+      "owner_country_iso3": "MEX",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/mexico/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_fra_ccby3",
+      "owner_country_iso3": "FRA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/france/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ita_ccby3",
+      "owner_country_iso3": "ITA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/italy/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_esp_ccby3",
+      "owner_country_iso3": "ESP",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/spain/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_pol_ccby3",
+      "owner_country_iso3": "POL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/poland/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_nld_ccby3",
+      "owner_country_iso3": "NLD",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/netherlands/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ukr_ccby3",
+      "owner_country_iso3": "UKR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/ukraine/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_tur_ccby3",
+      "owner_country_iso3": "TUR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/turkey/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_egy_ccby3",
+      "owner_country_iso3": "EGY",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/egypt/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_sau_ccby3",
+      "owner_country_iso3": "SAU",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/saudi-arabia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_isr_ccby3",
+      "owner_country_iso3": "ISR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/israel/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_irn_ccby3",
+      "owner_country_iso3": "IRN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/iran/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_idn_ccby3",
+      "owner_country_iso3": "IDN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/indonesia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_vnm_ccby3",
+      "owner_country_iso3": "VNM",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/vietnam/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_tha_ccby3",
+      "owner_country_iso3": "THA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/thailand/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_phl_ccby3",
+      "owner_country_iso3": "PHL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/philippines/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_mys_ccby3",
+      "owner_country_iso3": "MYS",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/malaysia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_sgp_ccby3",
+      "owner_country_iso3": "SGP",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/singapore/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_pak_ccby3",
+      "owner_country_iso3": "PAK",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/south-asia/pakistan/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_bgd_ccby3",
+      "owner_country_iso3": "BGD",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/south-asia/bangladesh/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_arg_ccby3",
+      "owner_country_iso3": "ARG",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/argentina/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_col_ccby3",
+      "owner_country_iso3": "COL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/colombia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_chl_ccby3",
+      "owner_country_iso3": "CHL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/chile/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ken_ccby3",
+      "owner_country_iso3": "KEN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/kenya/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_chn_ccby3",
+      "owner_country_iso3": "CHN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/china/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_rus_ccby3",
+      "owner_country_iso3": "RUS",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/russia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_ofac_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=foreign-assets-control-office",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_state_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=state-department",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_treasury_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=treasury-department",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_usitc_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=international-trade-commission",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_usgs_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=geological-survey",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_fcdo_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=foreign-commonwealth-development-office",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_dbt_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=department-for-business-and-trade",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_hmt_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=hm-treasury",
+      "format": "atom"
+    },
+    {
+      "source_id": "can_gac_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofforeignaffairstradeanddevelopment&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "can_nrcan_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=naturalresourcescanada&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "eu_commission_ccby4_rss",
+      "owner_country_iso3": "DEU",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+      "format": "rss"
+    },
+    {
+      "source_id": "eu_parliament_open_rss",
+      "owner_country_iso3": "FRA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.europarl.europa.eu/rss/doc/top-stories/en.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "bis_press_releases_rss",
+      "owner_country_iso3": "CHE",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bis.org/doclist/all_pressrels.rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "bis_cb_speeches_rss",
+      "owner_country_iso3": "CHE",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bis.org/doclist/cbspeeches.rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "wto_latest_news_rss",
+      "owner_country_iso3": "CHE",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.wto.org/library/rss/latest_news_e.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_census_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=census-bureau",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_doe_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=energy-department",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_ustr_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=trade-representative-office-of-united-states",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_fed_rules_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=federal-reserve-system",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_ons_ogl_rss",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.ons.gov.uk/releasecalendar?rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "can_statcan_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "MACRO_FX",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=statisticscanada&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "can_finance_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "MACRO_FX",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentoffinance&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "can_cbsa_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=canadaborderservicesagency&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "jpn_boj_whatsnew_rss",
+      "owner_country_iso3": "JPN",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "eu_eurostat_ccby4_rss",
+      "owner_country_iso3": "DEU",
+      "category": "MACRO_FX",
+      "feed_url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "bra_bcb_noticias_rss",
+      "owner_country_iso3": "BRA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias",
+      "format": "rss"
+    },
+    {
+      "source_id": "zaf_sarb_publications_rss",
+      "owner_country_iso3": "ZAF",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.resbank.co.za/bin/sarb/solr/publications/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "swe_riksbank_press_rss",
+      "owner_country_iso3": "SWE",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.riksbank.se/en-gb/rss/press-releases/",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_dod_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=defense-department",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_cftc_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=commodity-futures-trading-commission",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_sec_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=securities-and-exchange-commission",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_mod_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=ministry-of-defence",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_desnz_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=department-for-energy-security-and-net-zero",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_ukef_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=uk-export-finance",
+      "format": "atom"
+    },
+    {
+      "source_id": "can_dnd_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofnationaldefence&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "can_tc_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=transportcanada&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gv_per_ccby3",
+      "owner_country_iso3": "PER",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/peru/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ven_ccby3",
+      "owner_country_iso3": "VEN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/venezuela/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_irq_ccby3",
+      "owner_country_iso3": "IRQ",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/iraq/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_eth_ccby3",
+      "owner_country_iso3": "ETH",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/ethiopia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_gha_ccby3",
+      "owner_country_iso3": "GHA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/ghana/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_mar_ccby3",
+      "owner_country_iso3": "MAR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/morocco/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_kaz_ccby3",
+      "owner_country_iso3": "KAZ",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/central-asia-caucasus/kazakhstan/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_grc_ccby3",
+      "owner_country_iso3": "GRC",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/greece/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_prt_ccby3",
+      "owner_country_iso3": "PRT",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/portugal/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_cze_ccby3",
+      "owner_country_iso3": "CZE",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/czech-republic/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_rou_ccby3",
+      "owner_country_iso3": "ROU",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/romania/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_hun_ccby3",
+      "owner_country_iso3": "HUN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/hungary/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_bel_ccby3",
+      "owner_country_iso3": "BEL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/belgium/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_aut_ccby3",
+      "owner_country_iso3": "AUT",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/austria/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_swe_ccby3",
+      "owner_country_iso3": "SWE",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/sweden/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_nor_ccby3",
+      "owner_country_iso3": "NOR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/norway/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_fin_ccby3",
+      "owner_country_iso3": "FIN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/finland/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_dnk_ccby3",
+      "owner_country_iso3": "DNK",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/denmark/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_irl_ccby3",
+      "owner_country_iso3": "IRL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/western-europe/ireland/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_are_ccby3",
+      "owner_country_iso3": "ARE",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/united-arab-emirates/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_cbp_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=u-s-customs-and-border-protection",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_marad_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=maritime-administration",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_doi_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=interior-department",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_msha_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=mine-safety-and-health-administration",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_exim_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=export-import-bank-of-the-united-states",
+      "format": "rss"
+    },
+    {
+      "source_id": "us_bls_federal_register_pd",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions[agencies][]=labor-statistics-bureau",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_ho_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=home-office",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_dft_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=department-for-transport",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_obr_ogl_atom",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?organisations[]=office-for-budget-responsibility",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_boe_speeches_rss",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bankofengland.co.uk/rss/speeches",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_boe_pubs_rss",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bankofengland.co.uk/rss/publications",
+      "format": "rss"
+    },
+    {
+      "source_id": "can_ps_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=publicsafetycanada&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "can_eccc_ogl_atom",
+      "owner_country_iso3": "CAN",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=environmentandclimatechangecanada&sort=publishedDate&orderBy=desc&pick=10&format=atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "int_iaea_topnews_rss",
+      "owner_country_iso3": "AUT",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.iaea.org/feeds/topnews",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_kwt_ccby3",
+      "owner_country_iso3": "KWT",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/kuwait/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_qat_ccby3",
+      "owner_country_iso3": "QAT",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/qatar/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_jor_ccby3",
+      "owner_country_iso3": "JOR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/jordan/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_lbn_ccby3",
+      "owner_country_iso3": "LBN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/lebanon/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_tun_ccby3",
+      "owner_country_iso3": "TUN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/tunisia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_dza_ccby3",
+      "owner_country_iso3": "DZA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/middle-east-north-africa/algeria/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_sen_ccby3",
+      "owner_country_iso3": "SEN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/senegal/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_tza_ccby3",
+      "owner_country_iso3": "TZA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/tanzania/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_uga_ccby3",
+      "owner_country_iso3": "UGA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/uganda/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_zwe_ccby3",
+      "owner_country_iso3": "ZWE",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/zimbabwe/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_zmb_ccby3",
+      "owner_country_iso3": "ZMB",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/zambia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_cmr_ccby3",
+      "owner_country_iso3": "CMR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/sub-saharan-africa/cameroon/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_lka_ccby3",
+      "owner_country_iso3": "LKA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/south-asia/sri-lanka/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_npl_ccby3",
+      "owner_country_iso3": "NPL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/south-asia/nepal/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_khm_ccby3",
+      "owner_country_iso3": "KHM",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/east-asia/cambodia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_uzb_ccby3",
+      "owner_country_iso3": "UZB",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/central-asia-caucasus/uzbekistan/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_aze_ccby3",
+      "owner_country_iso3": "AZE",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/central-asia-caucasus/azerbaijan/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_geo_ccby3",
+      "owner_country_iso3": "GEO",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/central-asia-caucasus/georgia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_arm_ccby3",
+      "owner_country_iso3": "ARM",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/central-asia-caucasus/armenia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_srb_ccby3",
+      "owner_country_iso3": "SRB",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/serbia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_hrv_ccby3",
+      "owner_country_iso3": "HRV",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/croatia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_bgr_ccby3",
+      "owner_country_iso3": "BGR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/bulgaria/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_svk_ccby3",
+      "owner_country_iso3": "SVK",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/slovakia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ltu_ccby3",
+      "owner_country_iso3": "LTU",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/eastern-central-europe/lithuania/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ecu_ccby3",
+      "owner_country_iso3": "ECU",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/ecuador/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_bol_ccby3",
+      "owner_country_iso3": "BOL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/bolivia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_ury_ccby3",
+      "owner_country_iso3": "URY",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/uruguay/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_gtm_ccby3",
+      "owner_country_iso3": "GTM",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/guatemala/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_pan_ccby3",
+      "owner_country_iso3": "PAN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/panama/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_cub_ccby3",
+      "owner_country_iso3": "CUB",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/cuba/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gv_dom_ccby3",
+      "owner_country_iso3": "DOM",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://globalvoices.org/-/world/latin-america/dominican-republic/feed/",
+      "format": "rss"
+    }
+  ]
+}

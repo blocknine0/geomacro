@@ -20,6 +20,14 @@ on:
         description: 'PROMOTE_HOT50_NO_FUNDS (traffic change) or REVIEW_HOT50_HOLD_NO_FUNDS (read-only review)'
         required: false
         type: string
+      reviewed_hot50_runtime:
+        description: 'Type ENABLE_HOT50_RESEARCH_NO_FUNDS to review candidate Hot50 flags'
+        required: false
+        type: string
+      reviewed_hot100_runtime:
+        description: 'If RISK_STREAM_HOT100_ENABLED=1, type ENABLE_HOT100_RESEARCH_NO_FUNDS'
+        required: false
+        type: string
       reviewed_additive_secret_names:
         description: "Exact comma-separated additive secret names, owner-reviewed for this candidate"
         required: false
@@ -39,6 +47,11 @@ on:
       - '.github/workflows/canary-promotion.yml'
       - 'scripts/apply-d1-migrations.ts'
       - 'scripts/canary-promoter.ts'
+      - 'scripts/ops/attest-canary-additive-secrets.mjs'
+      - 'scripts/lib/canary-additive-binding-parity.mjs'
+      - 'scripts/tests/canary-additive-binding-parity.test.mjs'
+      - 'scripts/tests/canary-deployment-distribution.test.mjs'
+      - 'scripts/tests/canary-transient-directed-retry.test.mjs'
       - 'scripts/tests/canary-preflight-baseline.test.mjs'
       - 'scripts/verify-d1-quota-proof.ts'
       - 'scripts/tests/canary-closed-d1-proof.test.mjs'
@@ -81,6 +94,7 @@ jobs:
           node --experimental-strip-types --test scripts/tests/canary-closed-d1-proof.test.mjs scripts/tests/canary-hold-review-no-repromotion.test.mjs
           node --experimental-strip-types --test scripts/tests/verify-d1-existing-credentials.test.mjs scripts/tests/canary-preflight-baseline.test.mjs
           node --test scripts/tests/canary-additive-binding-parity.test.mjs
+          node --experimental-strip-types --test scripts/tests/canary-deployment-distribution.test.mjs scripts/tests/canary-transient-directed-retry.test.mjs
   protected-release:
     needs: static-contract
     if: >-
@@ -104,6 +118,10 @@ jobs:
       CANDIDATE_VERSION_ID: ${{ inputs.candidate_version_id }}
       RELEASE_CONFIRMATION: ${{ inputs.confirmation }}
       CANARY_OWNER_REVIEWED_ADDITIVE_SECRETS: ${{ inputs.reviewed_additive_secret_names }}
+      CANARY_OWNER_REVIEWED_HOT50_RUNTIME: ${{ inputs.reviewed_hot50_runtime }}
+      CANARY_OWNER_REVIEWED_HOT100_RUNTIME: ${{ inputs.reviewed_hot100_runtime }}
+      HOT100_RUNTIME_CONFIRMATION: ${{ inputs.reviewed_hot100_runtime }}
+      RISK_STREAM_HOT100_ENABLED: ${{ vars.RISK_STREAM_HOT100_ENABLED || '0' }}
       CONTROL_PLANE_TOKEN: ${{ secrets.CONTROL_PLANE_TOKEN }}
       B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
       B2_APPLICATION_KEY: ${{ secrets.B2_APPLICATION_KEY }}
@@ -236,6 +254,10 @@ jobs:
         env:
           OPERATION: ${{ inputs.operation }}
           EVENT_NAME: ${{ github.event_name }}
+          RISK_STREAM_ACTIVE: ${{ vars.RISK_STREAM_ACTIVE }}
+          STREAM_INGESTION_ENABLED: ${{ vars.STREAM_INGESTION_ENABLED }}
+          STREAM_MODE: ${{ vars.STREAM_MODE }}
+          RISK_STREAM_HOT50_AUTONOMOUS_ENABLED: ${{ vars.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED }}
         run: |
           set -euo pipefail
           # Never schedule a full physical B2/R2 LIST+GET parity census.
@@ -254,6 +276,7 @@ jobs:
               node --experimental-strip-types scripts/apply-d1-migrations.ts --apply ;;
             promote)
               test "$EVENT_NAME" = workflow_dispatch
+              test "$CANARY_OWNER_REVIEWED_HOT50_RUNTIME" = ENABLE_HOT50_RESEARCH_NO_FUNDS
               node --experimental-strip-types scripts/apply-d1-migrations.ts --verify
               node --experimental-strip-types scripts/ops/attest-canary-additive-secrets.mjs
               node --experimental-strip-types scripts/canary-promoter.ts --promote ;;

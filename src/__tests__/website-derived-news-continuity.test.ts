@@ -6,6 +6,7 @@ import {
   DERIVED_NEWS_TOPIC_POLICY_REVISION,
 } from "../../workers/control-plane/src/website-derived-intelligence.mjs";
 import {classifyDerivedNewsD1Failure} from "../../scripts/lib/derived-news-d1-failure.mjs";
+import {projectSourceNeutralOsintSignal} from "../../scripts/lib/derived-news-readback-policy.mjs";
 
 const NOW=Date.parse("2026-10-12T20:00:00.000Z");
 const sample=(category="macro",published="2026-10-12T19:00:00.000Z")=>({
@@ -114,14 +115,15 @@ describe("website-only Supabase-free derived news continuity",()=>{
   });
 
   it("admits safe domain-only OSINT provenance and rejects a source URL/path",async()=>{
-    expect(DERIVED_NEWS_TOPIC_POLICY_REVISION).toBe(3);
-    const osint={...sample("macro"),topic:"official economic statistics",
-      title:"Geomacro finds official economic statistics source-feed observation",
-      what_changed:"A monitored source feed contains a dated item about official economic statistics. The event actor, precise action and impact have not been independently verified.",
-      why_it_matters:"This observation can guide follow-up checks, but it does not establish a macroeconomic value, market move or verified consequence.",
-      geography:null,development_type:"unverified OSINT feed observation",
+    expect(DERIVED_NEWS_TOPIC_POLICY_REVISION).toBe(5);
+    const osint=projectSourceNeutralOsintSignal({...sample("macro"),topic:"official economic statistics",
+      title:"Canadian authorities publish a new economic statistics update",
+      what_changed:"A dated official source observation concerns economic statistics.",
+      why_it_matters:"A structured macro signal.",
+      geography:"Canada",country_iso3:"CAN",corridor:null,event_direction:"tightening",
+      development_type:"unverified OSINT feed observation",
       sources_credited:["Monitored feed: www.bankofcanada.ca"],
-      status:"osint_feed_observed_unverified"};
+      status:"osint_feed_observed_unverified"})!;
     expect(verifyDerivedStory(osint,NOW)).toBe(true);
     expect(verifyDerivedStory({...osint,sources_credited:["Monitored feed: https://www.bankofcanada.ca"]},NOW)).toBe(false);
     expect(verifyDerivedStory({...osint,sources_credited:["Monitored feed: www.bankofcanada.ca/rss.xml"]},NOW)).toBe(false);
@@ -136,7 +138,10 @@ describe("website-only Supabase-free derived news continuity",()=>{
     expect(feedResponse.headers.get("Cache-Control")).toBe("no-store");
     const doc=await feedResponse.json();
     expect(doc.signals).toHaveLength(1);
-    expect(doc.signals[0].sources_credited).toEqual(["Monitored feed: www.bankofcanada.ca"]);
+    expect(doc.signals[0].sources_credited).toEqual([]);
+    expect(doc.signals[0].title).toMatch(/^GeoMacro Macro\/FX Brief · .+ — Canada \(CAN\)$/u);
+    expect(doc.signals[0].why_it_matters).toMatch(/Risk: .* → Downstream effect: .* → Price impact channel: .*Action Posture:/u);
+    expect(JSON.stringify(doc)).not.toContain("bankofcanada.ca");
     expect(data.size).toBe(1);
     const route=readFileSync("workers/control-plane/src/index.mjs","utf8");
     expect(route).toContain("derived_news_topic_policy_revision: DERIVED_NEWS_TOPIC_POLICY_REVISION");
@@ -341,10 +346,9 @@ describe("website-only Supabase-free derived news continuity",()=>{
     const desk=readFileSync("src/components/intelligence/stateless-live-desk.tsx","utf8");
     const fetcher=readFileSync("src/lib/public-derived-news-client.ts","utf8");
     expect(fetcher).toContain("Promise<StatelessIntelligenceSignal[]>");
-    expect(route).toContain('fetchZeroD1PublicDerivedNews()');
+    expect(route).toContain('fetchDirectDerivedNews()');
     expect(route).toContain('journal: history.status === "fulfilled" && Array.isArray(history.value)');
     expect(route).toContain('? history.value : []');
-    expect(route).not.toContain("history.value.signals");
     expect(route).toContain('initialJournal={loader.journal}');
     expect(desk).toContain("useState<StatelessIntelligenceSignal[]>(() => initialJournal)");
     expect(desk).toContain("allSignals.length === 0");
@@ -441,7 +445,7 @@ describe("website-only Supabase-free derived news continuity",()=>{
      expect(cron).toContain("needs.quota-admission.outputs.research == 'false'");
     expect(cron).toContain("bun scripts/ops/publish-website-derived-news.ts");
     expect(ui).toContain("fetchPermanentDerivedNews()");
-    expect(ui).toContain("fetchZeroD1PublicDerivedNews()");
+    expect(ui).toContain("fetchDirectDerivedNews()");
     expect(ui).not.toContain("getWebsiteDerivedNews");
     expect(ui).not.toContain("fetchAllDerivedNews()");
     expect(ui).toContain("const merged = new Map(previous.map(signal => [signal.id, signal]));");
@@ -455,16 +459,17 @@ describe("website-only Supabase-free derived news continuity",()=>{
   });
   it("legacy 15m public feed excludes monitored OSINT that the frozen client cannot parse, while modern Website and canonical D1 retain it",async()=>{
     const genuine=sample("macro","2026-10-12T19:00:00.000Z");
-    const monitored={...sample("rare_earth","2026-10-12T19:00:00.000Z"),
-      topic:"critical-mineral inputs",
-      title:"Geomacro finds mineral inputs source-feed observation for research",
-      what_changed:"A monitored source feed contains a dated report on mineral inputs, but the precise actor and event have not been independently verified.",
-      why_it_matters:"This remains a research lead only and cannot certify a disruption, production change or commercial source permission.",
-      geography:null,development_type:"unverified OSINT feed observation",
+    const monitored=projectSourceNeutralOsintSignal({...sample("rare_earth","2026-10-12T19:00:00.000Z"),
+      topic:"Copper Supply & Processing",
+      title:"Chile copper supply terms change after mine policy update",
+      what_changed:"A dated observation concerns critical-mineral supply conditions.",
+      why_it_matters:"A structured minerals signal.",
+      geography:"Chile",country_iso3:"CHL",corridor:null,event_direction:"tightening",
+      development_type:"unverified OSINT feed observation",
       sources_credited:["Monitored feed: www.bankofcanada.ca"],
-      status:"osint_feed_observed_unverified" as const};
+      status:"osint_feed_observed_unverified" as const})!;
     expect(verifyDerivedStory(monitored,NOW)).toBe(true);
-    const {env}=db();
+    const {data,env}=db();
     expect((await publishDerivedStories(env,
       {schema:"geomacro.website-derived-news-batch.v1",signals:[genuine,monitored]},NOW)).status).toBe(200);
     const immediate=await (await readDerivedStories(env,NOW,0,0)).json();
@@ -472,6 +477,10 @@ describe("website-only Supabase-free derived news continuity",()=>{
     const canonical=await (await readDerivedStoriesBundle(env,NOW)).json();
     expect(immediate.signals.map((s:{id:string})=>s.id).sort()).toEqual([genuine.id,monitored.id].sort());
     expect(canonical.signals.map((s:{id:string})=>s.id).sort()).toEqual([genuine.id,monitored.id].sort());
+    expect(JSON.stringify(immediate)).not.toMatch(/bankofcanada|Chile copper supply terms change/iu);
+    expect(JSON.stringify([...data.values()])).not.toMatch(/bankofcanada|Chile copper supply terms change/iu);
+    expect(immediate.signals.find((s:{id:string})=>s.id===monitored.id)?.status)
+      .toBe("osint_feed_observed_unverified");
     expect(legacy.original_release_delay_minutes).toBe(15);
     expect(legacy.signals.map((s:{id:string})=>s.id)).toEqual([genuine.id]);
     expect(legacy.first_ingest.map((s:{id:string})=>s.id)).toEqual([genuine.id]);

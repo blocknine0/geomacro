@@ -103,10 +103,10 @@ export function classifyFreeDerivedFeed(input:FreeFeed,now=Date.now()){
      input.scored!==false||input.chargeable!==false||
      input.supabase_dependency!==false||
      (input.page_offset!==undefined&&input.page_offset!==0)||
-     (input.page_size!==undefined&&input.page_size!==250)||
+     (input.page_size!==undefined&&(typeof input.page_size!=="number"||input.page_size<1||input.page_size>1000))||
      (input.has_more!==undefined&&input.has_more!==false)||
      (input.next_offset!==undefined&&input.next_offset!==null)||
-     !Array.isArray(input.signals)||input.signals.length>250)
+     !Array.isArray(input.signals)||input.signals.length>1000)
     return result(false,"FREE_ARCHIVE_CONTRACT_INVALID");
   // The archive's generated_at clock can be cached; it never makes an old
   // story current. The actual event/feed timestamps below are the freshness gate.
@@ -123,7 +123,7 @@ export function classifyFreeDerivedFeed(input:FreeFeed,now=Date.now()){
     if(!CAT.includes(row.category as Category)||
       typeof row.id!=="string"||!new RegExp("^(geopolitics|macro|rare_earth)-[a-f0-9]{8}$","u").test(row.id)||
       ids.has(row.id)||typeof row.title!=="string"||
-      !row.title.startsWith("Geomacro finds ")||
+      !(row.title.startsWith("Geomacro finds ")||row.title.startsWith("GeoMacro "))||
       row.title.length>240||
       row.severity!==null||row.same_event_corrob_verified!==false||
       publicationState(row,checked)!=="CURRENT"||
@@ -138,8 +138,8 @@ export function classifyFreeDerivedFeed(input:FreeFeed,now=Date.now()){
       const credits=Array.isArray(row.sources_credited)?row.sources_credited:[];
       if(row.date_precision!=="exact"||
          row.development_type!=="unverified OSINT feed observation"||
-         row.geography!==null||credits.length!==1||
-         !safeOsintMonitoredHostCredit(credits[0]))
+         (row.geography!==null&&(typeof row.geography!=="string"||!row.geography.trim()||row.geography.length>120))||
+         (credits.length!==0&&(credits.length!==1||!safeOsintMonitoredHostCredit(credits[0]))))
         return result(false,"FREE_ARCHIVE_OSINT_ROW_INVALID");
       // Never count unverified feeds, regardless of expiry.
       continue;
@@ -157,7 +157,7 @@ export function classifyFreeDerivedFeed(input:FreeFeed,now=Date.now()){
 }
 /**
  * Independent, same-origin static census of ALL 72h archived records,
- * including qualifying originals beyond the 250-row latest.json preview.
+ * including qualifying originals beyond the 475-row latest.json preview.
  * This is FREE only. It does not grant signed, scored or paid eligibility.
  */
 export function attachArchiveEligibilityCensus(

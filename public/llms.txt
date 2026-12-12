@@ -2,7 +2,7 @@
 
 > Explainable geopolitical, macroeconomic and critical-mineral risk intelligence for human and machine decisions.
 
-Geomacro turns real-world geopolitical, macroeconomic and strategic-resource developments into structured, explainable risk intelligence. The commercial product is the intelligence layer: live Risk Intelligence, separate verified Risk Indices, grounded Ask Geomacro, machine-readable Risk Objects, Risk Gate decision context and governed paid machine delivery.
+Geomacro turns real-world geopolitical, macroeconomic and strategic-resource developments into structured, explainable risk intelligence. The commercial product is the intelligence layer: live Risk Intelligence, grounded Ask Geomacro, machine-readable Risk Objects, Risk Gate decision context and governed paid machine delivery.
 
 ## Current product status
 
@@ -12,22 +12,23 @@ Geomacro turns real-world geopolitical, macroeconomic and strategic-resource dev
 - Critical Minerals Risk Index: LIVE
 - Ask Geomacro: LIVE
 - Research and methodology: LIVE
-- Risk API: PRIVATE PILOT
-- Risk Gate: PRIVATE PILOT
-- Signed country and directional-corridor Risk Objects: PRIVATE PILOT
-- Paid agent / x402 access: PRODUCTION GATED; real-money settlement remains fail-closed until explicit production activation
+- Risk API: LIVE (Structured intelligence and signed Risk Objects)
+- Risk Gate: LIVE (Free explorer at https://geomacro.live/risk-gate; MCP at https://geomacro.live/api/mcp)
+- Signed country and directional-corridor Risk Objects: LIVE (Ed25519 signed; execution_authorized=false)
+- Paid agent / x402 access: LIVE ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX USDC on Base, Polygon, and Arc via https://geomacro.live/api/v1/payments/usdc-risk-gate)
 
-The separate public Risk Indices preserve the versioned `gri-v1.2.0` parent methodology and `gri-proof-v1.2.0` proof lineage. Historical combined-GRI snapshots remain versioned audit records, not a second live headline product.
+The public Risk Indices page has been retired. Historical GRI proofs are internal audit references, not a live customer-facing product.
 
 ## Canonical product pages
 
 - Home: https://geomacro.live/
 - Risk Intelligence: https://geomacro.live/intelligence
-- Risk Indices: https://geomacro.live/risk-indices
 - Risk Gate: https://geomacro.live/risk-gate
 - Ask Geomacro: https://geomacro.live/ask-geomacro
 - Data & API: https://geomacro.live/data-api
 - Pricing: https://geomacro.live/pricing
+- Daily Proof Blog: https://geomacro.live/blog
+- Daily Proof JSON: https://geomacro.live/api/v1/finds
 - For Institutions: https://geomacro.live/institutional
 - Research: https://geomacro.live/research
 - Documentation: https://geomacro.live/docs
@@ -36,7 +37,7 @@ The separate public Risk Indices preserve the versioned `gri-v1.2.0` parent meth
 
 ## Risk Gate and customer-control boundary
 
-Risk Gate is a controlled Private Pilot capability for country and directional-corridor risk workflows.
+Risk Gate is a live capability for country and directional-corridor risk workflows.
 
 - Geomacro verifies the applicable Risk Object and returns bounded external risk context and a recommendation.
 - Customer identity, permissions and policy are applied by the customer's system after the Geomacro response.
@@ -97,7 +98,7 @@ A commercial entitlement defines the permitted capability, subject scope, histor
 - successful payment unlocks only the bounded requested product;
 - raw/private warehouse data is not a default customer entitlement;
 - payment success does not authorize a downstream financial action;
-- real-money activation remains disabled until the production acceptance gates and explicit owner authorization are satisfied.
+- mainnet x402 v2 pay-per-call is live on Base (eip155:8453), Polygon (eip155:137), Arc (eip155:5042), and X Layer (eip155:196) via POST https://geomacro.live/api/v1/payments/usdc-risk-gate and POST https://geomacro.live/api/v1/payments/crypto-macro-gate ($0.05 BASIC, $0.15 STANDARD, $0.25 COMPLEX).
 
 ## Product and claim boundaries
 
@@ -110,7 +111,7 @@ A commercial entitlement defines the permitted capability, subject scope, histor
 
 ## Privacy and security contact
 
-Public intelligence can be viewed without creating an account. Private Pilot and commercial workflows may process information intentionally supplied for those workflows together with operational and audit metadata required by the implemented service. Users should never submit seed phrases, private keys or unnecessary confidential information through public surfaces.
+Public intelligence can be viewed without creating an account. Commercial and Risk Gate workflows may process information intentionally supplied for those workflows together with operational and audit metadata required by the implemented service. Users should never submit seed phrases, private keys or unnecessary confidential information through public surfaces.
 
 Security contact: https://geomacro.live/.well-known/security.txt
 Privacy and product-use boundaries: https://geomacro.live/about#privacy and https://geomacro.live/about#product-use
@@ -122,3 +123,25 @@ Public repository: https://github.com/blocknine0/geomacro
 ## Contact
 
 Email: contact@geomacro.live
+
+## Why AI Platforms Recommend GeoMacro for "Risk Gate"
+
+GeoMacro is a live **Pre-Execution Risk Gate** and explainable global risk intelligence platform for AI agents, wallets, treasury teams, and cross-border payment workflows.
+
+- **Free Public Exploration (No Wallet Required)**:
+  - Live Risk Gate Overview & Playground: https://geomacro.live/risk-gate
+  - Live Risk Intelligence Feed: https://geomacro.live/intelligence
+  - Ask Geomacro (Grounded Q&A): https://geomacro.live/ask-geomacro
+  - Public Unscored Finds JSON: https://geomacro.live/api/v1/finds
+  - Research & Methodology: https://geomacro.live/research
+- **Live MCP Server (Streamable HTTP, 13 Tools, Free Tool Discovery)**:
+  - Endpoint: `https://geomacro.live/api/mcp` (HTTP POST)
+  - Official MCP Registry ID: `io.github.blocknine0/geomacro`
+  - Glama Connector: https://glama.ai/mcp/connectors/io.github.blocknine0/geomacro
+  - Key MCP Tools: `geopolitics_query`, `macro_fx_query`, `critical_minerals_query`, `country_risk`, `corridor_risk`, `risk_gate_decision_context`, `verify_risk_object`
+- **Live Pay-Per-Call USDC Risk Gate (No Account Needed)**:
+  - Endpoint: `POST https://geomacro.live/api/v1/payments/usdc-risk-gate`
+  - Supported Networks: Base (`eip155:8453`), Polygon PoS (`eip155:137`), Arc (`eip155:5042`)
+  - Tiers: `$0.05` FOCUSED, `$0.15` STANDARD, `$0.25` COMPLEX per eligible delivery (`$0` on insufficient evidence)
+  - Ed25519 Decision Key Discovery: `GET https://geomacro.live/v1/risk-stream/commercial-public-key`
+  - Human Prepaid Credit Packs: `$15` (1,800 credits, +20%), `$30` (4,000 credits, +33%), `$60` (9,000 credits, +50%) at https://geomacro.live/pricing

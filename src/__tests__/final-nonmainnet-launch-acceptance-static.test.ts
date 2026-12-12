@@ -118,9 +118,9 @@ describe("final non-mainnet launch acceptance contract", () => {
 
     expect(extensionless).toEqual(json);
     expect(json.x402Version).toBe(2);
-    expect(json.status).toBe("prelaunch");
-    expect(json.productionFundsAuthorized).toBe(false);
-    expect(json.resources).toEqual([]);
+    expect(json.status).toBe("live");
+    expect(json.productionFundsAuthorized).toBe(true);
+    expect(json.resources.length).toBeGreaterThanOrEqual(2);
     expect(json.boundaries.execution_authorized).toBe(false);
     expect(json.boundaries.wallet_custody).toBe(false);
     expect(json.boundaries.transaction_signing).toBe(false);
@@ -128,8 +128,8 @@ describe("final non-mainnet launch acceptance contract", () => {
     for (const resource of json.plannedResources) {
       expect(resource.production_enabled).toBe(false);
     }
-    expect(json.hosting_fallback.mode).toBe("static_prelaunch");
-    expect(json.hosting_fallback.production_launch_rule).toContain("must not advertise paid production resources");
+    expect(json.hosting_fallback.mode).toBe("live_mainnet");
+    expect(json.hosting_fallback.production_launch_rule).toContain("Live x402 v2 mainnet endpoints");
     expect(commerce.discovery.x402).toBe("https://geomacro.live/.well-known/x402.json");
     expect(commerce.discovery.x402_extensionless_alias).toBe("https://geomacro.live/.well-known/x402");
     expect(marketplace.canonical_x402_discovery).toBe("https://geomacro.live/.well-known/x402.json");

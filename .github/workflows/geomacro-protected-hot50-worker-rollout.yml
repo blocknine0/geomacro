@@ -22,9 +22,21 @@ on:
         description: "Type PROMOTE_HOT50_NO_FUNDS (does not authorize payments)"
         required: true
         type: string
+      reviewed_hot50_runtime:
+        description: "Type ENABLE_HOT50_RESEARCH_NO_FUNDS to review Hot50 research flags"
+        required: true
+        type: string
+      reviewed_hot100_runtime:
+        description: "If RISK_STREAM_HOT100_ENABLED=1, type ENABLE_HOT100_RESEARCH_NO_FUNDS"
+        required: false
+        type: string
       stage2_run_id:
         description: "Real signed exact-main Stage2 production run ID required before any traffic mutation"
         required: true
+        type: string
+      reviewed_additive_secret_names:
+        description: "Exact owner-reviewed comma-separated additive secrets, no wildcard"
+        required: false
         type: string
 permissions:
   contents: read
@@ -58,12 +70,25 @@ jobs:
       BASELINE_VERSION_ID: ${{ inputs.baseline_version_id }}
       CANDIDATE_VERSION_ID: ${{ inputs.candidate_version_id }}
       RELEASE_CONFIRMATION: ${{ inputs.confirmation }}
+      CANARY_OWNER_REVIEWED_HOT50_RUNTIME: ${{ inputs.reviewed_hot50_runtime }}
+      CANARY_OWNER_REVIEWED_HOT100_RUNTIME: ${{ inputs.reviewed_hot100_runtime }}
+      HOT100_RUNTIME_CONFIRMATION: ${{ inputs.reviewed_hot100_runtime }}
+      RISK_STREAM_ACTIVE: ${{ vars.RISK_STREAM_ACTIVE || '0' }}
+      STREAM_INGESTION_ENABLED: ${{ vars.STREAM_INGESTION_ENABLED || 'false' }}
+      STREAM_MODE: ${{ vars.STREAM_MODE || 'DISABLED' }}
+      RISK_STREAM_HOT50_AUTONOMOUS_ENABLED: ${{ vars.RISK_STREAM_HOT50_AUTONOMOUS_ENABLED || '0' }}
+      RISK_STREAM_HOT100_ENABLED: ${{ vars.RISK_STREAM_HOT100_ENABLED || '0' }}
+      CANARY_OWNER_REVIEWED_ADDITIVE_SECRETS: ${{ inputs.reviewed_additive_secret_names }}
       CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
       D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID || secrets.D1_DATABASE_ID }}
       GEOMACRO_STEP3_TRUSTED_SIGNER_PUBLIC_JWK: ${{ secrets.GEOMACRO_STEP3_TRUSTED_SIGNER_PUBLIC_JWK }}
       GEOMACRO_STEP3_APPROVED_PRODUCTION_RUN_ID: ${{ inputs.stage2_run_id }}
       SIGNING_JWK: ${{ secrets.SIGNING_JWK }}
       CONTROL_PLANE_TOKEN: ${{ secrets.CONTROL_PLANE_TOKEN }}
+      # These non-secret settings mirror the deploy workflow; unset values keep
+      # the Addendum v2 endpoint fail-closed during the no-funds rollout.
+      PREDGE_PAID_TRAFFIC_ENABLED: ${{ vars.PREDGE_PAID_TRAFFIC_ENABLED || 'NO' }}
+      PREDGE_PAID_GO_LIVE_CROSSCHECK: ${{ vars.PREDGE_PAID_GO_LIVE_CROSSCHECK || '' }}
       B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
       B2_APPLICATION_KEY: ${{ secrets.B2_APPLICATION_KEY }}
       B2_SPOOL_ENCRYPTION_KEY: ${{ secrets.B2_SPOOL_ENCRYPTION_KEY }}
@@ -92,6 +117,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$RELEASE_CONFIRMATION" = "PROMOTE_HOT50_NO_FUNDS"
+          test "$CANARY_OWNER_REVIEWED_HOT50_RUNTIME" = "ENABLE_HOT50_RESEARCH_NO_FUNDS"
+          if test "$RISK_STREAM_HOT100_ENABLED" = "1"; then
+            test "$CANARY_OWNER_REVIEWED_HOT100_RUNTIME" = "ENABLE_HOT100_RESEARCH_NO_FUNDS"
+          fi
           test -f config/d1-hotspot-v2-canary.hold
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git ls-remote https://github.com/blocknine0/geomacro.git refs/heads/main | cut -f1)" = "$GITHUB_SHA"
@@ -226,6 +255,7 @@ jobs:
           # Cloudflare "versions deploy" traffic mutations happen only inside
           # the canonical verified canary-promoter.ts, not this workflow.
           node --experimental-strip-types scripts/apply-d1-migrations.ts --verify
+          node --experimental-strip-types scripts/ops/attest-canary-additive-secrets.mjs
           node --experimental-strip-types scripts/canary-promoter.ts --promote
           # Canonical observations: stage 0=15m, 1%=30m, 5/25/50/100%=15m.
           # Signed Stage2, per-version p95/p99, provider D1 monthly pace,

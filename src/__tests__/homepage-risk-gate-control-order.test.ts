@@ -17,11 +17,11 @@ describe("Risk Gate commercial control ordering", () => {
 
   it("keeps Risk Gate non-authorizing while institutional copy treats automation as controlled progression", () => {
     expect(INSTITUTIONAL).toContain("Signed Risk Objects and Risk Gate");
-    expect(INSTITUTIONAL).toContain("Risk Gate, paid agent/x402 production access and broader machine delivery remain roadmap or controlled capabilities until separately promoted");
+    expect(INSTITUTIONAL).toContain("Signed Risk Objects and Risk Gate direct x402 pay-per-call access are live on mainnet (Base, Polygon, Arc, and X Layer)");
     expect(INSTITUTIONAL).not.toContain("Risk Gate returns bounded decision context");
     expect(INSTITUTIONAL).not.toContain("CONTINUE");
     expect(RISK_GATE).toContain("execution_authorized = false");
-    expect(RISK_GATE).toContain("Geomacro returns decision context; it does not sign, authorize or submit customer transactions.");
+    expect(RISK_GATE).toContain("Decision support only; execution_authorized: false.");
     expect(RISK_GATE).toContain("The customer keeps identity, permissions, policy enforcement and final execution.");
   });
 });

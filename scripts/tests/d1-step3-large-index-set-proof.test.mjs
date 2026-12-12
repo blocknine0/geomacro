@@ -4,7 +4,8 @@ import {DatabaseSync} from "node:sqlite";
 import {auditStep3AllIndexesSet,step3BuildIndexSetSQL,
  verifyStep3IndexSetResult,STEP3_SET_MAX_SOURCE_ROWS,
  step3BuildIndexJoinSQL,verifyStep3IndexJoinResult,
- auditStep3AllIndexesJoin}
+ auditStep3AllIndexesJoin,STEP3_JOIN_MAX_SOURCE_ROWS,
+ STEP3_JOIN_CHUNK_ROWS}
  from "../lib/d1-step3-large-index-set-proof.mjs";
 const read=d=>(sql,max)=>{
  assert.match(sql,/^(?:SELECT |PRAGMA |EXPLAIN QUERY PLAN SELECT )/);
@@ -62,15 +63,18 @@ test("missing index row, false zero and changed source count cannot claim PASS",
  assert.equal(verifyStep3IndexSetResult(good,{sourceRows:4100}).verified_rows,4100);
  for(const row of [
   {...good[0],canonical_minus_index:1},
-  {...good[0],index_minus_canonical:1},
+  {...good[0],index_minus_canonical:1}
+ ])assert.throws(()=>verifyStep3IndexSetResult([row],{sourceRows:4100}),
+  /COMPLETE_SET_MEMBERSHIP_MISMATCH/);
+ for(const row of [
   {...good[0],index_rows:4099},
   {...good[0],canonical_rows:4101}
  ])assert.throws(()=>verifyStep3IndexSetResult([row],{sourceRows:4100}),
-  /COMPLETE_SET_MEMBERSHIP_OR_CONCURRENT_COUNT_UNVERIFIED/);
+  /CONCURRENT_ROW_COUNT_MISMATCH/);
  assert.throws(()=>verifyStep3IndexSetResult(good,{sourceRows:4101}),
-  /COMPLETE_SET_MEMBERSHIP_OR_CONCURRENT_COUNT_UNVERIFIED/);
+  /CONCURRENT_ROW_COUNT_MISMATCH/);
  assert.throws(()=>verifyStep3IndexSetResult(good,{sourceRows:STEP3_SET_MAX_SOURCE_ROWS+1}),
-  /COMPLETE_SET_MEMBERSHIP_OR_CONCURRENT_COUNT_UNVERIFIED/);
+  /SOURCE_ROWS_OUTSIDE_REVIEWED_BOUND/);
 });
 test("SQL injection and unreviewed partial predicate remain HOLD",()=>{
  const input={table:"phase2h_private_raw_news",
@@ -115,6 +119,31 @@ test("0211 covering-index ROWID join proves every key without full EXCEPT amplif
   assert.equal(proof.cross_index_transactional_snapshot_proven,false);
   assert.equal(proof.physical_file_integrity_claimed,false);
   assert.equal(JSON.stringify(proof).includes("source-"),false);
+ }finally{d.close()}
+});
+test("0211 ROWID join chunks and aggregates across the 50k source-row boundary",()=>{
+ const d=new DatabaseSync(":memory:");
+ try{
+  d.exec("CREATE TABLE ingestion_spool_queue(source_id TEXT,day_utc TEXT);"+
+   "CREATE INDEX idx_spool_source_id ON ingestion_spool_queue(source_id,day_utc)");
+  const ins=d.prepare("INSERT INTO ingestion_spool_queue VALUES(?,?)");
+  d.exec("BEGIN");
+  for(let i=0;i<STEP3_JOIN_CHUNK_ROWS+2;i++)
+   ins.run("source-"+(i%4),"2026-11-10");
+  d.exec("COMMIT");
+  let joinBatches=0;
+  const proof=auditStep3AllIndexesJoin("ingestion_spool_queue",(sql,max)=>{
+   if(sql.startsWith("SELECT ")&&sql.includes("COUNT(DISTINCT i.rowid)")){
+    joinBatches++;
+    assert.match(sql,/i\.rowid<=\d+/u);
+   }
+   const result=d.prepare(sql).all();assert(result.length<=max);return result;
+  });
+  assert.equal(joinBatches,2);
+  assert.equal(proof.per_index_chunk_count,2);
+  assert.equal(proof.per_index_single_statement_snapshot,false);
+  assert.equal(proof.full_source_row_count_observed,STEP3_JOIN_CHUNK_ROWS+2);
+  assert.equal(proof.index_proofs[0].rows_compared,STEP3_JOIN_CHUNK_ROWS+2);
  }finally{d.close()}
 });
 test("ROWID join rejects missing, duplicated and key-mismatched index members",()=>{
@@ -164,4 +193,17 @@ test("ROWID join fails closed on forged provider plan, mismatch and FK/UNIQUE pr
      assert(out.length<=max);return out;
     }));
  }finally{d.close()}
+});
+
+test("0211 spool join admits the reviewed 335k cap and current production rows",()=>{
+ assert.equal(STEP3_JOIN_MAX_SOURCE_ROWS,800000);
+ const currentProductionRows=314936;
+ assert.equal(verifyStep3IndexJoinResult([{
+  index_rows:currentProductionRows,distinct_rowids:currentProductionRows,mismatched_rows:0
+ }],{sourceRows:currentProductionRows}).verified_rows,currentProductionRows);
+ const atBound=[{index_rows:800000,distinct_rowids:800000,mismatched_rows:0}];
+ assert.equal(verifyStep3IndexJoinResult(atBound,{sourceRows:800000}).verified_rows,800000);
+ const overBound=[{index_rows:800001,distinct_rowids:800001,mismatched_rows:0}];
+ assert.throws(()=>verifyStep3IndexJoinResult(overBound,{sourceRows:800001}),
+  /COMPLETE_ROWID_AND_KEY_PARITY_UNVERIFIED/u);
 });

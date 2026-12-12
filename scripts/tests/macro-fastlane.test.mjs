@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {MACRO_NEWS_SOURCES,planMacroSources,normalizeMetalQuote,normalizeXausMetalQuotes,measuredPriceReaction,macroPreciousTopic,macroEventContext} from '../lib/macro-fx-metals.mjs';
+import {MACRO_NEWS_SOURCES,planMacroSources,normalizeMetalQuote,normalizeXausMetalQuotes,measuredPriceReaction,macroPreciousTopic,macroDigitalAssetTopic,macroEventContext} from '../lib/macro-fx-metals.mjs';
 import {parseMacroCalendar,zonedRelease,releaseWindowEvents} from '../lib/macro-release-calendar.mjs';
 import {collectMacroFastlane,parseMacroFeed} from '../lib/macro-fastlane-collector.mjs';
-import {MINERALS_MESH,collectCriticalMineralsFastlane,parseSectorFeed} from '../lib/critical-minerals-fastlane.mjs';
+import {MINERALS_MESH,MINERALS_SOURCE_IDS,collectCriticalMineralsFastlane,parseSectorFeed} from '../lib/critical-minerals-fastlane.mjs';
 import {deriveStatelessSignals} from '../../src/lib/stateless-intelligence-model.ts';
 import {verifyDerivedStory} from '../../workers/control-plane/src/website-derived-intelligence.mjs';
-import {validateMacroState,storeMacroState,loadMacroState,runMacroReleaseTick,publicMacroProjection,macroPriceEvidence} from '../../workers/control-plane/src/macro-fastlane.mjs';
+import {validateMacroState,macroStateInvalidField,storeMacroState,loadMacroState,runMacroReleaseTick,publicMacroProjection,macroPriceEvidence} from '../../workers/control-plane/src/macro-fastlane.mjs';
 import {buildDerivedNewsStructural} from '../../src/lib/derived-news-structural-bridge.ts';
 const now=Date.parse('2026-10-27T12:00:00Z');
 const at=new Date(now-60000).toISOString();
@@ -58,6 +58,81 @@ test('Macro lanes cover all pinned issuers and never double-fetch shared Fed/ECB
  const seen=new Set();for(let n=0;n<3;n++)for(const s of planMacroSources(now+n*300000,{reusedIds:['fed_press','ecb_press']})){assert.ok(!['fed_press','ecb_press'].includes(s.id));seen.add(s.id);}
  for(const s of MACRO_NEWS_SOURCES.filter(s=>!s.shared))assert.ok(seen.has(s.id),s.id);
  assert.equal(new Set(MACRO_NEWS_SOURCES.map(s=>s.url)).size,MACRO_NEWS_SOURCES.length);
+});
+test('SEC first-party digital-asset releases are Macro-only and explicitly no market-price facts',async()=>{
+ const spec=MACRO_NEWS_SOURCES.find(s=>s.id==='sec_crypto_press');
+ assert.ok(spec);assert.equal(spec.crypto_only,true);
+ assert.equal(spec.media,'rss');
+ assert.equal(spec.url,'https://www.sec.gov/news/pressreleases.rss');
+ assert.equal(spec.credit,'U.S. Securities and Exchange Commission');
+ const article='https://www.sec.gov/newsroom/press-releases/2026-90-sec-announces-crypto-asset-custody-policy';
+ const title='SEC Announces Updated Crypto Asset Custody Policy';
+ const rows=parseMacroFeed(rss(title,article),spec,now);
+ assert.equal(rows.length,1);assert.equal(rows[0].category,'macro');
+ assert.equal(rows[0].sourceId,'sec_crypto_press');
+ const derived=deriveStatelessSignals(rows,now);
+ assert.equal(derived.length,1);
+ assert.equal(derived[0].topic,'digital-asset policy and market structure');
+ assert.equal(derived[0].status,'official_release_observed_unscored');
+ assert.equal(derived[0].same_event_corrob_verified,false);
+ assert.equal(derived[0].severity,null);
+ assert.equal(derived[0].sources_credited[0],spec.credit);
+ // Assert an invariant over all output fields, not a URL substring
+ // comparison: no publisher URL or URL-shaped data may reach the public card.
+ assert.doesNotMatch(JSON.stringify(derived),/https?:\/\/|www\./iu);
+ assert.equal(parseMacroFeed(rss('SEC Updates Corporate Audit Trail Filing Instructions',article),spec,now).length,0);
+ assert.equal(parseMacroFeed(rss(title,article.replace('www.sec.gov/','www.sec.gov.fake.test/')),spec,now).length,0);
+ assert.equal(parseMacroFeed(rss(title,article,new Date(now+60_000).toISOString()),spec,now).length,0);
+ assert.equal(parseMacroFeed(rss(title,article,'2026-10-27'),spec,now).length,0);
+ assert.ok(macroDigitalAssetTopic('SEC sets rules for stablecoin custody'));
+ assert.equal(macroDigitalAssetTopic('SEC reports traditional commodities trading'),null);
+ const info=macroEventContext({...derived[0],title:'Geomacro finds SEC published Bitcoin and Ethereum custody policy'});
+ assert.deepEqual(info.lanes,['digital_assets']);
+ assert.deepEqual(info.related_instruments,['BTC/USD','ETH/USD']);
+ assert.equal(info.price_reaction,null);
+ assert.equal(info.causal_price_impact_verified,false);
+});
+test('existing CFTC official HTML supports crypto enforcement only with real dated article',async()=>{
+ const {macroIndexLeads}=await import('../lib/macro-fastlane-collector.mjs');
+ const cftc=MACRO_NEWS_SOURCES.find(s=>s.id==='cftc_news');
+ const doc='<a href="/PressRoom/PressReleases/9320-26">CFTC reports crypto asset market fraud enforcement</a>';
+ assert.equal(macroIndexLeads(doc,cftc).length,1);
+ assert.equal(macroIndexLeads(doc.replace('href="/','href="https://www.cftc.gov.evil.test/'),cftc).length,0);
+ const out=await collectMacroFastlane({now,state:freshState(),sourceIds:['sec_crypto_press'],prices:false,calendars:false,
+   fetchImpl:async(url)=>new Response(rss('SEC Announces Crypto Asset Custody Policy',
+     'https://www.sec.gov/newsroom/press-releases/2026-90-sec-announces-crypto-asset-custody-policy'),{headers:{'content-type':'application/rss+xml'}})});
+ assert.equal(out.candidates.length,1);
+ assert.equal(out.polledChecks[0].state,'OK');
+ assert.equal(out.receipt.category,'macro');
+ assert.equal(out.receipt.raw_content_persisted,false);
+});
+test('six-region fastlane state accepts every registered mineral check including HTTP 403/404 and reports exact bad field',async()=>{
+ const fastlane=await collectMacroFastlane({now,state:freshState(),sourceIds:[],prices:false,calendars:false});
+ const sweep=await collectCriticalMineralsFastlane({now,state:fastlane.state,
+  fetchImpl:async()=>new Response('',{status:403})});
+ const sourceChecks=MACRO_NEWS_SOURCES.map((source,index)=>({id:source.id,state:index===0?'HTTP_403':index===1?'HTTP_404':'OK',candidates:0}));
+ const receivedChecks=new Map(sweep.checks.map(check=>[check.id,check]));
+ const state={...fastlane.state,checked_at:new Date(now+30_000).toISOString(),calendar_checked_at:now+30_000,
+  quotes:[{instrument:'XAU/USD',value:2700,currency:'USD',unit:'troy_ounce',
+   observed_at:new Date(now-10_000).toISOString(),received_at:new Date(now+30_000).toISOString(),
+   quote_kind:'provider_spot_indication',provider_latency_verified:false,exchange_tick_verified:false}],
+  source_checks:sourceChecks,mineral_cursors:sweep.cursors,
+  mineral_checks:MINERALS_SOURCE_IDS.map((id,index)=>({id,
+   state:index===0?'HTTP_403':index===1?'HTTP_404':receivedChecks.get(id)?.state??'UNAVAILABLE',
+   candidates:receivedChecks.get(id)?.candidates??0})),
+  mineral_regions:sweep.receipt.regional_groups};
+ assert.equal(MINERALS_SOURCE_IDS.length,state.mineral_checks.length);
+ assert.equal(new Set(MINERALS_SOURCE_IDS).size,MINERALS_SOURCE_IDS.length);
+ assert.equal(state.source_checks.length,MACRO_NEWS_SOURCES.length);
+ assert.equal(macroStateInvalidField(state,now),null);
+ assert.ok(validateMacroState(state,now));
+ const rejected={...state,mineral_checks:[{...state.mineral_checks[0],state:'HTTP_600'}]};
+ assert.equal(macroStateInvalidField(rejected,now),'mineral_checks[0].state');
+ const badCursor={...state,mineral_cursors:{...state.mineral_cursors,bgs_news:{etag:null,last_modified:'not a date',retry_after:now,checked_at:now}}};
+ assert.equal(macroStateInvalidField(badCursor,now),'mineral_cursors.bgs_news.last_modified');
+ const response=await storeMacroState({DB:new DB()},rejected,now);
+ assert.equal(response.status,400);
+ assert.deepEqual(await response.json(),{ok:false,error:'MACRO_STATE_INVALID',field:'mineral_checks[0].state'});
 });
 test('Gold/silver are Macro Economics; related markets share the one journal event ID',()=>{
  for(const title of ['World Gold Council reports central bank gold buying','Silver industrial demand increases as solar manufacturing expands']){
@@ -156,7 +231,7 @@ test('The same bundle reuses one global fallback request across regional failure
  assert.ok(result.signals.every(s=>s.status==='osint_feed_observed_unverified'&&verifyDerivedStory(s,now)));
  assert.equal(result.receipt.google_is_original_verification,false);
  const spec={url:'https://www.mining.com/feed/'};
- const precious=parseSectorFeed(rss('Gold mine production increases as central bank buying grows','https://www.mining.com/gold-mine-output/'),spec,now);assert.ok(precious.length>0);assert.ok(precious.every(s=>s.category==='macro'));
+ const precious=parseSectorFeed(rss('Bank of Japan increases gold purchases as Japan currency liquidity tightens','https://www.mining.com/japan-gold-purchases/'),spec,now);assert.ok(precious.length>0);assert.ok(precious.every(s=>s.category==='macro'));
  assert.equal(parseSectorFeed(rss('Chile announces new copper and lithium export rules','https://evil.test/story'),spec,now).length,0);
  const projection=buildDerivedNewsStructural(result.signals,now,'attributed_research');assert.equal(projection.length,result.signals.length);assert.ok(projection.every(x=>x.confidence_state==='MONITORED_SOURCE_REPORT_UNVERIFIED'&&!x.qualifying_topic_release_verified));
 });

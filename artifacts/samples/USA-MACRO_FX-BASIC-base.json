@@ -1,0 +1,240 @@
+{
+  "captured_at": "2026-12-01T09:19:53.738Z",
+  "endpoint": "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+  "request": {
+    "country_iso3": "USA",
+    "category": "MACRO_FX",
+    "tier": "BASIC",
+    "network": "base"
+  },
+  "status": 200,
+  "public_key_registry": {
+    "ok": true,
+    "algorithm": "Ed25519",
+    "keys": [
+      {
+        "key_id": "geomacro-progressive-2026-11-v1",
+        "algorithm": "Ed25519",
+        "public_key_spki_b64": "MCowBQYDK2VwAyEAe/lGgxve6su6nEdkrrkxl2udGVuQKgL7/mlpiEy0Xic=",
+        "status": "active"
+      }
+    ]
+  },
+  "payment_response": {
+    "success": true,
+    "payer": "0x8684e1f73d36a5D7e890eD9DeE585B2C407E23ad",
+    "transaction": "0x94bd5c5a42d6c69055bf2473b5807e0b3a16eb7ad5eef3ace7af69768960332a",
+    "network": "eip155:8453"
+  },
+  "response": {
+    "ok": true,
+    "schema": "geomacro.progressive-risk-gate-decision.v1",
+    "issuer": "Geomacro",
+    "commercial_signatory": "Geomacro",
+    "source_origin_agnostic_commercial_seal": true,
+    "request_id": "base:x402:eyj4ndayvmvyc2lvbii6miwicmvzb3vy",
+    "source_gro_id": null,
+    "risk_gate": {
+      "schema_version": "risk-gate-1.0",
+      "request_id": "base:x402:eyj4ndayvmvyc2lvbii6miwicmvzb3vy",
+      "decision": "REQUIRE_APPROVAL",
+      "recommended_action": "REQUIRE_HUMAN_APPROVAL",
+      "reason_codes": [
+        "discovery_only_provisional"
+      ],
+      "counterfactual": {
+        "version": "risk-gate-counterfactual-v1.0.0",
+        "current_action": "REQUIRE_HUMAN_APPROVAL",
+        "next_less_restrictive_action": "REDUCE_EXPOSURE",
+        "blockers": [
+          {
+            "type": "verification",
+            "reason_code": "verified_signed_gro_required_for_executable_policy",
+            "current_value": "DISCOVERY_ONLY",
+            "required_value": "VERIFIED",
+            "delta_required": null
+          }
+        ],
+        "note": "Counterfactual context only; it never authorizes execution."
+      },
+      "subject": {
+        "type": "country",
+        "id": "USA",
+        "name": null
+      },
+      "risk": {
+        "object_id": "derived-observation:USA:2026-12-01T09:19:53.062Z",
+        "score": 70,
+        "label": "WATCH",
+        "previous_score": null,
+        "delta": null,
+        "confidence": 0.55,
+        "verification_status": "INCOMPLETE",
+        "commercial_eligibility_status": "UNVERIFIED",
+        "generated_at": "2026-12-01T09:19:53.062Z",
+        "expires_at": "2026-12-01T12:19:53.062Z",
+        "methodology_version": "discovery-activity-proxy-v1"
+      },
+      "top_drivers": [
+        {
+          "driver": "monetary_policy",
+          "score_contribution": 70,
+          "delta_contribution": null
+        }
+      ],
+      "policy": {
+        "policy_id": "geomacro-direct-risk-gate-default",
+        "policy_version": "v1"
+      },
+      "primary_driver": "monetary_policy",
+      "affected_domain": "macro_fx",
+      "severity_score": 70,
+      "intraday_override": false,
+      "flash_check_available": false,
+      "suggested_mitigation": {
+        "exposure_cap_ratio": 0,
+        "settlement_delay_hours": 24
+      },
+      "risk_metric_semantics": "OBSERVATION_DENSITY_PROXY",
+      "observation_count": 6,
+      "corroboration_sources_count": 0,
+      "execution_authorized": false
+    },
+    "analyst_brief": {
+      "risk_mechanism": "Elevated macro event density in USA (6 recent observations; primary driver: monetary_policy).",
+      "watch_triggers": [
+        "Monitor official central bank, customs, and sanctions notices for USA",
+        "Re-check if score crosses 55 (REDUCE_LIMIT) or 75 (PAUSE)"
+      ],
+      "raw_source_redacted": true,
+      "licensed_source_text_included": false
+    },
+    "decision_guidance": {
+      "summary": "REQUIRE_HUMAN_APPROVAL | score 70/100 (WATCH) | driver: monetary_policy",
+      "exposure_cap_ratio": 0,
+      "settlement_delay_hours": 24,
+      "verified_gro_attached": false
+    },
+    "tier": "basic_focused",
+    "billing_mode": "GEOMACRO_DIRECT_USDC_PAY_PER_CALL",
+    "charge_usdc": "0.15",
+    "charge_cents": 15,
+    "credit_equivalent": 15,
+    "billable": true,
+    "resale_permitted": false,
+    "execution_authorized": false,
+    "entry_status": "DELIVERED",
+    "decision_signed_payload": {
+      "schema": "geomacro.progressive-risk-gate-decision.v1",
+      "issuer": "Geomacro",
+      "commercial_signatory": "Geomacro",
+      "source_origin_agnostic_commercial_seal": true,
+      "request_id": "base:x402:eyj4ndayvmvyc2lvbii6miwicmvzb3vy",
+      "source_gro_id": null,
+      "risk_gate": {
+        "schema_version": "risk-gate-1.0",
+        "request_id": "base:x402:eyj4ndayvmvyc2lvbii6miwicmvzb3vy",
+        "decision": "REQUIRE_APPROVAL",
+        "recommended_action": "REQUIRE_HUMAN_APPROVAL",
+        "reason_codes": [
+          "discovery_only_provisional"
+        ],
+        "counterfactual": {
+          "version": "risk-gate-counterfactual-v1.0.0",
+          "current_action": "REQUIRE_HUMAN_APPROVAL",
+          "next_less_restrictive_action": "REDUCE_EXPOSURE",
+          "blockers": [
+            {
+              "type": "verification",
+              "reason_code": "verified_signed_gro_required_for_executable_policy",
+              "current_value": "DISCOVERY_ONLY",
+              "required_value": "VERIFIED",
+              "delta_required": null
+            }
+          ],
+          "note": "Counterfactual context only; it never authorizes execution."
+        },
+        "subject": {
+          "type": "country",
+          "id": "USA",
+          "name": null
+        },
+        "risk": {
+          "object_id": "derived-observation:USA:2026-12-01T09:19:53.062Z",
+          "score": 70,
+          "label": "WATCH",
+          "previous_score": null,
+          "delta": null,
+          "confidence": 0.55,
+          "verification_status": "INCOMPLETE",
+          "commercial_eligibility_status": "UNVERIFIED",
+          "generated_at": "2026-12-01T09:19:53.062Z",
+          "expires_at": "2026-12-01T12:19:53.062Z",
+          "methodology_version": "discovery-activity-proxy-v1"
+        },
+        "top_drivers": [
+          {
+            "driver": "monetary_policy",
+            "score_contribution": 70,
+            "delta_contribution": null
+          }
+        ],
+        "policy": {
+          "policy_id": "geomacro-direct-risk-gate-default",
+          "policy_version": "v1"
+        },
+        "primary_driver": "monetary_policy",
+        "affected_domain": "macro_fx",
+        "severity_score": 70,
+        "intraday_override": false,
+        "flash_check_available": false,
+        "suggested_mitigation": {
+          "exposure_cap_ratio": 0,
+          "settlement_delay_hours": 24
+        },
+        "risk_metric_semantics": "OBSERVATION_DENSITY_PROXY",
+        "observation_count": 6,
+        "corroboration_sources_count": 0,
+        "execution_authorized": false
+      },
+      "analyst_brief": {
+        "risk_mechanism": "Elevated macro event density in USA (6 recent observations; primary driver: monetary_policy).",
+        "watch_triggers": [
+          "Monitor official central bank, customs, and sanctions notices for USA",
+          "Re-check if score crosses 55 (REDUCE_LIMIT) or 75 (PAUSE)"
+        ],
+        "raw_source_redacted": true,
+        "licensed_source_text_included": false
+      },
+      "decision_guidance": {
+        "summary": "REQUIRE_HUMAN_APPROVAL | score 70/100 (WATCH) | driver: monetary_policy",
+        "exposure_cap_ratio": 0,
+        "settlement_delay_hours": 24,
+        "verified_gro_attached": false
+      },
+      "tier": "basic_focused",
+      "billing_mode": "GEOMACRO_DIRECT_USDC_PAY_PER_CALL",
+      "charge_usdc": "0.15",
+      "charge_cents": 15,
+      "credit_equivalent": 15,
+      "billable": true,
+      "resale_permitted": false,
+      "execution_authorized": false,
+      "entry_status": "DELIVERED"
+    },
+    "decision_signature_scheme": "Ed25519",
+    "decision_signature_key_id": "geomacro-progressive-2026-11-v1",
+    "decision_signature_scope": "geomacro.progressive-risk-gate-decision.v1",
+    "decision_payload_sha256": "ca723cd0f7aefffdc93ce04b577d020619a16de2ce9718a77f6c70f294ad7216",
+    "decision_signature_b64": "ORzPzs6lDULMx0xwFKGxxq9wQZjuQm0eNJ8UoKSiZXIjS74HSXhc7Ca4g+UcJZ20v9Wbv8QOAvpVjbGBNe7pBg==",
+    "usdc_payment_proof": {
+      "network": "base",
+      "tx_hash": "0x94bd5c5a42d6c69055bf2473b5807e0b3a16eb7ad5eef3ace7af69768960332a",
+      "payer": "0x8684e1f73d36a5D7e890eD9DeE585B2C407E23ad",
+      "amount_atomic": "150000",
+      "amount_usdc": "0.15",
+      "settled_via": "https://api.cdp.coinbase.com/platform/v2/x402"
+    },
+    "decision_support_notice": "Decision support only. GeoMacro does not initiate, authorize, approve, or execute any payment, trade, or transaction. All execution decisions, actions, and resulting outcomes remain the sole responsibility of the user or AI agent."
+  }
+}

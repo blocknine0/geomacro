@@ -1,9 +1,8 @@
-import {MacroFastlanePanel} from "./macro-fastlane-panel";
 import { useEffect, useRef, useState } from "react";
 import { AlertCircle, Bookmark, Clock3, RefreshCw, Search, Globe2, TrendingUp, Gem } from "lucide-react";
 import { getStatelessIntelligence } from "@/lib/stateless-intelligence.functions";
-import { fetchZeroD1PublicDerivedNews, fetchPermanentDerivedNews } from "@/lib/public-derived-news-client";
-import {isConcretePublicIntelligence,concreteGeomacroAnalysis,concreteIntelligenceHeadline,intelligenceRequiredSourceCredits} from "@/lib/intelligence-concrete-publication";
+import { fetchDirectDerivedNews, fetchPermanentDerivedNews } from "@/lib/public-derived-news-client";
+import {isConcretePublicIntelligence,concreteIntelligenceHeadline,intelligenceRequiredSourceCredits} from "@/lib/intelligence-concrete-publication";
 import {dedupeIntelligenceStories} from "@/lib/intelligence-news-dedupe";
 import {intelligenceActorHeadline,intelligenceActorChange} from "@/lib/public-intelligence-actor-copy";
 import { withPublicRuntimeTimeout } from "@/lib/public-runtime-timeout";
@@ -11,6 +10,7 @@ import type { StatelessIntelligenceResult } from "@/lib/stateless-public-intelli
 import type { StatelessCategory, StatelessIntelligenceSignal } from "@/lib/stateless-intelligence-model";
 
 import { loadReaderPreferences, saveReaderPreferences } from "@/lib/reader-preferences";
+import {intelligenceRiskTakeaways} from "@/lib/intelligence-risk-takeaways";
 
 const DOMAINS: readonly { key: StatelessCategory; label: string }[] = [
   { key: "geopolitics", label: "Geopolitics" },
@@ -19,8 +19,8 @@ const DOMAINS: readonly { key: StatelessCategory; label: string }[] = [
 ];
 const displayProse = (text: string) => text.replace(/\s*\u2014\s*/gu, "; ");
 const REFRESH_MS = 2 * 60_000;
-// Poll the one-minute-cached canonical D1 feed every two minutes. Historical
-// shards load from the static archive once; no browser-driven D1 writes.
+// Poll the small static rolling snapshot every two minutes. Historical shards
+// are loaded from the permanent static archive once per desk visit; neither path uses D1.
 const JOURNAL_REFRESH_MS = 2 * 60_000;
 type FeedState = Partial<Record<StatelessCategory, StatelessIntelligenceResult>>;
 // Stable default avoids restarting fetch effects when legacy callers omit this prop.
@@ -54,12 +54,15 @@ const CATEGORY_STYLE = {
   rare_earth: { bar: "bg-amber-500", icon: "text-amber-500", marker: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300", reading: "CRITICAL MINERALS SIGNAL" },
 } as const;
 
-// LOCKED PRESENTATION CONTRACT: OSINT and official-derived findings share this exact
-// Story component, category styling, layout, save action, What changed and Why it matters.
-// OSINT shares the canonical presentation; the internal unverified status is not shown on the public website.
+// LOCKED PRESENTATION CONTRACT: OSINT and official-derived findings share this Story component,
+// category styling, layout, save action, What changed and Risk → Effect → Price Impact.
 function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;saved:boolean;onSave:()=>void}) {
+  const [copiedCurl, setCopiedCurl] = useState(false);
   const look = CATEGORY_STYLE[signal.category];
   const mandatoryCredits=intelligenceRequiredSourceCredits(signal);
+  const takeaways=intelligenceRiskTakeaways(signal.category,signal);
+  const x402Category = signal.category === "rare_earth" ? "critical_minerals" : signal.category;
+  const x402Curl = `curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate -H "Content-Type: application/json" -d '{"country_iso3":"USA","category":"${x402Category}","tier":"BASIC"}'`;
   return (
     <article data-testid="geomacro-concrete-intelligence-card"
       data-geomacro-story-id={signal.id}
@@ -86,8 +89,33 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
         <p className="mt-4 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">What changed</p>
         <p className="mt-1 text-sm leading-relaxed text-foreground/85">{displayProse(intelligenceActorChange(signal))}</p>
         <div className="mt-5 rounded-xl border border-border/60 bg-muted/35 p-4">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">GEOMACRO ANALYSIS / Why it matters</p>
-          <p className="mt-2 text-sm leading-6 text-foreground/85">{displayProse(concreteGeomacroAnalysis(signal))}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">RISK → EFFECT → PRICE IMPACT</p>
+            <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-primary">GATED DECISION LAYER</span>
+          </div>
+          <dl className="mt-3 grid gap-3 text-sm leading-6">
+            <div><dt className="font-semibold text-foreground">Risk mechanism</dt><dd className="text-foreground/80">{takeaways.mechanism}</dd></div>
+            <div className="relative overflow-hidden rounded-lg border border-border/50 bg-background/50 p-3">
+              <div className="space-y-2.5 blur-[5px] select-none pointer-events-none" aria-hidden="true">
+                <div><dt className="font-semibold text-foreground">Why it matters · Downstream effect</dt><dd className="text-foreground/80">{takeaways.effect}</dd></div>
+                <div><dt className="font-semibold text-foreground">Affected FX / commodity / corridor</dt><dd className="text-foreground/80">{takeaways.market}</dd></div>
+                <span className="inline-flex rounded-full border border-border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-muted-foreground">ACTION POSTURE · {takeaways.posture}</span>
+              </div>
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-background/45 px-3 text-center">
+                <p className="text-xs font-semibold text-foreground">Unlock exact FX/corridor impact &amp; Action Posture</p>
+                <p className="mt-0.5 text-[11px] text-muted-foreground">$0.05 per call via x402 USDC or $15 for 360 calls</p>
+              </div>
+            </div>
+          </dl>
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+            <a href="/pricing#payment-checkout" className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-primary px-3 py-2 text-center text-xs font-semibold leading-5 text-primary-foreground hover:opacity-95">
+              Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing
+            </a>
+            <button type="button" onClick={() => { void navigator.clipboard?.writeText(x402Curl); setCopiedCurl(true); setTimeout(() => setCopiedCurl(false), 2000); }}
+              className="flex min-h-11 items-center justify-center rounded-lg border border-border bg-background px-3 py-2 font-mono text-[11px] font-semibold text-foreground hover:bg-muted">
+              {copiedCurl ? "Copied $0.05 curl" : "Copy $0.05 x402 curl"}
+            </button>
+          </div>
         </div>
         <time className="mt-4 block text-[11px] text-muted-foreground" dateTime={signal.published_at}>{formatInstant(signal.published_at)}</time>
         {mandatoryCredits.length > 0 ? (
@@ -239,8 +267,9 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
     };
   }, [initial, initialFeeds]);
 
-  // Historical findings come from the static archive. The R2-only latest JSON
-  // adds source-derived new items without a website rebuild or D1 browser reads.
+  // Historical findings come from the append-only static archive. The rolling
+  // static snapshot adds new findings between archive publications. No website
+  // read has a D1 or server-function fallback.
   useEffect(() => {
     let alive = true;
     let pending = false;
@@ -270,18 +299,6 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
       if (pending) return;
       pending = true;
       try {
-        // Fresh 72h static/R2 evidence first. A broken historical shard
-        // must never hide currently published Geopolitics findings.
-        let latestRead=false;
-        try {
-          const recent = await fetchZeroD1PublicDerivedNews();
-          if (!alive) return;
-          setJournal(previous => mergeUnseen(previous, recent));
-          latestRead=true;
-          setJournalUnavailable(false);
-        } catch {
-          // The optional archive below independently protects history.
-        }
         if (!archiveLoaded) {
           try {
             const historical = await fetchPermanentDerivedNews();
@@ -290,11 +307,17 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
             archiveLoaded = true;
             setJournalUnavailable(false);
           } catch {
-            if (alive && !latestRead) setJournalUnavailable(true);
+            if (alive) setJournalUnavailable(true);
           }
         }
-        if (!latestRead && !archiveLoaded && alive)
-          setJournalUnavailable(true);
+        try {
+          const recent = await fetchDirectDerivedNews();
+          if (!alive) return;
+          setJournal(previous => mergeUnseen(previous, recent));
+          if (archiveLoaded) setJournalUnavailable(false);
+        } catch {
+          if (alive) setJournalUnavailable(true);
+        }
       } finally {
         pending = false;
       }
@@ -344,17 +367,24 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
           GEOMACRO FINDS · LIVE INTELLIGENCE DESK
         </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-          What changed in the world
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+          Real-Time Geopolitical, Macro/FX &amp; Critical Minerals Risk Gates: Built for Both Analysts &amp; Autonomous AI Agents.
         </h1>
+        <p className="sr-only">What changed in the world</p>
         <p className="mt-4 text-base leading-7 text-muted-foreground">
-          Your briefing on Geopolitics, Macro Economics and Critical Minerals.
+          A source-neutral briefing across Geopolitics, Macro/FX and Critical Minerals. Public findings are observations; delivered Risk Gates require sufficient evidence.
         </p>
         <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <Clock3 className="h-4 w-4" aria-hidden />
           <span>No added publication delay · Original dates shown</span>
         </p>
       </header>
+
+      <section aria-label="Risk Gate API pricing" className="mt-5 rounded-xl border border-primary/20 bg-primary/5 p-4">
+        <a href="/pricing" className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 py-2 text-center text-sm font-semibold text-primary-foreground">
+          Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing
+        </a>
+      </section>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card/30 px-4 py-3">
         <p role="status" className="text-xs text-muted-foreground">{newSinceVisit === null ? "Make this your daily briefing." : `${newSinceVisit} available findings published since your previous visit in this category.`}</p>
@@ -377,8 +407,6 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
           ))}
         </div>
       </section>
-
-      {view === "macro" && <MacroFastlanePanel />}
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <label className="flex min-h-11 flex-1 items-center gap-2 rounded-xl border border-border bg-card px-3">
           <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />

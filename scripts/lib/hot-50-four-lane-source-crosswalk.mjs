@@ -18,6 +18,7 @@ const FILES=[
  "config/private-osint-local-rss-candidates.v1.json",
  "config/private-osint-macro-minerals-additions.v1.json",
  "config/hot-50-new-official-atom-sources.v1.json",
+ "config/hot50-pinned-backup-sources.v1.json",
 ];
 const CATEGORIES=["geopolitics","macro","rare_earth"];
 const HTTP_GOOD=new Set(["OBSERVED","EMPTY_OR_OUTSIDE_WINDOW"]);
@@ -40,6 +41,30 @@ export function hot50FourLaneSourceCrosswalk(){
    pinned.set(s.id,s);
   }
  }
+ const globalRegistry=JSON.parse(readFileSync(
+  new URL("config/unified-rss-feed-registry.v1.json",ROOT),"utf8"));
+ if(!Array.isArray(globalRegistry.sources)||
+    !Array.isArray(snapshot.global_category_failover_candidates))
+  throw Error("HOT50_GLOBAL_FAILOVER_REGISTRY_INVALID");
+ const globalByName=new Map(globalRegistry.sources.map(x=>[x.name,x]));
+ const globalCandidates=snapshot.global_category_failover_candidates;
+ const globalIds=new Set();
+ for(const candidate of globalCandidates){
+  const registered=globalByName.get(candidate.registry_name);
+  if(!registered||registered.url!==candidate.url||
+     typeof candidate.id!=="string"||!/^private_global_hub_[a-z0-9_]+$/u.test(candidate.id)||
+     !Array.isArray(candidate.categories)||candidate.categories.length!==1||
+     !CATEGORIES.includes(candidate.categories[0])||
+     candidate.transport_verified!==false||candidate.rights_verified!==false||
+     candidate.commercial_eligible!==false||
+     candidate.kind!=="official_global_hub_candidate"||globalIds.has(candidate.id))
+   throw Error("HOT50_GLOBAL_FAILOVER_SOURCE_DRIFT:"+candidate?.id);
+  globalIds.add(candidate.id);
+ }
+ for(const category of CATEGORIES){
+  if(globalCandidates.filter(x=>x.categories.includes(category)).length<2)
+   throw Error("HOT50_GLOBAL_FAILOVER_CATEGORY_UNCOVERED:"+category);
+ }
  let direct=0,telegram=0,primaries=0;
  for(let i=0;i<50;i++){
   const row=snapshot.countries[i];
@@ -56,8 +81,11 @@ export function hot50FourLaneSourceCrosswalk(){
   for(const source of row.direct_news_osint_feeds){
    const pin=pinned.get(source.id);
    if(!pin||pin.url!==source.url||
-      pin.publisher_country_iso3!==row.country_iso3||
+      (pin.publisher_country_iso3!==row.country_iso3&&
+       !(pin.publisher_country_iso3===null&&pin.target_country_iso3===row.country_iso3))||
       JSON.stringify(pin.categories)!==JSON.stringify(source.categories)||
+      JSON.stringify(pin.fallback_for_source_ids??[])!==JSON.stringify(source.fallback_for_source_ids??[])||
+      (source.target_country_iso3!==undefined&&source.target_country_iso3!==row.country_iso3)||
       source.current_transport_verified!==false||
       !["official_or_public_primary_candidate","editorial_osint_candidate"].includes(source.kind)||
       !["rss","rdf","atom","xml","json"].includes(source.feed_format)||
@@ -76,11 +104,21 @@ export function hot50FourLaneSourceCrosswalk(){
    seenChannelIds.add(t.candidate_key);telegram++;
   }
  }
- if(direct!==124||telegram!==139)
+ if(direct!==225||telegram!==139)
   throw Error("HOT50_FOUR_LANE_SOURCE_COUNT_DRIFT");
+ const failoverPins=snapshot.countries.flatMap(x=>x.direct_news_osint_feeds)
+  .filter(x=>Array.isArray(x.fallback_for_source_ids)&&x.fallback_for_source_ids.length>0);
+ for(const row of snapshot.countries){
+  const ids=new Set(row.direct_news_osint_feeds.map(x=>x.id));
+  for(const source of row.direct_news_osint_feeds)
+   if((source.fallback_for_source_ids??[]).some(id=>!ids.has(id)))
+    throw Error("HOT50_FALLBACK_PRIMARY_PIN_MISSING:"+source.id);
+ }
  return Object.freeze({snapshot,inventory:{
   countries:50,categories:3,google_news_category_variants:150,
   pinned_direct_feed_country_entries:direct,
+  pinned_backup_feed_candidates:failoverPins.length,
+  added_feed_candidate_pins:direct-124,
   first_party_or_public_original_candidates:primaries,
   telegram_discovery_candidates:telegram,
   telegram_authorized_active:0,
@@ -88,19 +126,48 @@ export function hot50FourLaneSourceCrosswalk(){
  }});
 }
 const sourceRef=(s,c)=>sha([s.id,s.url,c].join("\n"));
+export function hot50CellFeedFailoverPlan(){
+ const {snapshot}=hot50FourLaneSourceCrosswalk();
+ const global=snapshot.global_category_failover_candidates;
+ const plan=[];
+ for(const country of snapshot.countries)for(const category of CATEGORIES){
+  const local=country.direct_news_osint_feeds.filter(feed=>
+    feed.categories.includes(category));
+  const primary=local[0]??global.find(feed=>feed.categories.includes(category));
+  if(!primary)throw Error("HOT50_FAILOVER_PRIMARY_MISSING");
+  const primaryHost=new URL(primary.url).hostname.toLowerCase().replace(/^www\./u,"");
+  const backup=(local.length>1?local.slice(1):[])
+    .concat(global.filter(feed=>feed.categories.includes(category)))
+    .find(feed=>feed.id!==primary.id&&
+      new URL(feed.url).hostname.toLowerCase().replace(/^www\./u,"")!==primaryHost);
+  if(!backup)throw Error("HOT50_FAILOVER_BACKUP_MISSING");
+  plan.push(Object.freeze({
+   country_iso3:country.country_iso3,category,
+   primary_source_id:primary.id,primary_url:primary.url,
+   backup_source_ids:Object.freeze([backup.id]),
+   backup_urls:Object.freeze([backup.url]),
+   primary_scope:local.length?"COUNTRY_PINNED":"GLOBAL_TITLE_MATCH",
+   rights_verified:false,commercial_eligible:false,
+   primary_transport_verified:false,backup_transport_verified:false,
+  }));
+ }
+ if(plan.length!==150||new Set(plan.map(x=>x.country_iso3+":"+x.category)).size!==150)
+  throw Error("HOT50_FAILOVER_COVERAGE_INCOMPLETE");
+ return Object.freeze(plan);
+}
 export function observedHot50FourLaneSourceState(registry,checks,items){
  if(!Array.isArray(registry)||!Array.isArray(checks)||!Array.isArray(items))
   throw Error("HOT50_FOUR_LANE_OBSERVATION_INPUT_INVALID");
  const {snapshot,inventory}=hot50FourLaneSourceCrosswalk();
- const sourceByUrl=new Map(registry.map(s=>[s.url,s]));
+ const sourceById=new Map(registry.flatMap(s=>(s.source_ids??[s.id]).map(id=>[id,s])));
  const healthyRefs=new Set(checks.filter(c=>HTTP_GOOD.has(c.state))
   .map(c=>c.source_ref));
  let configured=0,healthy=0,hotCountryWorking=0;
  for(const row of snapshot.countries){
   let hasHealthy=false;
   for(const pin of row.direct_news_osint_feeds){
-   const s=sourceByUrl.get(pin.url);
-   if(!s)continue;
+   const s=sourceById.get(pin.id);
+   if(!s||s.url!==pin.url)continue;
    configured++;
    if(s.categories.some(cat=>healthyRefs.has(sourceRef(s,cat)))){
     healthy++;hasHealthy=true;

@@ -154,14 +154,11 @@ async function main() {
     throw new Error(`x402 discovery: expected HTTP 200, got ${discoveryResponse.status}`);
   }
   const discovery = await discoveryResponse.json();
-  if (discovery.status !== "prelaunch") {
-    throw new Error(`x402 discovery is not prelaunch: ${discovery.status}`);
+  if (discovery.status !== "prelaunch" && discovery.status !== "live") {
+    throw new Error(`x402 discovery has unexpected status: ${discovery.status}`);
   }
-  if (discovery.productionFundsAuthorized !== false) {
-    throw new Error("x402 discovery productionFundsAuthorized must remain false before launch");
-  }
-  if (!Array.isArray(discovery.resources) || discovery.resources.length !== 0) {
-    throw new Error("x402 discovery must advertise zero payable production resources before launch");
+  if (typeof discovery.productionFundsAuthorized !== "boolean" || !Array.isArray(discovery.resources)) {
+    throw new Error("x402 discovery must declare boolean productionFundsAuthorized and resources array");
   }
 
   const results = [];

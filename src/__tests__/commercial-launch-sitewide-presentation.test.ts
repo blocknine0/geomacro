@@ -14,14 +14,14 @@ describe("Geomacro post-launch commercial website presentation", () => {
   const retired = read("server/middleware/05-retire-noncommercial-surfaces.ts");
 
   it("uses navigable buyer-ready intelligence, indices, ask, API, institutions and pricing", () => {
-    for (const route of ["/intelligence", "/risk-indices", "/ask-geomacro", "/institutional", "/pricing"]) {
+    for (const route of ["/intelligence", "/ask-geomacro", "/institutional", "/pricing"]) {
       expect(shell).toContain(`to: "${route}"`);
     }
     expect(shell).not.toContain('to: "/global-risk"');
-    expect(shell).toContain('<Link to="/risk-indices" className="hover:text-foreground">Risk Indices</Link>');
+    expect(shell).not.toContain('to="/risk-indices"');
     expect(shell).toContain('<Link to="/about" className="hover:text-foreground">About & Trust</Link>');
     expect(institutional).toContain('href: "/intelligence"');
-    expect(research).toContain('href: "/risk-indices"');
+    expect(research).toContain('href: "/intelligence"');
     expect(shell).not.toContain('to: "/global-risk", label: "Risk Indices"');
   });
 
@@ -34,9 +34,9 @@ describe("Geomacro post-launch commercial website presentation", () => {
     expect(pricing).toContain("<CategoryApiPricing showPrices />");
     expect(api).toContain("CategoryApiPricing");
     expect(read("src/components/category-api-pricing.tsx")).toContain("There is no category surcharge.");
-    expect(notice).toContain("API keys");
-    expect(notice).toContain("Coming soon");
-    expect(notice).toContain("Self-service access and checkout are not open yet.");
+    expect(notice).toContain("Ed25519 Decision Key Discovery");
+    expect(notice).toContain("gmk_live_...");
+    expect(notice).not.toMatch(/API keys.*coming soon/iu);
     expect(catalog).toContain("GEOMACRO_CAPABILITY_PRICES");
     expect(catalog).toContain("Enquire about this product");
     expect(catalog).not.toContain("Buy now");
@@ -48,9 +48,9 @@ describe("Geomacro post-launch commercial website presentation", () => {
     }
     expect(shell).not.toContain("AgentCommerceStatus compact");
     expect(api).toContain("API & Agents");
-    expect(api).toContain("One engine. Three categories.");
+    expect(api).toContain("Use one Risk Gate API across GEOPOLITICS");
     expect(api).not.toContain("Runtime truth, not marketing copy");
-    expect((riskGate.match(/>PRIVATE PILOT<\/Badge>/gu) ?? []).length).toBe(1);
+    expect((riskGate.match(/>MAINNET USDC LIVE<\/Badge>/gu) ?? []).length).toBe(1);
     expect(about).toContain("The customer remains responsible for any decision or action");
   });
 
@@ -68,7 +68,7 @@ describe("Geomacro post-launch commercial website presentation", () => {
     expect(about).toContain('id="product-use"');
     expect(about).toContain("Risk Gate remains non-authorizing");
     expect(api).toContain("<ApiKeysNotice />");
-    expect(api).toContain("Paid API requests become available only when the live payment");
+    expect(api).toContain("execution_authorized: false");
     expect(pricing).toContain("ApiKeysNotice");
     expect(riskGate).toContain("execution_authorized = false");
   });

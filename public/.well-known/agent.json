@@ -1,0 +1,295 @@
+{
+  "name": "Geomacro Agent",
+  "description": "24/7 geopolitical, macroeconomic and critical-mineral risk intelligence for AI agents. Supports keyless x402 v2 pay-per-call ($0.05-$0.25 USDC/USDt0 on Base, Polygon, Arc, and X Layer) with zero account required, plus authenticated A2A.",
+  "supportedInterfaces": [
+    {
+      "url": "https://geomacro.live/api/a2a",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "Geomacro",
+    "url": "https://geomacro.live"
+  },
+  "version": "1.4",
+  "documentationUrl": "https://geomacro.live/docs",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": true,
+    "extendedAgentCard": true,
+    "extensions": [
+      {
+        "uri": "https://github.com/google-agentic-commerce/ap2/tree/v0.1",
+        "description": "Supports Agent Payments Protocol (AP2) and permissionless x402 USDC settlement",
+        "required": false
+      }
+    ]
+  },
+  "securitySchemes": {
+    "geomacroBearer": {
+      "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "bearerFormat": "opaque",
+        "description": "Geomacro commercial API bearer credential."
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "geomacroBearer": {
+          "list": []
+        }
+      }
+    }
+  ],
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "risk_preflight",
+      "name": "Risk preflight",
+      "description": "Evaluate a country or directional corridor before an agent payment or exposure action. Returns Risk Gate decision context, a verified signed Risk Object, structural context and canonical GRI context. Geomacro never authorizes execution.",
+      "tags": [
+        "geopolitical-risk",
+        "macro-risk",
+        "critical-minerals",
+        "risk-gate",
+        "treasury",
+        "payments",
+        "pre-execution-risk-gate",
+        "x402",
+        "x402-v2",
+        "ap2",
+        "usdc",
+        "ed25519-signed",
+        "fail-closed",
+        "cross-border-payments",
+        "treasury-compliance",
+        "erc-8004"
+      ],
+      "examples": [
+        "Assess India before a treasury payment.",
+        "Evaluate the India to Singapore corridor before an agent payment."
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "securityRequirements": [
+        {
+          "schemes": {
+            "geomacroBearer": {
+              "list": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "geopolitics",
+      "name": "Global geopolitical risk intelligence",
+      "description": "Authenticated country and corridor geopolitical/security context, including governed conflict, sanctions/restrictions, governance, trade disruption and hot-topic evidence when current coverage is deliverable.",
+      "tags": [
+        "GEOPOLITICS",
+        "country-risk",
+        "corridor-risk",
+        "security",
+        "sanctions",
+        "hot-topics",
+        "geopolitical-risk",
+        "export-controls",
+        "conflict-risk",
+        "supply-chain-risk",
+        "100-plus-countries"
+      ],
+      "examples": [
+        "Assess current geopolitical risk for a supported country."
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "securityRequirements": [
+        {
+          "schemes": {
+            "geomacroBearer": {
+              "list": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "macro",
+      "name": "Global macro and FX risk intelligence",
+      "description": "Authenticated macro, monetary, sovereign/fiscal, banking and FX/external-vulnerability context with freshness, provenance and commercial-eligibility gates.",
+      "tags": [
+        "MACRO",
+        "fx",
+        "sovereign-risk",
+        "monetary",
+        "fiscal",
+        "banking",
+        "macro-fx",
+        "central-bank-policy",
+        "inflation-risk",
+        "currency-risk",
+        "cross-border-settlement"
+      ],
+      "examples": [
+        "Assess macro and FX vulnerability for a supported country."
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "securityRequirements": [
+        {
+          "schemes": {
+            "geomacroBearer": {
+              "list": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "critical_minerals",
+      "name": "Global critical-minerals risk intelligence",
+      "description": "Authenticated critical-mineral supply, concentration, policy, disruption and cross-border risk context where governed source coverage is current and commercially eligible.",
+      "tags": [
+        "CRITICAL_MINERALS",
+        "supply-chain",
+        "commodities",
+        "geoeconomics",
+        "corridor-risk",
+        "critical-minerals",
+        "rare-earths",
+        "lithium",
+        "cobalt",
+        "copper",
+        "export-restrictions"
+      ],
+      "examples": [
+        "Assess critical-mineral supply risk affecting a supported country or corridor."
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "securityRequirements": [
+        {
+          "schemes": {
+            "geomacroBearer": {
+              "list": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "x402_pay_per_call": {
+    "no_account_required": true,
+    "pricing_usdc": {
+      "FOCUSED": "0.05",
+      "STANDARD": "0.15",
+      "COMPLEX": "0.25",
+      "insufficient_evidence": "0"
+    },
+    "endpoints": {
+      "base_polygon_arc": "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+      "xlayer": "https://geomacro.live/api/v1/payments/xlayer-risk-gate"
+    },
+    "networks": [
+      "eip155:8453",
+      "eip155:137",
+      "eip155:5042",
+      "eip155:196"
+    ]
+  },
+  "monthly_packs": {
+    "starter": {
+      "price_usd": 15,
+      "credit_usd": 18,
+      "bonus_pct": 20
+    },
+    "growth": {
+      "price_usd": 30,
+      "credit_usd": 40,
+      "bonus_pct": 33,
+      "renew_rollover_pct": 25
+    },
+    "scale": {
+      "price_usd": 60,
+      "credit_usd": 90,
+      "bonus_pct": 50,
+      "renew_rollover_pct": 25
+    }
+  },
+  "origin": "geomacro.live",
+  "payout_address": "0x95ba71d21C41bDa8bBA9533f96D25f793E4137b5",
+  "intents": [
+    {
+      "name": "risk_preflight",
+      "description": "Evaluate a country or directional corridor before an agent payment or treasury action. Returns signed Risk Gate decision context and canonical GRI score.",
+      "parameters": {
+        "country": {
+          "type": "string",
+          "required": true
+        },
+        "corridor": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "name": "geopolitics",
+      "description": "Country and corridor geopolitical, conflict, sanctions, export-control, and trade-disruption risk intelligence.",
+      "parameters": {
+        "country": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "macro",
+      "description": "Macro, monetary, sovereign/fiscal, banking, and FX vulnerability risk intelligence.",
+      "parameters": {
+        "country": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "critical_minerals",
+      "description": "Critical-mineral supply concentration, export-restriction, and corridor disruption risk intelligence.",
+      "parameters": {
+        "country": {
+          "type": "string",
+          "required": true
+        }
+      }
+    }
+  ]
+}

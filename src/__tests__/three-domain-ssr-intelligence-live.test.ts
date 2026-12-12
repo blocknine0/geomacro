@@ -51,7 +51,8 @@ describe("first HTML paint shows actual original-dated Intelligence from all thr
       expect(html).toContain(intelligenceActorHeadline(signal(category)));
       for(const other of ["geopolitics","macro","rare_earth"] as const)
         if(other!==category)expect(html).not.toContain(intelligenceActorHeadline(signal(other)));
-      const categories = html.slice(html.indexOf('aria-label="Intelligence category"'), html.indexOf("</section>"));
+      const categoryStart = html.indexOf('aria-label="Intelligence category"');
+      const categories = html.slice(categoryStart, html.indexOf("</section>", categoryStart));
       expect((categories.match(/aria-pressed=/gu)??[]).length).toBe(3);
       expect((categories.match(/aria-pressed="true"/gu)??[]).length).toBe(1);
       expect(html).not.toContain("All findings</button>");
@@ -75,7 +76,7 @@ describe("first HTML paint shows actual original-dated Intelligence from all thr
     expect(missing).not.toContain(intelligenceActorHeadline(signal("macro")));
     expect(missing).toContain("Loading Macro Economics");
   });
-  it("shows the supplied country and actual derived change without em dashes",()=>{
+  it("shows the supplied country and transforms the derived change into clear prose",()=>{
     const geo=state("geopolitics");
     geo.signals[0]={...geo.signals[0],geography:"Sudan",
       title:"Geomacro finds United Nations announced new ceasefire talks concerning Sudan",
@@ -86,18 +87,18 @@ describe("first HTML paint shows actual original-dated Intelligence from all thr
     expect(html).toContain("Sudan");
     expect(html).not.toContain("Actor not verified:");
     expect(html).toContain("United Nations announced new ceasefire talks concerning Sudan; implementation remains unconfirmed.");
-    expect(html).not.toContain("\u2014");
+    expect(html).not.toContain("United Nations announced new ceasefire talks concerning Sudan — implementation remains unconfirmed.");
     expect(html).not.toContain("Official publisher issues");
   });
   it("forces first-paint routes to ask all three official source families in parallel",()=>{
     const route=readFileSync("src/routes/intelligence.tsx","utf8");
     const desk=readFileSync("src/components/intelligence/stateless-live-desk.tsx","utf8");
     expect(route).toContain('const domains = ["geopolitics", "macro", "rare_earth"] as const');
-    expect(route).toContain("const [geopolitics, macro, minerals, history] = await Promise.allSettled");
+    expect(route).toContain("const [geopolitics, macro, minerals, history] = await Promise.allSettled([");
     expect(route).toContain("statelessFeeds:");
     expect(route).toContain("initialFeeds={loader.statelessFeeds}");
     expect(route).toContain("fetchDirectDerivedNews()");
-    expect(route).not.toContain("history.value.signals");
+    expect(route).toContain("history.value");
     expect(desk).toContain("const missingAtSsr = DOMAINS.map(domain => domain.key)");
     expect(desk).toContain("if (missingAtSsr.length > 0) void refresh(missingAtSsr)");
     expect(desk).toContain("const EMPTY_FEEDS: FeedState = Object.freeze({})");

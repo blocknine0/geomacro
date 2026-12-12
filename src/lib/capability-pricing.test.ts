@@ -16,7 +16,7 @@ const FIXED=[
  ["intelligence_query","complex_multi_source","0.05","50000"],
  ["signed_risk_object","existing_valid_signed","0.03","30000"],
  ["signed_risk_object","newly_qualified_signed","0.05","50000"],
- ["risk_gate_bundle","existing_proof_preflight","0.10","100000"],
+ ["risk_gate_bundle","existing_proof_preflight","0.05","50000"],
  ["risk_gate_bundle","standard","0.15","150000"],
  ["risk_gate_bundle","complex_multi_source","0.25","250000"],
 ] as const;
@@ -49,8 +49,8 @@ describe("founder-approved deterministic capability pricing — NO FUNDS",()=>{
     expect(resolveGeomacroCapabilityPrice("gri_read","verified_cached").amount_atomic).toBe("5000");
   });
  it("does not float-convert money, invent variants or charge outside bounds",()=>{
-   for(const value of ["0","0.26","0.0000001","0.0010e2","-0.01","00.01",
-     "0.250001","0.50","1","Infinity","","0.05 USDC"]){
+   for(const value of ["0","0.300001","0.0000001","0.0010e2","-0.01","00.01",
+     "0.31","0.50","1","Infinity","","0.05 USDC"]){
      expect(()=>usdcDecimalToAtomic(value)).toThrow();
    }
    for(const [cap,v] of [["gri_read","complex"],["intelligence_query","premium"],

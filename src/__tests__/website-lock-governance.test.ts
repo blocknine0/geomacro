@@ -84,6 +84,24 @@ describe("website lock governance", () => {
     expect(newsGriApproval.publication).toContain("pending");
     const categoryPricing=config.approved_three_category_api_pricing_20261025;
     expect(categoryPricing.previous_baseline_sha).toBe("8c9ecc7df74ac45d69dc56bbd2f6e568fd590ce6");
+    const riskGatePricing = config.approved_pricing_credit_risk_gate_20261116;
+    expect(riskGatePricing.approved_source_commit).toBe("2695e62969a122cfe536f437155642fb33e56a5a");
+    expect(riskGatePricing.approved_paths).toEqual([
+      "src/components/capability-price-schedule.test.tsx",
+      "src/components/category-api-pricing.test.tsx",
+      "src/components/category-api-pricing.tsx",
+      "src/components/dual-rail-checkout.tsx",
+      "src/components/low-barrier-pricing.tsx",
+      "src/components/structured-product-setup.tsx",
+      "src/routes/pricing.tsx",
+    ]);
+    expect(riskGatePricing.exact_blob_lock).toBe(true);
+    expect(riskGatePricing.website_lock_remains_active).toBe(true);
+    expect(riskGatePricing.paid_flags_enabled).toBe(false);
+    expect(riskGatePricing.payment_authorized).toBe(false);
+    expect(riskGatePricing.canary_hold_unchanged).toBe(true);
+    expect(riskGatePricing.protected_intelligence_and_risk_index_files_unchanged).toBe(true);
+    expect(riskGatePricing.published_source_sha_unchanged).toBe(true);
     const permanentArchiveApproval=config.approved_permanent_finds_archive_d1_free_reads_20261026;
     expect(categoryPricing.approved_ui_commit).toBe(permanentArchiveApproval.previous_baseline_sha);
     const languageApproval = config.approved_language_pack_navigation_fix_20261026;
@@ -358,7 +376,7 @@ describe("website lock governance", () => {
     expect(desk).not.toContain('aria-label="Filter Intelligence by country"');
     expect(desk).not.toContain("COUNTRIES_195");
     expect(desk).toContain("fetchPermanentDerivedNews()");
-    expect(desk).toContain("fetchZeroD1PublicDerivedNews()");
+    expect(desk).toContain("fetchDirectDerivedNews()");
     expect(desk).not.toContain("fetchAllDerivedNews()");
     expect(desk).not.toContain("getWebsiteDerivedNews");
     expect(desk).toContain("JOURNAL_REFRESH_MS = 2 * 60_000");
@@ -367,7 +385,8 @@ describe("website lock governance", () => {
     expect(desk).toContain("Checking for concrete news developments");
     expect(desk).toContain("Earlier news · Dated");
     expect(desk).not.toContain("website-derived-news-html");
-    expect(desk).toContain("GEOMACRO ANALYSIS");
+    expect(desk).toContain("RISK → EFFECT → PRICE IMPACT");
+    expect(desk).toContain("Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON");
     expect(desk).not.toContain("SOURCE / PUBLISHER");
     expect(audit.approved_ui_commit).toBe("972d987f44f328d727fb3147daf2b6807a344a38");
     expect(audit.previous_baseline_sha).toBe("ecbf82c6bea1d77ad9b38a41cedf8b1f306ca61e");
@@ -518,5 +537,41 @@ describe("website lock governance", () => {
     expect(config.published_baseline).toContain("no x402 or GRI changes");
     expect(config.published_baseline).toContain("15-minute original-source delay");
     expect(config.published_baseline).toContain("independent 60m Global Risk remains");
+  });
+
+  it("approves only PR #4072's exact Ask conversational UI blobs",()=>{
+    const config=JSON.parse(read("config/website-lock.json"));
+    const approval=config.approved_ask_conversational_ux_20261117;
+    expect(approval.approved_source_commit).toBe("36c968e5867c7c8462b2013397314cb9dd72be3e");
+    expect(approval.approved_paths).toEqual([
+      "src/components/ask/ask-workspace.tsx",
+      "src/components/ask/ask-answer-view.tsx",
+    ]);
+    expect(approval.exact_blob_lock).toBe(true);
+    expect(approval.website_lock_remains_active).toBe(true);
+    expect(approval.global_risk_final_lock_unmodified).toBe(true);
+    expect(approval.locked_intelligence_and_risk_indices_unmodified).toBe(true);
+    expect(approval.paid_flags_enabled).toBe(false);
+    expect(approval.payment_authorized).toBe(false);
+    expect(approval.durable_objects_added).toBe(false);
+    expect(approval.extra_public_route_d1_reads_added).toBe(false);
+    expect(approval.canary_hold_unchanged).toBe(true);
+    expect(read("scripts/ops/verify-website-lock.mjs"))
+      .toContain("config.approved_ask_conversational_ux_20261117");
+  });
+
+  it("pins the source-neutral Private OSINT watch presentation to exact blobs without enabling paid execution",()=>{
+    const config=JSON.parse(read("config/website-lock.json"));
+    const approval=config.approved_private_osint_website_projection_20261116;
+    expect(approval.exact_blob_lock).toBe(true);
+    expect(approval.approved_paths).toEqual([
+      "src/routes/intelligence.tsx",
+      "src/components/intelligence/stateless-live-desk.tsx",
+    ]);
+    expect(approval.paid_flags_enabled).toBe(false);
+    expect(approval.durable_objects_added).toBe(false);
+    expect(approval.extra_public_route_d1_reads_added).toBe(false);
+    expect(read("scripts/ops/verify-website-lock.mjs"))
+      .toContain("config.approved_private_osint_website_projection_20261116");
   });
 });

@@ -4,34 +4,34 @@ export function RoadmapSection() {
     <EditorialPage
       eyebrow="Roadmap"
       title="Use it today. See what’s next."
-      intro="Public intelligence now. Structured commercial access next."
+      intro="Public intelligence, 4-chain x402 Risk Gates, and verified directory listings are live."
       items={[
         {
           title: "Explore today",
-          text: "Read Geomacro Finds, inspect available Risk Indices and ask a public research question.",
+          text: "Read GeoMacro Finds, inspect live observations, and ask a public research question.",
           href: "/intelligence",
           label: "Open intelligence",
         },
         {
           title: "Store catalog",
-          text: "Compare products and exact USDC prices. Self-service checkout is coming soon.",
+          text: "Compare structured intelligence products, signed Risk Gates and exact published prices.",
           href: "/pricing",
           label: "Browse Store",
         },
         {
-          title: "API keys · Coming soon",
-          text: "Self-service keys will follow launch readiness. Scoped pilot integrations remain available by agreement.",
-          href: "/data-api",
+          title: "Store & API access",
+          text: "Explore machine-readable product tiers, signed Risk Gates and AI-agent JSON.",
+          href: "/pricing",
           label: "Explore API & Agents",
         },
         {
-          title: "Marketplace listings · Planned",
-          text: "API and AI-agent distribution follows verified commercial launch.",
-          href: "/contact",
-          label: "Discuss an integration",
+          title: "Verified Ecosystem & Listings · Live",
+          text: "Inspect live partner directories, MCP registries, and pending marketplace reviews.",
+          href: "/ecosystem",
+          label: "View Ecosystem",
         },
       ]}
-      note="Catalog publication does not activate payments or promise a launch date. Each commercial request needs its own eligible result and payment quote."
+      note="Each commercial request requires its own eligible evidence result and payment quote. Insufficient evidence returns $0."
     />
   );
 }

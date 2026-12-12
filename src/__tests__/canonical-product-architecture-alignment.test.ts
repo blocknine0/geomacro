@@ -8,7 +8,6 @@ const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
 const TOKENS = [
   "Real-world evidence and data",
   "Structured intelligence state",
-  "Separate Risk Indices - Live",
   "Ask Geomacro - Live",
   "Country Risk Object - Private Pilot",
   "Corridor Risk Object - Private Pilot",
@@ -61,6 +60,6 @@ describe("canonical product architecture alignment", () => {
     const dataApi = read("src/routes/pricing.tsx");
     expect(dataApi).toContain("API & Agents");
     expect(dataApi).toContain("<ApiKeysNotice />");
-    expect(dataApi).toContain("customers retain control of every action");
+    expect(dataApi).toContain("your system retains all signing, approval, and execution authority");
   });
 });

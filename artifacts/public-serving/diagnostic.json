@@ -1,0 +1,101 @@
+{
+  "schema": "geomacro.public-serving-readonly-diagnostic.v1",
+  "checked_at": "2026-11-25T15:11:51.869Z",
+  "ok": false,
+  "site": {
+    "http_status": 503,
+    "ok": false,
+    "deep_checked": true,
+    "b2_configured": false,
+    "intelligence_ready": false,
+    "global_risk_ready": false,
+    "risk_indices_ready": false,
+    "supabase_required_for_serving": true,
+    "hot_snapshot_proofs": {
+      "intelligence": false,
+      "global_risk": false,
+      "risk_indices": false
+    },
+    "historical_b2_baseline_readable": {
+      "intelligence": false,
+      "global_risk": false,
+      "risk_indices": false
+    },
+    "snapshot_source_times": {
+      "intelligence": null,
+      "global_risk": null,
+      "risk_indices": null
+    },
+    "public_serving_claim_verified": false
+  },
+  "d1": {
+    "http_status": 200,
+    "ok": true,
+    "schema_version": 6
+  },
+  "products": {
+    "intelligence": {
+      "http_status": 503,
+      "ok": false,
+      "diagnostic_only": true,
+      "error": "HOT_SNAPSHOT_STALE_OR_INVALID",
+      "source_as_of": null,
+      "age_minutes": null,
+      "expires_at": null,
+      "expired": false,
+      "verification_mode": null
+    },
+    "global-risk": {
+      "http_status": 503,
+      "ok": false,
+      "diagnostic_only": true,
+      "error": "HOT_SNAPSHOT_STALE_OR_INVALID",
+      "source_as_of": null,
+      "age_minutes": null,
+      "expires_at": null,
+      "expired": false,
+      "verification_mode": null
+    },
+    "risk-indices": {
+      "http_status": 503,
+      "ok": false,
+      "diagnostic_only": true,
+      "error": "HOT_SNAPSHOT_STALE_OR_INVALID",
+      "source_as_of": null,
+      "age_minutes": null,
+      "expires_at": null,
+      "expired": false,
+      "verification_mode": null
+    }
+  },
+  "historical_global_risk": {
+    "http_status": 503,
+    "anchor_valid_in_d1": false,
+    "historical_only": true,
+    "original_snapshot_as_of": null,
+    "archive_generated_at": null,
+    "anchor_kind": null,
+    "b2_archive_readback_now_verified": false,
+    "error": "GLOBAL_RISK_VERIFIED_ARCHIVE_UNAVAILABLE",
+    "current_product_verified": false,
+    "commercial_eligible": false
+  },
+  "unavailable_products": [
+    "intelligence",
+    "global-risk",
+    "risk-indices"
+  ],
+  "failure_codes": [
+    "GRI_HISTORICAL_D1_ARCHIVE_ANCHOR_UNAVAILABLE_OR_INVALID",
+    "D1_PUBLIC_HOT_SNAPSHOT_UNAVAILABLE",
+    "HISTORICAL_B2_BASELINE_PROOF_UNREADABLE",
+    "CURRENT_SIGNED_B2_D1_HOT_PROOFS_INCOMPLETE",
+    "PUBLIC_DEEP_HEALTH_503",
+    "PUBLIC_B2_RUNTIME_UNCONFIGURED_OR_UNOBSERVED"
+  ],
+  "b2_private_archive_reads": 0,
+  "supabase_network_attempts": 0,
+  "external_payment_performed": false,
+  "production_mutation_performed": false,
+  "commercial_eligibility_verified": false
+}

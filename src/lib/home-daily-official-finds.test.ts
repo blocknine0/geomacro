@@ -1,6 +1,7 @@
 import {describe,it,expect} from "vitest";
 import {parseDailyOfficialFinds,selectDailyOfficialFinds,selectDailyUnverifiedObservations} from "./home-daily-official-finds";
 import type {StatelessIntelligenceSignal} from "./stateless-intelligence-model";
+import {projectSourceNeutralOsintSignal} from "../../scripts/lib/derived-news-readback-policy.mjs";
 const NOW=Date.parse("2026-11-01T17:00:00.000Z");
 const official=(category:StatelessIntelligenceSignal["category"],id:string,day:string):StatelessIntelligenceSignal=>({
  id,category,title:"Geomacro finds Federal Reserve issued FOMC statement on inflation and interest rates",
@@ -41,15 +42,34 @@ describe("official daily highlights in the homepage",()=>{
 });
 
 describe("explicitly unverified recent OSINT homepage lane",()=>{
- const observation=(category:StatelessIntelligenceSignal["category"],id:string,title:string):StatelessIntelligenceSignal=>({
-  ...official(category,id,"2026-11-01T15:00:00.000Z"),
-  title:"Geomacro finds "+title,
-  what_changed:"A monitored source feed reports: "+title+". The report has not been independently verified.",
-  development_type:"unverified OSINT feed observation",
-  topic:category==="rare_earth"?"critical minerals":"foreign policy",
-  status:"osint_feed_observed_unverified",
-  sources_credited:["Monitored feed: example.org"]
- });
+const observation=(category:StatelessIntelligenceSignal["category"],id:string,title:string):StatelessIntelligenceSignal=>{
+ const base=official(category,id,"2026-11-01T15:00:00.000Z");
+ const validTitle=category==="geopolitics"?"UN announced new humanitarian agreement for refugees"
+  :category==="macro"?"Federal Reserve announced an interest rate decision"
+  :"Canada approved new lithium mine funding";
+ if(title!==validTitle)return {...base,id,title,topic:"unclassified",geography:"unknown",
+  development_type:"unverified OSINT feed observation",date_precision:"exact",
+  published_at:"2026-11-01T15:00:00.000Z",status:"osint_feed_observed_unverified",
+  sources_credited:["Monitored feed: example.org"]};
+ const facts=category==="geopolitics"?{
+  topic:"Maritime Transit & Freight",geography:"Yemen",country_iso3:"YEM",corridor:"Bab el-Mandeb",
+  event_action:"Reported Policy or Operating Action",
+ } : category==="macro"?{
+  topic:"Monetary Policy & FX Liquidity",geography:"Japan",country_iso3:"JPN",corridor:null,
+  event_action:"Reported Policy or Operating Action",
+ } : {
+  topic:"Copper Supply & Processing",geography:"Chile",country_iso3:"CHL",corridor:null,
+  event_action:"Approval or Authorization",
+ };
+ return projectSourceNeutralOsintSignal({...base,...facts,id,category,
+  title,what_changed:"A dated structured observation concerns the classified country and topic.",
+  why_it_matters:"Operations may shift and affect the relevant freight, FX or mineral benchmark.",
+  event_direction:"tightening",development_type:"unverified OSINT feed observation",
+  date_precision:"exact",published_at:"2026-11-01T15:00:00.000Z",
+  observed_release_count:1,status:"osint_feed_observed_unverified",
+  sources_credited:["Monitored feed: example.org"],same_event_corrob_verified:false,severity:null,
+ }) as StatelessIntelligenceSignal;
+};
  it("shows native-dated explicit observations without promoting into official",()=>{
   const rows=[
    observation("geopolitics","geopolitics-23456789","UN announced new humanitarian agreement for refugees"),

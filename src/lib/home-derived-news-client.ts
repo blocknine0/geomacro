@@ -28,11 +28,11 @@ export async function fetchHomeDerivedNews(
       credentials: "omit",
       signal: AbortSignal.timeout(4_000),
     });
-    if (!response.ok || Number(response.headers.get("content-length") ?? 0) > 512_000) {
+    if (!response.ok || Number(response.headers.get("content-length") ?? 0) > 2_097_152) {
       throw new Error("HOME_FINDS_JOURNAL_UNAVAILABLE");
     }
     const raw = await response.text();
-    if (raw.length > 512_000) throw new Error("HOME_FINDS_JOURNAL_TOO_LARGE");
+    if (raw.length > 2_097_152) throw new Error("HOME_FINDS_JOURNAL_TOO_LARGE");
     return checkedDerivedNews(JSON.parse(raw), now);
   } catch {
     if (hadValidEmptyRead) return [];

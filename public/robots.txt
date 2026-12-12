@@ -1,5 +1,36 @@
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Disallow: /api/
+Disallow: /internal/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /internal/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /internal/
+
+User-agent: Google-Extended
+Allow: /
 Disallow: /api/
 Disallow: /internal/
 

@@ -220,6 +220,10 @@ const held=(reason,now)=>Object.freeze({
   reason,critical:false,research:false,maintenance:false,phase2h_raw_archive:false,source_intake:false,
   retention_cleanup:false,retention_cleanup_max_rows:0,
   registered_private_max_new_rows:0,
+  owner_d1_paid_envelope_admission:false,
+  paid_capacity_verified_by_provider:false,
+  workers_paid_subscription_verified:false,
+  paid_subscription_change_performed:false,
   governed_measurement:false,historical_recovery:false,historical_recovery_max_rows:0,
   predge_account_headroom_guard_enabled:true,
   predge_account_headroom_planning_reserve:PREDGE_D1_FREE_HEADROOM,
@@ -229,7 +233,33 @@ const held=(reason,now)=>Object.freeze({
   d1_queries:0,d1_rows_written:0,b2_requests:0,paid_calls:0,
   budget_is_nonatomic_provider_snapshot:true,
 });
-export function planD1BundledWork(snapshot,{now=new Date(),paidProof=null}={}){
+/**
+ * A bounded canonical public-journal GET is read-only. The ordinary D1
+ * publisher can be held for owner write pacing while independent, real
+ * Workers Paid read headroom remains. This grants at most one existing
+ * 601-row canonical GET, never source ingestion, SQL writes or paid delivery.
+ * The actual publishing step must obtain an additional fresh billing-cycle
+ * 30%-reserve PASS before invoking the authenticated canonical reader.
+ */
+export function admitPaidCanonicalReadOnlyCatchup({
+ snapshot,ownerEnvelope,paidSubscriptionVerified=false,now=new Date()
+}={}){
+ const reserve=250_000+PREDGE_D1_FREE_HEADROOM.rows_read+4_000;
+ return paidSubscriptionVerified===true&&
+  now instanceof Date&&Number.isFinite(now.getTime())&&
+  snapshot?.schema==="geomacro.d1-account-daily-quota-readonly.v1"&&
+  snapshot.provider_graphql_usage_observed===true&&
+  snapshot.day_utc===now.toISOString().slice(0,10)&&
+  safeInt(snapshot.observed_rows_read)&&safeInt(snapshot.observed_rows_written)&&
+  ownerEnvelope?.schema==="geomacro.owner-d1-paid-utc-envelope.v2"&&
+  ownerEnvelope.day_utc===snapshot.day_utc&&
+  ownerEnvelope.observed_rows_read===snapshot.observed_rows_read&&
+  ownerEnvelope.observed_rows_written===snapshot.observed_rows_written&&
+  ownerEnvelope.normal_daily_rows_read_ceiling===580_000_000&&
+  ownerEnvelope.normal_rows_read_remaining>reserve&&
+  snapshot.observed_rows_read+reserve<ownerEnvelope.normal_daily_rows_read_ceiling;
+}
+export function planD1BundledWork(snapshot,{now=new Date(),paidProof=null,ownerEnvelope=null}={}){
   if(!(now instanceof Date)||!Number.isFinite(now.getTime()))
     throw Error("D1_BUNDLE_NOW_INVALID");
   if(!snapshot||snapshot.schema!=="geomacro.d1-account-daily-quota-readonly.v1"||
@@ -259,19 +289,30 @@ export function planD1BundledWork(snapshot,{now=new Date(),paidProof=null}={}){
     Number.isFinite(Date.parse(paidProof.observed_at))&&
     Date.parse(paidProof.observed_at)<=now.getTime()&&
     now.getTime()-Date.parse(paidProof.observed_at)<=5*60_000;
+  const ownerEnvelopeAdmitted=paid&&
+    ownerEnvelope?.schema==="geomacro.owner-d1-paid-utc-envelope.v2"&&
+    ownerEnvelope.day_utc===snapshot.day_utc&&
+    ownerEnvelope.observed_rows_read===snapshot.observed_rows_read&&
+    ownerEnvelope.observed_rows_written===snapshot.observed_rows_written&&
+    ownerEnvelope.held===false&&
+    ownerEnvelope.normal_daily_rows_read_ceiling===
+      FIVE_USD_BUDGET.owner_d1_utc_daily_targets.normal_rows_read&&
+    ownerEnvelope.normal_daily_rows_written_ceiling===
+      FIVE_USD_BUDGET.owner_d1_utc_daily_targets.normal_rows_written&&
+    safeInt(ownerEnvelope.paced_rows_read_ceiling)&&
+    ownerEnvelope.paced_rows_read_ceiling<=ownerEnvelope.normal_daily_rows_read_ceiling&&
+    safeInt(ownerEnvelope.paced_rows_written_ceiling)&&
+    ownerEnvelope.paced_rows_written_ceiling<=ownerEnvelope.normal_daily_rows_written_ceiling&&
+    snapshot.observed_rows_read+4_000<ownerEnvelope.paced_rows_read_ceiling&&
+    snapshot.observed_rows_written+2_000<ownerEnvelope.paced_rows_written_ceiling;
   if(paid){
-    const elapsed=(now.getTime()-Date.parse(snapshot.day_utc+"T00:00:00.000Z"))/DAY_MS;
-    const progress=Math.max(0,Math.min(1,elapsed));
-    // Pace owner paid daily ceilings; the separate monthly reserve cannot
-    // be automatically used by an unqualified discretionary workload.
-    const dailyReads=Math.floor(
-      FIVE_USD_BUDGET.owner_d1_utc_daily_targets.normal_rows_read*
-      (0.05+0.95*progress));
-    const dailyWrites=Math.floor(
-      FIVE_USD_BUDGET.owner_d1_utc_daily_targets.normal_rows_written*
-      (0.05+0.95*progress));
-    const admitted=snapshot.observed_rows_read+4_000<dailyReads&&
-      snapshot.observed_rows_written+2_000<dailyWrites;
+    // The signed-off owner envelope is the source of the daily paced limits.
+    // A missing/unverified Workers Paid subscription or held/stale envelope
+    // cannot fall back to an owner-only admission path. Monthly headroom is
+    // independently re-proved by each publishing workflow before writes.
+    const dailyReads=ownerEnvelopeAdmitted?ownerEnvelope.paced_rows_read_ceiling:0;
+    const dailyWrites=ownerEnvelopeAdmitted?ownerEnvelope.paced_rows_written_ceiling:0;
+    const admitted=ownerEnvelopeAdmitted;
     const readRoom=Math.max(0,dailyReads-snapshot.observed_rows_read);
     const writeRoom=Math.max(0,dailyWrites-snapshot.observed_rows_written);
     const minutesLeft=Math.max(1,1440-(now.getUTCHours()*60+now.getUTCMinutes()));
@@ -291,26 +332,42 @@ export function planD1BundledWork(snapshot,{now=new Date(),paidProof=null}={}){
       D1_BUNDLE_LANES.critical.write_reserve-slots*40-archiveReserve)/(slots*16)));
     // Keep source intake held unless the remaining-day D1 row accounting
     // admits the entire producer schedule; one SQL call is not one billed row.
-    const sourceIntake=admitted&&rowsPerSlot>=3&&
-      writeRoom>D1_BUNDLE_LANES.critical.write_reserve+rowsPerSlot*16+40&&
-      readRoom>D1_BUNDLE_LANES.critical.read_reserve+3200+30000&&
-      futureReadRoom>D1_BUNDLE_LANES.critical.read_reserve+slots*3200+30000;
-    const archive=sourceIntake&&writeRoom>
-      D1_BUNDLE_LANES.critical.write_reserve+rowsPerSlot*16+40+900&&
-      futureWriteRoom>D1_BUNDLE_LANES.critical.write_reserve+slots*(rowsPerSlot*16+40)+archiveReserve;
+    // Paid capacity already has its own owner-paced envelope and the
+    // account-wide Predge/critical *remaining-day* reserve. Do not subtract
+    // the old Free-plan 23k/1.25M reserve a SECOND time from the current
+    // hourly allowance: it starves even a three-original microbundle.
+    // The finite writer cap remains within the fastlane's accepted 3..50.
+    const sourceRows=Math.min(50,rowsPerSlot);
+    const currentWriteReserve=2_000+sourceRows*16+40;
+    const currentReadReserve=4_000+3_200;
+    const remainingDayWriteReserve=D1_BUNDLE_LANES.critical.write_reserve+
+      slots*(sourceRows*16+40)+archiveReserve;
+    const remainingDayReadReserve=D1_BUNDLE_LANES.critical.read_reserve+
+      slots*3_200+30_000;
+    const sourceIntake=admitted&&sourceRows>=3&&
+      writeRoom>currentWriteReserve&&readRoom>currentReadReserve&&
+      futureWriteRoom>remainingDayWriteReserve&&
+      futureReadRoom>remainingDayReadReserve;
+    // Phase2H archive is a separate, bounded optional consumer. Its D1
+    // budget is not silently borrowed from the original-source reserve.
+    const archive=sourceIntake&&writeRoom>currentWriteReserve+900&&
+      futureWriteRoom>remainingDayWriteReserve;
     return Object.freeze({
       schema:"geomacro.d1-free-bundled-work-admission.v1",
       day_utc:snapshot.day_utc,state:admitted?"CRITICAL_ONLY":"HELD",
-      reason:admitted?"PROVIDER_VERIFIED_WORKERS_PAID_SOFT_BUDGET":
+      reason:admitted?"PROVIDER_VERIFIED_WORKERS_PAID_OWNER_ENVELOPE_ADMISSION":
         "WORKERS_PAID_CONSERVATIVE_SOFT_BUDGET_REACHED",
       critical:admitted,research:false,maintenance:false,
       phase2h_raw_archive:archive,retention_cleanup:false,retention_cleanup_max_rows:0,
       source_intake:sourceIntake,governed_measurement:false,historical_recovery:false,
+      paid_source_current_paced_reserve_rows_written:sourceIntake?currentWriteReserve:0,
+      paid_source_current_paced_reserve_rows_read:sourceIntake?currentReadReserve:0,
+      paid_source_remaining_day_schedule_reserved:sourceIntake,
       // Share only the existing paced 20-minute source slot, never the
       // general research/signing/commerce lane. The actual writer separately
       // requires a fresh real-provider 30% monthly reserve receipt.
       paid_derived_news_source_lane:sourceIntake&&archive,
-      paid_derived_news_max_rows:sourceIntake&&archive?Math.min(30,rowsPerSlot):0,
+      paid_derived_news_max_rows:sourceIntake&&archive?Math.min(30,sourceRows):0,
       // Paid owns a SEPARATE original-source B2-first lane; the old
       // Free-only registered_private_max_new_rows stays zero by design.
       // This is ONLY a non-atomic daily allowance, requiring a fresh
@@ -318,12 +375,12 @@ export function planD1BundledWork(snapshot,{now=new Date(),paidProof=null}={}){
       // (hot50_source) in the publishing workflow before ANY provider write.
       paid_registered_original_source_lane:sourceIntake&&archive,
       paid_registered_original_max_rows:
-       sourceIntake&&archive?Math.min(20,rowsPerSlot):0,
+       sourceIntake&&archive?Math.min(20,sourceRows):0,
       phase2h_raw_archive_max_rows_per_slot:300,
       phase2h_raw_archive_requires_atomic_b2_quota:true,
-      historical_recovery_max_rows:0,source_intake_interval_minutes:sourceIntake?20:null,
+      historical_recovery_max_rows:0,source_intake_interval_minutes:sourceIntake?15:null,
       registered_private_max_new_rows:0,
-      source_intake_max_new_rows:sourceIntake?rowsPerSlot:0,snapshot_refresh:false,
+      source_intake_max_new_rows:sourceIntake?sourceRows:0,snapshot_refresh:false,
       structural_snapshot:false,
       structural_snapshot_max_b2_network_attempts:0,
       structural_snapshot_requires_atomic_b2_account_reservation:true,
@@ -331,16 +388,16 @@ export function planD1BundledWork(snapshot,{now=new Date(),paidProof=null}={}){
       source_intake_does_not_admit_signing_or_audits:true,
       observed_rows_read:snapshot.observed_rows_read,
       observed_rows_written:snapshot.observed_rows_written,
-      // Provider-verified paid capacity is not subjected to the Free physical
-      // daily 5M cap; the existing conservative paid soft budget still applies.
-      // The paid source planner still subtracts the same protected Predge
-      // read/write reserve from all remaining-day source slots.
+      // Provider-verified paid capacity uses the current owner envelope's
+      // paced ceilings. All source schedules retain the protected reserves.
       predge_account_headroom_guard_enabled:true,
       predge_account_headroom_planning_reserve:PREDGE_D1_FREE_HEADROOM,
       predge_account_headroom_is_hard_partition:false,
       predge_request_governor_is_separate_and_unchanged:true,
-      paid_capacity_verified_by_provider:true,
-      free_plan_5m_cap_not_applied_only_with_verified_subscription:true,
+      paid_capacity_verified_by_provider:paid,
+      workers_paid_subscription_verified:paid,
+      owner_d1_paid_envelope_admission:admitted&&ownerEnvelopeAdmitted,
+      free_plan_5m_cap_not_applied_only_with_verified_subscription:paid,
       daily_account_soft_limit_read:dailyReads,
       daily_account_soft_limit_write:dailyWrites,
       paid_subscription_change_performed:false,
@@ -513,6 +570,10 @@ export function planD1BundledWork(snapshot,{now=new Date(),paidProof=null}={}){
     predge_account_headroom_planning_reserve:PREDGE_D1_FREE_HEADROOM,
     predge_account_headroom_is_hard_partition:false,
     predge_request_governor_is_separate_and_unchanged:true,
+    owner_d1_paid_envelope_admission:false,
+    paid_capacity_verified_by_provider:false,
+    workers_paid_subscription_verified:false,
+    paid_subscription_change_performed:false,
     predge_protected_read_headroom_observed:
       snapshot.remaining_rows_read>PREDGE_D1_FREE_HEADROOM.rows_read,
     predge_protected_write_headroom_observed:
@@ -561,17 +622,19 @@ export function phase2fQuotaDiagnostic(plan){
   const readReserve=D1_BUNDLE_LANES.critical.read_reserve;
   const writeReserve=D1_BUNDLE_LANES.critical.write_reserve;
   const paidSubscription=plan?.workers_paid_subscription_verified===true;
-  const physical=valid&&!paidSubscription&&
+  const paidCapacity=paidSubscription||plan?.owner_d1_paid_envelope_admission===true;
+  const physical=valid&&!paidCapacity&&
     (plan.remaining_rows_read===0||plan.remaining_rows_written===0);
-  const protectedReserve=valid&&!paidSubscription&&
+  const protectedReserve=valid&&!paidCapacity&&
     (plan.remaining_rows_read<=readReserve||plan.remaining_rows_written<=writeReserve);
-  const pacing=valid&&!paidSubscription&&
+  const pacing=valid&&!paidCapacity&&
     (plan.observed_rows_read>=plan.paced_ceiling_by_lane?.critical?.rows_read||
      plan.observed_rows_written>=plan.paced_ceiling_by_lane?.critical?.rows_written);
   const cause=!valid?"PROVIDER_USAGE_UNVERIFIED":
     plan?.owner_d1_utc_budget_held===true?"GEOMACRO_OWNER_DAILY_BUDGET_REACHED":
     paidSubscription&&plan?.reason==="WORKERS_PAID_SPEND_POLICY_UNVERIFIED"?
       "WORKERS_PAID_SPEND_POLICY_UNVERIFIED":
+    plan?.paid_derived_news_source_lane===true?"THREE_CATEGORY_DERIVED_PUBLISHER_ADMITTED":
     physical?"PHYSICAL_FREE_LIMIT_REACHED":
     protectedReserve?"PROTECTED_CRITICAL_AND_PREDGE_RESERVE_HELD":
     plan.research===true?"THREE_CATEGORY_DERIVED_PUBLISHER_ADMITTED":
@@ -601,7 +664,8 @@ export function phase2fQuotaDiagnostic(plan){
     predge_read_reserve_unchanged:PREDGE_D1_FREE_HEADROOM.rows_read,
     predge_write_reserve_unchanged:PREDGE_D1_FREE_HEADROOM.rows_written,
     bounded_original_intake_admitted:plan?.source_intake===true,
-    derived_three_category_d1_publisher_admitted:plan?.research===true,
+    derived_three_category_d1_publisher_admitted:
+      plan?.research===true||plan?.paid_derived_news_source_lane===true,
     billing_or_quota_change_performed:false,
     extra_d1_reads:0,d1_writes:0,b2_requests:0,payments:0,
     // Only a diagnosis, not license, original-source admission or product proof.
@@ -634,6 +698,7 @@ export async function checkD1BundledWork({env=process.env,fetchImpl=fetch,now=ne
     // enabled Billing Read or paid entitlement proof fails, remain on the
     // original conservative Free plan guard. No magic paid-mode env switch.
     let paidProof=null,spendGuardProof=null,paidProbe="NO_ACCOUNT_TOKEN";
+    let paidTierDeclaredFallback=false;
     let paidSubscriptionVerified=false;
     // An existing account token may already have Billing Read permission.
     // Try its read-only provider endpoints before requiring another secret;
@@ -644,14 +709,20 @@ export async function checkD1BundledWork({env=process.env,fetchImpl=fetch,now=ne
     if(billingEnv.CLOUDFLARE_BILLING_READ_TOKEN){
       try{
         const candidate=await readCloudflareWorkersPaidProof({env:billingEnv,fetchImpl,now});
-        paidSubscriptionVerified=true;
-        paidProof=candidate;
+        paidSubscriptionVerified=candidate.verified===true;
+        paidTierDeclaredFallback=candidate.verified===false&&
+          candidate.source==="OWNER_DECLARED_D1_PLAN_TIER"&&
+          candidate.bounded_risk_stream_only===true;
+        if(paidSubscriptionVerified)paidProof=candidate;
         // Keep the real policy diagnostic without making it a capacity gate.
         const guard=await readFiveUsdSpendGuard({env:billingEnv,fetchImpl,now});
-        if(guard.verified===true){paidProof=candidate;spendGuardProof=guard;paidProbe="VERIFIED";}
+        if(guard.verified===true&&paidSubscriptionVerified){paidProof=candidate;spendGuardProof=guard;paidProbe="VERIFIED";}
+        else if(paidTierDeclaredFallback)paidProbe="OWNER_DECLARED_PAID_D1_CAP_MODE";
+        else paidProbe="SUBSCRIPTION_VERIFIED_SPEND_POLICY_ADVISORY";
       }catch(error){
         const code=String(error?.message??"");
-        paidProbe=/^[A-Z0-9_]{1,100}$/.test(code)?code:"PROVIDER_PROOF_UNAVAILABLE";
+        paidProbe=paidTierDeclaredFallback?"OWNER_DECLARED_PAID_D1_CAP_MODE":
+          /^[A-Z0-9_]{1,100}$/.test(code)?code:"PROVIDER_PROOF_UNAVAILABLE";
       }
     }
     // Independent owner UTC daily cap applies even when Cloudflare reports
@@ -663,12 +734,18 @@ export async function checkD1BundledWork({env=process.env,fetchImpl=fetch,now=ne
       observedRowsWritten:quota.observed_rows_written,
       now,policy:FIVE_USD_BUDGET.d1_budget_policy,
     });
+    // The envelope can pace work only after the existing Workers Paid
+    // subscription has been independently verified. It never substitutes
+    // for the provider entitlement or the monthly headroom proof.
     const ownerNormalHold=ownerEnvelope.held||quota.day_utc!==now.toISOString().slice(0,10);
+    const canonicalArchiveReadOnly=admitPaidCanonicalReadOnlyCatchup({
+      snapshot:quota,ownerEnvelope,paidSubscriptionVerified,now
+    });
     const result=ownerNormalHold?
       held(ownerEnvelope.reason==="OWNER_D1_HOURLY_BURN_RATE_HELD"?
         "GEOMACRO_OWNER_D1_PACED_BURN_RATE_HELD":
         "GEOMACRO_OWNER_D1_NORMAL_DAILY_BUDGET_HELD",now):
-      planD1BundledWork(quota,{now,paidProof,spendGuardProof});
+      planD1BundledWork(quota,{now,paidProof,ownerEnvelope});
     // All writes, including recovery, belong to the same 140k owner target.
     // Emergency restoration requires separate explicit authorization; this
     // read-only receipt does NOT grant any emergency query or write.
@@ -679,6 +756,21 @@ export async function checkD1BundledWork({env=process.env,fetchImpl=fetch,now=ne
       ownerBudget.rows_written-Math.max(
         ownerBudget.normal_rows_written,quota.observed_rows_written));
     return {...result,
+      // Risk-stream candidate microbatches have their own tightly bounded
+      // admission. They may run in declared Paid-cap mode after a billing
+      // scope 403 only while observed daily writes remain below 1.1M. This
+      // does not claim a provider subscription, unlock other lanes, or relax
+      // the owner cap on any producer.
+      risk_stream_sidecar_admitted:
+        quota.observed_rows_written<1_100_000&&
+        (paidSubscriptionVerified||paidTierDeclaredFallback),
+      risk_stream_sidecar_daily_write_cap:1_100_000,
+      risk_stream_sidecar_observed_rows_written:quota.observed_rows_written,
+      owner_declared_paid_d1_cap_mode:paidTierDeclaredFallback,
+      canonical_archive_catchup_readonly:canonicalArchiveReadOnly,
+      canonical_archive_catchup_max_rows:canonicalArchiveReadOnly?601:0,
+      canonical_archive_catchup_requires_monthly_provider_pass:true,
+      canonical_archive_catchup_d1_writes_authorized:false,
       paid_capacity_probe_status:paidProbe,
       spend_policy_verification_enforced:SPEND_POLICY_VERIFICATION_ENFORCED,
       spend_policy_verification_status:spendGuardProof?.verified===true?"VERIFIED":"UNVERIFIED_ADVISORY",
@@ -728,8 +820,14 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
       appendFileSync(process.env.GITHUB_OUTPUT,key+"="+String(result[key]??0)+"\n");
     appendFileSync(process.env.GITHUB_OUTPUT,"paid_derived_news_source_lane="+
       String(result.paid_derived_news_source_lane===true)+"\n");
+    appendFileSync(process.env.GITHUB_OUTPUT,"risk_stream_sidecar_admitted="+
+      String(result.risk_stream_sidecar_admitted===true)+"\n");
+    appendFileSync(process.env.GITHUB_OUTPUT,"risk_stream_sidecar_observed_rows_written="+
+      String(result.risk_stream_sidecar_observed_rows_written??"")+"\n");
     appendFileSync(process.env.GITHUB_OUTPUT,"paid_derived_news_max_rows="+
       String(result.paid_derived_news_max_rows??0)+"\n");
+    appendFileSync(process.env.GITHUB_OUTPUT,"canonical_archive_catchup_readonly="+
+      String(result.canonical_archive_catchup_readonly===true)+"\n");
     appendFileSync(process.env.GITHUB_OUTPUT,"paid_registered_original_source_lane="+
       String(result.paid_registered_original_source_lane===true)+"\n");
     appendFileSync(process.env.GITHUB_OUTPUT,"paid_registered_original_max_rows="+

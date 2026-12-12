@@ -244,7 +244,9 @@
 .gm-globe-orbit { transform-origin: 400px 400px; animation: gm-orbit-turn 110s linear infinite; }
 .gm-intelligence-glow { position: absolute; right: -10%; top: 5%; width: 65vw; height: 65vw; max-width: 900px; max-height: 900px; border-radius: 50%; background: radial-gradient(circle, #315575 0%, transparent 65%); opacity: .12; animation: gm-context-drift 28s ease-in-out infinite alternate; }
 .gm-intelligence-background[data-paused="true"] *, .gm-intelligence-background[data-paused="true"] { animation-play-state: paused !important; }
-.gm-site header, .gm-site footer { background-color: #101418f5; }
+.gm-site > div > header, .gm-site > header, .gm-site footer { background-color: #101418f5; }
+.gm-site main header { background-color: transparent; }
+.gm-site footer { padding-bottom: 4.5rem; }
 .gm-site .gm-hero { background: linear-gradient(100deg, #101418f5 5%, #101418b8 55%, #10141880); }
 .gm-site main a, .gm-site footer a { text-underline-offset: 4px; }
 .gm-site :focus-visible { outline: 2px solid #efad62; outline-offset: 3px; }

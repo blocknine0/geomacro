@@ -42,8 +42,8 @@ describe("commercial public surface v2", () => {
     expect(about).not.toContain("GRI v1.2 - Live");
     expect(about).not.toContain("combined GRI");
     expect(research).toContain("Methodology, evidence rules and change attribution");
-    expect(docs).toContain("Historical GRI material therefore remains available as a methodology and proof reference");
-    expect(llms).toContain("Historical combined-GRI snapshots remain versioned audit records");
+    expect(docs).toContain("The versioned GRI v1.2 parent methodology and proof reference remains available");
+    expect(llms).toContain("Historical GRI proofs are internal audit references");
   });
 
   it("makes the homepage a commercial explanation surface rather than a data dashboard", () => {
@@ -95,6 +95,7 @@ describe("commercial public surface v2", () => {
     const status = read("src/components/agent-commerce-status.tsx");
     const home = read("src/components/home/commercial-home.tsx");
     const dataApi = read("src/routes/pricing.tsx");
+    const accessNotice = read("src/components/api-keys-notice.tsx");
 
     expect(status).toContain('fetch("/api/health"');
     expect(status).toContain('environment === "production"');
@@ -102,7 +103,8 @@ describe("commercial public surface v2", () => {
     expect(status.toLowerCase()).not.toContain("testnet");
     expect(dataApi).toContain("<ApiKeysNotice />");
     expect(dataApi).not.toContain("Try the request console");
-    expect(dataApi).toContain("Paid API requests become available only when the live payment and delivery service confirms activation.");
+    expect(dataApi).toContain("execution_authorized: false");
+    expect(accessNotice).toContain("POST https://geomacro.live/api/v1/payments/usdc-risk-gate");
     expect(home).not.toContain("AgentCommerceStatus compact");
     expect(home).not.toContain("0.05 USDC");
     expect(home).not.toContain("Try the request console");
@@ -122,11 +124,11 @@ describe("commercial public surface v2", () => {
     const availability = read("src/content/docs/12-data-availability.md");
     const workspace = read("src/components/risk-indices/risk-indices-workspace.tsx");
 
-    expect(availability).toContain("a previously verified reading stays visible if a later refresh fails");
-    expect(availability).toContain("does not receive a synthetic or zero-risk substitute");
-    expect(workspace).toContain("Checking genuine reviewer-signed GRI v1.2 inputs");
-    expect(workspace).toContain("Current independently reviewed signed GRI values unavailable");
-    expect(workspace).toContain("No triage, cached historic or artificial zero score is substituted.");
+    expect(availability).toContain("Historic scored index proofs");
+    expect(availability).toContain("Missing or stale evidence is never presented as a current score.");
+    expect(workspace).toContain("Refreshing GeoMacro-certified news readings");
+    expect(workspace).toContain("GeoMacro-certified news indices temporarily unavailable");
+    expect(workspace).toContain("No unrelated GRI or invented severity fallback is being displayed.");
   });
 
   it("keeps machine discovery aligned with the same three-domain commercial identity", () => {

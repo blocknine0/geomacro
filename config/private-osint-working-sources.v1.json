@@ -1273,7 +1273,8 @@
           "path": "scripts/rss-feeds-report.csv",
           "tree_sha": "618099f896b58b4d83492bf06081533af64afdd7"
         }
-      ]
+      ],
+      "status": "disabled_pending_live_verification"
     },
     {
       "id": "private_mesh_ta_nea",
@@ -1537,7 +1538,8 @@
         "feed_parsed": true,
         "native_publication_clock_present": true,
         "bounded_feed_bytes": 12894
-      }
+      },
+      "status": "disabled_pending_live_verification"
     },
     {
       "id": "private_mesh_irna",
@@ -3194,7 +3196,16 @@
         "http_status": 200,
         "feed_parsed": true,
         "native_publication_clock_present": true,
-        "bounded_feed_bytes": 25323
+        "bounded_feed_bytes": 25323,
+        "live_probe": {
+          "verified_at": "2026-11-14T21:58:17.086Z",
+          "redirect_mode": "error",
+          "redirected": false,
+          "content_type": "application/rss+xml; charset=utf-8",
+          "parsed_items": 19,
+          "native_time_items": 19,
+          "parser": "RSS_2"
+        }
       }
     },
     {
@@ -3816,7 +3827,8 @@
           "path": "scripts/rss-feeds-report.csv",
           "tree_sha": "618099f896b58b4d83492bf06081533af64afdd7"
         }
-      ]
+      ],
+      "status": "disabled_pending_live_verification"
     },
     {
       "id": "private_repo_4359bb4a3387d403201c",
@@ -8733,7 +8745,8 @@
           "path": "scripts/rss-feeds-report.csv",
           "tree_sha": "618099f896b58b4d83492bf06081533af64afdd7"
         }
-      ]
+      ],
+      "status": "disabled_pending_live_verification"
     },
     {
       "id": "private_repo_199d5190dbbb48eb99ec",

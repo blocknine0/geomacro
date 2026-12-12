@@ -14,7 +14,7 @@ import {
 import {dirname, join, resolve} from "node:path";
 import {createHash} from "node:crypto";
 import {deriveControlPlaneRootToken} from "./derive-control-plane-root-token.mjs";
-import {isSafeDerivedNewsReadbackSignal} from "../lib/derived-news-readback-policy.mjs";
+import {isSafeDerivedNewsReadbackSignal,isSourceNeutralOsintSignal} from "../lib/derived-news-readback-policy.mjs";
 import {buildWebsitePilotSnapshot} from "../lib/website-predge-static-72h-snapshot.mjs";
 import {buildDailyOfficialFinds} from "../lib/public-daily-official-finds.mjs";
 import {isCriticalMineralsSubject} from "../lib/critical-minerals-subject-evidence.mjs";
@@ -27,8 +27,10 @@ export const SIGNAL_FIELDS=[
   "id","category","title","what_changed","why_it_matters","topic","geography",
   "development_type","published_at","date_precision","observed_release_count",
   "sources_credited","status","same_event_corrob_verified","severity",
+  "country_iso3","corridor","event_direction","event_action",
 ];
-const FIELD_SET=new Set(SIGNAL_FIELDS);
+const LEGACY_FIELD_SET=new Set(SIGNAL_FIELDS.slice(0,15));
+const OSINT_FIELD_SET=new Set(SIGNAL_FIELDS);
 const CATEGORY_SET=new Set(CATEGORIES);
 const D1_FEED_URL="https://geomacro-control-plane.daspallab202391.workers.dev/v1/public/website-derived-news-immediate";
 const MAX_SIGNAL_BYTES=5_000;
@@ -67,11 +69,13 @@ function originalTime(signal){
 export function isPermanentArchiveSignal(value,now=Date.now(),{allowHistorical=true}={}){
   if(!value||typeof value!=="object"||Array.isArray(value))return false;
   const s=value;
-  if(Object.keys(s).length!==FIELD_SET.size||Object.keys(s).some(k=>!FIELD_SET.has(k))||
+  const allowedFields=s.status==="osint_feed_observed_unverified"?OSINT_FIELD_SET:LEGACY_FIELD_SET;
+  if(Object.keys(s).length!==allowedFields.size||Object.keys(s).some(k=>!allowedFields.has(k))||
      !isSafeDerivedNewsReadbackSignal(s)||
      !CATEGORY_SET.has(s.category)||
      typeof s.id!=="string"||!new RegExp("^(?:"+CATEGORIES.join("|")+ ")-[0-9a-f]{8}$","u").test(s.id)||
-     typeof s.title!=="string"||!s.title.startsWith("Geomacro finds ")||s.title.length>240||
+     typeof s.title!=="string"||!(s.status==="osint_feed_observed_unverified"?
+       s.title.startsWith("GeoMacro "):s.title.startsWith("Geomacro finds "))||s.title.length>240||
      typeof s.what_changed!=="string"||s.what_changed.length<30||s.what_changed.length>650||
      typeof s.why_it_matters!=="string"||s.why_it_matters.length<30||s.why_it_matters.length>700||
      typeof s.topic!=="string"||s.topic.length>120||
@@ -90,8 +94,7 @@ export function isPermanentArchiveSignal(value,now=Date.now(),{allowHistorical=t
   const proseOnly=s.status==="osint_feed_observed_unverified"
     ?JSON.stringify({...s,sources_credited:[]}):raw;
   if(raw.length>MAX_SIGNAL_BYTES||/https?:\/\/|www\./iu.test(proseOnly))return false;
-  if(s.status==="osint_feed_observed_unverified"&&
-     !/^Monitored feed: [a-z0-9.-]+(?: \(aggregator; original publisher not verified\))?$/u.test(s.sources_credited[0]||""))
+  if(s.status==="osint_feed_observed_unverified"&&!isSourceNeutralOsintSignal(s))
     return false;
   return true;
 }
@@ -199,16 +202,19 @@ export function distinctHeadlineArchiveRows(signals){
   for(const signal of signals){
     if(isTemplateObservation(signal)||
        (signal.category==="rare_earth"&&!isCriticalMineralsSubject(signal)))continue;
-    const key=normalizeHeadline(signal.title);
+  const key=isSourceNeutralOsintSignal(signal)
+    ?[signal.category,signal.topic,signal.country_iso3,signal.corridor??"",signal.event_direction,
+      signal.event_action,signal.published_at.slice(0,16)].join("|")
+    :normalizeHeadline(signal.title);
     if(!key)continue;
     const current=uniqueByHeadline.get(key);
     if(!current||preferDuplicateCandidate(signal,current))uniqueByHeadline.set(key,signal);
   }
   return sortSignals([...uniqueByHeadline.values()]);
 }
-/** The rolling 250-row latest feed is a preview, not the full immutable archive. */
-export function selectCurrentArchiveSignals(signals,limit=250){
-  if(!Number.isSafeInteger(limit)||limit<1||limit>250)
+/** The rolling 475-row latest feed preserves the admitted source poll volume. */
+export function selectCurrentArchiveSignals(signals,limit=475){
+  if(!Number.isSafeInteger(limit)||limit<1||limit>475)
     throw Error("PERMANENT_ARCHIVE_LATEST_SELECTION_INVALID");
   const unique=distinctHeadlineArchiveRows(signals);
   const groups=new Map(CATEGORIES.map(category=>[
@@ -414,12 +420,17 @@ function readCandidates(path,now){
 export async function publishPermanentDerivedNewsArchive({
   archiveDir,assetsDir,candidatePath,
   fetchImpl=fetch,now=Date.now(),canonicalCatchup=false,
-  canonicalOriginToken=null,
+  canonicalOriginToken=null,allowD1Reads=true,onStage=null,
 }={}){
-  if(typeof canonicalCatchup!=="boolean")
+  if(typeof canonicalCatchup!=="boolean"||typeof allowD1Reads!=="boolean"||
+     (!allowD1Reads&&canonicalCatchup))
     throw Error("PERMANENT_ARCHIVE_CATCHUP_CONFIG_INVALID");
   if(!archiveDir||!assetsDir||!candidatePath||!Number.isFinite(now))
     throw Error("PERMANENT_ARCHIVE_CONFIGURATION_INVALID");
+  const stage=name=>{
+    if(typeof onStage==="function")try{onStage(name)}catch{/* diagnostics cannot interrupt publication */}
+  };
+  stage("archive_state_load");
   const dataDir=join(resolve(archiveDir),"data");
   mkdirSync(dataDir,{recursive:true});
   const originalIndex=readIndex(dataDir);
@@ -428,6 +439,7 @@ export async function publishPermanentDerivedNewsArchive({
   const existingById=new Map();
   let totalExisting=0;
 
+  stage("existing_shard_validation");
   // Every existing shard is mandatory and immutable. Missing/corrupt historical
   // content aborts the update instead of silently rebuilding a shortened archive.
   for(const month of index.months){
@@ -456,7 +468,7 @@ export async function publishPermanentDerivedNewsArchive({
   // This path is explicitly opt-in from the production quota-admitted
   // recovery job. The normal archive publisher and the D1-held fallback
   // still require ZERO D1 reads. Never re-read D1 per website request.
-  if(!index.seed_complete){
+  if(!index.seed_complete&&allowD1Reads){
     try{
       seedRows=await readRecoverableD1Seed(fetchImpl,now);
       canonicalCatchupCompleted=true;
@@ -467,6 +479,10 @@ export async function publishPermanentDerivedNewsArchive({
       // candidates and it cannot delete or replace any earlier archive entry.
       console.warn("PERMANENT_ARCHIVE_D1_SEED_DEFERRED");
     }
+  }else if(!index.seed_complete&&!allowD1Reads){
+    // The D1-held Private OSINT lane may append source-neutral candidates and
+    // refresh the public card snapshot, but it must perform zero D1 reads.
+    console.log("PERMANENT_ARCHIVE_D1_SEED_SKIPPED_ZERO_D1_LANE");
   }else if(canonicalCatchup){
     // The existing recovery cadence can be woken by several upstream
     // workflow_run events. Persist only a safe clock checkpoint in the
@@ -506,6 +522,7 @@ export async function publishPermanentDerivedNewsArchive({
       }
     }
   }
+  stage("candidate_document_validation");
   const existingBeforeCatchup=new Set(existingById.keys());
   const candidates=readCandidates(candidatePath,now);
   const allIncoming=[...seedRows,...candidates];
@@ -524,6 +541,7 @@ export async function publishPermanentDerivedNewsArchive({
     added++;
   }
 
+  stage("append_immutable_shards");
   // Preserve all old shards. Update only months receiving new immutable IDs.
   for(const month of touchedMonths){
     mkdirSync(join(dataDir,"archive",month),{recursive:true});
@@ -538,6 +556,7 @@ export async function publishPermanentDerivedNewsArchive({
     }
   }
 
+  stage("refresh_public_snapshots");
   const allSignals=sortSignals([...existingById.values()]);
   const months=[...new Set(allSignals.map(monthFor).filter(Boolean))].sort().reverse();
   const totalSignals=allSignals.length;
@@ -552,7 +571,7 @@ export async function publishPermanentDerivedNewsArchive({
     ok:true,schema:PUBLIC_FEED_SCHEMA,checked_at:new Date(now).toISOString(),
     original_release_delay_minutes:0,retention_days:3,retention_hours:72,
     delivery_scope:"free_website_only",scored:false,chargeable:false,
-    supabase_dependency:false,signals:selectCurrentArchiveSignals(recent,250),
+    supabase_dependency:false,signals:selectCurrentArchiveSignals(recent,475),
   };
   const nextCoverage=buildCurrentArchiveEligibility(recent,now,nextLatest.signals);
   const nextDaily=buildDailyOfficialFinds(allSignals,now);
@@ -579,7 +598,9 @@ export async function publishPermanentDerivedNewsArchive({
     withoutCheckClock(previousLatest)!==withoutCheckClock(nextLatest)||
     withoutCheckClock(previousCoverage)!==withoutCheckClock(nextCoverage)||
     withoutDailyClock(previousDaily)!==withoutDailyClock(nextDaily)||
-    previousDaily?.generated_at!==previousLatest?.checked_at;
+    previousDaily?.generated_at!==previousLatest?.checked_at||
+    previousCoverage?.checked_at!==previousLatest?.checked_at||
+    index.updated_at!==previousLatest?.checked_at;
   const shouldUpdateSnapshots=added>0||seedCompleteThisRun||
     snapshotClockDue||snapshotMembershipChanged;
   if(shouldUpdateSnapshots){
@@ -587,7 +608,7 @@ export async function publishPermanentDerivedNewsArchive({
     writeFileSync(dataCoverage,JSON.stringify(nextCoverage,null,2)+"\n",{encoding:"utf8",mode:0o644});
     writeFileSync(dataDaily,JSON.stringify(nextDaily,null,2)+"\n",{encoding:"utf8",mode:0o644});
     writeFileSync(join(dataDir,"website-intelligence-predge-72h.json"),
-      JSON.stringify(buildWebsitePilotSnapshot(recent,now),null,2)+"\n",
+      JSON.stringify(buildWebsitePilotSnapshot(recent.slice(0,600),now),null,2)+"\n",
       {encoding:"utf8",mode:0o644});
   }
 
@@ -604,6 +625,7 @@ export async function publishPermanentDerivedNewsArchive({
       {encoding:"utf8",mode:0o644});
   }
 
+  stage("compare_public_index");
   let publishedIndexMatches=false;
   if(totalSignals>0||index.seed_complete){
     try{
@@ -626,6 +648,7 @@ export async function publishPermanentDerivedNewsArchive({
   }
   const deployNeeded=Boolean((totalSignals>0||index.seed_complete)&&!publishedIndexMatches&&
     (added>0||seedCompleteThisRun||indexChanged||!publishedIndexMatches));
+  stage("synchronize_worker_assets");
   mkdirSync(resolve(assetsDir),{recursive:true});
   if(deployNeeded)cpSync(dataDir,resolve(assetsDir),{recursive:true,force:true});
   const result={
@@ -643,12 +666,15 @@ export async function publishPermanentDerivedNewsArchive({
     total_signals:totalSignals,
     month_partitions:months.length,
     d1_used_for_public_reads:false,
+    d1_reads_performed:canonicalCatchupCompleted?1:seedCompleteThisRun?3:0,
+    zero_d1_mode:!allowD1Reads,
     old_signals_deleted:0,
     duplicate_ids_overwritten:0,
     raw_upstream_stored:false,
     source_urls_logged:false,
     payments:0,
   };
+  stage("write_publish_receipt");
   const resultPath=join(resolve(process.env.RUNNER_TEMP||dirname(resolve(candidatePath))),
     "permanent-derived-news-archive-result.json");
   mkdirSync(dirname(resultPath),{recursive:true});
@@ -657,18 +683,52 @@ export async function publishPermanentDerivedNewsArchive({
   return result;
 }
 
+export function safePermanentArchiveDiagnostic(error){
+  const message=error&&typeof error==="object"&&typeof error.message==="string"
+    ?error.message:"";
+  if(/^PERMANENT_ARCHIVE_[A-Z0-9_]+$/u.test(message))
+    return message;
+  const nativeCode=error&&typeof error==="object"&&typeof error.code==="string"
+    ?error.code:"";
+  const safeNativeCodes={
+    EACCES:"PERMANENT_ARCHIVE_FILESYSTEM_PERMISSION_DENIED",
+    EPERM:"PERMANENT_ARCHIVE_FILESYSTEM_PERMISSION_DENIED",
+    ENOENT:"PERMANENT_ARCHIVE_FILESYSTEM_ENTRY_MISSING",
+    ENOTDIR:"PERMANENT_ARCHIVE_FILESYSTEM_PATH_INVALID",
+    EEXIST:"PERMANENT_ARCHIVE_FILESYSTEM_PATH_COLLISION",
+    ENOSPC:"PERMANENT_ARCHIVE_FILESYSTEM_CAPACITY_EXHAUSTED",
+    EMFILE:"PERMANENT_ARCHIVE_FILESYSTEM_HANDLE_LIMIT",
+    EBUSY:"PERMANENT_ARCHIVE_FILESYSTEM_ENTRY_BUSY",
+    EINVAL:"PERMANENT_ARCHIVE_FILESYSTEM_ARGUMENT_INVALID",
+    EROFS:"PERMANENT_ARCHIVE_FILESYSTEM_READ_ONLY",
+  };
+  if(safeNativeCodes[nativeCode])return safeNativeCodes[nativeCode];
+  if(error instanceof TypeError)return "PERMANENT_ARCHIVE_UNEXPECTED_TYPE_ERROR";
+  if(error instanceof RangeError)return "PERMANENT_ARCHIVE_UNEXPECTED_RANGE_ERROR";
+  return "PERMANENT_ARCHIVE_UNEXPECTED_ERROR";
+}
+
 if(process.argv[1]&&import.meta.url===new URL("file://"+resolve(process.argv[1])).href){
   const [archiveDir,assetsDir,candidatePath]=process.argv.slice(2);
   const canonicalCatchup=process.env.GEOMACRO_CANONICAL_D1_CATCHUP==='true';
+  const allowD1Reads=process.env.GEOMACRO_PUBLIC_ARCHIVE_ZERO_D1!=='1';
   // Derive only within this production process; never persist or log keys.
   const canonicalOriginToken=canonicalCatchup?
     deriveControlPlaneRootToken(process.env.GEOMACRO_COMMERCE_LEDGER_TOKEN):null;
+  let failedStage="configuration";
   publishPermanentDerivedNewsArchive({archiveDir,assetsDir,candidatePath,
-    canonicalCatchup,canonicalOriginToken
+    canonicalCatchup,canonicalOriginToken,allowD1Reads,
+    onStage:stage=>{failedStage=stage}
   }).catch(error=>{
-    const code=error instanceof Error&&/^PERMANENT_ARCHIVE_[A-Z0-9_]+$/.test(error.message)
-      ?error.message:"PERMANENT_ARCHIVE_UPDATE_FAILED";
-    console.error(code);
+    console.error(JSON.stringify({
+      schema:"geomacro.permanent-derived-news-archive-error.v1",
+      operation:"archive_update",
+      stage:failedStage,
+      diagnostic_code:safePermanentArchiveDiagnostic(error),
+      error_name:String(error?.name??"").slice(0,64),
+      error_code:String(error?.code??"").slice(0,64),
+      error_token:String(error?.message??"").replace(/[^A-Za-z0-9_:-]/g,"_").slice(0,80),
+    }));
     process.exitCode=2;
   });
 }

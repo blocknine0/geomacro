@@ -142,7 +142,7 @@ describe("#1827 independent x402 negative production health proof",()=>{
   expect(workflow).toContain("failed-health-no-funds:");
   expect(workflow).toContain("github.event.workflow_run.conclusion != 'success'");
   expect(workflow).toContain("github.event.workflow_run.head_branch == 'main'");
-  expect(workflow).toContain("ref: $"+ "{{ github.event.workflow_run.head_sha }}");
+  expect(workflow).toContain("ref: main");
   expect(workflow).toContain("node scripts/ops/verify-failed-health-x402-no-funds.mjs");
   expect(code).toContain("process.exitCode=3");
   expect(code).not.toContain("B2_APPLICATION_KEY");

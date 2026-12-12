@@ -6,7 +6,10 @@ import assert from "node:assert/strict";
 import {
  ARCHIVE_INDEX_SCHEMA,ARCHIVE_MONTH_SCHEMA,isPermanentArchiveSignal,
  publishPermanentDerivedNewsArchive,selectCurrentArchiveSignals,buildCurrentArchiveEligibility,
+ safePermanentArchiveDiagnostic,
 } from "./publish-permanent-derived-news-archive.mjs";
+import {buildHeldPrivateOsintProjection} from "../lib/private-osint-held-public-projection.mjs";
+import {projectSourceNeutralOsintSignal} from "../lib/derived-news-readback-policy.mjs";
 
 const NOW=Date.parse("2026-10-26T00:00:00.000Z");
 const tempDirs=[];
@@ -44,8 +47,20 @@ function writeCandidates(path,signals){
 const failD1=async()=>new Response(JSON.stringify({ok:false,error:"quota"}),{status:503});
 afterEach(()=>{for(const dir of tempDirs.splice(0))rmSync(dir,{recursive:true,force:true});});
 
+describe("safe archive publisher diagnostics",()=>{
+ it("preserves application codes and maps native failures without exposing messages or paths",()=>{
+  assert.equal(safePermanentArchiveDiagnostic(new Error("PERMANENT_ARCHIVE_INDEX_INVALID")),
+   "PERMANENT_ARCHIVE_INDEX_INVALID");
+  const native=Object.assign(new Error("token=secret /runner/private/path"),{code:"EACCES"});
+  assert.equal(safePermanentArchiveDiagnostic(native),
+   "PERMANENT_ARCHIVE_FILESYSTEM_PERMISSION_DENIED");
+  assert.equal(safePermanentArchiveDiagnostic(new TypeError("private input")),
+   "PERMANENT_ARCHIVE_UNEXPECTED_TYPE_ERROR");
+ });
+});
+
 describe("permanent derived-only website archive",()=>{
- it("round-robins current category records before applying the 250-row feed cap",()=>{
+ it("round-robins current category records before applying the 475-row feed cap",()=>{
   const rows=[
    ...Array.from({length:300},(_,i)=>({...signal(i.toString(16).padStart(8,"0"),"2026-10","geopolitics"),
      title:"Geomacro finds geopolitical incident number "+i})),
@@ -54,39 +69,44 @@ describe("permanent derived-only website archive",()=>{
    ...Array.from({length:14},(_,i)=>({...signal((2000+i).toString(16).padStart(8,"0"),"2026-10","rare_earth"),
      title:"Geomacro finds mineral output report number "+i})),
   ];
-  const selected=selectCurrentArchiveSignals(rows,250);
+  const selected=selectCurrentArchiveSignals(rows,475);
   const counts={geopolitics:0,macro:0,rare_earth:0};
   for(const row of selected)counts[row.category]++;
-  assert.equal(selected.length,250);
-  assert.deepEqual(counts,{geopolitics:166,macro:70,rare_earth:14});
-  assert.equal(new Set(selected.map(row=>row.id)).size,250);
+  assert.equal(selected.length,384);
+  assert.deepEqual(counts,{geopolitics:300,macro:70,rare_earth:14});
+  assert.equal(new Set(selected.map(row=>row.id)).size,384);
   assert.deepEqual(selected,selected.slice().sort((a,b)=>
    b.published_at.localeCompare(a.published_at)||a.id.localeCompare(b.id)));
  });
- it("counts all current concrete official stories beyond 250 while separating OSINT and stale records",()=>{
+ it("counts current concrete findings within the 475-row feed while separating OSINT and stale records",()=>{
   const originals=Array.from({length:280},(_,i)=>({
     ...signal(i.toString(16).padStart(8,"0"),"2026-10","macro"),
     title:"Geomacro finds central bank policy measure number "+i,
   }));
-  const osint={...signal("ffffffff","2026-10","rare_earth"),
-    title:"Geomacro finds Chile copper supply report example",
-    status:"osint_feed_observed_unverified",
+  const osint=projectSourceNeutralOsintSignal({
+    ...signal("ffffffff","2026-10","rare_earth"),topic:"critical-mineral inputs",
+    geography:"Chile",country_iso3:"CHL",corridor:null,event_direction:"tightening",
+    event_action:"Reported Exposure to Supply Constraints",
+    title:"Private source title is not projected",
+    what_changed:"Private source prose is discarded by the shared projection.",
+    why_it_matters:"Private source analysis is discarded by the shared projection.",
+    sources_credited:[],status:"osint_feed_observed_unverified",
     development_type:"unverified OSINT feed observation",
-    sources_credited:["Monitored feed: example.org"]};
+  });
   const old={...signal("ffffeeee","2026-09","geopolitics"),
     title:"Geomacro finds historical geopolitics report example"};
   const current=[...originals,osint];
-  const preview=selectCurrentArchiveSignals(current,250);
+  const preview=selectCurrentArchiveSignals(current,475);
   const stats=buildCurrentArchiveEligibility([...current,old],NOW,preview);
-  assert.equal(preview.length,250);
+  assert.equal(preview.length,281);
   assert.equal(stats.original_release_eligible_total,280);
   assert.equal(stats.free_displayable_findings_total,281);
-  assert.equal(stats.free_displayable_outside_latest_preview,31);
+  assert.equal(stats.free_displayable_outside_latest_preview,0);
   assert.equal(stats.free_displayable_by_category.rare_earth,1);
   assert.equal(stats.free_displayable_status,"MIXED_OFFICIAL_AND_EXPLICITLY_UNVERIFIED");
   assert.deepEqual(stats.original_release_by_category,{geopolitics:0,macro:280,rare_earth:0});
   assert.equal(stats.pending_osint_total,1);
-  assert.equal(stats.eligible_outside_latest_preview,31);
+  assert.equal(stats.eligible_outside_latest_preview,0);
   assert.equal(stats.unique_current_findings,281);
   assert.equal(stats.unverified_promoted,false);
   assert.equal(stats.paid_customer_eligible,false);
@@ -137,7 +157,7 @@ describe("permanent derived-only website archive",()=>{
   const duplicate=signal("1234abcd","2026-10","macro");
   assert.throws(()=>selectCurrentArchiveSignals([duplicate,{...duplicate}],250),
    /PERMANENT_ARCHIVE_LATEST_INPUT_INVALID/);
-  assert.throws(()=>selectCurrentArchiveSignals([duplicate],251),
+  assert.throws(()=>selectCurrentArchiveSignals([duplicate],476),
    /PERMANENT_ARCHIVE_LATEST_SELECTION_INVALID/);
  });
  it("keeps old signals forever and adds new signals without D1",async()=>{
@@ -159,6 +179,49 @@ describe("permanent derived-only website archive",()=>{
   assert.equal(coverage.original_release_eligible_total,1);
   assert.equal(coverage.latest_preview_rows,1);
   assert.equal(coverage.paid_customer_eligible,false);
+ });
+ it("publishes country/topic-classified held OSINT in a concrete form without any D1 read",async()=>{
+  const p=temp();
+  const item={
+   schema:"geomacro.reusable-news-json.v1",id:"news-"+"a".repeat(64),
+   id_is_cryptographic_proof:false,category:"rare_earth",country_iso3:"IND",
+   source:{publisher_name:null,original_url:null,original_published_at:"2026-10-25T23:55:00.000Z"},
+   facts:{event_types:["minerals"],action_terms:["supply"],named_organizations:[],numeric_mentions:[],
+    fact_extraction_status:"MACHINE_EXTRACTED_UNVERIFIED"},
+   usage_rights:{declared_source_license:"unknown",declaration_is_verified:false,
+    article_specific_permission_verified:false,commercial_reuse_authorized:false,
+    attribution_and_scope_review_required:true,factual_analysis_only:true},
+   verification:{original_page_verified:false,independent_event_verified:false,
+    facts_reviewed:false,source_licence_verified:false},
+   delivery:{raw_article_included:false,raw_headline_included:false,
+    downstream_paid_product_authorized:false,signing_authorized:false,user_submission_persisted:false},
+  };
+  const projection=buildHeldPrivateOsintProjection([item],NOW);
+  writeCandidates(p.candidatePath,projection.signals);
+  const urls=[];
+  const result=await publishPermanentDerivedNewsArchive({...p,allowD1Reads:false,
+   fetchImpl:async url=>{urls.push(String(url));return new Response("unavailable",{status:503})},now:NOW});
+  assert.equal(projection.signals.length,1);
+  assert.match(projection.signals[0].title,/^GeoMacro Critical Minerals Brief/u);
+  assert.match(projection.signals[0].why_it_matters,/Action Posture: REQUIRE_APPROVAL/u);
+  assert.equal(result.new_signals_added,1);
+  assert.equal(result.deploy_needed,true);
+  assert.equal(result.zero_d1_mode,true);
+  assert.equal(result.d1_reads_performed,0);
+  assert.equal(result.d1_used_for_public_reads,false);
+  assert.equal(urls.some(url=>url=== "https://geomacro-control-plane.daspallab202391.workers.dev/v1/public/website-derived-news-immediate"),false);
+  assert.deepEqual(urls,["https://geomacro-public-finds-archive.daspallab202391.workers.dev/index.json"]);
+  assert.equal(existsSync(join(p.assetsDir,"latest.json")),true);
+  const latest=JSON.parse(readFileSync(join(p.assetsDir,"latest.json"),"utf8"));
+  assert.equal(latest.signals.length,1);
+  assert.match(latest.signals[0].title,/^GeoMacro Critical Minerals Brief/u);
+  assert.equal(JSON.parse(readFileSync(p.candidatePath,"utf8")).signals.length,1);
+ });
+ it("refuses to combine zero-D1 publication mode with canonical catch-up",async()=>{
+  const p=temp();
+  await assert.rejects(()=>publishPermanentDerivedNewsArchive({...p,allowD1Reads:false,
+   canonicalCatchup:true,fetchImpl:async()=>{throw Error("must not fetch")},now:NOW}),
+   /PERMANENT_ARCHIVE_CATCHUP_CONFIG_INVALID/);
  });
  it("does not expire historical archive items when a later daily batch arrives",async()=>{
   const p=temp();
@@ -251,6 +314,32 @@ describe("permanent derived-only website archive",()=>{
   const refreshed=JSON.parse(readFileSync(path,"utf8"));
   assert.equal(refreshed.checked_at,new Date(NOW+6*60*60_000).toISOString());
   assert.equal(refreshed.signals[0].published_at,first.signals[0].published_at);
+ });
+ it("repairs any split static-snapshot cohort clock immediately",async()=>{
+  const p=temp();
+  writeCandidates(p.candidatePath,[signal("1234abcd")]);
+  await publishPermanentDerivedNewsArchive({...p,fetchImpl:failD1,now:NOW});
+  const latestPath=join(p.archiveDir,"data/latest.json");
+  const coveragePath=join(p.archiveDir,"data/coverage-72h.json");
+  const dailyPath=join(p.archiveDir,"data/daily-highlights.json");
+  const indexPath=join(p.archiveDir,"data/index.json");
+  const latest=JSON.parse(readFileSync(latestPath,"utf8"));
+  const coverage=JSON.parse(readFileSync(coveragePath,"utf8"));
+  const daily=JSON.parse(readFileSync(dailyPath,"utf8"));
+  const index=JSON.parse(readFileSync(indexPath,"utf8"));
+  coverage.checked_at=new Date(NOW-60_000).toISOString();
+  index.updated_at=new Date(NOW-120_000).toISOString();
+  writeFileSync(coveragePath,JSON.stringify(coverage));
+  writeFileSync(indexPath,JSON.stringify(index));
+  const repaired=await publishPermanentDerivedNewsArchive({...p,fetchImpl:failD1,now:NOW+1_000});
+  assert.equal(repaired.deploy_needed,true);
+  const stamp=JSON.parse(readFileSync(latestPath,"utf8")).checked_at;
+  assert.equal(JSON.parse(readFileSync(coveragePath,"utf8")).checked_at,stamp);
+  assert.equal(JSON.parse(readFileSync(dailyPath,"utf8")).generated_at,stamp);
+  assert.equal(JSON.parse(readFileSync(indexPath,"utf8")).updated_at,stamp);
+  assert.equal(JSON.parse(readFileSync(latestPath,"utf8")).signals[0].published_at,
+    latest.signals[0].published_at);
+  assert.equal(JSON.parse(readFileSync(dailyPath,"utf8")).signals.length,daily.signals.length);
  });
  it("fails closed instead of silently dropping a corrupt previously published shard",async()=>{
   const p=temp();

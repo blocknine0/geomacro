@@ -1,5 +1,5 @@
 import {fetchWithoutRedirectUsing} from "./fetch-without-redirect.ts";
-import {isSafeDerivedNewsReadbackSignal} from "../../scripts/lib/derived-news-readback-policy.mjs";
+import {isSafeDerivedNewsReadbackSignal,isSourceNeutralOsintSignal,projectSourceNeutralOsintSignal} from "../../scripts/lib/derived-news-readback-policy.mjs";
 import {safeDerivedNewsD1FailureClass} from "../../scripts/lib/derived-news-d1-failure.mjs";
 /**
  * Direct, public, derived-only newsroom GET for browser clients.
@@ -74,6 +74,8 @@ export const GEOMACRO_DERIVED_JOURNAL_URL =
   "https://geomacro-control-plane.daspallab202391.workers.dev/v1/public/website-derived-news-immediate";
 export const GEOMACRO_DERIVED_BUNDLE_URL =
   "https://geomacro-control-plane.daspallab202391.workers.dev/v1/public/website-derived-news-bundle";
+export const GEOMACRO_RISK_STREAM_PUBLIC_TEASERS_URL =
+  "https://geomacro-control-plane.daspallab202391.workers.dev/v1/risk-stream/public-teasers";
 /** Owner-only direct D1 origin. Never substitute a public R2/cache snapshot for
  * per-ID publication acceptance, and never use this URL in browser callsites. */
 const GEOMACRO_CANONICAL_D1_BUNDLE_URL =
@@ -91,39 +93,49 @@ const PERMANENT_ARCHIVE_CATEGORIES=["geopolitics","macro","rare_earth"] as const
 
 const SIGNAL_FIELDS = new Set(["id","category","title","what_changed","why_it_matters",
   "topic","geography","development_type","published_at","date_precision",
+  "observed_release_count","sources_credited","status","same_event_corrob_verified","severity",
+  "country_iso3","corridor","event_direction","event_action"]);
+const PUBLIC_RISK_STREAM_TEASER_FIELDS=new Set(["id","category","title","what_changed",
+  "why_it_matters","topic","geography","development_type","published_at","date_precision",
   "observed_release_count","sources_credited","status","same_event_corrob_verified","severity"]);
-function safeSignal(value: unknown, now: number, allowHistorical = false): value is StatelessIntelligenceSignal {
+const PUBLIC_TEASER_PUBLISHER_TEXT=/\b(?:Reuters|Associated Press|AP News|Bloomberg|Financial Times|The Guardian|BBC News|Al Jazeera|CNBC|CNN|The New York Times|New York Times|Wall Street Journal|Nikkei|The Hindu|France-Presse|AFP|publisher|according to|reported by|published by|source(?:d)? by|risk_score_0_100|value_0_100|agent_decision|source_originals|signature_b64)\b|\b(?:risk )?score\s*[:=]\s*\d+\b|(?:https?:\/\/|www\.|[a-z0-9_-]{4,}\.(?:com|org|gov|net)\b)/iu;
+function safeSignal(value: unknown, now: number, allowHistorical = false,
+  minProseLength = 30): value is StatelessIntelligenceSignal {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const s = value as Record<string, unknown>;
   if (!isSafeDerivedNewsReadbackSignal(s) ||
-      Object.keys(s).length!==SIGNAL_FIELDS.size ||
       Object.keys(s).some(key=>!SIGNAL_FIELDS.has(key)) ||
       !["geopolitics", "macro", "rare_earth"].includes(String(s.category)) ||
       typeof s.id !== "string" ||
-      !/^(?:geopolitics|macro|rare_earth)-[0-9a-f]{8}$/u.test(s.id) ||
-      typeof s.title !== "string" || s.title.length>240 || !s.title.startsWith("Geomacro finds ") ||
+      !(/^(?:geopolitics|macro|rare_earth)-[0-9a-f]{8}$/u.test(s.id) ||
+        /^[a-f0-9]{64}$/u.test(s.id)&&s.status==="official_release_observed_unscored"&&
+        /^[A-Z]{3}$/u.test(String(s.country_iso3??""))) ||
+      typeof s.title !== "string" || s.title.length>240 ||
+      !(s.status==="osint_feed_observed_unverified" ? s.title.startsWith("GeoMacro ") : s.title.startsWith("Geomacro finds ")) ||
       typeof s.topic!=="string" || s.topic.length>120 ||
       !(s.geography===null || typeof s.geography==="string"&&s.geography.length<=70) ||
       typeof s.development_type!=="string" || s.development_type.length>80 ||
-      typeof s.what_changed !== "string" || s.what_changed.length < 30 || s.what_changed.length>650 ||
-      typeof s.why_it_matters !== "string" || s.why_it_matters.length < 30 || s.why_it_matters.length>700 ||
+      typeof s.what_changed !== "string" || s.what_changed.length < minProseLength || s.what_changed.length>650 ||
+      typeof s.why_it_matters !== "string" || s.why_it_matters.length < minProseLength || s.why_it_matters.length>700 ||
       !((s.status==="official_release_observed_unscored" &&
+          (Object.keys(s).length===SIGNAL_FIELDS.size-4 ||
+           Object.keys(s).length===SIGNAL_FIELDS.size-3&&
+           /^[A-Z]{3}$/u.test(String(s.country_iso3??""))) &&
           !String(s.topic).endsWith(" publisher candidate") &&
           s.development_type!=="unverified OSINT feed observation" &&
           Array.isArray(s.sources_credited) &&
           !s.sources_credited.some(x=>typeof x==="string"&&x.startsWith("Monitored feed: "))) ||
         (s.status==="official_feed_candidate_unscored" &&
+          Object.keys(s).length===SIGNAL_FIELDS.size-4 &&
           ((s.category==="geopolitics"&&s.topic==="geopolitical publisher candidate")||
            (s.category==="macro"&&s.topic==="macro publisher candidate")||
            (s.category==="rare_earth"&&s.topic==="minerals publisher candidate")) &&
           s.development_type==="unclassified publisher update" &&
           s.geography===null) ||
         (s.status==="osint_feed_observed_unverified" &&
+          Object.keys(s).length===SIGNAL_FIELDS.size &&
           s.development_type==="unverified OSINT feed observation" &&
-          s.date_precision==="exact" && s.geography===null &&
-          Array.isArray(s.sources_credited)&&s.sources_credited.length===1&&
-          typeof s.sources_credited[0]==="string"&&
-          s.sources_credited[0].startsWith("Monitored feed: "))) ||
+          s.date_precision==="exact" && projectSourceNeutralOsintSignal(s) !== null)) ||
       s.same_event_corrob_verified !== false || s.severity !== null ||
       s.observed_release_count !== 1 ||
       !Array.isArray(s.sources_credited) ||
@@ -157,8 +169,12 @@ function safeSignal(value: unknown, now: number, allowHistorical = false): value
     ? JSON.stringify({...s, sources_credited:[]}) : raw;
   if (embargoEnd > now || raw.length > 5_000 ||
       /https?:\/\/|www\./iu.test(proseOnly) ||
+      (s.status==="official_release_observed_unscored"&&
+       /^[a-f0-9]{64}$/u.test(s.id)&&PUBLIC_TEASER_PUBLISHER_TEXT.test(proseOnly)) ||
       (s.status==="osint_feed_observed_unverified" &&
-        !/^Monitored feed: [a-z0-9.-]+(?: \(aggregator; original publisher not verified\))?$/u.test(s.sources_credited[0] as string))) return false;
+        !isSourceNeutralOsintSignal(s) &&
+        !(s.sources_credited.length===1&&
+          /^Monitored feed: [a-z0-9.-]+(?: \(aggregator; original publisher not verified\))?$/u.test(s.sources_credited[0] as string)))) return false;
   return true;
 }
 
@@ -172,11 +188,61 @@ export function checkedDerivedNews(doc: unknown, now = Date.now()): StatelessInt
       (value.original_release_delay_minutes!==0&&value.original_release_delay_minutes!==15) ||
       value.retention_days !== 3 || value.retention_hours !== 72 ||
       value.delivery_scope !== "free_website_only" ||
-      !Array.isArray(value.signals) || value.signals.length > 250) {
+      !Array.isArray(value.signals) || value.signals.length > 720) {
     throw Error("DERIVED_NEWS_PUBLIC_DOCUMENT_INVALID");
   }
   // A malformed object cannot be permitted to smuggle source metadata to UI.
-  return value.signals.filter(s => safeSignal(s, now));
+  return value.signals.filter(s => safeSignal(s, now)).map(s =>
+    (s as Record<string,unknown>).status==="osint_feed_observed_unverified"
+      ? projectSourceNeutralOsintSignal(s) as StatelessIntelligenceSignal
+      : s as StatelessIntelligenceSignal);
+}
+
+/** Public Control Plane projection: only short lived, score-free GRO teasers. */
+export async function fetchRiskStreamPublicTeasers(
+ fetchImpl:typeof fetch=fetch,now=Date.now(),
+):Promise<StatelessIntelligenceSignal[]>{
+ try{
+ const response=await fetchPublicReadWithRetry(fetchImpl,GEOMACRO_RISK_STREAM_PUBLIC_TEASERS_URL,{
+  method:"GET",headers:{Accept:"application/json"},
+ },8_000);
+ if(!response.ok||Number(response.headers.get("content-length")??0)>2_097_152)
+  throw Error("RISK_STREAM_PUBLIC_TEASERS_UNAVAILABLE");
+ const body=await response.text();
+ if(body.length>2_097_152)throw Error("RISK_STREAM_PUBLIC_TEASERS_OVERSIZE");
+ const doc=JSON.parse(body) as Record<string,unknown>;
+ const checked=Date.parse(String(doc.checked_at??""));
+ if(doc.ok!==true||doc.schema!=="geomacro.risk-stream-public-teasers.v1"||
+    doc.retention_hours!==24||doc.limit!==120||doc.score_free!==true||
+    doc.source_redacted!==true||!Number.isFinite(checked)||checked>now+60_000||
+    now-checked>120_000||!Array.isArray(doc.signals)||doc.signals.length>120)
+  throw Error("RISK_STREAM_PUBLIC_TEASERS_CONTRACT_INVALID");
+ const signals:StatelessIntelligenceSignal[]=[];
+ for(const value of doc.signals){
+  const strictShape=!!value&&typeof value==="object"&&
+    Object.keys(value).length===PUBLIC_RISK_STREAM_TEASER_FIELDS.size&&
+    Object.keys(value).every(key=>PUBLIC_RISK_STREAM_TEASER_FIELDS.has(key))&&
+    /^(?:geopolitics|macro|rare_earth)-[0-9a-f]{8}$/u.test(String(value.id??""))&&
+    typeof value.geography==="string"&&value.geography.length>0;
+  // The website reader's in-memory compatibility adapter temporarily adds
+  // country_iso3 and expands the short ID. Accept that adapter shape while
+  // allowing the Control Plane's strict public shape directly.
+  const readerAdapterShape=!!value&&typeof value==="object"&&
+    Object.keys(value).length===PUBLIC_RISK_STREAM_TEASER_FIELDS.size+1&&
+    Object.keys(value).every(key=>key==="country_iso3"||PUBLIC_RISK_STREAM_TEASER_FIELDS.has(key))&&
+    /^[a-f0-9]{64}$/u.test(String(value.id??""))&&
+    /^[A-Z]{3}$/u.test(String(value.country_iso3??""))&&
+    value.geography===value.country_iso3;
+  if(!safeSignal(value,now,false,25)||(!strictShape&&!readerAdapterShape)||
+     value.status!=="official_release_observed_unscored"||
+     value.sources_credited.length!==0||
+     Date.parse(value.published_at)<now-24*3_600_000||
+     PUBLIC_TEASER_PUBLISHER_TEXT.test(JSON.stringify(value)))
+    throw Error("RISK_STREAM_PUBLIC_TEASER_INVALID");
+  signals.push(value);
+ }
+ return signals;
+ }catch{return []}
 }
 
 export async function fetchEdgeLatestDerivedNews(
@@ -187,10 +253,10 @@ export async function fetchEdgeLatestDerivedNews(
     signal:AbortSignal.timeout(7_000),
   });
   if(!response.ok||response.headers.get("X-GeoMacro-Public-Offload")!=="r2"||
-     Number(response.headers.get("content-length")??0)>512_000)
+     Number(response.headers.get("content-length")??0)>2_097_152)
     throw Error("DERIVED_NEWS_EDGE_R2_UNAVAILABLE");
   const body=await response.text();
-  if(body.length>512_000)throw Error("DERIVED_NEWS_EDGE_R2_OVERSIZE");
+  if(body.length>2_097_152)throw Error("DERIVED_NEWS_EDGE_R2_OVERSIZE");
   const doc=JSON.parse(body) as Record<string,unknown>;
   const checked=Date.parse(String(doc.checked_at??""));
   if(!Number.isFinite(checked)||checked>now+60_000||
@@ -207,11 +273,11 @@ export async function fetchDirectDerivedNews(
     method:"GET",
     headers:{Accept:"application/json"},
   },8_000);
-  if (!response.ok || Number(response.headers.get("content-length") ?? 0) > 512_000) {
+  if (!response.ok || Number(response.headers.get("content-length") ?? 0) > 2_097_152) {
     throw Error("DERIVED_NEWS_PUBLIC_FETCH_UNAVAILABLE");
   }
   const text = await response.text();
-  if (text.length > 512_000) throw Error("DERIVED_NEWS_PUBLIC_TOO_LARGE");
+  if (text.length > 2_097_152) throw Error("DERIVED_NEWS_PUBLIC_TOO_LARGE");
   return checkedDerivedNews(JSON.parse(text), now);
 }
 
@@ -315,25 +381,24 @@ export async function fetchPermanentDerivedNews(
  */
 /** Backward-compatible page reader used only while an older Worker rolls out. */
 async function fetchAllDerivedNewsLegacy(
-  fetchImpl:typeof fetch,now:number,
+  fetchImpl:typeof fetch,now:number,{fresh=true}:{fresh?:boolean}={},
 ):Promise<StatelessIntelligenceSignal[]> {
   const collected:StatelessIntelligenceSignal[]=[];
   const seen=new Set<string>();
   for(const offset of [0,250,500]){
     const url=GEOMACRO_DERIVED_JOURNAL_URL+(offset===0?"":"?offset="+offset);
-    // The page fallback is used only for a rolling deployment; request
-    // exact fresh pages because the old Worker may serve a longer public TTL.
-    const response=await fetchPublicReadWithRetry(fetchImpl,url,{
-      method:"GET",redirect:"error",cache:"no-store",
-      headers:{Accept:"application/json","Cache-Control":"no-cache"},
-    },8_000);
-    if(!response.ok||Number(response.headers.get("content-length")??0)>512_000)
+    const headers:Record<string,string>={Accept:"application/json"};
+    if(fresh)headers["Cache-Control"]="no-cache";
+    const init:RequestInit={method:"GET",redirect:"error",headers};
+    if(fresh)init.cache="no-store";
+    const response=await fetchPublicReadWithRetry(fetchImpl,url,init,8_000);
+    if(!response.ok||Number(response.headers.get("content-length")??0)>2_097_152)
       throw Error("DERIVED_NEWS_PAGE_UNAVAILABLE");
     const body=await response.text();
-    if(body.length>512_000)throw Error("DERIVED_NEWS_PAGE_TOO_LARGE");
+    if(body.length>2_097_152)throw Error("DERIVED_NEWS_PAGE_TOO_LARGE");
     const doc=JSON.parse(body) as Record<string,unknown>;
     const checkedAt=Date.parse(String(doc.checked_at??""));
-    if(!Number.isFinite(checkedAt)||checkedAt>now+5_000||now-checkedAt>30_000)
+    if(!Number.isFinite(checkedAt)||checkedAt>now+5_000||now-checkedAt>(fresh?30_000:360_000))
       throw Error("DERIVED_NEWS_PAGE_STALE_READBACK");
     if(doc.page_offset!==offset||doc.page_size!==250||typeof doc.has_more!=="boolean")
       throw Error("DERIVED_NEWS_PAGE_CONTRACT_INVALID");
@@ -366,6 +431,10 @@ export async function fetchAllDerivedNews(
   if(canonical&&!/^[a-f0-9]{64}$/u.test(options.canonicalOriginToken??""))
     throw Error("DERIVED_NEWS_CANONICAL_AUTH_INVALID");
   const fresh=canonical||options.fresh!==false;
+  // Browser/SSR intelligence and the Worker GRI projection consume these
+  // exact same cacheable immediate-feed pages, so a later risk read does not
+  // issue a second D1 query for an already-cached page.
+  if(!canonical)return fetchAllDerivedNewsLegacy(fetchImpl,now,{fresh});
   // Ordinary website/Ask reads may use the Worker’s short 15s per-POP cache.
   // Exact publication/acceptance callers explicitly set fresh:true, which
   // bypasses that cache without turning every user read into a D1 query.
@@ -401,7 +470,8 @@ export async function fetchAllDerivedNews(
   if(!canonical&&doc.schema==="geomacro.website-derived-news-feed.v1")
     return fetchAllDerivedNewsLegacy(fetchImpl,now);
   const checkedAt=Date.parse(String(doc.checked_at??""));
-  if(!Number.isFinite(checkedAt)||checkedAt>now+5_000||now-checkedAt>30_000)
+  const maxBundleAgeMs=options.fresh===false?360_000:30_000;
+  if(!Number.isFinite(checkedAt)||checkedAt>now+5_000||now-checkedAt>maxBundleAgeMs)
     throw Error("DERIVED_NEWS_BUNDLE_STALE_READBACK");
   if(doc.ok!==true||doc.schema!=="geomacro.website-derived-news-bundle.v1"||
      doc.original_release_delay_minutes!==0||doc.retention_days!==3||
@@ -424,7 +494,6 @@ export async function fetchAllDerivedNews(
   }
   return collected;
 }
-
 
 /**
  * P2 direct canonical 60s three-category D1 feed. The source's original clock

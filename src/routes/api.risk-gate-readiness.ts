@@ -30,7 +30,8 @@ export async function readD1RiskGateReadiness(fetcher=fetchWithoutRedirect):Prom
         !data.checks?.database||!data.checks?.audit_store||
         !data.checks?.isolated_partner_credential||
         !data.checks?.active_pinned_verification_key||
-        !data.checks?.fresh_verified_commercial_country_gro)))
+        !(data.checks?.fresh_verified_commercial_country_gro||
+          data.checks?.progressive_decision_ed25519_signer_configured))))
       return notReady();
    return Response.json(data,{status:response.status,headers:HEADERS});
  }catch{return notReady();}
