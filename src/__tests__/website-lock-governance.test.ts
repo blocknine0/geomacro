@@ -66,7 +66,11 @@ describe("website lock governance", () => {
     expect(dashboardApproval.previous_baseline_sha).toBe(typeRepairApproval.approved_ui_commit);
     const intelligenceConversionApproval = config.approved_intelligence_conversion_20261213;
     expect(intelligenceConversionApproval.previous_baseline_sha).toBe(dashboardApproval.approved_ui_commit);
-    expect(config.baseline_sha).toBe(intelligenceConversionApproval.approved_ui_commit);
+    const intelligenceCardsApproval = config.approved_intelligence_professional_cards_20261213;
+    expect(intelligenceCardsApproval.previous_baseline_sha).toBe(intelligenceConversionApproval.approved_ui_commit);
+    expect(config.baseline_sha).toBe(intelligenceCardsApproval.approved_ui_commit);
+    expect(intelligenceCardsApproval.website_lock_remains_active).toBe(true);
+    expect(intelligenceCardsApproval.global_risk_final_lock_unmodified).toBe(true);
     expect(intelligenceConversionApproval.website_lock_remains_active).toBe(true);
     expect(intelligenceConversionApproval.global_risk_final_lock_unmodified).toBe(true);
     expect(dashboardApproval.scope).toEqual(["src/components/risk-indices/risk-indices-workspace.tsx"]);
