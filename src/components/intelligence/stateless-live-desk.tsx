@@ -107,20 +107,30 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
           <dl className="mt-3 grid gap-3 text-sm leading-6">
             <div><dt className="font-semibold text-foreground">Risk mechanism</dt><dd className="text-foreground/80">{displayProse(takeaways.mechanism)}</dd></div>
             <div><dt className="font-semibold text-foreground">Why it matters · Downstream effect &amp; watchpoint</dt><dd className="text-foreground/80">{displayProse(takeaways.effect)}</dd></div>
-            <div className="relative overflow-hidden rounded-lg border border-border/50 bg-background/50 p-3">
-              <div className="space-y-2.5 blur-[5px] select-none pointer-events-none" aria-hidden="true">
-                <div><dt className="font-semibold text-foreground">Affected FX / commodity / corridor</dt><dd className="text-foreground/80">{takeaways.market}</dd></div>
-                <span className="inline-flex rounded-full border border-border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-muted-foreground">ACTION POSTURE · {takeaways.posture}</span>
+            <div><dt className="font-semibold text-foreground">Affected FX / commodity / corridor</dt><dd className="font-medium text-foreground">{displayProse(takeaways.market)}</dd></div>
+            <div className="rounded-lg border border-border/70 bg-zinc-950 p-3.5 text-zinc-100">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                  SIGNED RISK GATE OUTPUT · $0.05
+                </span>
+                <span className="font-mono text-[10px] text-zinc-400">
+                  Ed25519 · Fail-closed
+                </span>
               </div>
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-background/45 px-3 text-center">
-                <p className="text-xs font-semibold text-foreground">Unlock {iso3} Action Posture, 0-100 Score &amp; Corridor JSON</p>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">$0.05 per call via x402 USDC or $15 for 360 calls</p>
-              </div>
+              <pre className="mt-2 overflow-x-auto font-mono text-[11px] leading-5 text-zinc-300">{`{
+  "country_iso3": "${iso3}",
+  "risk_score_0_100": "LOCKED ($0.05)",
+  "action_posture": "CONTINUE | REDUCE_LIMIT | REQUIRE_APPROVAL | PAUSE",
+  "ed25519_signature": "SIGNED_AT_EXECUTION"
+}`}</pre>
             </div>
           </dl>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <a href="/pricing#payment-checkout" className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-primary px-3 py-2 text-center text-xs font-semibold leading-5 text-primary-foreground hover:opacity-95">
               See full Risk Gate for {iso3} ($0.05) &rarr;
+            </a>
+            <a href="/ask-geomacro" className="flex min-h-11 items-center justify-center rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted">
+              Test {iso3} free
             </a>
             <button type="button" onClick={() => { void navigator.clipboard?.writeText(x402Curl); setCopiedCurl(true); setTimeout(() => setCopiedCurl(false), 2000); }}
               className="flex min-h-11 items-center justify-center rounded-lg border border-border bg-background px-3 py-2 font-mono text-[11px] font-semibold text-foreground hover:bg-muted">
@@ -362,7 +372,12 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
     (concreteIntelligenceHeadline(sig) ?? "").startsWith("Official event signal");
   const prioritized = [...allSignals].sort((a, b) =>
     Number(isTeaserSignal(a)) - Number(isTeaserSignal(b)) || b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id));
-  const curatedSignals = DOMAINS.flatMap(d => prioritized.filter(sig => sig.category === d.key).slice(0, INTELLIGENCE_PAGE_SIZE));
+  const curatedSignals = DOMAINS.flatMap(d => {
+    const inDomain = prioritized.filter(sig => sig.category === d.key);
+    const nonTeasers = inDomain.filter(sig => !isTeaserSignal(sig));
+    const pool = nonTeasers.length >= 3 ? nonTeasers : inDomain;
+    return pool.slice(0, INTELLIGENCE_PAGE_SIZE);
+  });
   const categorySignals = curatedSignals.filter(signal => signal.category === view);
   const signals = filterIntelligenceDesk(curatedSignals, {category:view,query,period}, checkedAt).filter(signal => !savedOnly || savedIds.includes(signal.id));
   const newSinceVisit = lastVisit === null ? null : categorySignals.filter(signal => Date.parse(signal.published_at) > lastVisit).length;
