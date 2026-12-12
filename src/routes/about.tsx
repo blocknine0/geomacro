@@ -53,6 +53,18 @@ function AboutPage() {
           label: "Read product documentation",
         },
         {
+          title: "Security & independent audits",
+          text: "OpenSSF Scorecard 7.4/10 (10/10 SAST, Fuzzing, Vulnerabilities), CSA STAR Level 1 submitted, and Quicksilver Valid8 #10 (35 ms).",
+          href: "/security",
+          label: "Inspect security posture",
+        },
+        {
+          title: "IP ownership & commercial licensing",
+          text: "100% solo-authored, unencumbered codebase, domain, MCP/A2A/x402 infrastructure, and transferable commercial rights.",
+          href: "/contact",
+          label: "Inquire about licensing or acquisition",
+        },
+        {
           title: "Your decision",
           text: "Geomacro supplies context. You control policy, permissions, money and any downstream action.",
           href: "/contact",

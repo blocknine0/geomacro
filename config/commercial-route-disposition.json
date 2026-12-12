@@ -408,6 +408,14 @@
     "/countries/$iso3": {
       "classification": "PRODUCTION",
       "status": "Live Hot 100 programmatic SEO country risk gate pages"
+    },
+    "/security": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/status": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
     }
   }
 }

@@ -324,6 +324,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <div className="mt-3 flex flex-col gap-2.5">
                   <Link to="/ecosystem" className="hover:text-foreground">Ecosystem</Link>
                   <Link to="/about" className="hover:text-foreground">About & Trust</Link>
+                  <Link to="/security" className="hover:text-foreground">Security</Link>
+                  <Link to="/status" className="hover:text-foreground">Status</Link>
                   <a href="https://x.com/GeomacroLive" target="_blank" rel="noreferrer" className="hover:text-foreground">
                     X (@GeomacroLive)
                   </a>

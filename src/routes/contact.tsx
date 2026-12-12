@@ -51,6 +51,12 @@ function ContactPage() {
           label: "Email support",
         },
         {
+          title: "Strategic acquisition & IP licensing",
+          text: "Discuss full asset and IP acquisition, white-label deployment, or strategic distribution partnerships.",
+          href: "mailto:pallab@geomacro.live?subject=Geomacro%20Strategic%20Acquisition%20%2F%20IP%20Licensing",
+          label: "Email founder directly",
+        },
+        {
           title: "Partnerships",
           text: "Discuss research, distribution or a concrete collaboration.",
           href: "mailto:contact@geomacro.live?subject=Geomacro%20partnership",

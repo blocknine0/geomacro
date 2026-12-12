@@ -39,6 +39,8 @@ import { Route as ReviewRouteImport } from './routes/review'
 import { Route as RiskGateRouteImport } from './routes/risk-gate'
 import { Route as RiskIndicesRouteImport } from './routes/risk-indices'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as SecurityRouteImport } from './routes/security'
+import { Route as StatusRouteImport } from './routes/status'
 import { Route as TameionRouteImport } from './routes/tameion'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TestnetAccessRouteImport } from './routes/testnet-access'
@@ -260,6 +262,16 @@ const RiskIndicesRoute = RiskIndicesRouteImport.update({
 const RoadmapRoute = RoadmapRouteImport.update({
   id: '/roadmap',
   path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatusRoute = StatusRouteImport.update({
+  id: '/status',
+  path: '/status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TameionRoute = TameionRouteImport.update({
@@ -677,6 +689,8 @@ export interface FileRoutesByFullPath {
   '/risk-gate': typeof RiskGateRoute
   '/risk-indices': typeof RiskIndicesRoute
   '/roadmap': typeof RoadmapRoute
+  '/security': typeof SecurityRoute
+  '/status': typeof StatusRoute
   '/tameion': typeof TameionRoute
   '/terms': typeof TermsRoute
   '/testnet-access': typeof TestnetAccessRoute
@@ -781,6 +795,8 @@ export interface FileRoutesByTo {
   '/risk-gate': typeof RiskGateRoute
   '/risk-indices': typeof RiskIndicesRoute
   '/roadmap': typeof RoadmapRoute
+  '/security': typeof SecurityRoute
+  '/status': typeof StatusRoute
   '/tameion': typeof TameionRoute
   '/terms': typeof TermsRoute
   '/testnet-access': typeof TestnetAccessRoute
@@ -886,6 +902,8 @@ export interface FileRoutesById {
   '/risk-gate': typeof RiskGateRoute
   '/risk-indices': typeof RiskIndicesRoute
   '/roadmap': typeof RoadmapRoute
+  '/security': typeof SecurityRoute
+  '/status': typeof StatusRoute
   '/tameion': typeof TameionRoute
   '/terms': typeof TermsRoute
   '/testnet-access': typeof TestnetAccessRoute
@@ -992,6 +1010,8 @@ export interface FileRouteTypes {
     | '/risk-gate'
     | '/risk-indices'
     | '/roadmap'
+    | '/security'
+    | '/status'
     | '/tameion'
     | '/terms'
     | '/testnet-access'
@@ -1096,6 +1116,8 @@ export interface FileRouteTypes {
     | '/risk-gate'
     | '/risk-indices'
     | '/roadmap'
+    | '/security'
+    | '/status'
     | '/tameion'
     | '/terms'
     | '/testnet-access'
@@ -1200,6 +1222,8 @@ export interface FileRouteTypes {
     | '/risk-gate'
     | '/risk-indices'
     | '/roadmap'
+    | '/security'
+    | '/status'
     | '/tameion'
     | '/terms'
     | '/testnet-access'
@@ -1305,6 +1329,8 @@ export interface RootRouteChildren {
   RiskGateRoute: typeof RiskGateRoute
   RiskIndicesRoute: typeof RiskIndicesRoute
   RoadmapRoute: typeof RoadmapRoute
+  SecurityRoute: typeof SecurityRoute
+  StatusRoute: typeof StatusRoute
   TameionRoute: typeof TameionRoute
   TermsRoute: typeof TermsRoute
   TestnetAccessRoute: typeof TestnetAccessRoute
@@ -1589,6 +1615,20 @@ declare module '@tanstack/react-router' {
       path: '/roadmap'
       fullPath: '/roadmap'
       preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/status': {
+      id: '/status'
+      path: '/status'
+      fullPath: '/status'
+      preLoaderRoute: typeof StatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tameion': {
@@ -2129,6 +2169,8 @@ const rootRouteChildren: RootRouteChildren = {
   RiskGateRoute: RiskGateRoute,
   RiskIndicesRoute: RiskIndicesRoute,
   RoadmapRoute: RoadmapRoute,
+  SecurityRoute: SecurityRoute,
+  StatusRoute: StatusRoute,
   TameionRoute: TameionRoute,
   TermsRoute: TermsRoute,
   TestnetAccessRoute: TestnetAccessRoute,
