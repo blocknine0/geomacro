@@ -34,7 +34,7 @@ export function EventIntelCard({
       ) : null}
 
       <p className="mt-3 type-timestamp text-muted-foreground">
-        {timestamp}
+        {timestamp} · Observation only
       </p>
 
       <div className="mt-4 rounded-xl border border-primary/20 bg-primary/[0.04] p-3">
@@ -48,6 +48,7 @@ export function EventIntelCard({
         <Link to="/pricing" className="mt-3 inline-flex text-xs font-semibold text-primary transition hover:underline">
           Unlock Signed Risk Gate → View Pricing
         </Link>
+
       </div>
     </article>
   );

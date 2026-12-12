@@ -46,6 +46,10 @@ function DailyStory({item,featured=false}:{item:DailyOfficialFind;featured?:bool
    <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] leading-4 text-muted-foreground">
     <Clock3 className="h-3 w-3" aria-hidden/>
     <time dateTime={item.originalAt}>{originalDate(item.originalAt,signal.date_precision)}</time>
+    <span>· Observation only (missing evidence != low risk)</span>
+    <Link to="/risk-gate" className="ml-auto font-medium text-primary hover:underline">
+     Unlock Risk Gate ($0.05)
+    </Link>
    </div>
    {signal.sources_credited.length>0&&
     <p className="mt-1.5 text-[10px] leading-4 text-muted-foreground">
