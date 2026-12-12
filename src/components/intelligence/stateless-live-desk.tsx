@@ -402,7 +402,7 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
     const inDomain = prioritized.filter(sig => sig.category === d.key);
     const nonTeasers = inDomain.filter(sig => !isTeaserSignal(sig));
     const pool = nonTeasers.length >= 3 ? nonTeasers : inDomain;
-    return pool.slice(0, INTELLIGENCE_PAGE_SIZE);
+    return pool.slice(0, 36);
   });
   const categorySignals = curatedSignals.filter(signal => signal.category === view);
   const signals = filterIntelligenceDesk(curatedSignals, {category:view,query,period}, checkedAt).filter(signal => !savedOnly || savedIds.includes(signal.id));
