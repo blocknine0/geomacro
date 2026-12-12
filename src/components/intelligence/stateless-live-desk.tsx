@@ -61,8 +61,16 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
   const look = CATEGORY_STYLE[signal.category];
   const mandatoryCredits=intelligenceRequiredSourceCredits(signal);
   const takeaways=intelligenceRiskTakeaways(signal.category,signal);
+  const iso3 = signal.country_iso3 && /^[A-Z]{3}$/u.test(signal.country_iso3)
+    ? signal.country_iso3
+    : /^[A-Z]{3}$/u.test((signal.geography ?? "").trim())
+      ? (signal.geography ?? "").trim()
+      : "USA";
+  const evidenceLabel = signal.status !== "osint_feed_observed_unverified"
+    ? "Official release · Observation only"
+    : "OSINT observed · Unverified";
   const x402Category = signal.category === "rare_earth" ? "critical_minerals" : signal.category;
-  const x402Curl = `curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate -H "Content-Type: application/json" -d '{"country_iso3":"USA","category":"${x402Category}","tier":"BASIC"}'`;
+  const x402Curl = `curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate -H "Content-Type: application/json" -d '{"country_iso3":"${iso3}","category":"${x402Category}","tier":"BASIC"}'`;
   return (
     <article data-testid="geomacro-concrete-intelligence-card"
       data-geomacro-story-id={signal.id}
@@ -76,11 +84,14 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
             <Bookmark className="h-3.5 w-3.5" fill={saved ? "currentColor" : "none"} aria-hidden />{saved ? "Saved" : "Save"}
           </button>
         </div>
-        <div className="mt-3 flex items-center gap-2">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className={"inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider " + look.marker}>
             {signal.category === "geopolitics" ? <Globe2 className="h-3.5 w-3.5" aria-hidden /> :
               signal.category === "macro" ? <TrendingUp className="h-3.5 w-3.5" aria-hidden /> : <Gem className="h-3.5 w-3.5" aria-hidden />}
             {labelFor(signal.category)}
+          </span>
+          <span className="inline-flex items-center rounded-full border border-border/70 bg-muted/40 px-2.5 py-1 font-mono text-[10px] text-muted-foreground">
+            {evidenceLabel}
           </span>
         </div>
         <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{look.reading}</p>
@@ -94,22 +105,22 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
             <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-primary">GATED DECISION LAYER</span>
           </div>
           <dl className="mt-3 grid gap-3 text-sm leading-6">
-            <div><dt className="font-semibold text-foreground">Risk mechanism</dt><dd className="text-foreground/80">{takeaways.mechanism}</dd></div>
+            <div><dt className="font-semibold text-foreground">Risk mechanism</dt><dd className="text-foreground/80">{displayProse(takeaways.mechanism)}</dd></div>
+            <div><dt className="font-semibold text-foreground">Why it matters · Downstream effect &amp; watchpoint</dt><dd className="text-foreground/80">{displayProse(takeaways.effect)}</dd></div>
             <div className="relative overflow-hidden rounded-lg border border-border/50 bg-background/50 p-3">
               <div className="space-y-2.5 blur-[5px] select-none pointer-events-none" aria-hidden="true">
-                <div><dt className="font-semibold text-foreground">Why it matters · Downstream effect</dt><dd className="text-foreground/80">{takeaways.effect}</dd></div>
                 <div><dt className="font-semibold text-foreground">Affected FX / commodity / corridor</dt><dd className="text-foreground/80">{takeaways.market}</dd></div>
                 <span className="inline-flex rounded-full border border-border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-muted-foreground">ACTION POSTURE · {takeaways.posture}</span>
               </div>
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-background/45 px-3 text-center">
-                <p className="text-xs font-semibold text-foreground">Unlock exact FX/corridor impact &amp; Action Posture</p>
+                <p className="text-xs font-semibold text-foreground">Unlock {iso3} Action Posture, 0-100 Score &amp; Corridor JSON</p>
                 <p className="mt-0.5 text-[11px] text-muted-foreground">$0.05 per call via x402 USDC or $15 for 360 calls</p>
               </div>
             </div>
           </dl>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <a href="/pricing#payment-checkout" className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-primary px-3 py-2 text-center text-xs font-semibold leading-5 text-primary-foreground hover:opacity-95">
-              Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing
+              See full Risk Gate for {iso3} ($0.05) &rarr;
             </a>
             <button type="button" onClick={() => { void navigator.clipboard?.writeText(x402Curl); setCopiedCurl(true); setTimeout(() => setCopiedCurl(false), 2000); }}
               className="flex min-h-11 items-center justify-center rounded-lg border border-border bg-background px-3 py-2 font-mono text-[11px] font-semibold text-foreground hover:bg-muted">
@@ -347,8 +358,13 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
   }
   const checkedAt = Date.now();
   const allSignals = filterIntelligenceDesk(dedupeIntelligenceStories([...merged.values()].filter(isConcretePublicIntelligence)), {category:"all",query:"",period:"all"}, checkedAt);
-  const categorySignals = allSignals.filter(signal => signal.category === view);
-  const signals = filterIntelligenceDesk(allSignals, {category:view,query,period}, checkedAt).filter(signal => !savedOnly || savedIds.includes(signal.id));
+  const isTeaserSignal = (sig: StatelessIntelligenceSignal) =>
+    (concreteIntelligenceHeadline(sig) ?? "").startsWith("Official event signal");
+  const prioritized = [...allSignals].sort((a, b) =>
+    Number(isTeaserSignal(a)) - Number(isTeaserSignal(b)) || b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id));
+  const curatedSignals = DOMAINS.flatMap(d => prioritized.filter(sig => sig.category === d.key).slice(0, INTELLIGENCE_PAGE_SIZE));
+  const categorySignals = curatedSignals.filter(signal => signal.category === view);
+  const signals = filterIntelligenceDesk(curatedSignals, {category:view,query,period}, checkedAt).filter(signal => !savedOnly || savedIds.includes(signal.id));
   const newSinceVisit = lastVisit === null ? null : categorySignals.filter(signal => Date.parse(signal.published_at) > lastVisit).length;
   const recentCount = categorySignals.filter(signal => Date.parse(signal.published_at) >= checkedAt - 86_400_000).length;
   const shown = signals.slice(0, visibleCount);
@@ -380,10 +396,19 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
         </p>
       </header>
 
-      <section aria-label="Risk Gate API pricing" className="mt-5 rounded-xl border border-primary/20 bg-primary/5 p-4">
-        <a href="/pricing" className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 py-2 text-center text-sm font-semibold text-primary-foreground">
-          Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing
-        </a>
+      <section aria-label="Risk Gate API pricing" className="mt-5 flex flex-col gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">VALUE LADDER · PUBLIC -&gt; FREE CHECK -&gt; SIGNED RISK GATE</p>
+          <p className="mt-1 text-xs text-muted-foreground">Test any country or corridor free in Ask GeoMacro, then pay $0.05 only when you need a signed execution decision.</p>
+        </div>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <a href="/ask-geomacro" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-background px-4 py-2 text-center text-xs font-semibold text-foreground hover:bg-muted">
+            Try Free Check
+          </a>
+          <a href="/pricing#payment-checkout" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 py-2 text-center text-xs font-semibold text-primary-foreground hover:opacity-95">
+            Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON ($0.05) &rarr;
+          </a>
+        </div>
       </section>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card/30 px-4 py-3">
@@ -402,7 +427,7 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
                 (view === domain.key ? "border-primary bg-primary text-primary-foreground" :
                   "border-border bg-card hover:border-primary/60")}>
               {domain.label}
-              <span className="ml-2 text-xs opacity-80">{allSignals.some(signal => signal.category === domain.key) ? allSignals.filter(signal => signal.category === domain.key).length : feeds[domain.key] ? 0 : errors[domain.key] ? "Unavailable" : "…"}</span>
+              <span className="ml-2 text-xs opacity-80">{curatedSignals.some(signal => signal.category === domain.key) ? curatedSignals.filter(signal => signal.category === domain.key).length : feeds[domain.key] ? 0 : errors[domain.key] ? "Unavailable" : "…"}</span>
             </button>
           ))}
         </div>
