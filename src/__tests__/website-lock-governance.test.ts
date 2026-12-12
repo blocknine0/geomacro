@@ -64,7 +64,11 @@ describe("website lock governance", () => {
     expect(typeRepairApproval.previous_baseline_sha).toBe(config.approved_geomacro_self_certified_news_severity_20261028.approved_source_commit);
     const dashboardApproval=config.approved_risk_indices_72h_dashboard_20261029;
     expect(dashboardApproval.previous_baseline_sha).toBe(typeRepairApproval.approved_ui_commit);
-    expect(config.baseline_sha).toBe(dashboardApproval.approved_ui_commit);
+    const intelligenceConversionApproval = config.approved_intelligence_conversion_20261213;
+    expect(intelligenceConversionApproval.previous_baseline_sha).toBe(dashboardApproval.approved_ui_commit);
+    expect(config.baseline_sha).toBe(intelligenceConversionApproval.approved_ui_commit);
+    expect(intelligenceConversionApproval.website_lock_remains_active).toBe(true);
+    expect(intelligenceConversionApproval.global_risk_final_lock_unmodified).toBe(true);
     expect(dashboardApproval.scope).toEqual(["src/components/risk-indices/risk-indices-workspace.tsx"]);
     expect(dashboardApproval.website_lock_remains_active).toBe(true);
     expect(dashboardApproval.global_risk_final_lock_unmodified).toBe(true);
