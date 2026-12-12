@@ -48,9 +48,14 @@ export function EventIntelCard({
         </p>
       ) : null}
 
-      <p className="mt-3 type-timestamp text-muted-foreground">
-        {timestamp}
-      </p>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-2.5">
+        <span className="type-timestamp text-muted-foreground">
+          {timestamp} · Observation only
+        </span>
+        <a href="/risk-gate" className="text-[11px] font-medium text-primary hover:underline">
+          Unlock Risk Gate ($0.05) &rarr;
+        </a>
+      </div>
     </article>
   );
 }
