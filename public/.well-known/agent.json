@@ -12,7 +12,7 @@
     "organization": "Geomacro",
     "url": "https://geomacro.live"
   },
-  "version": "geomacro-a2a-v1",
+  "version": "1.4",
   "documentationUrl": "https://geomacro.live/docs",
   "capabilities": {
     "streaming": false,
@@ -243,5 +243,53 @@
       "bonus_pct": 50,
       "renew_rollover_pct": 25
     }
-  }
+  },
+  "origin": "geomacro.live",
+  "payout_address": "0x95ba71d21C41bDa8bBA9533f96D25f793E4137b5",
+  "intents": [
+    {
+      "name": "risk_preflight",
+      "description": "Evaluate a country or directional corridor before an agent payment or treasury action. Returns signed Risk Gate decision context and canonical GRI score.",
+      "parameters": {
+        "country": {
+          "type": "string",
+          "required": true
+        },
+        "corridor": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "name": "geopolitics",
+      "description": "Country and corridor geopolitical, conflict, sanctions, export-control, and trade-disruption risk intelligence.",
+      "parameters": {
+        "country": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "macro",
+      "description": "Macro, monetary, sovereign/fiscal, banking, and FX vulnerability risk intelligence.",
+      "parameters": {
+        "country": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "critical_minerals",
+      "description": "Critical-mineral supply concentration, export-restriction, and corridor disruption risk intelligence.",
+      "parameters": {
+        "country": {
+          "type": "string",
+          "required": true
+        }
+      }
+    }
+  ]
 }
