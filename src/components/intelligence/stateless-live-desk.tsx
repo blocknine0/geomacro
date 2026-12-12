@@ -398,12 +398,7 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
     (concreteIntelligenceHeadline(sig) ?? "").startsWith("Official event signal");
   const prioritized = [...allSignals].sort((a, b) =>
     Number(isTeaserSignal(a)) - Number(isTeaserSignal(b)) || b.published_at.localeCompare(a.published_at) || a.id.localeCompare(b.id));
-  const curatedSignals = DOMAINS.flatMap(d => {
-    const inDomain = prioritized.filter(sig => sig.category === d.key);
-    const nonTeasers = inDomain.filter(sig => !isTeaserSignal(sig));
-    const pool = nonTeasers.length >= 3 ? nonTeasers : inDomain;
-    return pool.slice(0, 36);
-  });
+  const curatedSignals = prioritized;
   const categorySignals = curatedSignals.filter(signal => signal.category === view);
   const signals = filterIntelligenceDesk(curatedSignals, {category:view,query,period}, checkedAt).filter(signal => !savedOnly || savedIds.includes(signal.id));
   const newSinceVisit = lastVisit === null ? null : categorySignals.filter(signal => Date.parse(signal.published_at) > lastVisit).length;
