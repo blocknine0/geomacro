@@ -1847,5 +1847,16 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_intelligence_conversion_20261213": {
+    "previous_baseline_sha": "e1c8160e4643706ac38d0a46f5a8b37517e8163f",
+    "approved_ui_commit": "139a8793a35fffbd470de42bfb489e6cd0726c74",
+    "scope": [
+      "src/components/home/live-intelligence-showcase.tsx",
+      "src/components/intelligence/card.tsx",
+      "src/components/intelligence/stateless-live-desk.tsx"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
