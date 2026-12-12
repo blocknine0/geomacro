@@ -28,10 +28,10 @@ describe("public production coverage proof", () => {
   it("keeps Intelligence cards concrete and points each card and the feed header to Store & API", () => {
     const desk = read("src/components/intelligence/stateless-live-desk.tsx");
     const macro = read("src/components/intelligence/macro-fastlane-panel.tsx");
-    const cta = "Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON → View Pricing";
-
-    expect(desk.match(new RegExp(cta.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gu"))?.length).toBe(2);
-    expect(desk).toContain('href="/pricing"');
+    expect(desk).toContain("Unlock Ed25519-Signed Risk Gate &amp; AI-Agent JSON");
+    expect(desk).toContain("See full Risk Gate for {iso3} ($0.05)");
+    expect(desk).toContain('href="/pricing#payment-checkout"');
+    expect(desk).toContain('href="/ask-geomacro"');
     expect(read("src/routes/intelligence.tsx")).toContain('to="/pricing"');
     expect(desk).not.toContain("an unverified geopolitical watch signal");
     expect(desk).not.toContain("an unverified macro watch signal");
