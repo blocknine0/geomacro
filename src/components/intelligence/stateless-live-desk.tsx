@@ -124,7 +124,7 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
             <div>
               <dt className="font-semibold text-foreground">Affected FX / commodity / corridor</dt>
               <dd className="font-medium text-foreground">{displayProse(takeaways.market)}</dd>
-              <p className="mt-0.5 text-xs text-muted-foreground">Highest relevance: {iso3} trade finance, FX pairs &amp; regional transit exposure.</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">Highest relevance: {displayProse(takeaways.relevance)}</p>
             </div>
             <div className="rounded-lg border border-border/70 bg-zinc-950 p-3.5 text-zinc-100">
               <div className="flex flex-wrap items-center justify-between gap-2">
