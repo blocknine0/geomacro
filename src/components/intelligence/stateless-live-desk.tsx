@@ -18,6 +18,20 @@ const DOMAINS: readonly { key: StatelessCategory; label: string }[] = [
   { key: "rare_earth", label: "Critical Minerals" },
 ];
 const displayProse = (text: string) => text.replace(/\s*\u2014\s*/gu, "; ");
+const polishWhatChanged = (text: string) =>
+  displayProse(text)
+    .replace(/^GeoMacro[’']s dated observation records a reported update by\s+/iu, "Dated observation: ")
+    .replace(/;\s*direction is uncertain \(a watchpoint with direction not yet established\)\.?$/iu, ". Direction remains uncertain (treated as a watchpoint rather than confirmed escalation).");
+const polishWhyItMatters = (text: string, iso3: string, posture: string) => {
+  const cleaned = displayProse(text)
+    .replace(/^Risk:\s*/iu, "")
+    .replace(/\s*→\s*Downstream effect:\s*/iu, ". ")
+    .replace(/\s*→\s*Price impact channel:\s*/iu, ". Key price channel: ")
+    .replace(/\s*Action Posture:\s*[A-Z_]+;?\s*$/iu, "")
+    .trim()
+    .replace(/[.;]+$/u, "");
+  return `${cleaned}. Current recommendation: ${posture} before increasing ${iso3} exposure.`;
+};
 const REFRESH_MS = 2 * 60_000;
 // Poll the small static rolling snapshot every two minutes. Historical shards
 // are loaded from the permanent static archive once per desk visit; neither path uses D1.
@@ -67,8 +81,8 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
       ? (signal.geography ?? "").trim()
       : "USA";
   const evidenceLabel = signal.status !== "osint_feed_observed_unverified"
-    ? "Official release · Observation only"
-    : "OSINT observed · Unverified";
+    ? "Official release · Medium confidence · Single-source"
+    : "OSINT · Early watchpoint · Single-source";
   const x402Category = signal.category === "rare_earth" ? "critical_minerals" : signal.category;
   const x402Curl = `curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate -H "Content-Type: application/json" -d '{"country_iso3":"${iso3}","category":"${x402Category}","tier":"BASIC"}'`;
   return (
@@ -98,7 +112,7 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
         <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight text-foreground">{displayProse(concreteIntelligenceHeadline(signal) ?? "")}</h3>
         {signal.geography ? <p className="mt-2 text-xs text-muted-foreground">{displayProse(signal.geography)}</p> : null}
         <p className="mt-4 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">What changed</p>
-        <p className="mt-1 text-sm leading-relaxed text-foreground/85">{displayProse(intelligenceActorChange(signal))}</p>
+        <p className="mt-1 text-sm leading-relaxed text-foreground/85">{polishWhatChanged(intelligenceActorChange(signal))}</p>
         <div className="mt-5 rounded-xl border border-border/60 bg-muted/35 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">RISK → EFFECT → PRICE IMPACT</p>
@@ -106,8 +120,12 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
           </div>
           <dl className="mt-3 grid gap-3 text-sm leading-6">
             <div><dt className="font-semibold text-foreground">Risk mechanism</dt><dd className="text-foreground/80">{displayProse(takeaways.mechanism)}</dd></div>
-            <div><dt className="font-semibold text-foreground">Why it matters · Downstream effect &amp; watchpoint</dt><dd className="text-foreground/80">{displayProse(takeaways.effect)}</dd></div>
-            <div><dt className="font-semibold text-foreground">Affected FX / commodity / corridor</dt><dd className="font-medium text-foreground">{displayProse(takeaways.market)}</dd></div>
+            <div><dt className="font-semibold text-foreground">Why it matters · Downstream effect &amp; watchpoint</dt><dd className="text-foreground/80">{polishWhyItMatters(takeaways.effect, iso3, takeaways.posture)}</dd></div>
+            <div>
+              <dt className="font-semibold text-foreground">Affected FX / commodity / corridor</dt>
+              <dd className="font-medium text-foreground">{displayProse(takeaways.market)}</dd>
+              <p className="mt-0.5 text-xs text-muted-foreground">Highest relevance: {iso3} trade finance, FX pairs &amp; regional transit exposure.</p>
+            </div>
             <div className="rounded-lg border border-border/70 bg-zinc-950 p-3.5 text-zinc-100">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
@@ -117,24 +135,32 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
                   Ed25519 · Fail-closed
                 </span>
               </div>
-              <pre className="mt-2 overflow-x-auto font-mono text-[11px] leading-5 text-zinc-300">{`{
+              <pre className="mt-2 overflow-x-auto font-mono text-[11px] leading-5 text-zinc-300">
+                {`{
   "country_iso3": "${iso3}",
   "risk_score_0_100": "LOCKED ($0.05)",
-  "action_posture": "CONTINUE | REDUCE_LIMIT | REQUIRE_APPROVAL | PAUSE",
+  "action_posture": "`}
+                <span className="font-semibold text-amber-300">{takeaways.posture}</span>
+                {` (LOCKED)",
   "ed25519_signature": "SIGNED_AT_EXECUTION"
-}`}</pre>
+}`}
+              </pre>
+              <p className="mt-2 border-t border-zinc-800 pt-2 text-[11px] text-zinc-400">
+                Full output includes confidence, evidence count, corridor matrix &amp; playbook
+              </p>
             </div>
           </dl>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-            <a href="/pricing#payment-checkout" className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-primary px-3 py-2 text-center text-xs font-semibold leading-5 text-primary-foreground hover:opacity-95">
-              See full Risk Gate for {iso3} ($0.05) &rarr;
+            <a href="/pricing#payment-checkout" className="flex min-h-11 flex-1 flex-col items-center justify-center rounded-lg bg-primary px-3 py-1.5 text-center text-primary-foreground hover:opacity-95">
+              <span className="text-xs font-semibold leading-4">Unlock Full Risk Gate ($0.05) &rarr;</span>
+              <span className="text-[10px] opacity-85">Includes signed verdict + detailed impact</span>
             </a>
             <a href="/ask-geomacro" className="flex min-h-11 items-center justify-center rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold text-foreground hover:bg-muted">
-              Test {iso3} free
+              Test Free
             </a>
             <button type="button" onClick={() => { void navigator.clipboard?.writeText(x402Curl); setCopiedCurl(true); setTimeout(() => setCopiedCurl(false), 2000); }}
               className="flex min-h-11 items-center justify-center rounded-lg border border-border bg-background px-3 py-2 font-mono text-[11px] font-semibold text-foreground hover:bg-muted">
-              {copiedCurl ? "Copied $0.05 curl" : "Copy $0.05 x402 curl"}
+              {copiedCurl ? "Copied curl" : "Copy curl"}
             </button>
           </div>
         </div>
