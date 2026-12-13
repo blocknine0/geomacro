@@ -32,6 +32,17 @@ describe("Geomacro SEO audit foundation", () => {
     expect(JSON.stringify(result)).not.toContain("<html>");
   });
 
+  it("decodes HTML entities once and strips script/style blocks with spaced closing tags", () => {
+    const html = `<html><head><title>Geomacro &amp;lt;entity&amp;gt; single pass</title></head>
+      <body><script>SECRET_SCRIPT_TOKEN</script ><style>SECRET_STYLE_TOKEN</style >
+      <h1>Global risk intelligence</h1>${" verified evidence".repeat(105)}</body></html>`;
+    const result = extractPageSignals(html, "https://geomacro.live/");
+    expect(result.title).toBe("Geomacro &lt;entity&gt; single pass");
+    expect(result.visible_text_word_count).toBeGreaterThan(100);
+    expect(JSON.stringify(result)).not.toContain("SECRET_SCRIPT_TOKEN");
+    expect(JSON.stringify(result)).not.toContain("SECRET_STYLE_TOKEN");
+  });
+
   it("fails closed on sitemap URLs outside the canonical origin", async () => {
     const config = {
       canonical_origin: "https://geomacro.live",
