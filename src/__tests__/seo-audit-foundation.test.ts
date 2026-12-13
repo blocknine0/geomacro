@@ -10,6 +10,8 @@ describe("Geomacro SEO audit foundation", () => {
     ]);
     expect(() => parseSitemap("<urlset><url><loc>https://example.com/</loc></url></urlset>", "https://geomacro.live"))
       .toThrow("SEO_SITEMAP_CONTAINS_NON_CANONICAL_ORIGIN");
+    expect(() => parseSitemap("<urlset><url><loc>https://geomacro.live/api/private</loc></url></urlset>", "https://geomacro.live"))
+      .toThrow("SEO_SITEMAP_CONTAINS_DISALLOWED_PATH");
   });
 
   it("extracts page metadata, canonical, headings, image alt and JSON-LD without retaining HTML", () => {
@@ -17,12 +19,14 @@ describe("Geomacro SEO audit foundation", () => {
       <meta name="description" content="A verified geopolitical and macroeconomic risk intelligence platform for teams and AI agents.">
       <link rel="canonical" href="https://geomacro.live/">
       <script type="application/ld+json">{"@type":"Organization"}</script></head>
-      <body><h1>Global risk intelligence</h1><img src="/logo.png" alt="Geomacro logo">${" useful evidence".repeat(110)}</body></html>`;
+      <body><h1>Global risk intelligence</h1><img src="/logo.png" alt="Geomacro logo"><img src="/decorative.svg" alt="">${" useful evidence".repeat(110)}</body></html>`;
     const result = extractPageSignals(html, "https://geomacro.live/");
     expect(result.checks.title_present).toBe(true);
     expect(result.checks.canonical_matches_url).toBe(true);
     expect(result.checks.exactly_one_h1).toBe(true);
-    expect(result.checks.all_images_have_alt).toBe(true);
+    expect(result.checks.all_images_have_alt_attribute).toBe(true);
+    expect(result.images_missing_alt).toBe(0);
+    expect(result.images_empty_alt).toBe(1);
     expect(result.json_ld_types).toContain("Organization");
     expect(result.visible_text_word_count).toBeGreaterThan(100);
     expect(JSON.stringify(result)).not.toContain("<html>");
