@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 
 const ROOT = process.cwd();
 const CONFIG_PATH = path.join(ROOT, "config/seo-agent.json");
@@ -117,23 +117,6 @@ export function extractPageSignals(html, pageUrl) {
   };
 }
 
-async function fetchWithTimeout(url, config) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), config.crawler.timeout_ms);
-  try {
-    return await fetch(url, {
-      redirect: "follow",
-      headers: {
-        accept: "text/html,application/xhtml+xml,application/xml;q=0.9",
-        "user-agent": config.crawler.user_agent,
-      },
-      signal: controller.signal,
-    });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 async function mapLimit(items, limit, mapper) {
   const results = new Array(items.length);
   let cursor = 0;
@@ -155,6 +138,7 @@ export async function runSeoAudit({ config, fetchImpl = fetch } = {}) {
   const sitemapUrl = new URL(config.sitemap_path, origin).toString();
   const sitemapResponse = await fetchImpl(sitemapUrl, {
     headers: { accept: "application/xml,text/xml", "user-agent": config.crawler.user_agent },
+    signal: AbortSignal.timeout(config.crawler.timeout_ms),
   });
   if (!sitemapResponse.ok) throw new Error(`SEO_SITEMAP_HTTP_${sitemapResponse.status}`);
   const urls = parseSitemap(await sitemapResponse.text(), origin.origin).slice(0, config.crawler.max_urls);
@@ -195,11 +179,6 @@ export async function runSeoAudit({ config, fetchImpl = fetch } = {}) {
   }
 
   const failed = pages.filter(page => page.error || page.http_status !== 200).length;
-  const issueCount = pages.reduce((count, page) =>
-    count + Object.values(page.checks || {}).filter(value => value === false || value === true && (
-      Object.hasOwn(page.checks, "duplicate_title") || Object.hasOwn(page.checks, "duplicate_description")
-    )).length, 0);
-
   return {
     schema_version: "geomacro.seo-audit.v1",
     generated_at: new Date().toISOString(),
