@@ -53,6 +53,7 @@ function clampScore(value: number): number {
 
 function computeRiskScore(input: BuildTieredRiskGateInput, posture: string): number {
   const raw =
+    input.rgObj.severity_score ??
     input.rgObj.risk_score_0_100 ??
     input.rgObj.severity ??
     input.rgObj.risk_score ??
@@ -248,8 +249,14 @@ export function buildTieredRiskGateFields(input: BuildTieredRiskGateInput): Reco
   const riskScore = computeRiskScore(input, posture);
   const confidence = normalizeConfidence(input.rgObj, input.corroboratingSourcesCount);
   const primaryDriver = buildPrimaryDriver(input, posture);
+  const tierDeliverablesObj = (input.value.tier_deliverables && typeof input.value.tier_deliverables === "object")
+    ? (input.value.tier_deliverables as Record<string, unknown>)
+    : null;
+  const extraFreshEvent = typeof tierDeliverablesObj?.latest_evidence_at === "string"
+    ? [{ observed_at: tierDeliverablesObj.latest_evidence_at }]
+    : [];
   const { freshest_observed_at, freshness_minutes } = computeFreshness(
-    input.recentDerivedEvents,
+    [...input.recentDerivedEvents, ...extraFreshEvent],
     input.rgObj,
     input.nowMs ?? Date.now(),
   );
@@ -275,6 +282,8 @@ export function buildTieredRiskGateFields(input: BuildTieredRiskGateInput): Reco
     freshness_minutes,
     why,
     ed25519_signature: ed25519Signature,
+    ...(typeof input.value.decision_signature_key_id === "string" ? { ed25519_key_id: input.value.decision_signature_key_id } : {}),
+    ...(typeof input.value.decision_payload_sha256 === "string" ? { decision_payload_sha256: input.value.decision_payload_sha256 } : {}),
     execution_authorized: false,
     ...(upgradeHint ? { upgrade_hint: upgradeHint } : {}),
   };
