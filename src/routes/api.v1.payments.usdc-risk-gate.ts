@@ -7,6 +7,7 @@ import { buildCriticalMineralsPaidMatrix } from "../lib/paid-risk-gate-minerals-
 import { fetchPaidLiveMacroSnapshot, fetchPaidLiveRegulatoryNotices, fetchPaidLiveStateDeptAdvisory } from "../lib/paid-risk-gate-live-feeds.server";
 import { fetchPaidLiveGlobalNewsWire } from "../lib/paid-risk-gate-global-rss.server";
 import { computeNewsCatalystMetrics, buildLiveMetricsSummary, buildTierPlaybookAndEscalation, buildMatchedSignalInsights } from "../lib/paid-risk-gate-metrics";
+import { buildTieredRiskGateFields } from "../lib/paid-risk-gate-tier-output";
 import { settleRiskGateWithCoinbaseCdp } from "../lib/coinbase-x402.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
 import {
@@ -39,7 +40,7 @@ const RISK_GATE_BAZAAR_EXTENSION = {
           properties: {
             country_iso3: { type: "string" },
             category: { type: "string", enum: ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"] },
-            tier: { type: "string", enum: ["BASIC", "STANDARD", "COMPLEX"] },
+            tier: { type: "string", enum: ["FOCUSED", "BASIC", "STANDARD", "COMPLEX"] },
           },
           required: ["country_iso3", "category"],
           additionalProperties: false,
@@ -398,7 +399,7 @@ export async function handleUsdcPayPerCall(
       {
         ok: false,
         error: "INVALID_RISK_GATE_REQUEST",
-        message: "Provide country_iso3 (3-letter ISO code, alias: country), category (GEOPOLITICS | MACRO_FX | CRITICAL_MINERALS), optional tier (BASIC | STANDARD | COMPLEX, default BASIC), and optional network (base | polygon | arc | xlayer).",
+        message: "Provide country_iso3 (3-letter ISO code, alias: country), category (GEOPOLITICS | MACRO_FX | CRITICAL_MINERALS), optional tier (FOCUSED | BASIC | STANDARD | COMPLEX, default FOCUSED), and optional network (base | polygon | arc | xlayer).",
         example: { country_iso3: "IND", category: "GEOPOLITICS", tier: "BASIC", network: "xlayer" },
       },
       { status: 400, headers: HEADERS }
@@ -467,7 +468,7 @@ export async function handleUsdcPayPerCall(
             bodyFields: {
               country_iso3: { type: "string", required: true, description: "3-letter ISO country code (e.g. IND, USA)" },
               category: { type: "string", required: true, enum: ["GEOPOLITICS", "MACRO_FX", "MACRO", "CRITICAL_MINERALS"] },
-              tier: { type: "string", required: true, enum: ["BASIC", "STANDARD", "COMPLEX"] },
+              tier: { type: "string", required: true, enum: ["FOCUSED", "BASIC", "STANDARD", "COMPLEX"] },
               network: { type: "string", required: false, enum: ["base", "polygon", "arc", "xlayer"] },
             },
           },
@@ -1004,6 +1005,80 @@ export async function handleUsdcPayPerCall(
           raw_source_redacted: true,
           licensed_source_text_included: false,
         },
+      };
+      const finalGeoMatrix = category === "geopolitics"
+        ? buildGeopoliticsPaidMatrix({ countryIso3, tier, decision: decisionStr })
+        : null;
+      const finalMinMatrix = category === "critical_minerals"
+        ? buildCriticalMineralsPaidMatrix({ countryIso3, tier, decision: decisionStr })
+        : null;
+      const finalBaseBps =
+        category === "geopolitics" ? Number((finalGeoMatrix as { war_risk_insurance_bps?: number } | null)?.war_risk_insurance_bps ?? 10)
+        : category === "macro_fx" ? Number((macroMatrixEnriched as { fx_volatility_30d_bps?: number } | null)?.fx_volatility_30d_bps ?? 70)
+        : Number((finalMinMatrix as { supply_cost_pressure_bps?: number } | null)?.supply_cost_pressure_bps ?? 25);
+      const finalCatalyst = computeNewsCatalystMetrics({
+        items: liveGlobalWire?.items ?? [],
+        countryMatchedCount: liveGlobalWire?.country_matched_count ?? 0,
+        baselineBps: finalBaseBps,
+        advisoryLevel: liveAdvisory?.advisory_level ?? null,
+      });
+      const finalSummary = buildLiveMetricsSummary({
+        category,
+        catalyst: finalCatalyst,
+        geopolitics: finalGeoMatrix,
+        advisoryLevel: liveAdvisory?.advisory_level ?? null,
+        regCount: liveReg?.latest_notices?.length,
+        macro: macroMatrixEnriched,
+        minerals: finalMinMatrix,
+      });
+      const finalMult =
+        category === "geopolitics" ? Number(finalGeoMatrix?.recommended_exposure_multiplier ?? 1)
+        : category === "macro_fx" ? Number(macroMatrixEnriched?.recommended_exposure_multiplier ?? 1)
+        : Number(finalMinMatrix?.recommended_exposure_multiplier ?? 1);
+      const finalPlaybook = buildTierPlaybookAndEscalation({
+        countryIso3,
+        category,
+        tier,
+        decision: decisionStr,
+        multiplier: finalMult,
+        catalyst: finalCatalyst,
+        advisoryLevel: liveAdvisory?.advisory_level ?? null,
+      });
+      const finalInsights = buildMatchedSignalInsights({
+        countryIso3,
+        destinationIso3: destinationIso3 ?? null,
+        category,
+        tier,
+        decision: decisionStr,
+        corroboratingSourcesCount,
+        liveWireItems: liveGlobalWire?.items ?? [],
+        liveRegNotices: liveReg?.latest_notices ?? [],
+        recentDerivedEvents,
+        advisoryLevel: liveAdvisory?.advisory_level ?? null,
+      });
+      const tieredFields = buildTieredRiskGateFields({
+        tier: tier as "basic_focused" | "standard" | "complex_full",
+        category,
+        countryIso3,
+        destinationIso3: destinationIso3 ?? null,
+        value,
+        rgObj,
+        geoMatrix: finalGeoMatrix as Record<string, unknown> | null,
+        macroMatrix: macroMatrixEnriched as Record<string, unknown> | null,
+        mineralsMatrix: finalMinMatrix as Record<string, unknown> | null,
+        corridorMatrix: corridorMatrix as Record<string, unknown> | null,
+        catalyst: finalCatalyst,
+        liveMetricsSummary: finalSummary,
+        playbookAndEscalation: finalPlaybook,
+        matchedSignalInsights: (finalInsights as { matched_signal_insights?: Array<Record<string, unknown>> }).matched_signal_insights ?? [],
+        recentDerivedEvents,
+        corroboratingSourcesCount,
+        advisoryLevel: liveAdvisory?.advisory_level ?? null,
+        liveRegCount: liveReg?.latest_notices?.length ?? 0,
+      });
+      enrichedValue = {
+        ...enrichedValue,
+        ...tieredFields,
       };
     }
     return Response.json(
