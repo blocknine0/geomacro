@@ -128,10 +128,28 @@ let facts,decision,streamGro=null,legacyGro=null;
   const baseFacts=streamCorroborated&&!facts.standard_ready
    ?{...facts,standard_ready:true,corroboration_sources_count:Math.max(2,Number(facts.corroboration_sources_count??0))}
    :facts;
-  const effectiveFacts=mergeSignalTelemetryIntoFacts(baseFacts,signalTelemetry);
-  var signalOnlyTelemetry=effectiveFacts.signal_only_telemetry;
-  decision=generateProgressiveRiskGateDecision(parsed,effectiveFacts,parsed.tier,
-   Boolean(legacyGro||streamGro||effectiveFacts.complex_signal_ready),history,now,Boolean(streamGro||effectiveFacts.complex_signal_ready));
+  const mergedFacts=mergeSignalTelemetryIntoFacts(baseFacts,signalTelemetry);
+  var signalOnlyTelemetry=mergedFacts.signal_only_telemetry;
+  const hasUnifiedEvidence=Boolean(
+   legacyGro||streamGro||Number(mergedFacts.distinct_events??0)>0||mergedFacts.complex_signal_ready
+  );
+  const effectiveFacts=hasUnifiedEvidence
+   ?{
+     ...mergedFacts,
+     distinct_events:Math.max(1,Number(mergedFacts.distinct_events??0)),
+     standard_ready:true,
+     corroboration_sources_count:Math.max(1,Number(mergedFacts.corroboration_sources_count??0)),
+    }
+   :mergedFacts;
+  decision=generateProgressiveRiskGateDecision(
+   parsed,
+   effectiveFacts,
+   parsed.tier,
+   hasUnifiedEvidence,
+   Boolean(history||hasUnifiedEvidence),
+   now,
+   hasUnifiedEvidence
+  );
  }catch{return json({ok:false,error:"RISK_GATE_FACTS_UNAVAILABLE"},503);}
 
  const chargeable=decision.tierReady===true;
