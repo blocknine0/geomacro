@@ -6,24 +6,30 @@ const ROOT = process.cwd();
 const CONFIG_PATH = path.join(ROOT, "config/seo-agent.json");
 
 function decodeEntities(value) {
-  return String(value || "")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&#(\d+);/g, (entity, n) => {
-      const codePoint = Number(n);
-      return Number.isInteger(codePoint) && codePoint >= 0 && codePoint <= 0x10ffff
-        ? String.fromCodePoint(codePoint)
-        : entity;
-    });
+  // Decode only entities present in the original input. A single pass prevents
+  // nested values such as "&amp;lt;" from being decoded twice.
+  return String(value || "").replace(/&(?:amp|quot|apos|lt|gt|#\d+);/gi, entity => {
+    const normalized = entity.toLowerCase();
+    const named = {
+      "&amp;": "&",
+      "&quot;": '"',
+      "&apos;": "'",
+      "&lt;": "<",
+      "&gt;": ">",
+    };
+    if (Object.hasOwn(named, normalized)) return named[normalized];
+    const codePoint = Number(normalized.slice(2, -1));
+    return Number.isInteger(codePoint) && codePoint >= 0 && codePoint <= 0x10ffff
+      ? String.fromCodePoint(codePoint)
+      : entity;
+  });
 }
 
 function stripMarkup(value) {
-  return decodeEntities(String(value || "")
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+  const withoutExecutableBlocks = String(value || "")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, " ");
+  return decodeEntities(withoutExecutableBlocks
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ").trim());
 }
