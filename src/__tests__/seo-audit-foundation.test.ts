@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractPageSignals, parseSitemap, runSeoAudit } from "../marketing/run-seo-audit.mjs";
+import { extractPageSignals, parseSitemap, runSeoAudit } from "../../scripts/marketing/run-seo-audit.mjs";
 
 describe("Geomacro SEO audit foundation", () => {
   it("accepts only HTTPS URLs on the canonical origin from the sitemap", () => {
