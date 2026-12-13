@@ -5,7 +5,7 @@
   "sitemap_path": "/sitemap.xml",
   "crawler": {
     "user_agent": "GeomacroSEOAudit/1.0 (+https://geomacro.live/about)",
-    "max_urls": 150,
+    "max_urls": 250,
     "concurrency": 4,
     "timeout_ms": 12000,
     "max_html_bytes": 1048576
