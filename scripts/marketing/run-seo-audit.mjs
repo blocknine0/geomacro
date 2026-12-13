@@ -12,7 +12,12 @@ function decodeEntities(value) {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+    .replace(/&#(\d+);/g, (entity, n) => {
+      const codePoint = Number(n);
+      return Number.isInteger(codePoint) && codePoint >= 0 && codePoint <= 0x10ffff
+        ? String.fromCodePoint(codePoint)
+        : entity;
+    });
 }
 
 function stripMarkup(value) {
@@ -41,6 +46,9 @@ export function parseSitemap(xml, canonicalOrigin) {
     const url = new URL(decodeEntities(match[1].trim()));
     if (url.protocol !== "https:" || url.origin !== origin.origin || url.username || url.password) {
       throw new Error("SEO_SITEMAP_CONTAINS_NON_CANONICAL_ORIGIN");
+    }
+    if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/internal/")) {
+      throw new Error("SEO_SITEMAP_CONTAINS_DISALLOWED_PATH");
     }
     url.hash = "";
     if (!urls.includes(url.toString())) urls.push(url.toString());
@@ -99,7 +107,8 @@ export function extractPageSignals(html, pageUrl) {
     h1_count: h1.length,
     h1: h1.slice(0, 3),
     image_count: images.length,
-    images_missing_alt: images.filter(image => !Object.hasOwn(image, "alt") || !String(image.alt).trim()).length,
+    images_missing_alt: images.filter(image => !Object.hasOwn(image, "alt")).length,
+    images_empty_alt: images.filter(image => Object.hasOwn(image, "alt") && !String(image.alt).trim()).length,
     json_ld_types: [...new Set(jsonLdTypes)].sort(),
     visible_text_word_count: text ? text.split(/\s+/).length : 0,
     checks: {
@@ -110,7 +119,7 @@ export function extractPageSignals(html, pageUrl) {
       canonical_present: Boolean(canonical),
       canonical_matches_url: canonical === pageUrl,
       exactly_one_h1: h1.length === 1,
-      all_images_have_alt: images.every(image => Object.hasOwn(image, "alt") && String(image.alt).trim()),
+      all_images_have_alt_attribute: images.every(image => Object.hasOwn(image, "alt")),
       structured_data_present: jsonLdTypes.length > 0 && !jsonLdTypes.includes("INVALID_JSON_LD"),
       substantive_text_present: text.split(/\s+/).filter(Boolean).length >= 100,
     },
@@ -135,12 +144,18 @@ export async function runSeoAudit({ config, fetchImpl = fetch } = {}) {
   if (!config) throw new Error("SEO_AGENT_CONFIG_REQUIRED");
   const origin = new URL(config.canonical_origin);
   if (origin.protocol !== "https:") throw new Error("SEO_CANONICAL_ORIGIN_MUST_USE_HTTPS");
-  const sitemapUrl = new URL(config.sitemap_path, origin).toString();
+  const sitemap = new URL(config.sitemap_path, origin);
+  if (sitemap.origin !== origin.origin || sitemap.protocol !== "https:") {
+    throw new Error("SEO_SITEMAP_URL_MUST_USE_CANONICAL_ORIGIN");
+  }
+  const sitemapUrl = sitemap.toString();
   const sitemapResponse = await fetchImpl(sitemapUrl, {
     headers: { accept: "application/xml,text/xml", "user-agent": config.crawler.user_agent },
     signal: AbortSignal.timeout(config.crawler.timeout_ms),
   });
   if (!sitemapResponse.ok) throw new Error(`SEO_SITEMAP_HTTP_${sitemapResponse.status}`);
+  const sitemapFinalUrl = new URL(sitemapResponse.url || sitemapUrl);
+  if (sitemapFinalUrl.origin !== origin.origin) throw new Error("SEO_SITEMAP_REDIRECTED_OFF_CANONICAL_ORIGIN");
   const urls = parseSitemap(await sitemapResponse.text(), origin.origin).slice(0, config.crawler.max_urls);
 
   const pages = await mapLimit(urls, config.crawler.concurrency, async url => {
@@ -202,7 +217,7 @@ export async function runSeoAudit({ config, fetchImpl = fetch } = {}) {
     limitations: [
       "This is a technical crawl audit, not a Google ranking or keyword-difficulty measurement.",
       "Title and description length checks are heuristics, not Google ranking rules.",
-      "No page content, raw HTML, credentials, customer data or upstream source data is stored.",
+      "No full page body, raw HTML, credentials, customer data or upstream source data is stored; only SEO signals are retained.",
       "No website files are modified and no external posts or submissions are published.",
     ],
   };
