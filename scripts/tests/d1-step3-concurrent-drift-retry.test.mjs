@@ -59,3 +59,16 @@ test("read-only D1 retries remain bounded and fail closed on other errors",()=>{
  },{sleep:ms=>sleeps.push(ms)}),/D1_READBACK_NATIVE_META_UNVERIFIED/u);
  assert.equal(calls,1);assert.deepEqual(sleeps,[]);
 });
+
+test("retries transient 0212 hourly and source concurrent drift then passes",()=>{
+ let calls=0;const sleeps=[];
+ const result=withStep3ConcurrentDriftRetry(()=>{
+  calls++;
+  if(calls===1)throw Error("STEP3_0212_HOURLY_CONCURRENT_CANONICAL_SOURCE_UPDATE");
+  if(calls===2)throw Error("STEP3_0212_SOURCE_CONCURRENT_LARGE_CANONICAL_SOURCE_COUNT_DRIFT");
+  return {status:"PASS_D1_0212_EXACT_HOURLY_COUNTER_AND_PK_INDEX_PARITY"};
+ },{sleep:ms=>sleeps.push(ms)});
+ assert.equal(result.status,"PASS_D1_0212_EXACT_HOURLY_COUNTER_AND_PK_INDEX_PARITY");
+ assert.equal(calls,3);
+ assert.deepEqual(sleeps,[2000,4000]);
+});

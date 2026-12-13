@@ -563,30 +563,33 @@ function checkIndexAndSchema(config,step,report){
    return r.rows;
   };
   mark("SUPPORTED_0212_EXACT_CATEGORY_UTC_HOUR_COUNTER_PARITY");
-  const hourly=auditStep30212ExactHourlyCounter(checked);
-  if(!["PASS_D1_0212_EXACT_HOURLY_COUNTER_AND_PK_INDEX_PARITY",
-       "OBSERVED_EMPTY_HOURLY_COUNTER_AND_NO_PENDING_SOURCE"].includes(
-       hourly.status)||hourly.canonical_source_group_by_exact!==true)
-   fail("0212_HOURLY_COUNTER_OR_SOURCE_PARITY_UNVERIFIED");
-  mark("SUPPORTED_0212_EXACT_REVIEWED_0117_SEVEN_OR_EIGHT_SOURCE_INDEX_PROOFS");
-  const source=auditStep30212AllRawSourceIndexes(checked);
-  const indexProfileAdmitted=source.index_count===7||
-    (source.index_count===8&&source.reviewed_0117_present===true);
-  const fullCount=source.index_count-2;
-  if(!["PASS_0212_ALL_SEVEN_SOURCE_FULL_AND_PARTIAL_INDEX_KEYS",
-       "PASS_0212_ALL_EIGHT_REVIEWED_SOURCE_INDEX_KEYS",
-       "OBSERVED_0212_SOURCE_EMPTY_OR_PARTIAL_PREDICATE_UNPOPULATED"].includes(
-       source.status)||
-     !indexProfileAdmitted||source.full_index_count!==fullCount||
-     source.reviewed_partial_index_count!==2||
-     source.two_exact_partial_predicates_observed!==true||
-     source.no_unknown_partial_indexes!==true)
-   fail("0212_REVIEWED_SOURCE_INDEX_INTEGRITY_UNVERIFIED");
-  if(hourly.original_pending_source_nonempty!==(
-      source.partial_index_proof.qualified_rows_verified>0)||
-     (hourly.original_pending_source_nonempty&&
-      source.raw_source_has_rows!==true))
-   fail("0212_SOURCE_PARTIAL_INDEX_AND_HOURLY_PENDING_CONTRADICTION");
+  const {hourly,source}=withStep3ConcurrentDriftRetry(()=>{
+   const h=auditStep30212ExactHourlyCounter(checked);
+   if(!["PASS_D1_0212_EXACT_HOURLY_COUNTER_AND_PK_INDEX_PARITY",
+        "OBSERVED_EMPTY_HOURLY_COUNTER_AND_NO_PENDING_SOURCE"].includes(
+        h.status)||h.canonical_source_group_by_exact!==true)
+    fail("0212_HOURLY_COUNTER_OR_SOURCE_PARITY_UNVERIFIED");
+   mark("SUPPORTED_0212_EXACT_REVIEWED_0117_SEVEN_OR_EIGHT_SOURCE_INDEX_PROOFS");
+   const s=auditStep30212AllRawSourceIndexes(checked);
+   const indexProfileAdmitted=s.index_count===7||
+     (s.index_count===8&&s.reviewed_0117_present===true);
+   const fullCount=s.index_count-2;
+   if(!["PASS_0212_ALL_SEVEN_SOURCE_FULL_AND_PARTIAL_INDEX_KEYS",
+        "PASS_0212_ALL_EIGHT_REVIEWED_SOURCE_INDEX_KEYS",
+        "OBSERVED_0212_SOURCE_EMPTY_OR_PARTIAL_PREDICATE_UNPOPULATED"].includes(
+        s.status)||
+      !indexProfileAdmitted||s.full_index_count!==fullCount||
+      s.reviewed_partial_index_count!==2||
+      s.two_exact_partial_predicates_observed!==true||
+      s.no_unknown_partial_indexes!==true)
+    fail("0212_REVIEWED_SOURCE_INDEX_INTEGRITY_UNVERIFIED");
+   if(h.original_pending_source_nonempty!==(
+       s.partial_index_proof.qualified_rows_verified>0)||
+      (h.original_pending_source_nonempty&&
+       s.raw_source_has_rows!==true))
+    fail("0212_SOURCE_PARTIAL_INDEX_AND_HOURLY_PENDING_CONTRADICTION");
+   return {hourly:h,source:s};
+  });
   mark("SUPPORTED_0212_COMPLETE_REVIEWED_14_TO_17_INDEX_LINEAGE");
   const lineageTables=[
    "private_osint_news_25h","private_osint_source_checks_24h",
