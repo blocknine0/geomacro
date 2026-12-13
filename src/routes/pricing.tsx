@@ -7,7 +7,7 @@ import { ApiKeysNotice } from "@/components/api-keys-notice";
 import { CategoryApiPricing } from "@/components/category-api-pricing";
 import { GEOMACRO_LOW_BARRIER_VERSION } from "@/lib/low-barrier-pricing";
 
-const TITLE = "Store & API | Geomacro";
+const TITLE = "Store & API | x402 USDC Risk Gate ($0.05/call) & API Packs | Geomacro";
 const DESCRIPTION =
   "Monthly GeoMacro Risk Gate Packs from $15, with 1,800–9,000 credits and unified Geopolitics, Macro / FX, and Critical Minerals pricing.";
 const URL = "https://geomacro.live/pricing";

@@ -9,7 +9,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-const TITLE = "Risk Gate · GeoMacro";
+const TITLE = "GeoMacro Risk Gate | Pre-Transaction Risk API & MCP Server for AI Agents";
 const DESCRIPTION =
   "GeoMacro Risk Gate is a live decision-context layer for country and directional-corridor risk checks before treasury, payment and agent actions.";
 const OUTPUTS = ["CONTINUE", "REDUCE_LIMIT", "REQUIRE_APPROVAL", "PAUSE"] as const;

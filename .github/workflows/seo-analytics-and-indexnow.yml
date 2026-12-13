@@ -1,0 +1,42 @@
+name: Geomacro SEO Analytics and IndexNow
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 4 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "public/sitemap.xml"
+      - "public/llms.txt"
+      - "public/llms-full.txt"
+      - "src/routes/**"
+
+permissions:
+  contents: read
+
+jobs:
+  seo-indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+      GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+      GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+      BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "24"
+      - name: Run SEO Analytics and IndexNow
+        run: node scripts/ops/seo-analytics-and-indexnow.mjs --out=artifacts/seo/latest-seo-report.json
+      - name: Upload SEO Report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: geomacro-seo-report
+          path: artifacts/seo/latest-seo-report.json
+          retention-days: 30

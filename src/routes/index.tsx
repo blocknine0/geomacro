@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CommercialHome } from "@/components/home/commercial-home";
 
-const TITLE = "Geomacro | What changed. Why it matters.";
+const TITLE = "Geomacro | Geopolitical, Macro FX & Critical Minerals Risk API & x402 Gate";
 const DESCRIPTION =
   "Geomacro is a global intelligence platform for Geopolitics, Macro / FX and Critical Minerals. Read findings, ask questions and explore structured data for applications and AI agents.";
 const URL = "https://geomacro.live/";
