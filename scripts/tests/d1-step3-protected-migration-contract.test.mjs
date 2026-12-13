@@ -32,15 +32,15 @@ test("all staged source budgets match exhaustive integrity ceilings and current 
  const ordinary=STEP3_MIGRATIONS.find(x=>x.id==="0204");
  const spool=STEP3_MIGRATIONS.find(x=>x.id==="0211");
  const pending=STEP3_MIGRATIONS.find(x=>x.id==="0212");
- assert.equal(STEP3_MAX_EXISTING_ROWS_PER_TABLE,800000);
+ assert.equal(STEP3_MAX_EXISTING_ROWS_PER_TABLE,1500000);
  assert.equal(ordinary.sizeTableRowCap,STEP3_0204_SOURCE_ROW_BUDGET);
  assert.equal(ordinary.sizeTableRowCap,100000);
  assert.equal(spool.sizeTableRowCap,STEP3_0211_SOURCE_ROW_BUDGET);
- assert.equal(spool.sizeTableRowCap,800000);
+ assert.equal(spool.sizeTableRowCap,1500000);
  const spoolQuery=step3SizeProbeSQL(spool.sizeTables,spool.sizeTableRowCap);
- assert.match(spoolQuery,/OFFSET 800000/u);
+ assert.match(spoolQuery,/OFFSET 1500000/u);
  assert.equal(validateStep3SizeProbe(spool.sizeTables,
-  [{over_0:0}],spool.sizeTableRowCap).maximum_existing_rows_per_table,800000);
+  [{over_0:0}],spool.sizeTableRowCap).maximum_existing_rows_per_table,1500000);
  assert.equal(pending.sizeTableRowCap,STEP3_0212_PENDING_SOURCE_CAP);
  assert.equal(pending.sizeTableRowCap,100000);
  const query=step3SizeProbeSQL(ordinary.sizeTables,ordinary.sizeTableRowCap);
@@ -59,10 +59,10 @@ test("all staged source budgets match exhaustive integrity ceilings and current 
  assert.throws(()=>validateStep3SizeProbe(pending.sizeTables,
   [{over_0:1}],pending.sizeTableRowCap),
   /SOURCE_ROWS_EXCEED_STAGED_INDEX_BUDGET/u);
- assert.throws(()=>step3SizeProbeSQL(pending.sizeTables,800001),
+ assert.throws(()=>step3SizeProbeSQL(pending.sizeTables,1500001),
   /TABLE_SIZE_SCOPE_INVALID/u);
  assert.throws(()=>validateStep3SizeProbe(pending.sizeTables,
-  [{over_0:0}],800001),/TABLE_SIZE_SCOPE_INVALID/u);
+  [{over_0:0}],1500001),/TABLE_SIZE_SCOPE_INVALID/u);
  assert.throws(()=>step3SizeProbeSQL(["sqlite_master;DELETE FROM x"]),
   /TABLE_SIZE_SCOPE_INVALID/u);
  const observedHeadroom={
@@ -184,7 +184,7 @@ test("only pending DDL is size-probed; native schema is not acceptance",()=>{
 
 test("0212 pending source envelope scales to its integrity ceiling while retaining monthly admission",()=>{
  assert.deepEqual(STEP3_MIGRATIONS.map(x=>[x.id,x.sizeTableRowCap]),[
-  ["0204",100000],["0211",800000],["0212",100000],["0213",800000]
+  ["0204",100000],["0211",1500000],["0212",100000],["0213",1500000]
  ]);
  const runner=readFileSync("scripts/ops/run-step3-protected-d1-migrations.mjs","utf8");
  assert.match(runner,/remaining_rows_read:x\.remaining_rows_read/u);
@@ -213,7 +213,7 @@ test("0212 pending source envelope scales to its integrity ceiling while retaini
  assert.equal(a.status,"PASS_READ_ONLY_BOUNDED_0212_COST_ENVELOPE_NOT_PRODUCTION_APPROVAL");
  assert.equal(a.source_rows_verified,11822);
  assert(a.estimated_rows_read>11822);
- assert(a.estimated_rows_written<8000000);
+ assert(a.estimated_rows_written<15000000);
  assert.equal(a.production_release_authorized,false);
  assert.equal(a.no_sql_writes_performed,true);
  for(const x of [
@@ -231,7 +231,7 @@ test("0212 pending source envelope scales to its integrity ceiling while retaini
  }]);
  assert.equal(realistic.source_rows_verified,100000);
  assert(realistic.estimated_rows_read<10000000);
- assert(realistic.estimated_rows_written<8000000);
+ assert(realistic.estimated_rows_written<15000000);
 });
 test("Nov 10 live bounded provider source metrics fit reviewed 0212 estimate",()=>{
  // Read-only owner-run production D1 receipts: total=11822 on earlier
