@@ -893,6 +893,10 @@ export async function handleUsdcPayPerCall(
           }
         : null;
       const existingBrief = isRecord(value.analyst_brief) ? value.analyst_brief : {};
+      const upstreamDerivedEvents = Array.isArray(existingBrief.recent_derived_events)
+        ? (existingBrief.recent_derived_events as Array<Record<string, unknown>>)
+        : [];
+      const mergedDerivedEvents = (upstreamDerivedEvents.length > 0 ? upstreamDerivedEvents : recentDerivedEvents).slice(0, eventLimit);
       const corroboratingSourcesCount = Math.max(
         2,
         Number(rgObj.corroboration_sources_count || 0),
@@ -1000,7 +1004,7 @@ export async function handleUsdcPayPerCall(
             });
             return { news_catalyst_metrics: catalyst, live_metrics_summary: summary, ...playbook, ...signalInsights };
           })(),
-          recent_derived_events: recentDerivedEvents,
+          recent_derived_events: mergedDerivedEvents,
           watch_triggers: domainTriggers[category] ?? domainTriggers.geopolitics,
           raw_source_redacted: true,
           licensed_source_text_included: false,
@@ -1071,7 +1075,7 @@ export async function handleUsdcPayPerCall(
         liveMetricsSummary: finalSummary,
         playbookAndEscalation: finalPlaybook,
         matchedSignalInsights: (finalInsights as { matched_signal_insights?: Array<Record<string, unknown>> }).matched_signal_insights ?? [],
-        recentDerivedEvents,
+        recentDerivedEvents: mergedDerivedEvents,
         corroboratingSourcesCount,
         advisoryLevel: liveAdvisory?.advisory_level ?? null,
         liveRegCount: liveReg?.latest_notices?.length ?? 0,
