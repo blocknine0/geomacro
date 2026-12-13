@@ -1,0 +1,22 @@
+{
+  "schema_version": "geomacro.seo-agent.v1",
+  "mode": "read-only-audit",
+  "canonical_origin": "https://geomacro.live",
+  "sitemap_path": "/sitemap.xml",
+  "crawler": {
+    "user_agent": "GeomacroSEOAudit/1.0 (+https://geomacro.live/about)",
+    "max_urls": 150,
+    "concurrency": 4,
+    "timeout_ms": 12000,
+    "max_html_bytes": 1048576
+  },
+  "report_path": "artifacts/seo/latest-audit.json",
+  "guardrails": {
+    "mutate_website": false,
+    "publish_social": false,
+    "submit_directories": false,
+    "use_paid_tools": false,
+    "store_raw_html": false,
+    "allow_external_hosts": false
+  }
+}
