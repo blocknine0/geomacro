@@ -168,11 +168,34 @@ async function requestFreeGroq(
    };
    const text=envelope.choices?.[0]?.message?.content;
    if(typeof text!=="string"){diagnostic("response_empty");return canonical;}
-   const repaired=repairBlankGroqFields(text,canonical);
+   let repaired=repairBlankGroqFields(text,canonical);
    let rejection:string="validation_rejected";
-   const validated=safeGroundedOpenAIOutput(repaired?.text??text,canonical,question,
+   let validated=safeGroundedOpenAIOutput(repaired?.text??text,canonical,question,
      reason=>{rejection="validation_"+reason;});
-   const assisted=Boolean(validated&&repaired?.hasNewWording);
+   let assisted=Boolean(validated&&repaired?.hasNewWording);
+   if(validated&&!assisted&&deadlineAt-Date.now()>900&&repaired?.text&&text.includes(canonical.summary.trim())){
+     const retryPayload={...payload,temperature:0.9,messages:[...payload.messages,
+       {role:"assistant",content:text},
+       {role:"user",content:"Your previous JSON copied approved_answer verbatim. Rewrite summary, what_changed, why_it_matters and geomacro_view with fresh phrasing without copying sentences verbatim."}]};
+     const retryRes=await (dependencies.fetchImpl??fetch)(ENDPOINT,{
+       method:"POST",redirect:"manual",
+       headers:{Accept:"application/json","Content-Type":"application/json",
+         "Cache-Control":"no-store",Authorization:"Bearer "+process.env.GROQ_API_KEY},
+       body:JSON.stringify(retryPayload),signal:AbortSignal.timeout(Math.max(1,deadlineAt-Date.now())),
+     });
+     if(retryRes.ok){
+       const retryRaw=await retryRes.text();
+       if(retryRaw.length<=16_384){
+         const retryEnv=JSON.parse(retryRaw) as {choices?:Array<{message?:{content?:unknown}}>};
+         const retryText=retryEnv.choices?.[0]?.message?.content;
+         if(typeof retryText==="string"){
+           const r2=repairBlankGroqFields(retryText,canonical);
+           const v2=safeGroundedOpenAIOutput(r2?.text??retryText,canonical,question,r=>{rejection="validation_"+r;});
+           if(v2&&r2?.hasNewWording){repaired=r2;validated=v2;assisted=true;}
+         }
+       }
+     }
+   }
    diagnostic(assisted?"validated":validated?"model_no_change":rejection);
    // A real, safe new phrasing is required before claiming model assistance;
    // all-blank output or unapproved assertions return the canonical answer.
