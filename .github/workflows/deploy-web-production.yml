@@ -252,7 +252,7 @@ jobs:
             printf '%s' "$GEOMACRO_API_CREDENTIAL_PEPPER" | npx -y wrangler@4.136.3 secret put GEOMACRO_API_CREDENTIAL_PEPPER --config .output/server/production-wrangler.json >/dev/null
             echo 'WEB_PRODUCTION_API_CREDENTIAL_PEPPER_PROVISIONED'
           else echo 'WEB_PRODUCTION_API_CREDENTIAL_PEPPER_RETAINED'; fi
-          if [[ -n "$GROQ_API_KEY" && "$GROQ_API_KEY_PRESENT" != true ]]; then
+          if [[ -n "$GROQ_API_KEY" ]]; then
             printf '%s' "$GROQ_API_KEY" | npx -y wrangler@4.136.3 secret put GROQ_API_KEY --config .output/server/production-wrangler.json >/dev/null
             echo 'WEB_PRODUCTION_GROQ_API_KEY_PROVISIONED'
           elif [[ "$GROQ_API_KEY_PRESENT" == true ]]; then echo 'WEB_PRODUCTION_GROQ_API_KEY_RETAINED'
