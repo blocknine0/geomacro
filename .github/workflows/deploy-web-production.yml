@@ -255,6 +255,8 @@ jobs:
           if [[ -n "$GROQ_API_KEY" ]]; then
             printf '%s' "$GROQ_API_KEY" | npx -y wrangler@4.136.3 secret put GROQ_API_KEY --config .output/server/production-wrangler.json >/dev/null
             echo 'WEB_PRODUCTION_GROQ_API_KEY_PROVISIONED'
+            node -e 'process.stdout.write(require("node:crypto").createHmac("sha256",process.env.GROQ_API_KEY.trim()).update("geomacro-ask-public-model-cache-v1").digest("hex"))' | npx -y wrangler@4.136.3 secret put ASK_PUBLIC_MODEL_CACHE_TOKEN --name geomacro-control-plane >/dev/null
+            echo 'WEB_PRODUCTION_ASK_CACHE_TOKEN_SYNCED'
           elif [[ "$GROQ_API_KEY_PRESENT" == true ]]; then echo 'WEB_PRODUCTION_GROQ_API_KEY_RETAINED'
           else echo 'WEB_PRODUCTION_GROQ_API_KEY_OPTIONAL_UNSET'; fi
 
