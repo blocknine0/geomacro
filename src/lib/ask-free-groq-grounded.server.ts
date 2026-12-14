@@ -128,7 +128,7 @@ async function requestFreeGroq(
    if(contextTimer!==undefined)clearTimeout(contextTimer);
    if(Date.now()>=deadlineAt){diagnostic("request_timeout");return canonical;}
    const payload={
-     model:MODEL,temperature:0.55,reasoning_effort:"low",
+     model:MODEL,temperature:0.7,reasoning_effort:"low",
      max_completion_tokens:MAX_OUTPUT_TOKENS,
      response_format:ANSWER_FORMAT,
      messages:[
@@ -201,6 +201,7 @@ export async function enhanceAskWithFreeGroq(
  let diagnostic="not_attempted";
  const deadlineAt=Date.now()+MAX_MS;
  let globalHit=false;
+ const cacheDiag:string[]=[];
  let hardTimer:ReturnType<typeof setTimeout>|undefined;
  const hardDeadline=new Promise<HybridAskAnswer>(resolve=>{
    hardTimer=setTimeout(()=>{diagnostic="request_timeout";resolve(canonical);},MAX_MS);
@@ -210,7 +211,7 @@ export async function enhanceAskWithFreeGroq(
    // Read only hashed, existing public explainer wording from D1 first so
    // cross-instance distributed reuse is proven before falling back to RAM.
    if(globalCacheEnabled&&Date.now()<deadlineAt){
-     const remote=await readGlobalAskModelCache(question,canonical,dependencies.cacheFetchImpl??fetch);
+     const remote=await readGlobalAskModelCache(question,canonical,dependencies.cacheFetchImpl??fetch,s=>{cacheDiag.push(s);});
      if(Date.now()>=deadlineAt){diagnostic="request_timeout";return canonical;}
      if(remote){globalHit=true;return remote;}
    }
@@ -219,7 +220,7 @@ export async function enhanceAskWithFreeGroq(
      const rendered=await requestFreeGroq(question,canonical,clientKey,dependencies,deadlineAt,
        code=>{diagnostic=code;});
      if(rendered.model_rendering==="assisted"&&globalCacheEnabled)
-       await writeGlobalAskModelCache(question,canonical,rendered,dependencies.cacheFetchImpl??fetch);
+       await writeGlobalAskModelCache(question,canonical,rendered,dependencies.cacheFetchImpl??fetch,s=>{cacheDiag.push(s);});
      return rendered;
    },status=>{cacheStatus=status;});
  })(),hardDeadline]).catch(()=>canonical);}
@@ -228,5 +229,6 @@ export async function enhanceAskWithFreeGroq(
    model_rendering:result.model_rendering==="assisted"?"assisted":"canonical",
    model_render_cache:globalHit?"hit":cacheStatus,
    model_render_cache_scope:globalHit?"distributed":String(cacheStatus)==="hit"?"runtime":"none",
+   ...(cacheDiag.length?{model_render_cache_diag:cacheDiag.join(',')}:{}),
    ...(result.model_rendering==="assisted"?{}:{model_render_failure:diagnostic})};
 }

@@ -54,20 +54,20 @@ function parsedFields(value:unknown):PublicFields|null{
  return v as PublicFields;
 }
 export async function readGlobalAskModelCache(
- question:string,canonical:HybridAskAnswer,fetchImpl:typeof fetch=fetch,
+ question:string,canonical:HybridAskAnswer,fetchImpl:typeof fetch=fetch,diag?:(s:string)=>void,
 ):Promise<HybridAskAnswer|null>{
  const key=globalAskCacheKey(question,canonical),token=authToken();
- if(!key||!token)return null;
+ if(!key||!token){diag?.(!key?'get:ineligible':'get:no_token');return null;}
  try{
    const response=await fetchImpl(URL+"?key="+key,{
      headers:{Accept:"application/json",Authorization:"Bearer "+token},
      method:"GET",redirect:"manual",signal:AbortSignal.timeout(MAX_REMOTE_MS),
    });
-   if(!response.ok)return null;
+   if(!response.ok){diag?.('get:http_'+response.status);return null;}
    const raw=await response.text();
    if(raw.length>2400)return null;
    const envelope=JSON.parse(raw) as {ok?:boolean;hit?:boolean;fields?:unknown};
-   if(envelope.ok!==true||envelope.hit!==true)return null;
+   if(envelope.ok!==true||envelope.hit!==true){diag?.('get:miss');return null;}
    const fields=parsedFields(envelope.fields);
    if(!fields)return null;
    // Recheck every unchanged original gate AGAINST CURRENT canonical text.
@@ -75,14 +75,14 @@ export async function readGlobalAskModelCache(
    if(!safe||FIELDS.every(k=>safe[k].trim()===canonical[k].trim()))return null;
    return {...safe,model_rendering:"assisted",model_render_cache:"hit",
      model_render_cache_scope:"distributed"};
- }catch{return null;}
+ }catch(e){diag?.('get:'+(e instanceof Error&&/timeout|abort/i.test(e.name+e.message)?'timeout':'err'));return null;}
 }
 export async function writeGlobalAskModelCache(
  question:string,canonical:HybridAskAnswer,formatted:HybridAskAnswer,
- fetchImpl:typeof fetch=fetch,
+ fetchImpl:typeof fetch=fetch,diag?:(s:string)=>void,
 ):Promise<boolean>{
  const key=globalAskCacheKey(question,canonical),token=authToken();
- if(!key||!token||formatted.model_rendering!=="assisted")return false;
+ if(!key||!token||formatted.model_rendering!=="assisted"){diag?.(!key?'put:ineligible':!token?'put:no_token':'put:not_assisted');return false;}
  const fields=Object.fromEntries(FIELDS.map(k=>[k,formatted[k]]));
  if(!safeGroundedOpenAIOutput(JSON.stringify(fields),canonical,question)||
    FIELDS.every(k=>formatted[k].trim()===canonical[k].trim()))return false;
@@ -94,10 +94,10 @@ export async function writeGlobalAskModelCache(
      body:JSON.stringify({key,fields,expires_at:Math.floor(Date.now()/1000)+TTL_SECONDS}),
      signal:AbortSignal.timeout(MAX_REMOTE_MS),
    });
-   if(!response.ok)return false;
+   if(!response.ok){diag?.('put:http_'+response.status);return false;}
    const raw=await response.text();
    if(raw.length>512)return false;
    const status=JSON.parse(raw) as {ok?:boolean};
-   return status.ok===true;
- }catch{return false;}
+   diag?.(status.ok===true?'put:ok':'put:not_ok');return status.ok===true;
+ }catch(e){diag?.('put:'+(e instanceof Error&&/timeout|abort/i.test(e.name+e.message)?'timeout':'err'));return false;}
 }
