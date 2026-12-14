@@ -7,6 +7,7 @@ import {
   type CoinbaseX402Tier,
 } from "./coinbase-x402.server";
 import { fetchWithoutRedirect } from "./fetch-without-redirect";
+import { callCustomerWorker } from "./customer-auth.server";
 
 export const PAID_GATE_HEADERS = {
   "Cache-Control": "private, no-store",
@@ -75,20 +76,34 @@ export async function authorizePaidGateRequest(
       }
 
     if (token.length >= 16) {
-      const origin = String(process.env.GEOMACRO_CONTROL_PLANE_URL ?? CONTROL_PLANE_FALLBACK).replace(/\/+$/, "");
-      const fetcher = options?.fetcher ?? fetchWithoutRedirect;
-      try {
-        const res = await fetcher(`${origin}/v1/customer/account`, {
-          method: "GET",
-          redirect: "manual",
-          headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
-          signal: AbortSignal.timeout(2500),
-        });
-        if (res.status === 200 && !res.redirected) {
-          return { authorized: true, billing_mode: "bearer_api_key" };
+      if (!options?.fetcher && process.env.GEOMACRO_CUSTOMER_WORKER_URL && process.env.GEOMACRO_CUSTOMER_SSR_TOKEN) {
+        try {
+          const authz = await callCustomerWorker(request, "paid-authorize", {
+            api_key: token,
+            capability: "signed_risk_object",
+          });
+          if (authz?.authorized === true || authz?.ok === true) {
+            return { authorized: true, billing_mode: "bearer_api_key" };
+          }
+        } catch {
+          // fall through to fail closed
         }
-      } catch {
-        // fail closed below
+      } else {
+        const origin = String(process.env.GEOMACRO_CONTROL_PLANE_URL ?? CONTROL_PLANE_FALLBACK).replace(/\/+$/, "");
+        const fetcher = options?.fetcher ?? fetchWithoutRedirect;
+        try {
+          const res = await fetcher(`${origin}/v1/customer/account`, {
+            method: "GET",
+            redirect: "manual",
+            headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+            signal: AbortSignal.timeout(2500),
+          });
+          if (res.status === 200 && !res.redirected) {
+            return { authorized: true, billing_mode: "bearer_api_key" };
+          }
+        } catch {
+          // fail closed below
+        }
       }
     }
     return {
