@@ -13,7 +13,7 @@ import {freshnessMaxAgeHours} from "./ask-freshness";
 const URL="https://geomacro-control-plane.daspallab202391.workers.dev/v1/internal/ask/public-model-cache";
 const FIELDS=["summary","what_changed","why_it_matters","geomacro_view"] as const;
 type PublicFields=Pick<HybridAskAnswer,(typeof FIELDS)[number]>;
-const MAX_REMOTE_MS=650;
+const MAX_REMOTE_MS=1400;
 const TTL_SECONDS=30*60;
 const PERSONAL=/\b(?:i|me|my|mine|we|us|our|ours|account|password|secret|token|api key|private key|personal|profile|passport|wallet|bank account|email address)\b/iu;
 const NOT_TIMELESS=/\b(?:today|now|latest|current|yesterday|news|newest|this (?:week|month|year)|predict|forecast|price|risk indices?|signed gro|risk gate)\b/iu;
