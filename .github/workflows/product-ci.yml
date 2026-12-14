@@ -120,6 +120,9 @@ jobs:
       - name: Parse all GitHub Actions workflow YAML and protected Shadow checkout ref (offline)
         run: node --test scripts/tests/github-workflow-yaml-parse.test.mjs scripts/tests/private-global-osint-admission-workflows.test.mjs
 
+      - name: SEO analytics provider adapters (offline; no IndexNow submissions)
+        run: node --test scripts/ops/seo-analytics-and-indexnow.test.mjs
+
       - name: Lovable mirror TypeScript source check (strict, GitHub authoritative)
         # Regression guard: app-only exclusions do NOT skip the separate Vitest suite.
         # Compilation does not emit JS, edit secrets, publish or contact payment endpoints.
