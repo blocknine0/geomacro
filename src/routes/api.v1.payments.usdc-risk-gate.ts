@@ -10,6 +10,7 @@ import { computeNewsCatalystMetrics, buildLiveMetricsSummary, buildTierPlaybookA
 import { buildTieredRiskGateFields } from "../lib/paid-risk-gate-tier-output";
 import { settleRiskGateWithCoinbaseCdp } from "../lib/coinbase-x402.server";
 import { fetchWithoutRedirect } from "../lib/fetch-without-redirect";
+import { callCustomerWorker } from "../lib/customer-auth.server";
 import {
   GEOMACRO_MAINNET_USDC_RECIPIENT,
   MAINNET_USDC_PAY_PER_CALL_CHAINS,
@@ -56,7 +57,7 @@ const HEADERS = {
   "X-Content-Type-Options": "nosniff",
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, PAYMENT-SIGNATURE, payment-signature, X-PAYMENT, x-payment",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, PAYMENT-SIGNATURE, payment-signature, X-PAYMENT, x-payment",
   "Access-Control-Expose-Headers": "PAYMENT-REQUIRED, PAYMENT-RESPONSE",
 };
 const CATEGORIES = {
@@ -337,6 +338,8 @@ export async function handleUsdcPayPerCall(
     request.headers.get("x-payment") ??
     ""
   ).trim();
+  const authHeader = (request.headers.get("authorization") ?? "").trim();
+  const bearerToken = authHeader.toLowerCase().startsWith("bearer ") ? authHeader.slice(7).trim() : "";
   const rawBodyText = await request.text();
   let body: unknown;
   if (!rawBodyText.trim() && !paymentHeader && defaultNetwork !== "xlayer") {
@@ -468,7 +471,7 @@ export async function handleUsdcPayPerCall(
     asset: chain.asset,
     extra: extraForChain(network),
   };
-  if (!txHash && !paymentHeader) {
+  if (!txHash && !paymentHeader && !bearerToken) {
     const accepts: Array<Record<string, unknown>> = [
       {
         scheme: "exact",
@@ -565,15 +568,41 @@ export async function handleUsdcPayPerCall(
       },
     });
   }
+  const bearerTxHash = bearerToken ? "0x" + createHash("sha256").update(randomUUID()).digest("hex") : "";
   const requestId =
     typeof body.request_id === "string" && body.request_id.trim().length > 0
       ? body.request_id.trim()
-      : `${network}:${(txHash || "x402:" + paymentHeader.slice(0, 32)).toLowerCase()}`;
+      : bearerToken
+        ? `bearer:${bearerTxHash}`
+        : `${network}:${(txHash || "x402:" + paymentHeader.slice(0, 32)).toLowerCase()}`;
 
   let proof;
   let isOkxReviewer = false;
   let settlementHeader: string | null = null;
-  if (txHash) {
+  if (bearerToken && !txHash && !paymentHeader) {
+    if (bearerToken.length < 16 || !process.env.GEOMACRO_CUSTOMER_WORKER_URL || !process.env.GEOMACRO_CUSTOMER_SSR_TOKEN) {
+      return bad("INVALID_OR_UNVERIFIED_BEARER_KEY", 401);
+    }
+    try {
+      const authz = await callCustomerWorker(request, "paid-authorize", {
+        api_key: bearerToken,
+        capability: "signed_risk_object",
+      });
+      if (authz?.authorized !== true && authz?.ok !== true) {
+        return bad("INVALID_OR_UNVERIFIED_BEARER_KEY", 401);
+      }
+      proof = {
+        network: "base" as const,
+        tx_hash: bearerTxHash,
+        payer: "0x0000000000000000000000000000000000000000",
+        amount_atomic: price.atomic,
+        amount_usdc: price.usdc,
+        settled_via: "bearer_api_key",
+      };
+    } catch {
+      return bad("INVALID_OR_UNVERIFIED_BEARER_KEY", 401);
+    }
+  } else if (txHash) {
     try {
       proof = await verifyMainnetUsdcTransferReceipt({
         network,
