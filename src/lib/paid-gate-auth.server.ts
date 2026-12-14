@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from "node:crypto";
+import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import {
   decodeCoinbasePaymentHeader,
   getCoinbaseX402Config,
@@ -78,9 +78,10 @@ export async function authorizePaidGateRequest(
     if (token.length >= 16) {
       if (!options?.fetcher && process.env.GEOMACRO_CUSTOMER_WORKER_URL && process.env.GEOMACRO_CUSTOMER_SSR_TOKEN) {
         try {
-          const authz = await callCustomerWorker(request, "paid-authorize", {
+          const authz = await callCustomerWorker(request, "paid-debit", {
             api_key: token,
-            capability: "signed_risk_object",
+            capability: "structural_corridor_digest",
+            request_id: `pg_${randomUUID()}`,
           });
           if (authz?.authorized === true || authz?.ok === true) {
             return { authorized: true, billing_mode: "bearer_api_key" };
