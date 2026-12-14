@@ -78,6 +78,16 @@ const PRICE_BY_TIER = {
   standard: { usdc: "0.15", atomic: "150000" },
   complex_full: { usdc: "0.25", atomic: "250000" },
 } as const;
+const atomicForChain = (base6Atomic: string, chainId: MainnetUsdcChainId) => {
+  const decimals = (MAINNET_USDC_PAY_PER_CALL_CHAINS[chainId] as { decimals?: number }).decimals ?? 6;
+  return decimals === 6 ? base6Atomic : (BigInt(base6Atomic) * 10n ** BigInt(decimals - 6)).toString();
+};
+const extraForChain = (chainId: MainnetUsdcChainId) =>
+  chainId === "xlayer"
+    ? { name: "USD₮0", version: "1" }
+    : chainId === "bsc"
+      ? { name: "USD Coin", version: "2", assetTransferMethod: "permit2", decimals: 18 }
+      : { name: "USD Coin", version: "2" };
 const DEFAULT_POLICY = {
   policy_id: "geomacro-direct-risk-gate-default",
   policy_version: "v1",
@@ -194,31 +204,31 @@ export async function handleUsdcPayPerCall(
       {
         scheme: "exact",
         network: getChain.caip2,
-        maxAmountRequired: getPrice.atomic,
-        amount: getPrice.atomic,
+        maxAmountRequired: atomicForChain(getPrice.atomic, getChain.id),
+        amount: atomicForChain(getPrice.atomic, getChain.id),
         resource: resourceUrl,
         description: "GeoMacro basic_focused Risk Gate (POST country_iso3, category, tier)",
         mimeType: "application/json",
         payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
         maxTimeoutSeconds: 300,
         asset: getChain.asset,
-        extra: getChain.id === "xlayer" ? { name: "USD₮0", version: "1" } : { name: "USD Coin", version: "2" },
+        extra: extraForChain(getChain.id),
       },
       ...(!reqUrl.searchParams.has("network") && defaultNetwork === "base"
-        ? (["polygon", "arc"] as const).map((n) => {
+        ? (["polygon", "arc", "bsc"] as const).map((n) => {
             const c = MAINNET_USDC_PAY_PER_CALL_CHAINS[n];
             return {
               scheme: "exact",
               network: c.caip2,
-              maxAmountRequired: getPrice.atomic,
-              amount: getPrice.atomic,
+              maxAmountRequired: atomicForChain(getPrice.atomic, n),
+              amount: atomicForChain(getPrice.atomic, n),
               resource: resourceUrl,
               description: "GeoMacro basic_focused Risk Gate (POST country_iso3, category, tier)",
               mimeType: "application/json",
               payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
               maxTimeoutSeconds: 300,
               asset: c.asset,
-              extra: { name: "USD Coin", version: "2" },
+              extra: extraForChain(n),
             };
           })
         : []),
@@ -375,7 +385,14 @@ export async function handleUsdcPayPerCall(
     return bad("INVALID_DESTINATION_COUNTRY_ISO3", 400);
   }
   const queryNetwork = new URL(request.url).searchParams.get("network") ?? "";
-  const rawNetInput = (typeof body.network === "string" && body.network.trim() ? body.network : queryNetwork || defaultNetwork).trim().toLowerCase();
+  let headerNetwork = "";
+  if (paymentHeader && !(typeof body.network === "string" && body.network.trim()) && !queryNetwork) {
+    try {
+      const decoded = JSON.parse(Buffer.from(paymentHeader, "base64").toString("utf8")) as { accepted?: { network?: string } };
+      if (typeof decoded?.accepted?.network === "string") headerNetwork = decoded.accepted.network;
+    } catch {}
+  }
+  const rawNetInput = (typeof body.network === "string" && body.network.trim() ? body.network : queryNetwork || headerNetwork || defaultNetwork).trim().toLowerCase();
   const NET_ALIASES: Record<string, string> = {
     "eip155:196": "xlayer",
     "196": "xlayer",
@@ -386,6 +403,9 @@ export async function handleUsdcPayPerCall(
     "137": "polygon",
     "eip155:5042": "arc",
     "5042": "arc",
+    "eip155:56": "bsc",
+    "56": "bsc",
+    "bnb": "bsc",
   };
   const networkRaw = NET_ALIASES[rawNetInput] ?? rawNetInput;
   if (
@@ -399,7 +419,7 @@ export async function handleUsdcPayPerCall(
       {
         ok: false,
         error: "INVALID_RISK_GATE_REQUEST",
-        message: "Provide country_iso3 (3-letter ISO code, alias: country), category (GEOPOLITICS | MACRO_FX | CRITICAL_MINERALS), optional tier (FOCUSED | BASIC | STANDARD | COMPLEX, default FOCUSED), and optional network (base | polygon | arc | xlayer).",
+        message: "Provide country_iso3 (3-letter ISO code, alias: country), category (GEOPOLITICS | MACRO_FX | CRITICAL_MINERALS), optional tier (FOCUSED | BASIC | STANDARD | COMPLEX, default FOCUSED), and optional network (base | polygon | arc | xlayer | bsc).",
         example: { country_iso3: "IND", category: "GEOPOLITICS", tier: "BASIC", network: "xlayer" },
       },
       { status: 400, headers: HEADERS }
@@ -424,7 +444,7 @@ export async function handleUsdcPayPerCall(
         asset: chain.asset,
         recipient: GEOMACRO_MAINNET_USDC_RECIPIENT,
         amount_usdc: price.usdc,
-        amount_atomic: price.atomic,
+        amount_atomic: atomicForChain(price.atomic, network),
         chargeable: false,
         execution_authorized: false,
         decision_support_notice: DECISION_SUPPORT_NOTICE,
@@ -434,26 +454,27 @@ export async function handleUsdcPayPerCall(
   }
 
 
+  const chainAtomic = atomicForChain(price.atomic, network);
   const paymentRequirements = {
     scheme: "exact" as const,
     network: chain.caip2,
-    maxAmountRequired: price.atomic,
-    amount: price.atomic,
+    maxAmountRequired: chainAtomic,
+    amount: chainAtomic,
     resource: resourceUrl,
     description: `GeoMacro ${tier} Risk Gate for ${countryIso3} (${category})`,
     mimeType: "application/json",
     payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
     maxTimeoutSeconds: 300,
     asset: chain.asset,
-    extra: { name: "USD Coin", version: "2" },
+    extra: extraForChain(network),
   };
   if (!txHash && !paymentHeader) {
     const accepts: Array<Record<string, unknown>> = [
       {
         scheme: "exact",
         network: chain.caip2,
-        maxAmountRequired: price.atomic,
-        amount: price.atomic,
+        maxAmountRequired: chainAtomic,
+        amount: chainAtomic,
         resource: resourceUrl,
         description: `GeoMacro ${tier} Risk Gate for ${countryIso3} (${category})`,
         mimeType: "application/json",
@@ -469,27 +490,28 @@ export async function handleUsdcPayPerCall(
               country_iso3: { type: "string", required: true, description: "3-letter ISO country code (e.g. IND, USA)" },
               category: { type: "string", required: true, enum: ["GEOPOLITICS", "MACRO_FX", "MACRO", "CRITICAL_MINERALS"] },
               tier: { type: "string", required: true, enum: ["FOCUSED", "BASIC", "STANDARD", "COMPLEX"] },
-              network: { type: "string", required: false, enum: ["base", "polygon", "arc", "xlayer"] },
+              network: { type: "string", required: false, enum: ["base", "polygon", "arc", "xlayer", "bsc"] },
             },
           },
         },
-        extra: chain.id === "xlayer" ? { name: "USD₮0", version: "1" } : { name: "USD Coin", version: "2" },
+        extra: extraForChain(chain.id),
       },
       ...(defaultNetwork === "base" && !body.network && !queryNetwork
-        ? (["polygon", "arc"] as const).map((n) => {
+        ? (["polygon", "arc", "bsc"] as const).map((n) => {
             const c = MAINNET_USDC_PAY_PER_CALL_CHAINS[n];
+            const a = atomicForChain(price.atomic, n);
             return {
               scheme: "exact",
               network: c.caip2,
-              maxAmountRequired: price.atomic,
-              amount: price.atomic,
+              maxAmountRequired: a,
+              amount: a,
               resource: resourceUrl,
               description: `GeoMacro ${tier} Risk Gate for ${countryIso3} (${category})`,
               mimeType: "application/json",
               payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
               maxTimeoutSeconds: 300,
               asset: c.asset,
-              extra: { name: "USD Coin", version: "2" },
+              extra: extraForChain(n),
             };
           })
         : []),
@@ -531,7 +553,7 @@ export async function handleUsdcPayPerCall(
         asset: chain.asset,
         recipient: GEOMACRO_MAINNET_USDC_RECIPIENT,
         amount_usdc: price.usdc,
-        amount_atomic: price.atomic,
+        amount_atomic: chainAtomic,
         free_facilitator: chain.freeFacilitator,
       },
     };
@@ -556,7 +578,7 @@ export async function handleUsdcPayPerCall(
       proof = await verifyMainnetUsdcTransferReceipt({
         network,
         txHash,
-        minAmountAtomic: price.atomic,
+        minAmountAtomic: chainAtomic,
       });
     } catch (err) {
       return bad(err instanceof Error ? err.message : "USDC_PROOF_FAILED", 402);
