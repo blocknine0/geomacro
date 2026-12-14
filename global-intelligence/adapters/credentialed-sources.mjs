@@ -17,7 +17,28 @@ export async function fetchWtoCanonical(url,init,fetchImpl=fetch,wait=ms=>new Pr
      !['i','r','ps','subscription-key'].every(k=>names.includes(k))||
      from.searchParams.get('i')!=='ITS_MTV_AX'||from.searchParams.get('r')!=='000'||from.searchParams.get('ps')!=='2024')
     throw Error('WTO_CANONICAL_SCOPE_INVALID');
-  const first=await fetchImpl(from.href,{...init,redirect:'manual'});
+  const attemptFetch=async(targetUrl,opts)=>{
+    try{return await fetchImpl(targetUrl,opts);}
+    catch(err){
+      if(fetchImpl!==fetch)throw err;
+      await wait(1100);
+      const https=await import('node:https');
+      return await new Promise((resolve,reject)=>{
+        const req=https.request(targetUrl,{method:opts?.method||'GET',headers:opts?.headers||{},family:4},res=>{
+          const chunks=[];
+          res.on('data',c=>chunks.push(c));
+          res.on('end',()=>resolve(new Response(Buffer.concat(chunks),{status:res.statusCode||502,headers:res.headers})));
+        });
+        req.on('error',reject);
+        if(opts?.signal){
+          if(opts.signal.aborted){req.destroy(opts.signal.reason||new Error('Aborted'));return;}
+          opts.signal.addEventListener('abort',()=>req.destroy(opts.signal.reason||new Error('Aborted')),{once:true});
+        }
+        req.end();
+      });
+    }
+  };
+  const first=await attemptFetch(from.href,{...init,redirect:'manual'});
   if(![301,302,307,308].includes(first.status))return first;
   const location=first.headers.get('location');
   let target;try{target=new URL(location??'',from);}catch{}
@@ -29,7 +50,7 @@ export async function fetchWtoCanonical(url,init,fetchImpl=fetch,wait=ms=>new Pr
   await first.body?.cancel();
   // WTO's documented limit is one call/second; share the original deadline.
   await wait(1100);
-  return fetchImpl(expected.href,{...init,redirect:'error'});
+  return attemptFetch(expected.href,{...init,redirect:'error'});
 }
 
 export async function probeCredentialedSource(sourceId) {

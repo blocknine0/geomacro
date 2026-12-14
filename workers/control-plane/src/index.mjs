@@ -2055,7 +2055,7 @@ export default {
         await readPublicNewsR2Snapshot(request,env) ??
         await readDerivedStories(env,Date.now(),0,legacyDelay,
           allowMaterialized)),{
-            cacheControl:"public, max-age=60, stale-while-revalidate=300"});
+            cacheControl:eligiblePublicFreeD1CacheRequest(request)?"public, max-age=60, stale-while-revalidate=300":"no-store"});
       if(q.size!==1||q.getAll("offset").length!==1||
          !["250","500"].includes(q.get("offset")))
         return json({ok:false,error:"DERIVED_NEWS_PAGE_INVALID",chargeable:false},400);
