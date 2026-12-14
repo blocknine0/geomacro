@@ -66,7 +66,7 @@ const instruction=
  "Return exactly one JSON object with nonempty summary, what_changed, why_it_matters and geomacro_view strings. "+
  "Lead summary with the direct answer in the user's language. Keep summary under 320 characters and each other field under 340. "+
  "Use crisp, natural sentences: what changed; how it could transmit; what GeoMacro can and cannot conclude. "+
- "Paraphrase cleanly in crisp, natural analyst prose without altering facts, caveats, periods, or uncertainty; do not echo all four fields verbatim. Never fill a gap with plausible-sounding detail.";
+ "Rewrite every field in fresh, natural conversational wording and varied sentence structure so no field is copied verbatim from approved_answer, while keeping every fact, caveat, period and uncertainty intact. Never fill a gap with plausible-sounding detail.";
 const FIELDS=["summary","what_changed","why_it_matters","geomacro_view"] as const;
 type PublicField=typeof FIELDS[number];
 
@@ -128,7 +128,7 @@ async function requestFreeGroq(
    if(contextTimer!==undefined)clearTimeout(contextTimer);
    if(Date.now()>=deadlineAt){diagnostic("request_timeout");return canonical;}
    const payload={
-     model:MODEL,temperature:0.2,reasoning_effort:"low",
+     model:MODEL,temperature:0.4,reasoning_effort:"low",
      max_completion_tokens:MAX_OUTPUT_TOKENS,
      response_format:ANSWER_FORMAT,
      messages:[
