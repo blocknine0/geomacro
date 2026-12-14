@@ -83,7 +83,7 @@ export function normalizeUnctadStatObservation({ dataset, series, period, value,
   const rawPayload = raw ?? { dataset, series, period, value, unit, countryIso3 };
   let clock=null;
   if(publisherMetadata!==null)clock=typeof publisherMetadata==="string"?
-    parseUnctadPublisherReleaseCalendarHtml(publisherMetadata):
+    parseUnctadPublisherReleaseCalendarHtml(publisherMetadata,Number.isFinite(Date.parse(retrievedAt))?{asOf:new Date(retrievedAt)}:undefined):
     parseUnctadPublisherReleaseMetadata(publisherMetadata);
   return {
     source_id:"unctadstat_global",
