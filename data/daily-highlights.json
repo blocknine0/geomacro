@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-14T14:31:07.534Z",
+  "generated_at": "2026-12-14T16:54:00.617Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,25 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-c87957d7",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning We urge Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning We urge Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-14T16:33:57.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-3714e5c5",
       "category": "geopolitics",
@@ -306,25 +325,6 @@
       "development_type": "security",
       "topic": "security and diplomacy",
       "published_at": "2026-12-07T16:25:29.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Contains public sector information licensed under the Open Government Licence v3.0."
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-43b373a7",
-      "category": "geopolitics",
-      "title": "Geomacro finds United Kingdom issued a statement concerning Attacks on civilian seafarers and shipping are unacceptable, and those responsible should be held to account · United Kingdom",
-      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
-      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning Attacks on civilian seafarers and shipping are unacceptable, and those responsible should be held to account. Country or region mentioned: United Kingdom.",
-      "geography": "United Kingdom",
-      "development_type": "security",
-      "topic": "security and diplomacy",
-      "published_at": "2026-12-03T17:17:49.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [
