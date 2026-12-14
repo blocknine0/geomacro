@@ -88,7 +88,7 @@ test("UNCTAD release calendar binds the exact release date to the commodity inde
  const clock=parseUnctadPublisherReleaseCalendarHtml(page,{asOf:new Date("2026-11-12T23:59:59Z")});
  assert.equal(clock.publisher_release_date,"2026-11-09");
  const normalized=normalizeUnctadStatObservation({dataset:"commodity prices",series:"index",period:"2026-09",
-  value:100,retrievedAt:now,publisherMetadata:page});
+  value:100,retrievedAt:"2026-11-12T23:59:59Z",publisherMetadata:page});
  assert.equal(normalized.published_at,clock.published_at);
  assert.equal(normalized.native_publication_time_verified,true);
  assert.equal(clock.published_at,"2026-11-09T00:00:00.000Z");
