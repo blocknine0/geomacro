@@ -128,7 +128,7 @@ async function requestFreeGroq(
    if(contextTimer!==undefined)clearTimeout(contextTimer);
    if(Date.now()>=deadlineAt){diagnostic("request_timeout");return canonical;}
    const payload={
-     model:MODEL,temperature:0.4,reasoning_effort:"low",
+     model:MODEL,temperature:0.55,reasoning_effort:"low",
      max_completion_tokens:MAX_OUTPUT_TOKENS,
      response_format:ANSWER_FORMAT,
      messages:[
@@ -206,26 +206,23 @@ export async function enhanceAskWithFreeGroq(
    hardTimer=setTimeout(()=>{diagnostic="request_timeout";resolve(canonical);},MAX_MS);
  });
  let result:HybridAskAnswer;
- try{result=await Promise.race([cachedGroqAnswer(question,canonical,
-   async()=>{
-     // Read only hashed, existing public explainer wording. Never cache a
-     // current event, score, follow-up context or source record in D1.
-     // A mocked provider fetch is not a mock of the unrelated private D1
-     // cache. Production has neither dependency injected; tests may opt into
-     // cache behaviour with an explicit cacheFetchImpl mock.
-     const remote=globalCacheEnabled&&Date.now()<deadlineAt
-       ? await readGlobalAskModelCache(question,canonical,dependencies.cacheFetchImpl??fetch)
-       : null;
+ try{result=await Promise.race([(async()=>{
+   // Read only hashed, existing public explainer wording from D1 first so
+   // cross-instance distributed reuse is proven before falling back to RAM.
+   if(globalCacheEnabled&&Date.now()<deadlineAt){
+     const remote=await readGlobalAskModelCache(question,canonical,dependencies.cacheFetchImpl??fetch);
      if(Date.now()>=deadlineAt){diagnostic="request_timeout";return canonical;}
      if(remote){globalHit=true;return remote;}
+   }
+   return cachedGroqAnswer(question,canonical,async()=>{
      if(!providerEnabled){diagnostic="provider_unconfigured";return canonical;}
      const rendered=await requestFreeGroq(question,canonical,clientKey,dependencies,deadlineAt,
        code=>{diagnostic=code;});
      if(rendered.model_rendering==="assisted"&&globalCacheEnabled)
        await writeGlobalAskModelCache(question,canonical,rendered,dependencies.cacheFetchImpl??fetch);
      return rendered;
-   },
-   status=>{cacheStatus=status;}),hardDeadline]).catch(()=>canonical);}
+   },status=>{cacheStatus=status;});
+ })(),hardDeadline]).catch(()=>canonical);}
  finally{if(hardTimer!==undefined)clearTimeout(hardTimer);}
  return {...result,
    model_rendering:result.model_rendering==="assisted"?"assisted":"canonical",
