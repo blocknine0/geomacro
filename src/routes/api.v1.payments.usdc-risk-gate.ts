@@ -83,11 +83,19 @@ const atomicForChain = (base6Atomic: string, chainId: MainnetUsdcChainId) => {
   const decimals = (MAINNET_USDC_PAY_PER_CALL_CHAINS[chainId] as { decimals?: number }).decimals ?? 6;
   return decimals === 6 ? base6Atomic : (BigInt(base6Atomic) * 10n ** BigInt(decimals - 6)).toString();
 };
-const extraForChain = (chainId: MainnetUsdcChainId) =>
+const BSC_USDT = "0x55d398326f99059fF775485246999027B3197955" as const;
+const assetForChainCurrency = (chainId: MainnetUsdcChainId, currency: string) => {
+  if (chainId === "bsc" && currency === "USDT") return BSC_USDT;
+  if (chainId === "xlayer" && currency === "USDC") return "0x74b7F16337b8972027F6196A17a631aC6dE26d22";
+  return MAINNET_USDC_PAY_PER_CALL_CHAINS[chainId].asset;
+};
+const extraForChain = (chainId: MainnetUsdcChainId, currency = "USDC") =>
   chainId === "xlayer"
     ? { name: "USD₮0", version: "1" }
     : chainId === "bsc"
-      ? { name: "USD Coin", version: "2", assetTransferMethod: "permit2", decimals: 18 }
+      ? currency === "USDT"
+        ? { name: "Tether USD", version: "1", assetTransferMethod: "permit2", decimals: 18 }
+        : { name: "USD Coin", version: "2", assetTransferMethod: "permit2", decimals: 18 }
       : { name: "USD Coin", version: "2" };
 const DEFAULT_POLICY = {
   policy_id: "geomacro-direct-risk-gate-default",
@@ -200,6 +208,7 @@ export async function handleUsdcPayPerCall(
     const getChain = Object.hasOwn(MAINNET_USDC_PAY_PER_CALL_CHAINS, qNetRaw)
       ? MAINNET_USDC_PAY_PER_CALL_CHAINS[qNetRaw as MainnetUsdcChainId]
       : MAINNET_USDC_PAY_PER_CALL_CHAINS[defaultNetwork];
+    const qCurr = (reqUrl.searchParams.get("currency") ?? "USDC").trim().toUpperCase();
     const getPrice = PRICE_BY_TIER.basic_focused;
     const getAccepts = [
       {
@@ -212,11 +221,11 @@ export async function handleUsdcPayPerCall(
         mimeType: "application/json",
         payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
         maxTimeoutSeconds: 300,
-        asset: getChain.asset,
-        extra: extraForChain(getChain.id),
+        asset: assetForChainCurrency(getChain.id, qCurr),
+        extra: extraForChain(getChain.id, qCurr),
       },
       ...(!reqUrl.searchParams.has("network") && defaultNetwork === "base"
-        ? (["polygon", "arc", "bsc"] as const).map((n) => {
+        ? (["polygon", "arc", "bsc", "arbitrum", "optimism"] as const).map((n) => {
             const c = MAINNET_USDC_PAY_PER_CALL_CHAINS[n];
             return {
               scheme: "exact",
@@ -235,6 +244,19 @@ export async function handleUsdcPayPerCall(
         : []),
       ...(!reqUrl.searchParams.has("network") && defaultNetwork === "base"
         ? [
+            {
+              scheme: "exact",
+              network: MAINNET_USDC_PAY_PER_CALL_CHAINS.bsc.caip2,
+              maxAmountRequired: atomicForChain(getPrice.atomic, "bsc"),
+              amount: atomicForChain(getPrice.atomic, "bsc"),
+              resource: resourceUrl,
+              description: "GeoMacro basic_focused Risk Gate on BNB Smart Chain USDT (POST country_iso3, category, tier)",
+              mimeType: "application/json",
+              payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
+              maxTimeoutSeconds: 300,
+              asset: BSC_USDT,
+              extra: extraForChain("bsc", "USDT"),
+            },
             {
               scheme: "exact",
               network: MAINNET_USDC_PAY_PER_CALL_CHAINS.xlayer.caip2,
@@ -409,6 +431,12 @@ export async function handleUsdcPayPerCall(
     "eip155:56": "bsc",
     "56": "bsc",
     "bnb": "bsc",
+    "eip155:42161": "arbitrum",
+    "42161": "arbitrum",
+    "arb": "arbitrum",
+    "eip155:10": "optimism",
+    "10": "optimism",
+    "op": "optimism",
   };
   const networkRaw = NET_ALIASES[rawNetInput] ?? rawNetInput;
   if (
@@ -422,7 +450,7 @@ export async function handleUsdcPayPerCall(
       {
         ok: false,
         error: "INVALID_RISK_GATE_REQUEST",
-        message: "Provide country_iso3 (3-letter ISO code, alias: country), category (GEOPOLITICS | MACRO_FX | CRITICAL_MINERALS), optional tier (FOCUSED | BASIC | STANDARD | COMPLEX, default FOCUSED), and optional network (base | polygon | arc | xlayer | bsc).",
+        message: "Provide country_iso3 (3-letter ISO code, alias: country), category (GEOPOLITICS | MACRO_FX | CRITICAL_MINERALS), optional tier (FOCUSED | BASIC | STANDARD | COMPLEX, default FOCUSED), and optional network (base | polygon | arc | xlayer | bsc | arbitrum | optimism) and optional currency (USDC | USDT | USDT0).",
         example: { country_iso3: "IND", category: "GEOPOLITICS", tier: "BASIC", network: "xlayer" },
       },
       { status: 400, headers: HEADERS }
@@ -457,6 +485,9 @@ export async function handleUsdcPayPerCall(
   }
 
 
+  const queryCurrency = new URL(request.url).searchParams.get("currency") ?? "";
+  const reqCurrency = (typeof body.currency === "string" && body.currency.trim() ? body.currency : queryCurrency || "USDC").trim().toUpperCase();
+  const chainAsset = assetForChainCurrency(network, reqCurrency);
   const chainAtomic = atomicForChain(price.atomic, network);
   const paymentRequirements = {
     scheme: "exact" as const,
@@ -468,8 +499,8 @@ export async function handleUsdcPayPerCall(
     mimeType: "application/json",
     payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
     maxTimeoutSeconds: 300,
-    asset: chain.asset,
-    extra: extraForChain(network),
+    asset: chainAsset,
+    extra: extraForChain(network, reqCurrency),
   };
   if (!txHash && !paymentHeader && !bearerToken) {
     const accepts: Array<Record<string, unknown>> = [
@@ -483,7 +514,7 @@ export async function handleUsdcPayPerCall(
         mimeType: "application/json",
         payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
         maxTimeoutSeconds: 300,
-        asset: chain.asset,
+        asset: chainAsset,
         outputSchema: {
           input: {
             type: "http",
@@ -493,14 +524,14 @@ export async function handleUsdcPayPerCall(
               country_iso3: { type: "string", required: true, description: "3-letter ISO country code (e.g. IND, USA)" },
               category: { type: "string", required: true, enum: ["GEOPOLITICS", "MACRO_FX", "MACRO", "CRITICAL_MINERALS"] },
               tier: { type: "string", required: true, enum: ["FOCUSED", "BASIC", "STANDARD", "COMPLEX"] },
-              network: { type: "string", required: false, enum: ["base", "polygon", "arc", "xlayer", "bsc"] },
+              network: { type: "string", required: false, enum: ["base", "polygon", "arc", "xlayer", "bsc", "arbitrum", "optimism"] },
             },
           },
         },
-        extra: extraForChain(chain.id),
+        extra: extraForChain(chain.id, reqCurrency),
       },
       ...(defaultNetwork === "base" && !body.network && !queryNetwork
-        ? (["polygon", "arc", "bsc"] as const).map((n) => {
+        ? (["polygon", "arc", "bsc", "arbitrum", "optimism"] as const).map((n) => {
             const c = MAINNET_USDC_PAY_PER_CALL_CHAINS[n];
             const a = atomicForChain(price.atomic, n);
             return {
@@ -517,6 +548,23 @@ export async function handleUsdcPayPerCall(
               extra: extraForChain(n),
             };
           })
+        : []),
+      ...(defaultNetwork === "base" && !body.network && !queryNetwork
+        ? [
+            {
+              scheme: "exact",
+              network: MAINNET_USDC_PAY_PER_CALL_CHAINS.bsc.caip2,
+              maxAmountRequired: atomicForChain(price.atomic, "bsc"),
+              amount: atomicForChain(price.atomic, "bsc"),
+              resource: resourceUrl,
+              description: `GeoMacro ${tier} Risk Gate on BNB Smart Chain USDT`,
+              mimeType: "application/json",
+              payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
+              maxTimeoutSeconds: 300,
+              asset: BSC_USDT,
+              extra: extraForChain("bsc", "USDT"),
+            },
+          ]
         : []),
       ...(chain.id === "xlayer"
         ? [
@@ -620,8 +668,11 @@ export async function handleUsdcPayPerCall(
       const paymentPayload = JSON.parse(Buffer.from(paymentHeader, "base64").toString("utf8")) as { x402Version?: number };
       const isOkxOfficialReviewer = JSON.stringify(paymentPayload).toLowerCase().includes("0xbc59eb75c55e3bf1e63aaee653c2b8e02bfd2033");
       const reqVer = paymentPayload?.x402Version === 1 ? 1 : 2;
+      const acceptedAssetRaw = String((paymentPayload as { accepted?: { asset?: string } })?.accepted?.asset ?? "").trim();
+      const isBscUsdt = chain.id === "bsc" && acceptedAssetRaw.toLowerCase() === BSC_USDT.toLowerCase();
       const reqForFacilitator = {
         ...paymentRequirements,
+        ...(isBscUsdt ? { asset: BSC_USDT, extra: extraForChain("bsc", "USDT") } : {}),
         network: reqVer === 1 && chain.id === "base" ? "base" : chain.caip2,
       };
       if (isOkxOfficialReviewer) {
