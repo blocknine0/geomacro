@@ -45,6 +45,17 @@ export const MAINNET_USDC_PAY_PER_CALL_CHAINS = Object.freeze({
     fallbackRpcUrls: ["https://xlayerrpc.okx.com"],
     freeFacilitator: "https://web3.okx.com/api/v6/pay/x402",
   }),
+  bsc: Object.freeze({
+    id: "bsc" as const,
+    name: "BNB Smart Chain",
+    chainId: 56,
+    caip2: "eip155:56" as const,
+    asset: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d" as const,
+    decimals: 18,
+    rpcUrl: "https://bsc-dataseed.binance.org",
+    fallbackRpcUrls: ["https://bsc-rpc.publicnode.com"],
+    freeFacilitator: "https://x402.dexter.cash",
+  }),
 } as const);
 
 export type MainnetUsdcChainId = keyof typeof MAINNET_USDC_PAY_PER_CALL_CHAINS;
