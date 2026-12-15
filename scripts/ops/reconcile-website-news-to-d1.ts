@@ -61,7 +61,7 @@ for(const month of months){
     }
   }
 }
-const canonical=await fetchAllDerivedNews(fetch,now);
+const canonical=await fetchAllDerivedNews(fetch,now,{fresh:true,canonicalOriginToken:TOKEN});
 const planned=planWebsiteNewsCatchup(archive,canonical,now,
   s=>isPermanentArchiveSignal(s,now,{allowHistorical:false})&&verifyDerivedStory(s,now));
 if(planned.divergent_existing_ids)
@@ -86,7 +86,7 @@ for(const chunk of chunks){
 const reusedFirstCanonicalSnapshot=planned.missing.length===0;
 const readbackAt=reusedFirstCanonicalSnapshot?now:Date.now();
 const result=reusedFirstCanonicalSnapshot?canonical:
-  await fetchAllDerivedNews(fetch,readbackAt);
+  await fetchAllDerivedNews(fetch,readbackAt,{fresh:true,canonicalOriginToken:TOKEN});
 const readback=verifyWebsiteNewsCatchupReadback(archive,result,readbackAt,
   s=>isPermanentArchiveSignal(s,readbackAt,{allowHistorical:false})&&
     verifyDerivedStory(s,readbackAt));

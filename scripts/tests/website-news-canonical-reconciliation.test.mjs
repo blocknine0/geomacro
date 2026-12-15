@@ -67,7 +67,7 @@ test("post-write readback never re-dates old records or promotes absent news",()
 test("healthy no-write archive catch-up reuses its one canonical D1 read; real writes require fresh post-write readback",()=>{
  const script=readFileSync(new URL("../ops/reconcile-website-news-to-d1.ts",import.meta.url),"utf8");
  assert.match(script,/const reusedFirstCanonicalSnapshot=planned\.missing\.length===0/);
- assert.match(script,/const result=reusedFirstCanonicalSnapshot\?canonical:\s*await fetchAllDerivedNews\(fetch,readbackAt\)/);
+ assert.match(script,/const result=reusedFirstCanonicalSnapshot\?canonical:\s*await fetchAllDerivedNews\(fetch,readbackAt,\{fresh:true,canonicalOriginToken:TOKEN\}\)/);
  assert.match(script,/post_write_exact_readback_performed:!reusedFirstCanonicalSnapshot/);
  assert.match(script,/no_write_second_bundle_avoided:reusedFirstCanonicalSnapshot/);
 });
