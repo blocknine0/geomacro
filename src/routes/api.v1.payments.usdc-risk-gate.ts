@@ -225,7 +225,7 @@ export async function handleUsdcPayPerCall(
         extra: extraForChain(getChain.id, qCurr),
       },
       ...(!reqUrl.searchParams.has("network") && defaultNetwork === "base"
-        ? (["polygon", "arc", "bsc", "arbitrum", "optimism"] as const).map((n) => {
+        ? (["polygon", "arc", "bsc"] as const).map((n) => {
             const c = MAINNET_USDC_PAY_PER_CALL_CHAINS[n];
             return {
               scheme: "exact",
@@ -431,12 +431,6 @@ export async function handleUsdcPayPerCall(
     "eip155:56": "bsc",
     "56": "bsc",
     "bnb": "bsc",
-    "eip155:42161": "arbitrum",
-    "42161": "arbitrum",
-    "arb": "arbitrum",
-    "eip155:10": "optimism",
-    "10": "optimism",
-    "op": "optimism",
   };
   const networkRaw = NET_ALIASES[rawNetInput] ?? rawNetInput;
   if (
@@ -450,7 +444,7 @@ export async function handleUsdcPayPerCall(
       {
         ok: false,
         error: "INVALID_RISK_GATE_REQUEST",
-        message: "Provide country_iso3 (3-letter ISO code, alias: country), category (GEOPOLITICS | MACRO_FX | CRITICAL_MINERALS), optional tier (FOCUSED | BASIC | STANDARD | COMPLEX, default FOCUSED), and optional network (base | polygon | arc | xlayer | bsc | arbitrum | optimism) and optional currency (USDC | USDT | USDT0).",
+        message: "Provide country_iso3 (3-letter ISO code, alias: country), category (GEOPOLITICS | MACRO_FX | CRITICAL_MINERALS), optional tier (FOCUSED | BASIC | STANDARD | COMPLEX, default FOCUSED), and optional network (base | polygon | arc | xlayer | bsc) and optional currency (USDC | USDT | USDT0).",
         example: { country_iso3: "IND", category: "GEOPOLITICS", tier: "BASIC", network: "xlayer" },
       },
       { status: 400, headers: HEADERS }
@@ -524,14 +518,14 @@ export async function handleUsdcPayPerCall(
               country_iso3: { type: "string", required: true, description: "3-letter ISO country code (e.g. IND, USA)" },
               category: { type: "string", required: true, enum: ["GEOPOLITICS", "MACRO_FX", "MACRO", "CRITICAL_MINERALS"] },
               tier: { type: "string", required: true, enum: ["FOCUSED", "BASIC", "STANDARD", "COMPLEX"] },
-              network: { type: "string", required: false, enum: ["base", "polygon", "arc", "xlayer", "bsc", "arbitrum", "optimism"] },
+              network: { type: "string", required: false, enum: ["base", "polygon", "arc", "xlayer", "bsc"] },
             },
           },
         },
         extra: extraForChain(chain.id, reqCurrency),
       },
       ...(defaultNetwork === "base" && !body.network && !queryNetwork
-        ? (["polygon", "arc", "bsc", "arbitrum", "optimism"] as const).map((n) => {
+        ? (["polygon", "arc", "bsc"] as const).map((n) => {
             const c = MAINNET_USDC_PAY_PER_CALL_CHAINS[n];
             const a = atomicForChain(price.atomic, n);
             return {
