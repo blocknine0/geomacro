@@ -64,10 +64,10 @@ test("P0B durable spool stops at its daily workflow cap and protected jobs retai
 
   // Non-release traffic can use only its envelope; this proves the release
   // reserve stays available even after P0B reaches its cap.
-  for (let i = 0; i < 690; i++) {
+  for (let i = 0; i < 700; i++) {
     assert.equal((await reserve("GET", "routine_ingestion")).ok, true);
   }
-  for (let i = 0; i < 200; i++) {
+  for (let i = 0; i < 2_200; i++) {
     assert.equal((await reserve("PUT", "routine_ingestion")).ok, true);
   }
   assert.equal((await reserve("GET", "routine_ingestion")).error,
@@ -90,12 +90,12 @@ test("P0B durable spool stops at its daily workflow cap and protected jobs retai
     "SELECT total_requests,get_requests,put_requests FROM b2_account_daily_request_quota WHERE day_utc=?",
   ).get("2026-11-19");
   assert.deepEqual({ ...quota }, {
-    total_requests: 2_198,
-    get_requests: 1_494,
-    put_requests: 704,
+    total_requests: 6_608,
+    get_requests: 1_904,
+    put_requests: 4_704,
   });
-  assert.equal(B2_DAILY_LIMITS.total, 3_000);
-  assert.equal(B2_DAILY_LIMITS.PUT, 1_000);
+  assert.equal(B2_DAILY_LIMITS.total, 7_540);
+  assert.equal(B2_DAILY_LIMITS.PUT, 5_000);
 });
 
 test("P0B daily counters reset at the UTC day boundary", async () => {
