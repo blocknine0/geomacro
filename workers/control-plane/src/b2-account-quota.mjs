@@ -10,7 +10,7 @@ export const B2_DAILY_LIMITS = Object.freeze({
   // The shared D1 governor serializes the account envelope: at most 2,000
   // GET, 1,000 PUT, and 3,000 requests total per UTC day. HEAD and native-auth
   // retain their separate bounded operation ceilings and count toward total.
-  total: 3_000, GET: 2_000, PUT: 1_000, HEAD: 40, NATIVE_AUTH: 40,
+  total: 7_540, GET: 2_400, PUT: 5_000, HEAD: 100, NATIVE_AUTH: 40,
 });
 // Keep a daily shared reserve for Phase2H, original-archive ACK seeding,
 // GDELT, and release-parity jobs.
@@ -29,7 +29,7 @@ const B2_CLASS_B_DAILY_LIMIT = B2_DAILY_LIMITS.GET;
 const RELEASE_TOTAL_RESERVE = Object.values(B2_RELEASE_RESERVED)
   .reduce((total, count) => total + count, 0);
 export const B2_P0B_DURABLE_SPOOL_DAILY_LIMITS = Object.freeze({
-  GET: 800, PUT: 500, total: 1_300,
+  GET: 1_200, PUT: 2_500, total: 3_700,
 });
 function isReleaseWorkflow(workflowId) {
   return RELEASE_WORKFLOWS.has(workflowId) ||

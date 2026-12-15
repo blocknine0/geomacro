@@ -97,7 +97,7 @@ test("quota hold cannot PUT B2 or manufacture verified storage",async()=>{
  let calls=0;
  const receipt=await stageB2FirstPrivateOriginals({
   rows,now,env,
-  governorFactory:()=>({status:async()=>({...sufficient,used:{total:3000,GET:2000,PUT:960,HEAD:40,NATIVE_AUTH:0}})}),
+  governorFactory:()=>({status:async()=>({...sufficient,used:{total:7540,GET:2400,PUT:5000,HEAD:100,NATIVE_AUTH:40}})}),
   b2Factory:()=>{calls++;throw Error("UNEXPECTED_B2");},
  });
  assert.equal(receipt.storage_confirmed,false);

@@ -16,9 +16,9 @@ describe("quota-aware genuine immutable historical GRI retry",()=>{
  });
  it("holds for native/GET/total quota exhaustion without spending",()=>{
   for(const d of [
-   {get_requests:1998,total_requests:1998,put_requests:0,head_requests:0,native_auth_requests:0},
+   {get_requests:2398,total_requests:2398,put_requests:0,head_requests:0,native_auth_requests:0},
    {native_auth_requests:40,total_requests:40,get_requests:0,put_requests:0,head_requests:0},
-   {total_requests:3000,get_requests:2000,put_requests:960,head_requests:40,native_auth_requests:0},
+   {total_requests:7540,get_requests:2400,put_requests:5000,head_requests:100,native_auth_requests:40},
   ]){
    const x=decideGriHistoryQuotaAdmission({rows:[row(d)],now});
    expect(x.status).toBe("SHARED_B2_QUOTA_HELD");
@@ -28,7 +28,7 @@ describe("quota-aware genuine immutable historical GRI retry",()=>{
  });
  it("accepts a truly empty day and rejects malformed/adulterated reservations",()=>{
   expect(decideGriHistoryQuotaAdmission({rows:[],now}).quota_allows_attempt).toBe(true);
-  for(const bad of [[row({day_utc:"2026-10-17"})],[row({total_requests:21})],[row({get_requests:2001,total_requests:2016})],[row({extra:"invalid"})],[row(),row()],null]){
+  for(const bad of [[row({day_utc:"2026-10-17"})],[row({total_requests:21})],[row({get_requests:2401,total_requests:2416})],[row({extra:"invalid"})],[row(),row()],null]){
    expect(()=>decideGriHistoryQuotaAdmission({rows:bad,now})).toThrow();
   }
  });
