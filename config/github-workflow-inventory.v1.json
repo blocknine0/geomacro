@@ -148,6 +148,7 @@
     "early-warning-governance.yml",
     "earn-first-live-no-funds-acceptance.yml",
     "ecb-press-rss-watcher-check.yml",
+    "ecosystem-ops-audit.yml",
     "eia-firstparty-press-rss-acceptance.yml",
     "eurostat-government-debt-sync.yml",
     "eurostat-sovereign-fiscal-coverage.yml",
@@ -559,7 +560,8 @@
     "apply-predge-addendum-v2-migration-0131.yml": "Apply Predge Addendum v2 D1 migration 0131 (single file)",
     "country-source-gap-audit.yml": "Country Source Gap Audit",
     "deploy-web-production-staging.yml": "Deploy Production-Capable Website to Cloudflare Staging",
-    "deploy-web-production.yml": "Deploy GeoMacro Web Production"
+    "deploy-web-production.yml": "Deploy GeoMacro Web Production",
+    "ecosystem-ops-audit.yml": "Geomacro Ecosystem Operations"
   },
   "lockedTriggerStrings": {
     "owner-issue-dispatch-gateway.yml": [

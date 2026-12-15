@@ -1,0 +1,82 @@
+name: Geomacro Ecosystem Operations
+
+on:
+  schedule:
+    - cron: "35 3 * * *"
+  workflow_dispatch: {}
+  pull_request:
+    paths:
+      - "scripts/ops/run-ecosystem-ops-audit.mjs"
+      - ".github/workflows/ecosystem-ops-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geomacro-ecosystem-ops
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate automation scripts
+        run: |
+          node --check scripts/ops/run-ecosystem-ops-audit.mjs
+          node --check scripts/marketing/run-growth-agent.mjs
+          node --check scripts/marketing/poll-public-early-warning.mjs
+
+  audit:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Run read-only ecosystem audit
+        env:
+          GEOMACRO_CANONICAL_ORIGIN: https://geomacro.live
+        run: node scripts/ops/run-ecosystem-ops-audit.mjs
+
+      - name: Prepare growth and marketplace queue (shadow mode only)
+        id: growth
+        continue-on-error: true
+        run: |
+          node scripts/marketing/run-growth-agent.mjs \
+            --out=artifacts/growth-agent/latest-run.json \
+            > artifacts-growth-agent.log
+
+      - name: Upload audit and shadow queue
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: geomacro-ecosystem-ops-${{ github.run_number }}
+          path: |
+            artifacts/ops/
+            artifacts/growth-agent/
+            artifacts-growth-agent.log
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Report shadow-mode guardrails
+        if: always()
+        run: |
+          {
+            echo
+            echo "## Automation guardrails"
+            echo
+            echo "- Growth Agent ran without the `--live` flag."
+            echo "- `live_external_submission_enabled` remains false in the current config."
+            echo "- `live_social_publish_enabled` remains false in the current config."
+            echo "- No payment proof, wallet signature, marketplace submission or public post was sent."
+            echo "- Results are uploaded as a 14-day workflow artifact for owner review."
+          } >> "$GITHUB_STEP_SUMMARY"
