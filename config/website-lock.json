@@ -1919,7 +1919,7 @@
     ]
   },
   "approved_csa_star_listed_20261215": {
-    "approved_source_commit": "2715a76426f1f5dbe410c4528c616ab48ae9ef18",
+    "approved_source_commit": "75cd8798073f7dbb931c903c88794bbadfb85a14",
     "exact_blob_lock": true,
     "approved_paths": [
       "src/routes/about.tsx",
