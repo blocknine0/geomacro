@@ -3,7 +3,7 @@ import { EditorialPage } from "@/components/editorial-page";
 
 const TITLE = "Security, Audits & Data Provenance · Geomacro";
 const DESCRIPTION =
-  "Automated security posture, OpenSSF Scorecard 7.4/10, CSA STAR Level 1 submission, Ed25519 signed Risk Gate verification, and clean commercial data provenance for Geomacro.";
+  "Automated security posture, OpenSSF Scorecard 7.4/10, CSA STAR Level 1 listing, Ed25519 signed Risk Gate verification, and clean commercial data provenance for Geomacro.";
 const URL = "https://geomacro.live/security";
 
 export const Route = createFileRoute("/security")({
@@ -41,8 +41,8 @@ function SecurityPage() {
           label: "Inspect live Scorecard",
         },
         {
-          title: "CSA STAR Level 1 (Submitted)",
-          text: "CAIQ v4.1.0 self-assessment submitted for Cloud Security Alliance STAR Registry (APAC SaaS). Pending registry publication.",
+          title: "CSA STAR Level 1 (Listed)",
+          text: "CAIQ v4.1.0 self-assessment officially listed on the Cloud Security Alliance STAR Registry (Listed Since: 12/14/2026).",
           href: "https://cloudsecurityalliance.org/star",
           label: "About CSA STAR",
         },

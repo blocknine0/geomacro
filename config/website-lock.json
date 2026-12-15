@@ -1917,5 +1917,14 @@
       "src/routes/pricing.tsx",
       "src/routes/risk-gate.tsx"
     ]
+  },
+  "approved_csa_star_listed_20261215": {
+    "approved_source_commit": "2715a76426f1f5dbe410c4528c616ab48ae9ef18",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "src/routes/about.tsx",
+      "src/routes/ecosystem.tsx",
+      "src/routes/security.tsx"
+    ]
   }
 }
