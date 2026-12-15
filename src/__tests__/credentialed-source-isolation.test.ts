@@ -30,13 +30,13 @@ describe("#1827 independently activate configured credentialed sources",()=>{
       return {source_id:id,category:source.category};
     });
     const receipt=await probeConfiguredCredentialedSources({env,probe,now:when});
-    expect(probe).toHaveBeenCalledTimes(7);
+    expect(probe).toHaveBeenCalledTimes(6);
     expect(probe).not.toHaveBeenCalledWith("bea");
     expect(receipt.status).toBe("CONFIGURED_SOURCES_WORKING_PARTIAL");
-    expect(receipt.working).toBe(7);
+    expect(receipt.working).toBe(6);
     expect(receipt.configured_failed).toBe(0);
     expect(receipt.results.find((r:any)=>r.source_id==="bea").status).toBe("CREDENTIAL_NOT_CONFIGURED");
-    expect(receipt.per_domain.GEOPOLITICS.working).toBe(3);
+    expect(receipt.per_domain.GEOPOLITICS.working).toBe(2);
     expect(receipt.per_domain.CRITICAL_MINERALS.working).toBe(0);
     expect(receipt.per_domain.MACRO.working).toBe(4);
     // EIA electricity pricing cannot certify any current mineral event.
@@ -48,18 +48,18 @@ describe("#1827 independently activate configured credentialed sources",()=>{
     const receipt=await probeConfiguredCredentialedSources({
       env:allCredentials,now:when,
       probe:async id=>{
-        if(id==="opensanctions")throw Error("https://api.example?q=private-token-do-not-emit");
+        if(id==="ucdp_ged")throw Error("https://api.example?q=private-token-do-not-emit");
         return validProbe(id);
       },
     });
     expect(receipt.status).toBe("CONFIGURED_SOURCES_DEGRADED");
-    expect(receipt.working).toBe(7);
+    expect(receipt.working).toBe(6);
     expect(receipt.configured_failed).toBe(1);
     expect(JSON.stringify(receipt)).not.toContain("private-token-do-not-emit");
     expect(JSON.stringify(receipt)).not.toContain("api.example");
-    expect(receipt.results.find((r:any)=>r.source_id==="opensanctions").status)
+    expect(receipt.results.find((r:any)=>r.source_id==="ucdp_ged").status)
       .toBe("CONFIGURED_BUT_PROBE_FAILED");
-    expect(receipt.results.find((r:any)=>r.source_id==="opensanctions").reason)
+    expect(receipt.results.find((r:any)=>r.source_id==="ucdp_ged").reason)
       .toBe("UPSTREAM_UNKNOWN_FAILURE");
   });
   it("classifies BEA upstream HTTP errors without copying token-bearing URL or body",async()=>{
@@ -106,7 +106,7 @@ describe("#1827 independently activate configured credentialed sources",()=>{
         }
       });
       expect(receipt.configured_failed).toBe(1);
-      expect(receipt.working).toBe(7);
+      expect(receipt.working).toBe(6);
       expect(receipt.results.find((x:any)=>x.source_id==="wto_timeseries").reason).toBe(reason);
       expect(JSON.stringify(receipt)).not.toContain("private-token-do-not-emit");
     }
@@ -116,10 +116,10 @@ describe("#1827 independently activate configured credentialed sources",()=>{
     const empty=await probeConfiguredCredentialedSources({env:{},probe,now:when});
     expect(probe).not.toHaveBeenCalled();
     expect(empty.status).toBe("NO_CREDENTIALS_CONFIGURED");
-    expect(empty.missing_credentials).toBe(8);
+    expect(empty.missing_credentials).toBe(7);
     const wrong=await probeConfiguredCredentialedSources({env:allCredentials,
       probe:async id=>({source_id:id,category:"INVALID"}),now:when});
-    expect(wrong.configured_failed).toBe(8);
+    expect(wrong.configured_failed).toBe(7);
     expect(wrong.working).toBe(0);
   });
 });
