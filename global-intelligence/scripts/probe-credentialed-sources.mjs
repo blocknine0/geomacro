@@ -13,7 +13,6 @@ export const CREDENTIALED_SOURCE_ACCOUNTS = Object.freeze([
   Object.freeze({id:"noaa_ncei",category:"GEOPOLITICS",env:"NOAA_NCEI_TOKEN"}),
   Object.freeze({id:"wto_timeseries",category:"MACRO",env:"WTO_API_KEY"}),
   Object.freeze({id:"ucdp_ged",category:"GEOPOLITICS",env:"UCDP_API_TOKEN"}),
-  Object.freeze({id:"opensanctions",category:"GEOPOLITICS",env:"OPENSANCTIONS_API_KEY"}),
 ]);
 
 export async function probeConfiguredCredentialedSources({

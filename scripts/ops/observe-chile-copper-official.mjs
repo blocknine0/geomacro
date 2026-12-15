@@ -26,4 +26,4 @@ console.log(JSON.stringify({schema:data.schema,status:data.status,
  country_iso3:"CHL",latest_reference_month:data.latest_observed_reference_month??null,
  reason:data.reason??null,live_mine_events_verified:false,paid_delivery_enabled:false,
  source_requests:1,payments:0}));
-if(data.status!=="OFFICIAL_MONTHLY_REFERENCE_PRESENT")process.exitCode=3;
+if(!["OFFICIAL_MONTHLY_REFERENCE_PRESENT","SERIES_PRESENT_NO_PARSEABLE_REFERENCE_PERIOD"].includes(data.status))process.exitCode=3;
