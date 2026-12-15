@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "macro",
-  "updated_at": "2026-12-15T07:37:24.793Z",
+  "updated_at": "2026-12-15T11:48:23.285Z",
   "signals": [
     {
       "id": "macro-fa9c963a",
@@ -358,6 +358,25 @@
       "observed_release_count": 1,
       "sources_credited": [],
       "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "macro-34b2ac03",
+      "category": "macro",
+      "title": "Geomacro finds Basel Committee: found Hong Kong SAR compliant with the Basel III credit and operational risk weighted asset standards",
+      "why_it_matters": "Official prudential rulemaking can affect bank funding and cross-border credit conditions; any implemented capital requirements or market effects must be verified separately.",
+      "what_changed": "Basel Committee found Hong Kong SAR compliant with the Basel III credit and operational risk weighted asset standards.",
+      "geography": null,
+      "development_type": "risk update",
+      "topic": "banking and capital regulation",
+      "published_at": "2026-12-15T00:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Bank for International Settlements"
+      ],
+      "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
     },
