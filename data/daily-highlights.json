@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-15T15:47:56.152Z",
+  "generated_at": "2026-12-15T16:59:46.703Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,44 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-f85398f8",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning The Libyan people seek a democratic choice, stability and economic opportunity · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning The Libyan people seek a democratic choice, stability and economic opportunity. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-15T16:32:13.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-b0ed9aa1",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning Syria has made substantial progress towards eliminating the Assad regime's chemical weapons programme · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning Syria has made substantial progress towards eliminating the Assad regime's chemical weapons programme. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-15T15:50:05.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-c87957d7",
       "category": "geopolitics",
@@ -270,44 +308,6 @@
       "observed_release_count": 1,
       "sources_credited": [
         "Statistics Canada"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-c4c697d0",
-      "category": "geopolitics",
-      "title": "Geomacro finds United Nations Secretary-General António Guterres: announced today the appointment of Adam Abdelmoula of Sudan as Acting Executive Director of the Joint United Nations Programme on HIV/AIDS (UNAIDS) · Sudan",
-      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
-      "what_changed": "United Nations Secretary-General António Guterres announced today the appointment of Adam Abdelmoula of Sudan as Acting Executive Director of the Joint United Nations Programme on HIV/AIDS (UNAIDS). Country or region mentioned: Sudan.",
-      "geography": "Sudan",
-      "development_type": "official update",
-      "topic": "foreign policy",
-      "published_at": "2026-12-08T23:44:12.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "United Nations"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-d87aea23",
-      "category": "geopolitics",
-      "title": "Geomacro finds United Kingdom issued a statement concerning The United Kingdom supports an integrated international approach to tackling drug trafficking in Africa · United Kingdom",
-      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
-      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning The United Kingdom supports an integrated international approach to tackling drug trafficking in Africa. Country or region mentioned: United Kingdom.",
-      "geography": "United Kingdom",
-      "development_type": "security",
-      "topic": "security and diplomacy",
-      "published_at": "2026-12-08T19:07:49.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Contains public sector information licensed under the Open Government Licence v3.0."
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
