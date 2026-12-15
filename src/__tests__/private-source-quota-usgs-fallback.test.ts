@@ -22,7 +22,7 @@ describe('private current-source recovery: free quota and official MCS fallback'
      commercial_eligible:false,guaranteed_future_b2_reservations:false});
  });
  it('admits the last one GET + one PUT for a single bundled B2 write and full readback',async()=>{
-   const near=status({total:2998,GET:1999,PUT:999});
+   const near=status({total:7538,GET:2399,PUT:4999,HEAD:100,NATIVE_AUTH:40});
    const x=await checkPrivateScoringB2Headroom({
      governor:{status:async()=>near},now:today});
    expect(x).toMatchObject({
@@ -33,13 +33,13 @@ describe('private current-source recovery: free quota and official MCS fallback'
      b2_requests:0,payments:0,
    });
    expect((await checkPrivateScoringB2Headroom({
-     governor:{status:async()=>status({total:2999,GET:2000,PUT:999})},
+     governor:{status:async()=>status({total:7539,GET:2400,PUT:4999,HEAD:100,NATIVE_AUTH:40})},
      now:today,
    })).admitted).toBe(false);
  });
  it('quota exhaustion holds before classifier and cannot be passed off as readiness',async()=>{
    const x=await checkPrivateScoringB2Headroom({
-     governor:{status:async()=>status({total:2999,GET:2000,PUT:999})},now:today});
+     governor:{status:async()=>status({total:7539,GET:2400,PUT:4999,HEAD:100,NATIVE_AUTH:40})},now:today});
    expect(x.admitted).toBe(false);
    expect(x.reason).toBe('QUOTA_HELD_NO_CLASSIFIER_CLAIM');
    await expect(checkPrivateScoringB2Headroom({
