@@ -25,14 +25,14 @@ function cleanVisible(html){
    if(!blocked)text+=html[i];i++;
   }
  }
- return text.replace(/\s+/gu," ").slice(0,75000);
+ return text.replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(Number(n))).replace(/&oacute;/gi,"ó").replace(/&aacute;/gi,"á").replace(/&eacute;/gi,"é").replace(/&iacute;/gi,"í").replace(/&uacute;/gi,"ú").replace(/\s+/gu," ").slice(0,75000);
 }
 export function inspectChileanCopperMonthly(html,now=new Date()){
  if(!(now instanceof Date)||!Number.isFinite(now.getTime()))throw Error("CHILE_CLOCK_INVALID");
  if(typeof html!=="string"||Buffer.byteLength(html,"utf8")>LIMIT||
    !/<html(?:\s|>)/iu.test(html))throw Error("CHILE_OFFICIAL_HTML_INVALID");
  const text=cleanVisible(html);
- if(!/Producci[oó]n cobre de mina/iu.test(text)||
+ if(!/Producci[oó]n(?:\s+de)?\s+cobre(?:\s+de\s+mina)?/iu.test(text)||
     !/COCHILCO/iu.test(text)||
     !/mensual/iu.test(text)||!text.includes("F034.PCUM.FLU.COCHILCO.Z.0.M"))
    throw Error("CHILE_OFFICIAL_SERIES_NOT_CONFIRMED");
