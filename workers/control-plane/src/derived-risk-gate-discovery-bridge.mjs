@@ -171,9 +171,12 @@ async function commitPage(env,body,now){
    env.DB.prepare("SELECT cursor_at,cursor_ref FROM "+
     "derived_risk_gate_discovery_cursors WHERE lane=?").bind(body.lane).first(),
   ]);
+  const cursorOk=cursor&&typeof cursor.cursor_at==="string"&&typeof cursor.cursor_ref==="string"&&(
+   cursor.cursor_at>page.next_cursor.cursor_at||
+   (cursor.cursor_at===page.next_cursor.cursor_at&&cursor.cursor_ref>=page.next_cursor.cursor_ref)
+  );
   if(!Array.isArray(stored?.results)||stored.results.length!==rows.length||
-     cursor?.cursor_at!==page.next_cursor.cursor_at||
-     cursor?.cursor_ref!==page.next_cursor.cursor_ref||
+     !cursorOk||
      rows.some(x=>!stored.results.some(r=>r.signal_id===x[0]&&r.lane===x[1]&&
       r.original_ref===x[2]&&r.category===x[3]&&
       (r.country_iso3??null)===(x[4]??null)&&r.source_clock_at===x[5]&&
