@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-15T02:23:22.392Z",
+  "updated_at": "2026-12-15T07:34:03.800Z",
   "signals": [
     {
       "id": "geopolitics-a6b4e62c",
@@ -2372,6 +2372,23 @@
       "observed_release_count": 1,
       "sources_credited": [],
       "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-98e78108",
+      "category": "geopolitics",
+      "title": "Geomacro finds Syria: found two more suspected chemical bombs, watchdog tells Security Council · Syria",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "Syria found two more suspected chemical bombs, watchdog tells Security Council. Country or region mentioned: Syria.",
+      "geography": "Syria",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-14T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
     },
