@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-15T20:46:43.890Z",
+  "generated_at": "2026-12-15T21:24:27.999Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,25 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-2ec1e82a",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning The challenge before us is not simply to recognise young people's contribution to peace, but to support it · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning The challenge before us is not simply to recognise young people's contribution to peace, but to support it. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-15T21:18:27.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-f85398f8",
       "category": "geopolitics",
@@ -266,25 +285,6 @@
       "development_type": "security",
       "topic": "security and diplomacy",
       "published_at": "2026-12-09T18:47:18.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Contains public sector information licensed under the Open Government Licence v3.0."
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-502d7999",
-      "category": "geopolitics",
-      "title": "Geomacro finds United Kingdom issued a statement concerning The people of eastern DRC need to see the benefits of diplomacy reflected in their daily lives · United Kingdom",
-      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
-      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning The people of eastern DRC need to see the benefits of diplomacy reflected in their daily lives. Country or region mentioned: United Kingdom.",
-      "geography": "United Kingdom",
-      "development_type": "security",
-      "topic": "security and diplomacy",
-      "published_at": "2026-12-09T18:42:56.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [
