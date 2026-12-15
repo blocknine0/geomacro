@@ -109,14 +109,19 @@ export async function consumeDerivedDiscoveryQueue(batch,env){
       if(prior.status===200){message.ack();continue;}
       if(prior.status!==202)throw Error("DISCOVERY_RECEIPT_STORE_UNAVAILABLE");
       const response=await websiteRiskRawAck(env,item.body);
-      if(response.status!==200)throw Error("DISCOVERY_D1_ACK_NOT_COMMITTED");
+      if(response.status!==200){
+        const detail=await response.text().catch(()=>"");
+        console.error("DISCOVERY_D1_ACK_HTTP",response.status,detail.slice(0,160));
+        throw Error("DISCOVERY_D1_ACK_NOT_COMMITTED");
+      }
       const doc=await response.json();
       if(doc?.ok!==true||doc?.d1_atomic_readback_verified!==true)
         throw Error("DISCOVERY_D1_ACK_UNVERIFIED");
       const confirmed=await readDerivedDiscoveryAckReceipt(env,item.digest);
       if(confirmed.status!==200)throw Error("DISCOVERY_QUEUE_READBACK_MISSING");
       message.ack();
-    }catch{
+    }catch(error){
+      console.error("DISCOVERY_QUEUE_CONSUMER_RETRY",String(error?.message??"UNKNOWN").slice(0,120));
       // Three additional retries (15,30,60 seconds), then Cloudflare's
       // configured DLQ receives the unacknowledged message.
       const attempt=Number.isSafeInteger(message.attempts)?message.attempts:1;

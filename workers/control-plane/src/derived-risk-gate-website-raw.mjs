@@ -242,7 +242,8 @@ export async function websiteRiskRawAck(env,body,now=Date.now()){
    finished_page:true,raw_input_references_stored:true,
    original_journal_unchanged:true,commercialEligible:false,
    paidDeliveryAuthorized:false,original_text_stored:false});
- }catch{
+ }catch(error){
+  console.error("WEBSITE_RISK_RAW_ACK_ERROR",String(error?.message??"UNKNOWN").slice(0,120));
   return answer({ok:false,error:"WEBSITE_RISK_RAW_ACK_UNVERIFIED"},503);
  }
 }
