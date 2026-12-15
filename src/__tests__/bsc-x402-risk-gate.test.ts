@@ -32,7 +32,7 @@ describe("BNB Smart Chain (eip155:56) & Multi-Currency x402 Risk Gate", () => {
     expect(bscAccept?.amount).toBe("150000000000000000");
   });
 
-  it("supports BSC USDT (18-decimal Permit2) plus Arbitrum and Optimism USDC", async () => {
+  it("supports BSC USDT (18-decimal Permit2) and excludes Arbitrum and Optimism", async () => {
     const res = await handleUsdcPayPerCall(
       new Request("https://geomacro.live/api/v1/payments/usdc-risk-gate?network=bsc&currency=USDT"),
     );
@@ -48,8 +48,8 @@ describe("BNB Smart Chain (eip155:56) & Multi-Currency x402 Risk Gate", () => {
       new Request("https://geomacro.live/api/v1/payments/usdc-risk-gate"),
     );
     const defBody = (await defRes.json()) as { accepts: Array<Record<string, unknown>> };
-    expect(defBody.accepts.some((a) => a.network === "eip155:42161")).toBe(true);
-    expect(defBody.accepts.some((a) => a.network === "eip155:10")).toBe(true);
+    expect(defBody.accepts.some((a) => a.network === "eip155:42161")).toBe(false);
+    expect(defBody.accepts.some((a) => a.network === "eip155:10")).toBe(false);
     expect(defBody.accepts.some((a) => a.network === "eip155:56" && a.asset === "0x55d398326f99059fF775485246999027B3197955")).toBe(true);
   });
 });

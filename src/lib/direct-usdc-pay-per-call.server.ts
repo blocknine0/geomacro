@@ -57,26 +57,6 @@ export const MAINNET_USDC_PAY_PER_CALL_CHAINS = Object.freeze({
     fallbackRpcUrls: ["https://bsc-rpc.publicnode.com"],
     freeFacilitator: "https://x402.dexter.cash",
   }),
-  arbitrum: Object.freeze({
-    id: "arbitrum" as const,
-    name: "Arbitrum One",
-    chainId: 42161,
-    caip2: "eip155:42161" as const,
-    asset: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831" as const,
-    rpcUrl: "https://arb1.arbitrum.io/rpc",
-    fallbackRpcUrls: ["https://arbitrum-one-rpc.publicnode.com"],
-    freeFacilitator: "https://x402.dexter.cash",
-  }),
-  optimism: Object.freeze({
-    id: "optimism" as const,
-    name: "OP Mainnet",
-    chainId: 10,
-    caip2: "eip155:10" as const,
-    asset: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85" as const,
-    rpcUrl: "https://mainnet.optimism.io",
-    fallbackRpcUrls: ["https://optimism-rpc.publicnode.com"],
-    freeFacilitator: "https://x402.dexter.cash",
-  }),
 } as const);
 
 export type MainnetUsdcChainId = keyof typeof MAINNET_USDC_PAY_PER_CALL_CHAINS;
