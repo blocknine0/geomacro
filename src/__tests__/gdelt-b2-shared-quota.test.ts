@@ -41,7 +41,7 @@ describe("GDELT GAL manual B2 recovery quota safety", () => {
   });
 
   it("holds at GET, PUT or total limits before invoking upstream or B2", async () => {
-    for (const counts of [[2000, 0, 0, 0],[0, 1000, 0, 0],[2000, 960, 40, 0]] as const) {
+    for (const counts of [[2400, 0, 0, 0],[0, 5000, 0, 0],[2400, 5000, 100, 40]] as const) {
       await expect(requireGdeltB2RecoveryHeadroom({
         env, now, governor: governor(status(...counts)),
       })).rejects.toThrow("GDELT_B2_SHARED_DAILY_QUOTA_HELD");

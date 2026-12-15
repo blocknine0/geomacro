@@ -53,7 +53,7 @@ describe("#1827 D1-account B2 preflight bridge",()=>{
     const proof=await governor.reserve("GET");
     expect(proof).toMatchObject({kind:"GET",day_utc:"2026-10-09",
       used:{total:1,GET:1},
-      admission_limits:{total:2190,GET:1500,PUT:700,HEAD:30,NATIVE_AUTH:40},
+      admission_limits:{total:6730,GET:1900,PUT:4700,HEAD:90,NATIVE_AUTH:40},
       release_reserve_protected:false});
     expect(calls).toHaveLength(2);
     expect(calls.every(x=>x.method==="POST" && x.url.includes("/d1/database/"))).toBe(true);

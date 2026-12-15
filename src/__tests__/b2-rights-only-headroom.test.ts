@@ -38,9 +38,9 @@ describe("single rights snapshot read-only D1 preflight", () => {
     expect(g.reserve).not.toHaveBeenCalled();
   });
   it.each([
-    ["total limit", { GET:2000, PUT:1000, HEAD:0, NATIVE_AUTH:0 }],
-    ["GET limit", { GET:2000, PUT:20, HEAD:2, NATIVE_AUTH:2 }],
-    ["PUT limit", { GET:10, PUT:1000, HEAD:2, NATIVE_AUTH:2 }],
+    ["total limit", { GET:2400, PUT:5000, HEAD:100, NATIVE_AUTH:40 }],
+    ["GET limit", { GET:2400, PUT:20, HEAD:2, NATIVE_AUTH:2 }],
+    ["PUT limit", { GET:10, PUT:5000, HEAD:2, NATIVE_AUTH:2 }],
   ] as const)("holds before B2 write when %s has no 2+2 headroom",async (_name, used) => {
     const g = governor(ledger(used));
     const x = await checkB2RightsOnlyHeadroom({governor:g,now});
