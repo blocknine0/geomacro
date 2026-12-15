@@ -228,6 +228,7 @@ const approvedPricing = [
   config.approved_x402_live_discovery_20261201,
   config.approved_erc8004_registration_20261202,
   config.approved_risk_gate_4chain_live_20261203,
+  config.approved_csa_star_listed_20261215,
 ];
 // Each explicit founder approval is limited to EXACT committed blob content,
 // not a wildcard route or a mutable baseline. Future UI changes require a
