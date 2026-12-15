@@ -54,7 +54,7 @@ function AboutPage() {
         },
         {
           title: "Security & independent audits",
-          text: "OpenSSF Scorecard 7.4/10 (10/10 SAST, Fuzzing, Vulnerabilities), CSA STAR Level 1 submitted, and Quicksilver Valid8 #10 (35 ms).",
+          text: "OpenSSF Scorecard 7.4/10 (10/10 SAST, Fuzzing, Vulnerabilities), CSA STAR Level 1 listed, and Quicksilver Valid8 #10 (35 ms).",
           href: "/security",
           label: "Inspect security posture",
         },

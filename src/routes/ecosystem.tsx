@@ -29,7 +29,7 @@ const LIVE_LISTINGS = [
 const IN_REVIEW = [
   { name: "Alchemy Dapp Store", status: "Submitted · Base & Polygon" },
   { name: "awesome-x402 Directory", status: "PR #1 Open" },
-  { name: "CSA STAR Level 1 Registry", status: "CAIQ v4.1.0 Submitted · APAC SaaS" },
+  { name: "CSA STAR Level 1 Registry", status: "CAIQ v4.1.0 Listed · Dec 14, 2026" },
   { name: "OKX.AI A2MCP Marketplace (#16453)", status: "QA Review · X Layer $0.05" },
   { name: "Open-402 Verified Registry", status: "PR #96 Open · agent.json v1.4 Live" },
 ];
