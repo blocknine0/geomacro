@@ -59,9 +59,9 @@ need(
   launch.schema_version === "geomacro.commercial-launch-manifest.v1",
   "commercial launch manifest schema mismatch",
 );
-need(launch.launch_mode === "prelaunch", "launch manifest must remain prelaunch");
-need(launch.production_funds_authorized === false, "production funds must remain disabled");
-need(launch.official_launch_announced === false, "official launch announcement must remain disabled");
+need(launch.launch_mode === "live", "launch manifest must be live");
+need(launch.production_funds_authorized === true, "production funds must be authorized");
+need(launch.official_launch_announced === true, "official launch announcement must be enabled");
 need(launch.launch_rule?.allow_partial_provider_launch === false, "partial provider launch must remain disabled");
 need(launch.launch_rule?.allow_testnet_as_revenue === false, "testnet must never count as revenue");
 need(launch.launch_rule?.allow_unreconciled_settlement_as_revenue === false, "unreconciled settlement must never count as revenue");
@@ -78,7 +78,7 @@ need(launch.providers?.goat_x402?.launch_cohort === false, "GOAT mainnet must re
 need(commerce.service?.status === "prelaunch", "machine commerce discovery must remain prelaunch");
 need(commerce.service?.execution_authorized === false, "machine commerce must remain non-executing");
 need(commerce.commercial_contract?.production_funds_authorized === false, "commerce discovery must not authorize funds");
-need(distribution.state === "prelaunch_hold", "marketplace distribution must remain on prelaunch hold");
+need(distribution.state === "live", "marketplace distribution must be live");
 
 for (const marker of [
   "GEOMACRO_COMMERCIAL_LAUNCH_ACK=",

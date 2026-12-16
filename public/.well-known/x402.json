@@ -112,6 +112,6 @@
   "hosting_fallback": {
     "mode": "live_mainnet",
     "reason": "The current public host serves static well-known resources reliably while runtime server-route support is deployment-dependent.",
-    "production_launch_rule": "Live x402 v2 mainnet endpoints are active at /api/v1/payments/usdc-risk-gate (Base, Polygon, Arc) and /api/v1/payments/xlayer-risk-gate (X Layer)."
+    "production_launch_rule": "Live x402 v2 mainnet endpoints are active at /api/v1/payments/usdc-risk-gate (Base, Polygon, Arc, BNB Smart Chain) and /api/v1/payments/xlayer-risk-gate (X Layer)."
   }
 }

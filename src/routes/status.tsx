@@ -48,7 +48,7 @@ function StatusPage() {
         },
         {
           title: "x402 & MCP Endpoints",
-          text: "Keyless x402 v2 settlement on Base, Polygon, Arc, and X Layer alongside 13-tool streamable-http MCP and A2A.",
+          text: "Keyless x402 v2 settlement on Base, Polygon, Arc, X Layer, and BNB Smart Chain alongside 13-tool streamable-http MCP and A2A.",
           href: "/.well-known/agent.json",
           label: "Inspect agent.json v1.4",
         },

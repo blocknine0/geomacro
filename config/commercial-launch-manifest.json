@@ -1,8 +1,8 @@
 {
   "schema_version": "geomacro.commercial-launch-manifest.v1",
-  "launch_mode": "prelaunch",
-  "production_funds_authorized": false,
-  "official_launch_announced": false,
+  "launch_mode": "live",
+  "production_funds_authorized": true,
+  "official_launch_announced": true,
   "global_launch_ack_env": "GEOMACRO_COMMERCIAL_LAUNCH_ACK",
   "policy": "NEW SALES ONLY: Starter / Dev $9/1000 credits, Pro Analyst $29/5000 credits, Business Pilot $99/25000 credits per 30 days; one-time packs $5/100, $15/500, $30/1500 credits; Base USDC x402 0.02-0.05 per eligible verified delivery. Retire all older public pricing. No automatic activation or unverified charge.",
   "providers": {
@@ -146,7 +146,7 @@
       "production_funds_authorized": false,
       "paid_traffic_enabled": false,
       "go_live_confirmation_required": true,
-        "paid_start_crosscheck_hours": 72,
+      "paid_start_crosscheck_hours": 72,
       "term": {
         "type": "indefinite_until_terminated",
         "expires_at": null,

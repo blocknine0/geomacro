@@ -1,6 +1,6 @@
 {
   "name": "Geomacro Agent",
-  "description": "24/7 geopolitical, macroeconomic and critical-mineral risk intelligence for AI agents. Supports keyless x402 v2 pay-per-call ($0.05-$0.25 USDC/USDt0 on Base, Polygon, Arc, and X Layer) with zero account required, plus authenticated A2A.",
+  "description": "24/7 geopolitical, macroeconomic and critical-mineral risk intelligence for AI agents. Supports keyless x402 v2 pay-per-call ($0.05-$0.25 USDC/USDT/USDt0 on Base, Polygon, Arc, X Layer, and BNB Smart Chain) with zero account required, plus authenticated A2A.",
   "supportedInterfaces": [
     {
       "url": "https://geomacro.live/api/a2a",
