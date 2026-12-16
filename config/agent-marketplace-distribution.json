@@ -1,7 +1,7 @@
 {
   "schema_version": "geomacro.agent-marketplace-distribution.v2",
-  "state": "live",
-  "official_launch_required_before_public_submission": false,
+  "state": "prelaunch_hold",
+  "official_launch_required_before_public_submission": true,
   "canonical_service_origin": "https://geomacro.live",
   "canonical_commerce_catalog": "https://geomacro.live/.well-known/geomacro-commerce.json",
   "canonical_x402_discovery": "https://geomacro.live/.well-known/x402.json",

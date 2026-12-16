@@ -1952,7 +1952,7 @@
                   }
                 },
                 "paid_structured_answer": {
-                  "summary": "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Keyless x402 v2 Risk Gate is live across Base, Polygon, Arc, X Layer, and BNB Smart Chain; no raw news, direct execution or unsupported paid charge.",
+                  "summary": "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Keyless x402 v2 Risk Gate is live across Base, Polygon, Arc, and X Layer; no raw news, direct execution or unsupported paid charge.",
                   "value": {
                     "tool": "paid_structured_answer",
                     "arguments": {
@@ -4777,7 +4777,7 @@
           "Crypto & DeFi Guardrail",
           "x402 Payments & Risk Gate"
         ],
-        "summary": "Crypto-Macro Guardrail discovery & x402 v2 challenge (Base, Polygon, Arc, X Layer, BNB Smart Chain)",
+        "summary": "Crypto-Macro Guardrail discovery & x402 v2 challenge (Base, Polygon, Arc, X Layer)",
         "operationId": "getCryptoMacroGuardrailChallenge",
         "security": [],
         "responses": {
@@ -4785,7 +4785,7 @@
             "description": "Endpoint capability metadata and live crypto-macro guardrail schema."
           },
           "402": {
-            "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base, Polygon, Arc, X Layer, and BNB Smart Chain USDC accepts[]."
+            "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base, Polygon, Arc, and X Layer USDC accepts[]."
           }
         }
       },
@@ -4819,7 +4819,7 @@
             }
           },
           "402": {
-            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, Arc, X Layer, and BNB Smart Chain USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX)."
+            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, Arc, and X Layer USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX)."
           }
         }
       }
@@ -5629,7 +5629,7 @@
   "tags": [
     {
       "name": "x402 Payments & Risk Gate",
-      "description": "Keyless x402 v2 mainnet USDC pay-per-call risk gates on Base, Polygon, Arc, X Layer, and BNB Smart Chain."
+      "description": "Keyless x402 v2 mainnet USDC pay-per-call risk gates on Base, Polygon, Arc, and X Layer."
     },
     {
       "name": "Crypto & DeFi Guardrail",
