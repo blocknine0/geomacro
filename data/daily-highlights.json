@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-16T16:24:37.990Z",
+  "generated_at": "2026-12-16T18:51:58.159Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,25 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-6d848ac7",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning Peace operations need credible exit strategies and clear partnerships from day one · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning Peace operations need credible exit strategies and clear partnerships from day one. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-16T17:27:29.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-668ebca2",
       "category": "geopolitics",
@@ -289,25 +308,6 @@
       "observed_release_count": 1,
       "sources_credited": [
         "Contains public sector information licensed under the Open Government Licence v3.0."
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-8f1855be",
-      "category": "geopolitics",
-      "title": "Geomacro finds General Assembly: adopted Humanitarian Assistance Texts amid Deepening Funding Crisis, Mounting Threats to Relief Workers",
-      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
-      "what_changed": "General Assembly adopted Humanitarian Assistance Texts amid Deepening Funding Crisis, Mounting Threats to Relief Workers.",
-      "geography": null,
-      "development_type": "funding",
-      "topic": "geopolitical security",
-      "published_at": "2026-12-10T03:45:33.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "United Nations"
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
