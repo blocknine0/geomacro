@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "rare_earth",
-  "updated_at": "2026-12-16T18:51:58.159Z",
+  "updated_at": "2026-12-16T21:16:33.526Z",
   "signals": [
     {
       "id": "rare_earth-1591d5b8",
@@ -27,6 +27,27 @@
     },
     {
       "id": "rare_earth-6a370a00",
+      "category": "rare_earth",
+      "title": "GeoMacro Critical Minerals Brief · Lithium & Battery-Grade Supply — Zimbabwe (ZWE)",
+      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a proposal under review by mineral regulators and supply-chain operators, affecting Lithium & Battery-Grade Supply in Zimbabwe; direction is uncertain (a watchpoint with direction not yet established).",
+      "why_it_matters": "WHY IT MATTERS — Risk: uncertain Lithium & Battery-Grade Supply pressure in Zimbabwe → Downstream effect: processor access, conversion capacity and industrial input availability may shift → Price impact channel: battery-grade lithium benchmark and regional concentrate premiums. Action Posture: REQUIRE_APPROVAL.",
+      "topic": "Lithium & Battery-Grade Supply",
+      "geography": "Zimbabwe",
+      "country_iso3": "ZWE",
+      "corridor": null,
+      "event_direction": "uncertain",
+      "event_action": "Proposal Under Review",
+      "development_type": "unverified OSINT feed observation",
+      "published_at": "2026-12-16T15:23:12.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-bcb65c3b",
       "category": "rare_earth",
       "title": "GeoMacro Critical Minerals Brief · Lithium & Battery-Grade Supply — Zimbabwe (ZWE)",
       "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a proposal under review by mineral regulators and supply-chain operators, affecting Lithium & Battery-Grade Supply in Zimbabwe; direction is uncertain (a watchpoint with direction not yet established).",
