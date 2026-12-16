@@ -1961,7 +1961,9 @@
       "src/components/home/commercial-home.tsx",
       "src/routes/contact.tsx",
       "src/routes/ecosystem.tsx",
-      "src/components/sections/roadmap-section.tsx"
+      "src/components/sections/roadmap-section.tsx",
+      "src/routes/about.tsx",
+      "src/routes/status.tsx"
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
