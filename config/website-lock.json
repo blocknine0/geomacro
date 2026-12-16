@@ -1934,5 +1934,21 @@
       "src/routes/pricing.tsx",
       "src/routes/risk-gate.tsx"
     ]
+  },
+  "approved_bsc_ui_and_discovery_20261216": {
+    "approved_source_commit": "b16f854ab0814822ec8664edd8e3ce95140f41eb",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "src/routes/pricing.tsx",
+      "src/components/category-api-pricing.tsx",
+      "src/routes/status.tsx",
+      "src/routes/institutional.tsx",
+      "public/.well-known/agent.json",
+      "public/.well-known/x402",
+      "public/.well-known/x402.json",
+      "public/llms.txt",
+      "public/apis.json",
+      "src/components/category-api-pricing.test.tsx"
+    ]
   }
 }

@@ -96,7 +96,7 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
         <p>
           Direct API and AI-agent consumers receive derived intelligence with Ed25519-signed GRO provenance
           and verified commercial redistribution rights. Every delivery remains subject to evidence, rights,
-          signature and entitlement checks, with live x402 v2 settlement on Base, Polygon, Arc, and X Layer.
+          signature and entitlement checks, with live x402 v2 settlement on Base, Polygon, Arc, X Layer, and BNB Smart Chain.
         </p>
         <p>There is no category surcharge. The same tier price applies across all three categories.</p>
       </div>

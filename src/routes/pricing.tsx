@@ -111,7 +111,7 @@ function PricingPage() {
               ))}
             </div>
             <p className="mt-6 rounded-lg bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">
-              Pay with Card, Apple Pay, UPI (via Dodo Payments) or native USDC/USDt0 on Base, Polygon, Arc, or X Layer.
+              Pay with Card, Apple Pay, UPI (via Dodo Payments) or native USDC/USDT/USDt0 on Base, Polygon, Arc, X Layer, or BNB Smart Chain.
             </p>
           </div>
         </div>

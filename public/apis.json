@@ -1,7 +1,7 @@
 {
   "aid": "geomacro-live",
   "name": "GeoMacro",
-  "description": "Explainable, fail-closed Pre-Execution Risk Gate and Crypto-Macro Guardrail for AI agents, DeFi protocols, and cross-border USDC/fiat workflows across 110+ countries (Geopolitics, Macro/FX, Critical Minerals). Ed25519-signed advisory verdicts (execution_authorized=false) via x402 v2 mainnet (Base, Polygon, Arc, X Layer), MCP, A2A, and REST.",
+  "description": "Explainable, fail-closed Pre-Execution Risk Gate and Crypto-Macro Guardrail for AI agents, DeFi protocols, and cross-border USDC/fiat workflows across 110+ countries (Geopolitics, Macro/FX, Critical Minerals). Ed25519-signed advisory verdicts (execution_authorized=false) via x402 v2 mainnet (Base, Polygon, Arc, X Layer, BNB Smart Chain), MCP, A2A, and REST.",
   "url": "https://geomacro.live/apis.json",
   "created": "2026-10-23",
   "modified": "2026-12-06",
