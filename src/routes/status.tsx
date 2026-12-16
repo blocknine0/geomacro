@@ -3,7 +3,7 @@ import { EditorialPage } from "@/components/editorial-page";
 
 const TITLE = "Live System Status & Uptime · Geomacro";
 const DESCRIPTION =
-  "Live health endpoint, Quicksilver Valid8 Top-10 benchmark (100 Healthy, 35ms), x402 multi-chain settlement, and machine discovery status for Geomacro.";
+  "Live health endpoint, 5-chain x402 v2 settlement, 13-tool MCP, and machine discovery status for Geomacro.";
 const URL = "https://geomacro.live/status";
 
 export const Route = createFileRoute("/status")({
@@ -32,14 +32,8 @@ function StatusPage() {
     <EditorialPage
       eyebrow="System Status"
       title="Production endpoints and external probes."
-      intro="Real-time health checks, external agent-directory benchmarks, and multi-chain x402 settlement status."
+      intro="Real-time health checks, multi-chain x402 v2 settlement, and machine discovery endpoints."
       items={[
-        {
-          title: "Quicksilver Valid8: Rank #10",
-          text: "Scored 100 Healthy with 100% uptime and 35 ms latency across 40,682 indexed agents on the Valid8 leaderboard.",
-          href: "https://quicksilveralgo.com/valid8/leaderboard",
-          label: "View Valid8 leaderboard",
-        },
         {
           title: "Live API Health",
           text: "Inspect real-time service health and runtime availability directly from our production JSON endpoints.",
