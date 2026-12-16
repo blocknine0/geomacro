@@ -1,4 +1,4 @@
-import {createHash,createPublicKey,verify as edVerify} from "node:crypto";
+import {createHash,createPublicKey,randomUUID,verify as edVerify} from "node:crypto";
 import {createFileRoute} from "@tanstack/react-router";
 import {canonicalRiskObjectJson} from "../lib/risk-object-signing.server";
 import {fetchWithoutRedirect} from "../lib/fetch-without-redirect";
@@ -23,9 +23,28 @@ const DEFAULT_POLICY={policy_id:"geomacro-direct-risk-gate-default",policy_versi
   minimum_confidence_for_auto_continue:0.8,require_commercial_verification_for_continue:true,
   max_positive_delta_for_auto_continue:5};
 const DECISION_SUPPORT_NOTICE="Decision support only. GeoMacro does not initiate, authorize, approve, or execute any payment, trade, or transaction. All execution decisions, actions, and resulting outcomes remain the sole responsibility of the user or AI agent.";
+const DEMO_DAILY_LIMIT=3;
+const DEMO_WINDOW_MS=24*60*60*1000;
+const demoIpUsage=new Map<string,{count:number;resetAt:number}>();
+
 const isRecord=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==="object"&&!Array.isArray(v);
 const bad=(error:string,status:number)=>Response.json({ok:false,error,
   execution_authorized:false,chargeable:false,decision_support_notice:DECISION_SUPPORT_NOTICE},{status,headers:HEADERS});
+
+function consumeDemoQuota(request:Request):{allowed:boolean;remaining:number}{
+  const rawIp=(request.headers.get("cf-connecting-ip")||
+    request.headers.get("x-forwarded-for")||"unknown").split(",")[0].trim();
+  const now=Date.now();
+  if(demoIpUsage.size>5000)demoIpUsage.clear();
+  const current=demoIpUsage.get(rawIp);
+  if(!current||now>current.resetAt){
+    demoIpUsage.set(rawIp,{count:1,resetAt:now+DEMO_WINDOW_MS});
+    return {allowed:true,remaining:DEMO_DAILY_LIMIT-1};
+  }
+  if(current.count>=DEMO_DAILY_LIMIT)return {allowed:false,remaining:0};
+  current.count+=1;
+  return {allowed:true,remaining:Math.max(0,DEMO_DAILY_LIMIT-current.count)};
+}
 
 function validateSignedStoreDecision(value:Record<string,unknown>,keySpki:string,keyId:string){
   const payload=value.decision_signed_payload;
@@ -88,7 +107,8 @@ export async function forwardDirectRiskGate(request:Request,
   const countryIso3=typeof body.country_iso3==="string"?body.country_iso3.trim().toUpperCase():"";
   if(!category||!/^[A-Z]{3}$/.test(countryIso3)||
     typeof tier!=="string"||!TIERS.has(tier))return bad("INVALID_RISK_GATE_REQUEST",400);
-  if(body.mode!==undefined&&body.mode!=="prepare")return bad("INVALID_RISK_GATE_REQUEST",400);
+  if(body.mode!==undefined&&body.mode!=="prepare"&&body.mode!=="demo")
+    return bad("INVALID_RISK_GATE_REQUEST",400);
   if(body.mode==="prepare"){
     if(Object.keys(body).some(k=>!["mode","category","country_iso3","tier"].includes(k)))
       return bad("INVALID_RISK_GATE_PREPARATION",400);
@@ -101,11 +121,34 @@ export async function forwardDirectRiskGate(request:Request,
       evidence_checked:false,decision_signed:false,execution_authorized:false,decision_support_notice:DECISION_SUPPORT_NOTICE},
       {status:200,headers:HEADERS});
   }
-  const authorization=request.headers.get("authorization")??"";
-  if(!/^Bearer gmk_live_[0-9a-f]{64}$/.test(authorization))
-    return bad("CUSTOMER_PAID_API_KEY_REQUIRED",401);
-  if(typeof body.request_id!=="string"||body.request_id.length<1||body.request_id.length>256)
-    return bad("INVALID_RISK_GATE_REQUEST",400);
+
+  let authorization=request.headers.get("authorization")??"";
+  let requestId=typeof body.request_id==="string"?body.request_id:"";
+  let demoMeta:Record<string,unknown>|undefined;
+
+  if(body.mode==="demo"){
+    const demoKey=String(process.env.GEOMACRO_DEMO_API_KEY??"").trim();
+    if(!/^gmk_live_[0-9a-f]{64}$/.test(demoKey))
+      return bad("DEMO_KEY_NOT_CONFIGURED",503);
+    const quota=consumeDemoQuota(request);
+    if(!quota.allowed)
+      return bad("FREE_DEMO_LIMIT_REACHED_USE_PRICING_OR_X402",429);
+    authorization=`Bearer ${demoKey}`;
+    requestId=`demo-${randomUUID()}`;
+    demoMeta={
+      demo_mode:true,
+      free_calls_remaining:quota.remaining,
+      daily_limit:DEMO_DAILY_LIMIT,
+      upgrade_url:"https://geomacro.live/pricing",
+      mcp_package:"geomacro-risk-gate-mcp",
+    };
+  }else{
+    if(!/^Bearer gmk_live_[0-9a-f]{64}$/.test(authorization))
+      return bad("CUSTOMER_PAID_API_KEY_REQUIRED",401);
+    if(requestId.length<1||requestId.length>256)
+      return bad("INVALID_RISK_GATE_REQUEST",400);
+  }
+
   const url=new URL(request.url);
   const origin=String(process.env.GEOMACRO_CONTROL_PLANE_URL??FALLBACK).replace(/\/+$/u,"");
   if(!/^https:\/\/[A-Za-z0-9._-]+(?::443)?$/u.test(origin)||
@@ -114,7 +157,8 @@ export async function forwardDirectRiskGate(request:Request,
   try{
     const upstream=await fetcher(origin+"/v1/store/risk-gate",{
       method:"POST",redirect:"manual",headers:{"content-type":"application/json",authorization},
-      body:JSON.stringify({...body,country_iso3:countryIso3,category,tier,policy:body.policy??DEFAULT_POLICY}),signal:AbortSignal.timeout(5000),
+      body:JSON.stringify({...body,mode:undefined,request_id:requestId,country_iso3:countryIso3,category,tier,policy:body.policy??DEFAULT_POLICY}),
+      signal:AbortSignal.timeout(5000),
     });
     if(upstream.status>=300&&upstream.status<400)throw Error("REDIRECT_FORBIDDEN");
     const responseText=await upstream.text();
@@ -128,7 +172,11 @@ export async function forwardDirectRiskGate(request:Request,
       const trusted=await resolveDecisionKey(origin,fetcher);
       if(!validateSignedStoreDecision(value,trusted.key,trusted.id))throw Error("RISK_GATE_SIGNATURE_INVALID");
     }
-    return Response.json({...value,decision_support_notice:DECISION_SUPPORT_NOTICE},{status:upstream.status,headers:HEADERS});
+    return Response.json(
+      demoMeta?{...value,_demo:demoMeta,decision_support_notice:DECISION_SUPPORT_NOTICE}:
+        {...value,decision_support_notice:DECISION_SUPPORT_NOTICE},
+      {status:upstream.status,headers:HEADERS},
+    );
   }catch{
     return bad("RISK_GATE_D1_TRANSPORT_UNAVAILABLE",503);
   }
