@@ -3,7 +3,7 @@ import path from "node:path";
 
 const SITE_URL = "https://geomacro.live/";
 const HOST = "geomacro.live";
-const INDEXNOW_KEY = "c8f4a2e91b7d403685e2a19c7d3b4e0f";
+const INDEXNOW_KEY = "e8a4f2c9b1d7403e8f6a5c2d9b4e1a70";
 
 function extractSitemapUrls(xmlPath) {
   const xml = fs.readFileSync(xmlPath, "utf8");
@@ -62,6 +62,20 @@ async function fetchGscAnalytics() {
   return { ok: qRes.ok && pRes.ok, start, end, top_queries: queries, top_pages: pages, striking_distance: strikingDistance };
 }
 
+async function submitBingUrlBatch(urls) {
+  const apiKey = process.env.BING_WEBMASTER_API_KEY;
+  if (!apiKey) return { skipped: true, reason: "BING_API_KEY_NOT_SET" };
+  if (!urls.length) return { skipped: true, reason: "NO_URLS" };
+  const url = `https://ssl.bing.com/webmaster/api.svc/json/SubmitUrlBatch?apikey=${encodeURIComponent(apiKey)}`;
+  const batch = urls.slice(0, 500);
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: JSON.stringify({ siteUrl: SITE_URL, urlList: batch }),
+  });
+  return { ok: res.ok, status: res.status, submitted: batch.length };
+}
+
 async function fetchBingAnalytics() {
   const apiKey = process.env.BING_WEBMASTER_API_KEY;
   if (!apiKey) return { skipped: true, reason: "BING_API_KEY_NOT_SET" };
@@ -82,6 +96,7 @@ const report = {
   generated_at: new Date().toISOString(),
   sitemap_urls: urls.length,
   indexnow: dryRun ? { dry_run: true, urls: urls.length } : await submitIndexNow(urls),
+  bing_submit: dryRun ? { dry_run: true, urls: Math.min(urls.length, 500) } : await submitBingUrlBatch(urls),
   gsc: dryRun ? { dry_run: true } : await fetchGscAnalytics(),
   bing: dryRun ? { dry_run: true } : await fetchBingAnalytics(),
 };
@@ -91,6 +106,7 @@ fs.writeFileSync(outPath, JSON.stringify(report, null, 2));
 console.log(JSON.stringify({
   sitemap_urls: report.sitemap_urls,
   indexnow: report.indexnow,
+  bing_submit: report.bing_submit,
   gsc_ok: report.gsc.ok ?? report.gsc.skipped ?? false,
   gsc_queries: report.gsc.top_queries?.length ?? 0,
   bing_ok: report.bing.ok ?? report.bing.skipped ?? false,
