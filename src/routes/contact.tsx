@@ -32,7 +32,7 @@ function ContactPage() {
     <EditorialPage
       eyebrow={"Contact"}
       title={"Let’s talk about your workflow."}
-      intro={"Pilots, OEM distribution, strategic inquiries and technical support: contact@geomacro.live."}
+      intro={"Sales, support and integration enquiries: contact@geomacro.live (14-day pilots, $0 upfront OEM, M&A & technical support)."}
       items={[
         {
           title: "Product & launch access",
