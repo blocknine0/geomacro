@@ -1953,7 +1953,7 @@
   },
   "approved_nav_and_faq_page_20261216": {
     "approval": "Founder explicitly directed promoting Risk Gate, Docs, Ecosystem out of Explore and adding a simple /faq Q&A page on 2026-12-16.",
-    "approved_source_commit": "b00c3db5c2237729c38c055dd808119af72d4709",
+    "approved_source_commit": "e92d696256edbae07caa35d351d24770049ed0df",
     "approved_paths": [
       "src/components/site-shell.tsx",
       "src/routes/faq.tsx",
