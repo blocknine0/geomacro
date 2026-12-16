@@ -24,6 +24,7 @@ import { Route as DataApiRouteImport } from './routes/data-api'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as EcosystemRouteImport } from './routes/ecosystem'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as GlobalRiskRouteImport } from './routes/global-risk'
 import { Route as InstitutionalRouteImport } from './routes/institutional'
@@ -187,6 +188,11 @@ const DocsRoute = DocsRouteImport.update({
 const EcosystemRoute = EcosystemRouteImport.update({
   id: '/ecosystem',
   path: '/ecosystem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeedRoute = FeedRouteImport.update({
@@ -674,6 +680,7 @@ export interface FileRoutesByFullPath {
   '/demo': typeof DemoRoute
   '/docs': typeof DocsRoute
   '/ecosystem': typeof EcosystemRoute
+  '/faq': typeof FaqRoute
   '/feed': typeof FeedRoute
   '/global-risk': typeof GlobalRiskRoute
   '/institutional': typeof InstitutionalRoute
@@ -780,6 +787,7 @@ export interface FileRoutesByTo {
   '/demo': typeof DemoRoute
   '/docs': typeof DocsRoute
   '/ecosystem': typeof EcosystemRoute
+  '/faq': typeof FaqRoute
   '/feed': typeof FeedRoute
   '/global-risk': typeof GlobalRiskRoute
   '/institutional': typeof InstitutionalRoute
@@ -887,6 +895,7 @@ export interface FileRoutesById {
   '/demo': typeof DemoRoute
   '/docs': typeof DocsRoute
   '/ecosystem': typeof EcosystemRoute
+  '/faq': typeof FaqRoute
   '/feed': typeof FeedRoute
   '/global-risk': typeof GlobalRiskRoute
   '/institutional': typeof InstitutionalRoute
@@ -995,6 +1004,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/docs'
     | '/ecosystem'
+    | '/faq'
     | '/feed'
     | '/global-risk'
     | '/institutional'
@@ -1101,6 +1111,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/docs'
     | '/ecosystem'
+    | '/faq'
     | '/feed'
     | '/global-risk'
     | '/institutional'
@@ -1207,6 +1218,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/docs'
     | '/ecosystem'
+    | '/faq'
     | '/feed'
     | '/global-risk'
     | '/institutional'
@@ -1314,6 +1326,7 @@ export interface RootRouteChildren {
   DemoRoute: typeof DemoRoute
   DocsRoute: typeof DocsRoute
   EcosystemRoute: typeof EcosystemRoute
+  FaqRoute: typeof FaqRoute
   FeedRoute: typeof FeedRoute
   GlobalRiskRoute: typeof GlobalRiskRoute
   InstitutionalRoute: typeof InstitutionalRoute
@@ -1510,6 +1523,13 @@ declare module '@tanstack/react-router' {
       path: '/ecosystem'
       fullPath: '/ecosystem'
       preLoaderRoute: typeof EcosystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/feed': {
@@ -2154,6 +2174,7 @@ const rootRouteChildren: RootRouteChildren = {
   DemoRoute: DemoRoute,
   DocsRoute: DocsRoute,
   EcosystemRoute: EcosystemRoute,
+  FaqRoute: FaqRoute,
   FeedRoute: FeedRoute,
   GlobalRiskRoute: GlobalRiskRoute,
   InstitutionalRoute: InstitutionalRoute,
