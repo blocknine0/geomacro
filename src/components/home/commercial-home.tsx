@@ -36,7 +36,7 @@ export function CommercialHome() {
               <span className="text-primary">Know what matters.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-              <strong className="font-medium text-foreground">Pre-execution risk gating for payments, treasury, and supply chains.</strong>{" "}
+              <strong className="font-medium text-foreground">Geomacro is a global intelligence platform.</strong> Pre-execution risk gating for payments, treasury, and supply chains.{" "}
               One API or MCP call scores Geopolitics, Macro / FX, and Critical Minerals across 110+ countries in 35 ms, returning PASS, REDUCE_LIMIT, or PAUSE with an Ed25519 receipt.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -44,6 +44,9 @@ export function CommercialHome() {
                 <Link to="/risk-gate">
                   Try Free Risk Gate (3/day) <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/intelligence">Explore intelligence</Link>
               </Button>
               <Button asChild size="lg" variant="outline">
                 <Link to="/pricing">View products &amp; prices</Link>

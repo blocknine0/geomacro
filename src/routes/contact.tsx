@@ -31,14 +31,14 @@ function ContactPage() {
   return (
     <EditorialPage
       eyebrow={"Contact"}
-      title={"Direct founder channel."}
+      title={"Let’s talk about your workflow."}
       intro={"Pilots, OEM distribution, strategic inquiries and technical support: contact@geomacro.live."}
       items={[
         {
-          title: "14-Day Treasury Pilot",
-          text: "5,000 unified credits with Ed25519 receipts and no recurring subscription.",
+          title: "Product & launch access",
+          text: "Tell us which product, geography and delivery format you need, or request a 14-Day Treasury Pilot (5,000 unified credits, Ed25519 receipts).",
           href: "mailto:contact@geomacro.live?subject=GeoMacro%2014-Day%20Pilot",
-          label: "Request pilot access",
+          label: "Request pilot or launch access",
         },
         {
           title: "OEM & Revenue-Share Partnerships",
@@ -53,10 +53,10 @@ function ContactPage() {
           label: "Email founder",
         },
         {
-          title: "API, MCP & Support",
-          text: "Integration assistance for REST, geomacro-risk-gate-mcp or x402 v2 settlement.",
+          title: "Support",
+          text: "Include the page, time and issue you saw so we can investigate. Covers REST, geomacro-risk-gate-mcp and x402 v2.",
           href: "mailto:contact@geomacro.live?subject=GeoMacro%20Integration%20Support",
-          label: "Email engineering support",
+          label: "Email support",
         },
       ]}
       note={
