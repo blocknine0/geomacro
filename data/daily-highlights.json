@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-16T11:41:24.670Z",
+  "generated_at": "2026-12-16T12:01:26.663Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -63,6 +63,44 @@
       "observed_release_count": 1,
       "sources_credited": [
         "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-379048c1",
+      "category": "rare_earth",
+      "title": "Geomacro finds Canada: invested in clean energy, innovation and Indigenous-led initiative in Newfoundland and Labrador · Canada",
+      "why_it_matters": "Government actions on critical minerals may alter supply-chain diversification and strategic access; this is not a verified disruption or price forecast.",
+      "what_changed": "Canada invested in clean energy, innovation and Indigenous-led initiative in Newfoundland and Labrador. Country or region mentioned: Canada.",
+      "geography": "Canada",
+      "development_type": "funding",
+      "topic": "critical-minerals policy",
+      "published_at": "2026-12-15",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Natural Resources Canada"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-521f2a4b",
+      "category": "rare_earth",
+      "title": "Geomacro finds Canada: invested in critical minerals recovery from historic mine sites in New Brunswick · Canada",
+      "why_it_matters": "Government actions on critical minerals may alter supply-chain diversification and strategic access; this is not a verified disruption or price forecast.",
+      "what_changed": "Canada invested in critical minerals recovery from historic mine sites in New Brunswick. Country or region mentioned: Canada.",
+      "geography": "Canada",
+      "development_type": "funding",
+      "topic": "critical-minerals policy",
+      "published_at": "2026-12-15",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Natural Resources Canada"
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,

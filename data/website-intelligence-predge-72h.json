@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-16T11:41:24.670Z",
+  "checked_at": "2026-12-16T12:01:26.663Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -15,10 +15,10 @@
   "item_count": 600,
   "counts": {
     "geopolitics": 341,
-    "macro": 207,
-    "rare_earth": 52
+    "macro": 205,
+    "rare_earth": 54
   },
-  "source_native_ids_sha256": "3e8407594b5091f87c8aa5e644f87e01a8bf11f421b5c92b22be1a84e4365921",
+  "source_native_ids_sha256": "99c8d791c391b7af9172d7a6bd8f5acf64545fe69e45d7cb4a6a8b429c52a05d",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -9913,6 +9913,44 @@
       "severity": null
     },
     {
+      "id": "rare_earth-379048c1",
+      "category": "rare_earth",
+      "title": "Geomacro finds Canada: invested in clean energy, innovation and Indigenous-led initiative in Newfoundland and Labrador · Canada",
+      "why_it_matters": "Government actions on critical minerals may alter supply-chain diversification and strategic access; this is not a verified disruption or price forecast.",
+      "what_changed": "Canada invested in clean energy, innovation and Indigenous-led initiative in Newfoundland and Labrador. Country or region mentioned: Canada.",
+      "geography": "Canada",
+      "development_type": "funding",
+      "topic": "critical-minerals policy",
+      "published_at": "2026-12-15",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Natural Resources Canada"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-521f2a4b",
+      "category": "rare_earth",
+      "title": "Geomacro finds Canada: invested in critical minerals recovery from historic mine sites in New Brunswick · Canada",
+      "why_it_matters": "Government actions on critical minerals may alter supply-chain diversification and strategic access; this is not a verified disruption or price forecast.",
+      "what_changed": "Canada invested in critical minerals recovery from historic mine sites in New Brunswick. Country or region mentioned: Canada.",
+      "geography": "Canada",
+      "development_type": "funding",
+      "topic": "critical-minerals policy",
+      "published_at": "2026-12-15",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Natural Resources Canada"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
       "id": "geopolitics-1db9f0c2",
       "category": "geopolitics",
       "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Lebanon (LBN)",
@@ -12570,48 +12608,6 @@
       "event_action": "Reported Increase",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-14T15:02:38.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-1679266e",
-      "category": "macro",
-      "title": "GeoMacro Macro/FX Brief · Inflation And Prices — Germany (DEU)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported increase by national statistical and fiscal authorities, affecting inflation and prices in Germany; direction is easing (easing or restoration pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: easing inflation and prices pressure in Germany → Downstream effect: local funding, settlement and import costs may shift → Price impact channel: EUR/USD and Germany sovereign spreads. Action Posture: CONTINUE.",
-      "topic": "inflation and prices",
-      "geography": "Germany",
-      "country_iso3": "DEU",
-      "corridor": null,
-      "event_direction": "easing",
-      "event_action": "Reported Increase",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-14T15:01:13.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-196808b4",
-      "category": "macro",
-      "title": "GeoMacro Macro/FX Brief · Inflation And Prices — Germany (DEU)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported increase by national statistical and fiscal authorities, affecting inflation and prices in Germany; direction is easing (easing or restoration pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: easing inflation and prices pressure in Germany → Downstream effect: local funding, settlement and import costs may shift → Price impact channel: EUR/USD and Germany sovereign spreads. Action Posture: CONTINUE.",
-      "topic": "inflation and prices",
-      "geography": "Germany",
-      "country_iso3": "DEU",
-      "corridor": null,
-      "event_direction": "easing",
-      "event_action": "Reported Increase",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-14T15:01:13.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],

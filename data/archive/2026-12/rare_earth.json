@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "rare_earth",
-  "updated_at": "2026-12-16T11:41:24.670Z",
+  "updated_at": "2026-12-16T12:01:26.663Z",
   "signals": [
     {
       "id": "rare_earth-bf470b09",
@@ -673,6 +673,44 @@
       "observed_release_count": 1,
       "sources_credited": [],
       "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-379048c1",
+      "category": "rare_earth",
+      "title": "Geomacro finds Canada: invested in clean energy, innovation and Indigenous-led initiative in Newfoundland and Labrador · Canada",
+      "why_it_matters": "Government actions on critical minerals may alter supply-chain diversification and strategic access; this is not a verified disruption or price forecast.",
+      "what_changed": "Canada invested in clean energy, innovation and Indigenous-led initiative in Newfoundland and Labrador. Country or region mentioned: Canada.",
+      "geography": "Canada",
+      "development_type": "funding",
+      "topic": "critical-minerals policy",
+      "published_at": "2026-12-15",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Natural Resources Canada"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-521f2a4b",
+      "category": "rare_earth",
+      "title": "Geomacro finds Canada: invested in critical minerals recovery from historic mine sites in New Brunswick · Canada",
+      "why_it_matters": "Government actions on critical minerals may alter supply-chain diversification and strategic access; this is not a verified disruption or price forecast.",
+      "what_changed": "Canada invested in critical minerals recovery from historic mine sites in New Brunswick. Country or region mentioned: Canada.",
+      "geography": "Canada",
+      "development_type": "funding",
+      "topic": "critical-minerals policy",
+      "published_at": "2026-12-15",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Natural Resources Canada"
+      ],
+      "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
     },
