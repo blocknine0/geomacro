@@ -289,6 +289,10 @@
       "classification": "PRODUCTION",
       "status": "LIVE"
     },
+    "/countries/$iso3": {
+      "classification": "PRODUCTION",
+      "status": "Live Hot 100 programmatic SEO country risk gate pages"
+    },
     "/dashboard": {
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
@@ -318,6 +322,10 @@
       "status": "LIVE"
     },
     "/event/$eventId": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/faq": {
       "classification": "PRODUCTION",
       "status": "LIVE"
     },
@@ -381,6 +389,14 @@
       "classification": "PRODUCTION",
       "status": "LIVE"
     },
+    "/security": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/status": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
     "/tameion": {
       "classification": "REMOVE",
       "status": "REMOVED"
@@ -404,18 +420,6 @@
     "/v2/partner/predge/paid-risk-gate": {
       "classification": "PRODUCTION",
       "status": "PRIVATE_PILOT"
-    },
-    "/countries/$iso3": {
-      "classification": "PRODUCTION",
-      "status": "Live Hot 100 programmatic SEO country risk gate pages"
-    },
-    "/security": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
-    },
-    "/status": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
     }
   }
 }
