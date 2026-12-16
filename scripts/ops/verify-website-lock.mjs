@@ -143,6 +143,7 @@ const changed = new Set([
 // Founder-approved low-barrier presentation is allowed ONLY at immutable blob
 // identities from its explicit authorizing commit; subsequent edits fail closed.
 const approvedPricing = [
+  config.approved_nav_and_faq_page_20261216,
   config.approved_low_barrier_pricing_20261031,
   config.approved_unified_store_api_20261031,
   config.approved_geomacro_api_branding_20261031,

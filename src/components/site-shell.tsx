@@ -24,18 +24,19 @@ import {
 
 const PRIMARY_NAV = [
   { to: "/", label: "Home" },
+  { to: "/risk-gate", label: "Risk Gate" },
   { to: "/intelligence", label: "Intelligence" },
-  { to: "/ask-geomacro", label: "Ask Geomacro" },
-  { to: "/pricing", label: "Store & API" },
+  { to: "/ask-geomacro", label: "Ask" },
+  { to: "/docs", label: "Docs" },
+  { to: "/ecosystem", label: "Ecosystem" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/faq", label: "Q&A" },
 ] as const;
 
 const EXPLORE_NAV = [
+  { to: "/blog", label: "Proof & Blog", description: "Timestamped Risk Gate proof and buyer comparison" },
   { to: "/institutional", label: "For teams", description: "Risk, treasury and supply-chain workflows" },
-  { to: "/corridors", label: "Corridors & Minerals", description: "Live chokepoints, critical minerals & catalyst calendar" },
-  { to: "/ecosystem", label: "Ecosystem & Partnerships", description: "Verified directories, MCP registries and integrations" },
-  { to: "/blog", label: "Daily Proof & Blog", description: "Timestamped Risk Gate proof and buyer comparison" },
   { to: "/research", label: "Research & Evidence", description: "Methodology, coverage evidence and limitations" },
-  { to: "/docs", label: "Documentation", description: "Product architecture and technical reference" },
   { to: "/about", label: "About & Trust", description: "Product boundaries, privacy and trust disclosures" },
   { to: "/roadmap", label: "Roadmap", description: "Live, Private Pilot and future commercial capabilities" },
 ] as const;
@@ -300,7 +301,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   <Link to="/" className="hover:text-foreground">Home</Link>
                   <Link to="/intelligence" className="hover:text-foreground">Intelligence</Link>
                   <Link to="/ask-geomacro" className="hover:text-foreground">Ask Geomacro</Link>
+                  <Link to="/risk-gate" className="hover:text-foreground">Risk Gate</Link>
                   <Link to="/pricing" className="hover:text-foreground">Store & API</Link>
+                  <Link to="/faq" className="hover:text-foreground">Q&amp;A</Link>
                 </div>
               </div>
               <div>
