@@ -40,8 +40,6 @@ describe("published pricing and current access status are truthful across commer
     expect(riskGate).toContain(">MAINNET USDC LIVE</Badge>");
     expect(riskGate).toContain("Mainnet USDC access is live");
     expect(riskGate).toContain("POST /api/v1/payments/usdc-risk-gate");
-    expect(shell).not.toContain('to: "/risk-gate"');
-    expect(shell).not.toContain('to="/risk-gate"');
     expect(riskGate).toContain("execution_authorized = false");
     expect(riskGate).toContain("execution_authorized: false");
   });

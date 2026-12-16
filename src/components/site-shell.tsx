@@ -29,7 +29,7 @@ const PRIMARY_NAV = [
   { to: "/ask-geomacro", label: "Ask" },
   { to: "/docs", label: "Docs" },
   { to: "/ecosystem", label: "Ecosystem" },
-  { to: "/pricing", label: "Pricing" },
+  { to: "/pricing", label: "Store & API" },
   { to: "/faq", label: "Q&A" },
 ] as const;
 
