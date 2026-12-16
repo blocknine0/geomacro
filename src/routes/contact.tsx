@@ -36,7 +36,7 @@ function ContactPage() {
       items={[
         {
           title: "Product & launch access",
-          text: "Tell us which product, geography and delivery format you need, or request a 14-Day Treasury Pilot (5,000 unified credits, Ed25519 receipts).",
+          text: "Tell us which product, geography and delivery format you need. Request a 14-Day Treasury Pilot (5,000 unified credits, Ed25519 receipts).",
           href: "mailto:contact@geomacro.live?subject=GeoMacro%2014-Day%20Pilot",
           label: "Request pilot or launch access",
         },
