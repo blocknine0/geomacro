@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
+vi.mock("./groq.server", () => ({ groqClassifyJson: vi.fn(async () => null) }));
+
 vi.mock("./ask-geomacro-core.server", () => ({
   ASK_GEOMACRO_MAX_LENGTH: 1200,
   parseAskGeomacroInput: vi.fn(({ question }: { question: string }) => {
