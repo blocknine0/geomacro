@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "macro",
-  "updated_at": "2026-12-15T23:32:47.934Z",
+  "updated_at": "2026-12-16T03:14:27.189Z",
   "signals": [
     {
       "id": "macro-326f03ff",
@@ -1469,6 +1469,25 @@
       "observed_release_count": 1,
       "sources_credited": [],
       "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "macro-e9babf84",
+      "category": "macro",
+      "title": "Geomacro finds Statistics Canada published consumer-price figures for November 2026 · Canada",
+      "why_it_matters": "Price developments can affect purchasing power, central-bank decisions and currency-risk context; verify the actual published figures before quantifying impact.",
+      "what_changed": "Statistics Canada published consumer-price figures for November 2026. The available metadata does not establish the numerical value or change. Country or region mentioned: Canada.",
+      "geography": "Canada",
+      "development_type": "price data",
+      "topic": "inflation and prices",
+      "published_at": "2026-12-14",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Statistics Canada"
+      ],
+      "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
     },

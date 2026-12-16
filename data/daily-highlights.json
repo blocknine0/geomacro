@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-15T23:54:26.092Z",
+  "generated_at": "2026-12-16T03:14:27.189Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -100,6 +100,25 @@
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "macro-e9babf84",
+      "category": "macro",
+      "title": "Geomacro finds Statistics Canada published consumer-price figures for November 2026 · Canada",
+      "why_it_matters": "Price developments can affect purchasing power, central-bank decisions and currency-risk context; verify the actual published figures before quantifying impact.",
+      "what_changed": "Statistics Canada published consumer-price figures for November 2026. The available metadata does not establish the numerical value or change. Country or region mentioned: Canada.",
+      "geography": "Canada",
+      "development_type": "price data",
+      "topic": "inflation and prices",
+      "published_at": "2026-12-14",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Statistics Canada"
+      ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
@@ -460,44 +479,6 @@
       "observed_release_count": 1,
       "sources_credited": [
         "U.S. Securities and Exchange Commission"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-25f7215d",
-      "category": "macro",
-      "title": "Geomacro finds Speech At the International Monetary: funded and Central Bank of Brazil Conference “A Quarter Century of Inflation Targeting in Latin America: Progress, Challenges, and the Road Ahead,” Bras&iacute;lia, Brazil · Brazil",
-      "why_it_matters": "A monetary-policy release can influence financing conditions and FX expectations; no specific rate direction or market outcome is inferred from this signal.",
-      "what_changed": "Speech At the International Monetary funded and Central Bank of Brazil Conference “A Quarter Century of Inflation Targeting in Latin America: Progress, Challenges, and the Road Ahead,” Bras&iacute;lia, Brazil. Country or region mentioned: Brazil.",
-      "geography": "Brazil",
-      "development_type": "monetary policy",
-      "topic": "monetary policy",
-      "published_at": "2026-11-19T14:25:00.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Federal Reserve Board"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "rare_earth-5d0b9c27",
-      "category": "rare_earth",
-      "title": "Geomacro finds Canada: invested in critical mineral mining in the Yukon · Canada",
-      "why_it_matters": "Government actions on critical minerals may alter supply-chain diversification and strategic access; this is not a verified disruption or price forecast.",
-      "what_changed": "Canada invested in critical mineral mining in the Yukon. Country or region mentioned: Canada.",
-      "geography": "Canada",
-      "development_type": "funding",
-      "topic": "critical-minerals policy",
-      "published_at": "2026-11-16",
-      "date_precision": "day",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Natural Resources Canada"
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
