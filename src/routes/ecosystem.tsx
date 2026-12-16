@@ -24,15 +24,14 @@ const LIVE_LISTINGS = [
   { name: "MCPCost Live Probe", role: "HTTP 200 · 13 Tools Verified", href: "https://geomacro.live/api/mcp" },
   { name: "MCPServers.org", role: "13-Tool MCP Server Listing", href: "https://mcpservers.org/servers/geomacro-live-risk-gate" },
   { name: "Moltbook Agent Network", role: "Verified Agent @geomacroriskgate", href: "https://www.moltbook.com/u/geomacroriskgate" },
+  { name: "CSA STAR Level 1 Registry", role: "CAIQ v4.1.0 Listed · Dec 14, 2026", href: "https://cloudsecurityalliance.org/star/registry" },
   { name: "OpenSSF Scorecard (7.4/10)", role: "10/10 SAST, Fuzzing, Vulnerabilities & Dangerous-Workflow", href: "https://scorecard.dev/viewer/?uri=github.com/blocknine0/geomacro" },
-  { name: "Quicksilver Valid8 (#10)", role: "Top-10 Global Rank · 100 Healthy · 100% Uptime · 35 ms", href: "https://quicksilveralgo.com/valid8/leaderboard" },
   { name: "Stork.AI MCP Directory", role: "Verified Liveness · 13 Tools · streamable-http", href: "https://geomacro.live/api/mcp" },
 ];
 
 const IN_REVIEW = [
   { name: "Alchemy Dapp Store", status: "Submitted · Base & Polygon" },
   { name: "awesome-x402 Directory", status: "PR #1 Open" },
-  { name: "CSA STAR Level 1 Registry", status: "CAIQ v4.1.0 Listed · Dec 14, 2026" },
   { name: "OKX.AI A2MCP Marketplace (#16453)", status: "QA Review · X Layer $0.05" },
   { name: "Open-402 Verified Registry", status: "PR #96 Open · agent.json v1.4 Live" },
 ];
