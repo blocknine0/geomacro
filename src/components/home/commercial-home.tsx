@@ -36,27 +36,25 @@ export function CommercialHome() {
               <span className="text-primary">Know what matters.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-              <strong className="font-medium text-foreground">Geomacro is a global intelligence platform.</strong>{" "}
-              We explain what changed in Geopolitics, Macro / FX and Critical Minerals,
-              why it matters and what to watch next.
-            </p>
-            <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">
-              Read the context. Ask a question. Get structured data for your application or AI agent.
+              <strong className="font-medium text-foreground">Pre-execution risk gating for payments, treasury, and supply chains.</strong>{" "}
+              One API or MCP call scores Geopolitics, Macro / FX, and Critical Minerals across 110+ countries in 35 ms, returning PASS, REDUCE_LIMIT, or PAUSE with an Ed25519 receipt.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link to="/intelligence">
-                  Explore intelligence <ArrowRight className="ml-2 h-4 w-4" />
+                <Link to="/risk-gate">
+                  Try Free Risk Gate (3/day) <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
                 <Link to="/pricing">View products &amp; prices</Link>
               </Button>
+              <Button asChild size="lg" variant="ghost">
+                <Link to="/faq">Q&amp;A</Link>
+              </Button>
             </div>
             <p className="mt-5 text-xs text-muted-foreground">
-              For research, treasury and supply-chain decisions.
+              Circle Alliance Partner · 880+ npm week-1 pulls · OpenSSF 7.4/10 · CSA STAR L1 · 5 EVM Chains
             </p>
-            <p className="mt-3 text-xs text-muted-foreground">Free to explore · No account needed · $0 on insufficient evidence</p>
             <div className="mt-3 flex flex-wrap gap-4 text-xs">
               <Link to="/blog" className="font-medium text-primary hover:underline">Daily Real Proof &amp; Comparison →</Link>
               <Link to="/ecosystem" className="font-medium text-primary hover:underline">Verified Ecosystem →</Link>
@@ -186,7 +184,7 @@ export function CommercialHome() {
             <Link to="/pricing" className="gm-heading-link">The same intelligence. Structured for your workflow.</Link>
           </h2>
           <p className="mt-3 text-sm text-muted-foreground">
-            Prepaid Risk Gate packs and direct pay-per-call USDC access on Arc, Base, and Polygon are available on our pricing page.
+            Prepaid Risk Gate packs and direct pay-per-call USDC access on Arc, Base, and Polygon are available on our pricing page. X Layer and BNB Smart Chain (USDT/USDC) are also live.
           </p>
         </div>
         <Link to="/pricing" className="gm-text-link">

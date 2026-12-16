@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: "Is GeoMacro verified and live today?",
-    a: "Yes. GeoMacro is a Circle Alliance Partner, listed on the Circle Agent Marketplace, has 880+ week-one npm installs on geomacro-risk-gate-mcp, ranks #10 out of 40,682 endpoints on Quicksilver Valid8 (100% uptime, 35 ms latency), and holds OpenSSF Scorecard 7.4/10 and CSA STAR Level 1.",
+    a: "Yes. GeoMacro is a Circle Alliance Partner, listed on the Circle Agent Marketplace, has 880+ week-one npm installs on geomacro-risk-gate-mcp, and holds OpenSSF Scorecard 7.4/10 and CSA STAR Level 1.",
   },
   {
     q: "Who runs GeoMacro, and are you open to partnerships or acquisition?",

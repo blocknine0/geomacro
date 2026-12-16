@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { EditorialPage } from "@/components/editorial-page";
-const TITLE = "Contact Geomacro · Sales, Support, Integrations & Partnerships";
+
+const TITLE = "Contact Geomacro · Pilots, OEM Partnerships, M&A & Support";
 const DESCRIPTION =
-  "Contact Geomacro for commercial access, customer support, institutional risk workflows, API integrations and strategic partnerships.";
+  "Contact Geomacro for 14-day Risk Gate pilots, $0 upfront OEM and revenue-share partnerships, strategic M&A inquiries, and API/MCP integration support.";
 const URL = "https://geomacro.live/contact";
+
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
@@ -29,38 +31,32 @@ function ContactPage() {
   return (
     <EditorialPage
       eyebrow={"Contact"}
-      title={"Let’s talk about your workflow."}
-      intro={"Sales, support and integration enquiries: contact@geomacro.live."}
+      title={"Direct founder channel."}
+      intro={"Pilots, OEM distribution, strategic inquiries and technical support: contact@geomacro.live."}
       items={[
         {
-          title: "Product & launch access",
-          text: "Tell us which product, geography and delivery format you need.",
-          href: "mailto:contact@geomacro.live?subject=Geomacro%20launch%20access",
-          label: "Email product enquiries",
+          title: "14-Day Treasury Pilot",
+          text: "5,000 unified credits with Ed25519 receipts and no recurring subscription.",
+          href: "mailto:contact@geomacro.live?subject=GeoMacro%2014-Day%20Pilot",
+          label: "Request pilot access",
         },
         {
-          title: "API & agents",
-          text: "Share the application or agent workflow you are building, and the Store & API product you need.",
-          href: "mailto:contact@geomacro.live?subject=Geomacro%20integration",
-          label: "Email integrations",
+          title: "OEM & Revenue-Share Partnerships",
+          text: "$0 upfront integration for compliance, AML, stablecoin and supply-chain platforms.",
+          href: "mailto:contact@geomacro.live?subject=GeoMacro%20OEM%20Partnership",
+          label: "Discuss OEM partnership",
         },
         {
-          title: "Support",
-          text: "Include the page, time and issue you saw so we can investigate.",
-          href: "mailto:contact@geomacro.live?subject=Geomacro%20support",
-          label: "Email support",
+          title: "Strategic & M&A Inquiries",
+          text: "Direct founder conversation regarding strategic acquisition or full IP licensing.",
+          href: "mailto:contact@geomacro.live?subject=GeoMacro%20Strategic%20Inquiry",
+          label: "Email founder",
         },
         {
-          title: "Strategic acquisition & IP licensing",
-          text: "Discuss full asset and IP acquisition, white-label deployment, or strategic distribution partnerships.",
-          href: "mailto:pallab@geomacro.live?subject=Geomacro%20Strategic%20Acquisition%20%2F%20IP%20Licensing",
-          label: "Email founder directly",
-        },
-        {
-          title: "Partnerships",
-          text: "Discuss research, distribution or a concrete collaboration.",
-          href: "mailto:contact@geomacro.live?subject=Geomacro%20partnership",
-          label: "Email partnerships",
+          title: "API, MCP & Support",
+          text: "Integration assistance for REST, geomacro-risk-gate-mcp or x402 v2 settlement.",
+          href: "mailto:contact@geomacro.live?subject=GeoMacro%20Integration%20Support",
+          label: "Email engineering support",
         },
       ]}
       note={
