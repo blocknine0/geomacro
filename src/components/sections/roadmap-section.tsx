@@ -4,7 +4,7 @@ export function RoadmapSection() {
   return (
     <EditorialPage
       eyebrow="Roadmap"
-      title="Live in production. Built to scale."
+      title="Use it today. See what’s next."
       intro="5-chain x402 v2 Risk Gates (Base, Polygon, Arc, X Layer, BNB Smart Chain), 3-call/day free Risk Gate demo, geomacro-risk-gate-mcp@1.2.0, and 14-day Treasury Pilots are live."
       items={[
         {
