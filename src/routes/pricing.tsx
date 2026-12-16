@@ -9,7 +9,7 @@ import { GEOMACRO_LOW_BARRIER_VERSION } from "@/lib/low-barrier-pricing";
 
 const TITLE = "Store & API | Geomacro";
 const DESCRIPTION =
-  "Monthly GeoMacro Risk Gate Packs from $15, with 1,800–9,000 credits and unified Geopolitics, Macro / FX, and Critical Minerals pricing.";
+  "One-time GeoMacro Risk Gate Packs (never expire) from $15, with 1,800–9,000 credits and unified Geopolitics, Macro / FX, and Critical Minerals pricing.";
 const URL = "https://geomacro.live/pricing";
 const highlights = [
   { label: "Geopolitics", icon: Globe2 },
@@ -17,7 +17,7 @@ const highlights = [
   { label: "Critical Minerals", icon: ShieldCheck },
 ] as const;
 const PRICING_TABS = [
-  ["plans", "Monthly packs"],
+  ["plans", "One-time packs"],
   ["payment-checkout", "Payment methods"],
   ["api-endpoints", "Per-call pricing"],
   ["prepare", "Prepare a request"],
@@ -68,7 +68,7 @@ function PricingPage() {
               <span className="block text-primary">One balance. Three categories.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-              Start at $0.05 per eligible call ($0 on insufficient evidence) or fund a monthly Risk Gate Pack. Each credit is worth $0.01 USD.
+              Start at $0.05 per eligible call ($0 on insufficient evidence) or fund a one-time Risk Gate Pack (credits never expire). Each credit is worth $0.01 USD.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#plans" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
@@ -185,6 +185,31 @@ function PricingPage() {
             </div>
             <ArrowUpRight className="h-5 w-5 shrink-0 text-primary" aria-hidden />
           </Link>
+        </div>
+      </section>
+
+      <section id="pilot" className="mt-14 rounded-2xl border border-primary/30 bg-primary/5 p-6 sm:p-8">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_auto] lg:items-center">
+          <div>
+            <p className="gm-eyebrow">Fixed-Scope Pilot</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">14-Day Cross-Border Treasury Pilot</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
+              Validate pre-flight Risk Gate checks on live corridors before committing to volume. Includes 5,000 Risk Gate credits across Geopolitics, Macro / FX, and Critical Minerals, a dedicated metered API key, and Ed25519-signed decision audit logs across Base, Polygon, Arc, X Layer, and BNB Smart Chain.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-primary" aria-hidden /> 5,000 unified credits</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-primary" aria-hidden /> Ed25519 signed receipts</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-primary" aria-hidden /> No recurring subscription</span>
+            </div>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <Link to="/contact" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
+              Start 14-Day Pilot <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/risk-gate" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-5 py-3 text-sm font-medium text-foreground transition hover:bg-muted/40">
+              Try 3 free live calls
+            </Link>
+          </div>
         </div>
       </section>
 
