@@ -9,7 +9,7 @@ import { GEOMACRO_LOW_BARRIER_VERSION } from "@/lib/low-barrier-pricing";
 
 const TITLE = "Store & API | Geomacro";
 const DESCRIPTION =
-  "Monthly GeoMacro Risk Gate Packs from $15, with 1,800–9,000 credits and unified Geopolitics, Macro / FX, and Critical Minerals pricing.";
+  "One-time GeoMacro Risk Gate Packs (never expire) from $15, with 1,800–9,000 credits and unified Geopolitics, Macro / FX, and Critical Minerals pricing.";
 const URL = "https://geomacro.live/pricing";
 const highlights = [
   { label: "Geopolitics", icon: Globe2 },
@@ -17,7 +17,7 @@ const highlights = [
   { label: "Critical Minerals", icon: ShieldCheck },
 ] as const;
 const PRICING_TABS = [
-  ["plans", "Monthly packs"],
+  ["plans", "One-time packs"],
   ["payment-checkout", "Payment methods"],
   ["api-endpoints", "Per-call pricing"],
   ["prepare", "Prepare a request"],
@@ -68,7 +68,7 @@ function PricingPage() {
               <span className="block text-primary">One balance. Three categories.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-              Start at $0.05 per eligible call ($0 on insufficient evidence) or fund a monthly Risk Gate Pack. Each credit is worth $0.01 USD.
+              Start at $0.05 per eligible call ($0 on insufficient evidence) or fund a one-time Risk Gate Pack (credits never expire). Each credit is worth $0.01 USD.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#plans" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
