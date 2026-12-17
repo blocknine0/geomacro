@@ -6,7 +6,7 @@ const RISK_GATE_CATEGORIES = [
 ] as const;
 const RISK_GATE_TIERS = [
   { value: "BASIC", label: "Focused · FOCUSED · 0.05 USDC / 5 credits" },
-  { value: "STANDARD", label: "Standard · 0.05 USDC / 5 credits" },
+  { value: "STANDARD", label: "Standard · STANDARD · 0.15 USDC / 15 credits" },
   { value: "COMPLEX", label: "Complex multi-source · 0.25 USDC / 25 credits" },
 ] as const;
 /** The checker returns readiness metadata, never the paid customer payload. */

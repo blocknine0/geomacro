@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     q: "What do I actually get back from an API or MCP call?",
-    a: "You get a 0 to 100 risk score, a clear machine-readable decision (PASS, REDUCE_LIMIT, or PAUSE), and a tamper-evident Ed25519 cryptographic receipt for compliance and audit logs.",
+    a: "You get a 0 to 100 risk score, a clear machine-readable decision (CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE), and a tamper-evident Ed25519 cryptographic receipt for compliance and audit logs.",
   },
   {
     q: "Can I test it for free before paying?",

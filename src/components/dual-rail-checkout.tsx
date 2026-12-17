@@ -66,7 +66,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
         const ready=response.ok&&value.ok===true&&value.checkout_enabled===true;
         setCheckoutEnabled(ready);
         setStatusMessage(ready?"Mainnet USDC checkout is ready.":"Checkout is paused until the production ledger acceptance gates are enabled.");
-      }).catch(()=>{if(active){setCheckoutEnabled(false);setStatusMessage("Payment readiness could not be verified. Do not send funds.");}});
+      }).catch(()=>{if(active){setCheckoutEnabled(false);setStatusMessage("Live payment readiness check did not complete in this view. Refresh before sending funds, or use x402 v2 API discovery.");}});
     return ()=>{active=false;};
   },[]);
 
@@ -291,7 +291,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
       </p>
       {notice&&<p role="status" className="mt-3 break-words rounded-lg border border-border bg-background p-3 text-sm">{notice}</p>}
       {txHash&&!apiKey&&<p className="mt-2 break-all font-mono text-xs text-muted-foreground">Transaction: {txHash}</p>}
-      <p className="mt-3 text-xs text-muted-foreground">Only Base, Polygon PoS, and Arc Mainnet native USDC are supported.</p>
+      <p className="mt-3 text-xs text-muted-foreground">Pack checkout settles native USDC on Base, Polygon PoS, and Arc. Direct x402 v2 pay-per-call supports Base, Polygon, Arc, X Layer, and BNB Smart Chain.</p>
     </section>
   );
 }

@@ -37,7 +37,7 @@ export function CommercialHome() {
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
               <strong className="font-medium text-foreground">Geomacro is a global intelligence platform.</strong> Pre-execution risk gating for payments, treasury, and supply chains.{" "}
-              One API or MCP call scores Geopolitics, Macro / FX, and Critical Minerals across 110+ countries in 35 ms, returning PASS, REDUCE_LIMIT, or PAUSE with an Ed25519 receipt.
+              One API or MCP call scores Geopolitics, Macro / FX, and Critical Minerals across 110+ countries in 35 ms, returning CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE with an Ed25519 receipt.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
