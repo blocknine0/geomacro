@@ -18,7 +18,7 @@
     },
     {
       "name": "un_geneva_press_rss",
-      "url": "https://www.ungeneva.org/news-media/press-releases-list/rss.xml",
+      "url": "https://www.ungeneva.org/en/news-media/press-releases-list/rss.xml",
       "source_type": "verified_media",
       "credibility_score": 0.955,
       "risk_category": "conflict"
@@ -53,7 +53,7 @@
     },
     {
       "name": "un_geneva_meeting_summaries_rss",
-      "url": "https://www.ungeneva.org/news-media/meeting-summaries-list/rss.xml",
+      "url": "https://www.ungeneva.org/en/news-media/meeting-summaries-list/rss.xml",
       "source_type": "verified_media",
       "credibility_score": 0.955,
       "risk_category": "conflict"
@@ -81,7 +81,7 @@
     },
     {
       "name": "scmp_china_rss",
-      "url": "https://www.scmp.com/rss/4/feed",
+      "url": "https://www.scmp.com/rss/4/feed/",
       "source_type": "verified_media",
       "credibility_score": 0.82,
       "risk_category": "conflict"
@@ -95,7 +95,7 @@
     },
     {
       "name": "forexlive_rss",
-      "url": "https://www.forexlive.com/feed/news",
+      "url": "https://investinglive.com/feed/news",
       "source_type": "verified_media",
       "credibility_score": 0.685,
       "risk_category": "macro_economics"
@@ -480,7 +480,7 @@
     },
     {
       "name": "private_hot50_backup_repo8_us_bls_release",
-      "url": "https://www.bls.gov/feed/news_release/rss.xml",
+      "url": "https://www.bls.gov/feed/bls_latest.rss",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
@@ -687,7 +687,7 @@
     },
     {
       "name": "private_bc_minerals_global",
-      "url": "https://news.gov.bc.ca/ministries/mining-and-critical-minerals/feed",
+      "url": "https://news.gov.bc.ca/feed",
       "source_type": "verified_media",
       "credibility_score": 0.95,
       "risk_category": "commodities",
@@ -993,7 +993,7 @@
     },
     {
       "name": "kenya_central_bank_macro",
-      "url": "https://www.centralbank.go.ke/feed/",
+      "url": "https://centralbank.go.ke/feed/",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
@@ -1047,7 +1047,7 @@
     },
     {
       "name": "private_gap_bhs_bahamaspress",
-      "url": "https://bahamaspress.com/feed/",
+      "url": "https://www.bahamaspress.com/feed/",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
@@ -1344,7 +1344,7 @@
     },
     {
       "name": "private_kenya_bank",
-      "url": "https://www.centralbank.go.ke/feed/",
+      "url": "https://centralbank.go.ke/feed/",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
@@ -1425,7 +1425,7 @@
     },
     {
       "name": "private_repo8_can_boc_release",
-      "url": "https://www.bankofcanada.ca/feeds/media-releases/",
+      "url": "https://www.bankofcanada.ca/feed/?content_type=sparks-at-bank-article&post_type%5B0%5D=post&post_type%5B1%5D=page",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
@@ -1443,7 +1443,7 @@
     },
     {
       "name": "private_repo8_us_bls_release",
-      "url": "https://www.bls.gov/feed/news_release/rss.xml",
+      "url": "https://www.bls.gov/feed/bls_latest.rss",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
@@ -1488,7 +1488,7 @@
     },
     {
       "name": "private_hot50_failover_rus_geopolitics_un_geneva_press_rss",
-      "url": "https://www.ungeneva.org/news-media/press-releases-list/rss.xml",
+      "url": "https://www.ungeneva.org/en/news-media/press-releases-list/rss.xml",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "conflict",
