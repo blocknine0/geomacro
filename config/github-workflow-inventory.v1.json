@@ -369,6 +369,7 @@
     "signed-hot-pre-expiry-guard.yml",
     "single-original-evidence-policy-no-funds.yml",
     "single-original-machine-private-no-funds.yml",
+    "source-endpoint-self-healer.yml",
     "source-evidence-graph-auto-promotion.yml",
     "source-network-governance.yml",
     "source-network-production-audit.yml",

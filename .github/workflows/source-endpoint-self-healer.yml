@@ -1,0 +1,86 @@
+name: Source Endpoint Self-Healer
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  heal-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: "22"
+
+      - name: Probe all RSS endpoints and auto-heal verified replacements
+        run: node scripts/ops/source-endpoint-self-healer.mjs --apply --out artifacts/source-self-healer/report.json
+
+      - name: Upload watchdog report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: source-self-healer-report
+          path: artifacts/source-self-healer/report.json
+
+      - name: Open or update auto-heal PR when verified replacements exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet config/unified-rss-feed-registry.v1.json; then
+            echo "NO_REGISTRY_UPDATES"
+            exit 0
+          fi
+          BRANCH="chore/auto-heal-rss-endpoints"
+          git config user.name "geomacro-watchdog[bot]"
+          git config user.email "geomacro-watchdog[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add config/unified-rss-feed-registry.v1.json
+          HEALED_COUNT=$(node -e 'const r=JSON.parse(require("fs").readFileSync("artifacts/source-self-healer/report.json","utf8"));console.log(r.summary.auto_healed);')
+          git commit -m "chore(sources): auto-heal ${HEALED_COUNT} verified RSS endpoint(s)"
+          AUTH_HEADER=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" push --force-with-lease -u origin "$BRANCH"
+          BODY=$(node -e '
+            const r=JSON.parse(require("fs").readFileSync("artifacts/source-self-healer/report.json","utf8"));
+            const rows=r.healed.map(h=>`| \`${h.name}\` | ${h.status} | ${h.url} | ${h.replacementUrl} |`).join("\n");
+            console.log(`Automated RSS endpoint self-healer found **${r.summary.auto_healed}** verified working replacement(s).\n\n| Source | Method | Old URL | New Verified URL |\n|---|---|---|---|\n${rows}\n\nUnresolved dead endpoints: **${r.summary.dead_unresolved}**.`);
+          ')
+          EXISTING=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh pr edit "$EXISTING" --body "$BODY"
+          else
+            gh pr create --title "chore(sources): auto-heal ${HEALED_COUNT} verified RSS endpoint(s)" --body "$BODY" --head "$BRANCH" --base main
+          fi
+
+      - name: Alert or close deduplicated dead-endpoint issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DEAD_COUNT=$(node -e 'const r=JSON.parse(require("fs").readFileSync("artifacts/source-self-healer/report.json","utf8"));console.log(r.summary.dead_unresolved);')
+          TITLE="[Source Watchdog] Dead RSS Endpoints"
+          EXISTING=$(gh issue list --state open --search "in:title \"${TITLE}\"" --json number --jq '.[0].number // empty')
+          if [ "$DEAD_COUNT" -eq 0 ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue close "$EXISTING" --comment "All registered RSS endpoints resolved healthy on $(date -u +%Y-%m-%dT%H:%M:%SZ)."
+            fi
+            exit 0
+          fi
+          BODY=$(node -e '
+            const r=JSON.parse(require("fs").readFileSync("artifacts/source-self-healer/report.json","utf8"));
+            const rows=r.dead.slice(0,80).map(d=>`| \`${d.name}\` | ${d.reason} (${d.httpStatus}) | ${d.url} |`).join("\n");
+            console.log(`Checked at: ${r.checked_at}\n\nOK: **${r.summary.ok}** | Auto-healed: **${r.summary.auto_healed}** | Dead unresolved: **${r.summary.dead_unresolved}**\n\n| Source | Error | URL |\n|---|---|---|\n${rows}`);
+          ')
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
