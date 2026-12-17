@@ -27,7 +27,15 @@ export async function publishPrivateCorridorNews({
    throw Error("CORRIDOR_PRIVATE_PUBLISH_INPUT_INVALID");
  const bearer=createHmac("sha256",rootToken.trim()).update(
    "geomacro-control-plane-v1").digest("hex");
- const records=receipt.news_candidates;
+ const seenIds=new Set(),seenUrls=new Set(),cutoff=now.getTime()-(72*3600000-60000);
+ const records=receipt.news_candidates.filter(item=>{
+   const ts=Date.parse(item?.published_at);
+   if(!Number.isFinite(ts)||ts>now.getTime()||ts<cutoff)return false;
+   if(typeof item?.id!=="string"||typeof item?.article_url!=="string")return false;
+   if(seenIds.has(item.id)||seenUrls.has(item.article_url))return false;
+   seenIds.add(item.id);seenUrls.add(item.article_url);
+   return true;
+ });
  const chunks=[];
  for(let i=0;i<records.length;i+=10)chunks.push(records.slice(i,i+10));
  if(!chunks.length)chunks.push([]);
