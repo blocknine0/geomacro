@@ -2,9 +2,9 @@
 
 Geomacro is geopolitical and macro risk intelligence infrastructure for human and machine decisions.
 
-> **Current status:** Public Risk Intelligence, grounded Ask Geomacro, and x402 v2 pay-per-call Risk Gate endpoints (Base, Polygon, Arc, X Layer, and BNB Smart Chain) are **LIVE** (decision support only, `execution_authorized: false`). Paid delivery remains **fail-closed** ($0.00 charged on insufficient evidence or verification errors). Institutional SLAs and custom enterprise deployments remain controlled **Private Pilot** engagements.
+> **Current status:** Public Risk Intelligence, grounded Ask Geomacro, and x402 v2 pay-per-call Risk Gate endpoints (Base, Polygon, Arc, X Layer, and BNB Smart Chain) are **LIVE** (decision support only, `execution_authorized: false`). Paid delivery remains **fail-closed** ($0.00 charged on insufficient evidence or verification errors). Institutional SLAs and custom enterprise deployments remain controlled **Live** engagements.
 
-This documentation separates implemented capability from Private Pilot, production-gated commercial access and planned work. It does not imply an independent external security audit, production SLA or institutional deployment unless explicitly stated.
+This documentation separates implemented capability from Live, production-gated commercial access and planned work. It does not imply an independent external security audit, production SLA or institutional deployment unless explicitly stated.
 
 ---
 

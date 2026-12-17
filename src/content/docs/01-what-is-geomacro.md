@@ -9,9 +9,9 @@ flowchart TD
     EVIDENCE["Real-world evidence and data"] --> NORMALIZE["Normalize, classify and preserve provenance"]
     NORMALIZE --> STATE["Structured intelligence state"]
     STATE --> ASK["Ask Geomacro - Live"]
-    STATE --> COUNTRY["Country Risk Object - Private Pilot"]
-    STATE --> CORRIDOR["Corridor Risk Object - Private Pilot"]
-    COUNTRY --> GATE["Risk Gate - Private Pilot"]
+    STATE --> COUNTRY["Country Risk Object - Live"]
+    STATE --> CORRIDOR["Corridor Risk Object - Live"]
+    COUNTRY --> GATE["Risk Gate - Live"]
     CORRIDOR --> GATE
     GATE --> POLICY["Customer identity + permissions + policy"]
     POLICY --> ACTION["Customer-controlled action"]
@@ -19,7 +19,7 @@ flowchart TD
 
 The current public product is Risk Intelligence and Ask Geomacro. Historic index proofs are retained for audit and are not a live public product.
 
-Country and directional corridor Risk Objects plus Risk Gate are Private Pilot capabilities. Geomacro supplies external risk context; the customer retains identity, permissions, policy, funds and final execution control, and the current Risk Gate boundary remains `execution_authorized=false`.
+Country and directional corridor Risk Objects plus Risk Gate are Live capabilities. Geomacro supplies external risk context; the customer retains identity, permissions, policy, funds and final execution control, and the current Risk Gate boundary remains `execution_authorized=false`.
 
 Data & API provides access to the same underlying intelligence architecture, while Research and Documentation explain the evidence, methodology and proof. They do not maintain separate versions of reality.
 

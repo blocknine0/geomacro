@@ -9,9 +9,9 @@ const TOKENS = [
   "Real-world evidence and data",
   "Structured intelligence state",
   "Ask Geomacro - Live",
-  "Country Risk Object - Private Pilot",
-  "Corridor Risk Object - Private Pilot",
-  "Risk Gate - Private Pilot",
+  "Country Risk Object - Live",
+  "Corridor Risk Object - Live",
+  "Risk Gate - Live",
   "Customer identity + permissions + policy",
   "Customer-controlled action",
 ] as const;

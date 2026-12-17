@@ -70,6 +70,6 @@ describe("Risk Gate v2 runtime isolation", () => {
 
     expect(spec).toContain("This document defines the target commercial architecture for the next Risk Gate iteration");
     expect(spec).toContain("It is a build specification, not a claim that every item below is already live");
-    expect(spec).toContain("Risk Gate v1 remains the current implemented Private Pilot contract");
+    expect(spec).toContain("Risk Gate v1 remains the current implemented Live contract");
   });
 });

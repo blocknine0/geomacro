@@ -22,7 +22,7 @@ The same validated inputs, as-of time and methodology version are expected to re
 
 ## Risk Gate audit
 
-Authenticated Private Pilot evaluations persist immutable decision-audit records containing enough metadata and hashes to correlate the client, request, subject, Risk Object, policy, decision and response without requiring arbitrary customer payload data to be retained.
+Authenticated Live evaluations persist immutable decision-audit records containing enough metadata and hashes to correlate the client, request, subject, Risk Object, policy, decision and response without requiring arbitrary customer payload data to be retained.
 
 ## Signed objects
 

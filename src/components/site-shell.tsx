@@ -38,7 +38,7 @@ const EXPLORE_NAV = [
   { to: "/institutional", label: "For teams", description: "Risk, treasury and supply-chain workflows" },
   { to: "/research", label: "Research & Evidence", description: "Methodology, coverage evidence and limitations" },
   { to: "/about", label: "About & Trust", description: "Product boundaries, privacy and trust disclosures" },
-  { to: "/roadmap", label: "Roadmap", description: "Live, Private Pilot and future commercial capabilities" },
+  { to: "/roadmap", label: "Roadmap", description: "Live API and future commercial capabilities" },
 ] as const;
 
 const REFERENCE_NAV = [{ to: "/contact", label: "Contact" }] as const;

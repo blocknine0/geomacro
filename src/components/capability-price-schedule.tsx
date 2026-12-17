@@ -151,7 +151,7 @@ export function CapabilityPriceSchedule({ compact = false }: { compact?: boolean
             >
               <div className="flex items-center justify-between gap-2">
                 <p className="gm-eyebrow text-[10px]">
-                  {product.pilot ? "Private pilot" : "Structured intelligence"}
+                  {product.pilot ? "Live API" : "Structured intelligence"}
                 </p>
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground" aria-hidden />
               </div>

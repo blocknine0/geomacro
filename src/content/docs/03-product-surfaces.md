@@ -16,15 +16,15 @@ Ask Geomacro is a grounded query interface over stored Geomacro intelligence. Th
 
 ## 3.4 Risk Objects
 
-**Status: PRIVATE PILOT**
+**Status: LIVE**
 
 Machine-readable risk objects package subject-specific risk context, evidence, confidence, freshness and verification metadata for downstream systems.
 
-Current Private Pilot work includes signed country and directional corridor Geomacro Risk Objects and verification infrastructure. Availability and schema guarantees remain subject to pilot-stage change. Event-specific Risk Objects are not part of the current Private Pilot contract.
+Current Live work includes signed country and directional corridor Geomacro Risk Objects and verification infrastructure. Availability and schema guarantees remain subject to pilot-stage change. Event-specific Risk Objects are not part of the current Live contract.
 
 ## 3.5 Risk Gate
 
-**Status: PRIVATE PILOT**
+**Status: LIVE**
 
 Risk Gate verifies country or directional corridor risk context and returns a bounded pre-flight recommendation. The customer's own identity, permissions and policy layer decides how that recommendation affects the financial workflow.
 
@@ -41,15 +41,15 @@ Geomacro does not autonomously execute or authorize the customer's transaction. 
 
 ## 3.6 Data & API
 
-**Status: PUBLIC DATA SURFACES + PRIVATE PILOT MACHINE ACCESS**
+**Status: PUBLIC DATA SURFACES + LIVE MACHINE ACCESS**
 
-Public intelligence and evidence surfaces are available today. Governed machine-readable delivery, signed Risk Objects and Risk Gate remain controlled Private Pilot capabilities rather than generally available production APIs.
+Public intelligence and evidence surfaces are available today. Governed machine-readable delivery, signed Risk Objects and Risk Gate remain controlled Live capabilities rather than generally available production APIs.
 
 Free Explorer is the public website/dashboard experience, not an anonymous free structured API.
 
 ## 3.7 Institutional Intelligence
 
-**Status: EARLY ACCESS / PRIVATE PILOT CONVERSATIONS**
+**Status: LIVE ACCESS / PARTNER ONBOARDING**
 
 Geomacro is preparing institution-oriented workflows for treasury, payments, risk, strategy, supply chain, research and automated financial systems. Geomacro does not claim institutional deployment where none exists.
 

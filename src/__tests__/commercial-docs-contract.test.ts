@@ -39,7 +39,7 @@ describe("commercial documentation contract", () => {
   });
 
   it("keeps Risk Gate and production-gated machine access explicit", () => {
-    expect(readFileSync(join(DOCS_DIR, "22-machine-readable-risk-objects.md"), "utf8")).toContain("PRIVATE PILOT");
+    expect(readFileSync(join(DOCS_DIR, "22-machine-readable-risk-objects.md"), "utf8")).toContain("LIVE");
     expect(readFileSync(join(DOCS_DIR, "49-commercial-availability.md"), "utf8")).toContain("PRODUCTION GATED");
     expect(readFileSync(join(DOCS_DIR, "50-disclaimer.md"), "utf8")).toContain("execution_authorized=false");
   });
