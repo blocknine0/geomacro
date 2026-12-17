@@ -50,17 +50,15 @@ export async function publishPrivateCorridorNews({
        // Never log body text, D1 SQL, credentials or upstream provider data.
        // Only expose an internal, explicitly whitelisted status reason.
        let diagnostic="UNCLASSIFIED";
-       if(response.status===503){
+       if(response.status===503||response.status===422||response.status===400){
          try{
            const reply=await response.json();
-           if(["CORRIDOR_PRIVATE_D1_UNAVAILABLE",
-             "CORRIDOR_PRIVATE_D1_WRITE_UNAVAILABLE",
-             "CORRIDOR_NATIVE_D1_READBACK_MISMATCH"].includes(reply?.error))
+           if(typeof reply?.error==="string"&&/^[A-Z0-9_]{3,80}$/.test(reply.error))
              diagnostic=reply.error;
          }catch{}
        }
        throw Error("CORRIDOR_PRIVATE_D1_PUT_HTTP_"+response.status+
-         (response.status===503?"_"+diagnostic:""));
+         ((response.status===503||response.status===422||response.status===400)?"_"+diagnostic:""));
      }
      await new Promise(resolve=>setTimeout(resolve,5000*(attempt+1)));
    }
