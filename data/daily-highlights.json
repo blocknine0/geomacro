@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-17T21:19:12.809Z",
+  "generated_at": "2026-12-17T22:37:07.233Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -25,6 +25,25 @@
       "observed_release_count": 1,
       "sources_credited": [
         "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-911720a9",
+      "category": "rare_earth",
+      "title": "Geomacro finds Energy Department: awarded $70 Million to Rebuild America’s Critical Minerals Workforce",
+      "why_it_matters": "Government actions on critical minerals may alter supply-chain diversification and strategic access; this is not a verified disruption or price forecast.",
+      "what_changed": "Energy Department awarded $70 Million to Rebuild America’s Critical Minerals Workforce.",
+      "geography": null,
+      "development_type": "official update",
+      "topic": "critical-minerals policy",
+      "published_at": "2026-12-17T16:56:28.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "U.S. Department of Energy"
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,

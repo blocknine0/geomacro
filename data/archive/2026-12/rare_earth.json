@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "rare_earth",
-  "updated_at": "2026-12-17T21:19:12.809Z",
+  "updated_at": "2026-12-17T22:37:07.233Z",
   "signals": [
     {
       "id": "rare_earth-d01af357",
@@ -43,6 +43,25 @@
       "observed_release_count": 1,
       "sources_credited": [],
       "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-911720a9",
+      "category": "rare_earth",
+      "title": "Geomacro finds Energy Department: awarded $70 Million to Rebuild America’s Critical Minerals Workforce",
+      "why_it_matters": "Government actions on critical minerals may alter supply-chain diversification and strategic access; this is not a verified disruption or price forecast.",
+      "what_changed": "Energy Department awarded $70 Million to Rebuild America’s Critical Minerals Workforce.",
+      "geography": null,
+      "development_type": "official update",
+      "topic": "critical-minerals policy",
+      "published_at": "2026-12-17T16:56:28.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "U.S. Department of Energy"
+      ],
+      "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
     },
@@ -123,6 +142,27 @@
       "event_action": "Approval or Authorization",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-17T15:20:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "rare_earth-54adf6c3",
+      "category": "rare_earth",
+      "title": "GeoMacro Critical Minerals Brief · Rare-Earth Supply & Processing — United States (USA)",
+      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported review or discussion by mineral processors and refining operators, affecting Rare-Earth Supply & Processing in United States; direction is uncertain (a watchpoint with direction not yet established).",
+      "why_it_matters": "WHY IT MATTERS — Risk: uncertain Rare-Earth Supply & Processing pressure in United States → Downstream effect: processor access, conversion capacity and industrial input availability may shift → Price impact channel: critical-mineral benchmark and regional concentrate premiums. Action Posture: REQUIRE_APPROVAL.",
+      "topic": "Rare-Earth Supply & Processing",
+      "geography": "United States",
+      "country_iso3": "USA",
+      "corridor": null,
+      "event_direction": "uncertain",
+      "event_action": "Reported Review or Discussion",
+      "development_type": "unverified OSINT feed observation",
+      "published_at": "2026-12-17T15:17:43.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
