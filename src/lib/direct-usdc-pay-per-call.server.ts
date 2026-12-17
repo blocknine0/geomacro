@@ -40,7 +40,7 @@ export const MAINNET_USDC_PAY_PER_CALL_CHAINS = Object.freeze({
     chainId: 196,
     caip2: "eip155:196" as const,
     asset: "0x779ded0c9e1022225f8e0630b35a9b54be713736" as const,
-    alternateAssets: ["0x74b7F16337b8972027F6196A17a631aC6dE26d22"] as const,
+    alternateAssets: ["0xB6CEceAB302E2E4948951eE7843FC24E92933061"] as const,
     rpcUrl: "https://rpc.xlayer.tech",
     fallbackRpcUrls: ["https://xlayerrpc.okx.com"],
     freeFacilitator: "https://web3.okx.com/api/v6/pay/x402",
