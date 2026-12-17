@@ -20,8 +20,11 @@ const DOMAINS: readonly { key: StatelessCategory; label: string }[] = [
 const displayProse = (text: string) => text.replace(/\s*\u2014\s*/gu, "; ");
 const polishWhatChanged = (text: string) =>
   displayProse(text)
-    .replace(/^GeoMacro[’']s dated observation records a reported update by\s+/iu, "Dated observation: ")
-    .replace(/;\s*direction is uncertain \(a watchpoint with direction not yet established\)\.?$/iu, ". Direction remains uncertain (treated as a watchpoint rather than confirmed escalation).");
+    .replace(/^WHAT CHANGED:\s*/iu, "")
+    .replace(/^GeoMacro[’']s dated observation records a reported update by\s+/iu, "")
+    .replace(/;\s*direction is uncertain \(a watchpoint with direction not yet established\)\.?$/iu, "")
+    .trim()
+    .replace(/[.;]+$/u, "") + ".";
 const polishWhyItMatters = (text: string, iso3: string, posture: string) => {
   const cleaned = displayProse(text)
     .replace(/^Risk:\s*/iu, "")
@@ -30,7 +33,7 @@ const polishWhyItMatters = (text: string, iso3: string, posture: string) => {
     .replace(/\s*Action Posture:\s*[A-Z_]+;?\s*$/iu, "")
     .trim()
     .replace(/[.;]+$/u, "");
-  return `${cleaned}. Current recommendation: ${posture} before increasing ${iso3} exposure.`;
+  return `${cleaned}. Action posture: ${posture} (${iso3}).`;
 };
 const REFRESH_MS = 2 * 60_000;
 // Poll the small static rolling snapshot every two minutes. Historical shards
