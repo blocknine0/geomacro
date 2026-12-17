@@ -2,8 +2,25 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-17T14:39:00.439Z",
+  "updated_at": "2026-12-17T15:45:53.768Z",
   "signals": [
+    {
+      "id": "geopolitics-8ee2f41c",
+      "category": "geopolitics",
+      "title": "Geomacro finds UN rights chief warned about humanitarian catastrophe in besieged Taiz",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "UN rights chief warned about humanitarian catastrophe in besieged Taiz.",
+      "geography": null,
+      "development_type": "risk update",
+      "topic": "geopolitical security",
+      "published_at": "2026-12-17T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-16836f6b",
       "category": "geopolitics",
