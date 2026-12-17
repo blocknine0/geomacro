@@ -13,7 +13,21 @@ const PUBLISHERS=Object.freeze({
  wto_official_news:["https://www.wto.org/library/rss/latest_news_e.xml",["geopolitics","macro"]],
  usgs_official_minerals_news:["https://www.usgs.gov/news/minerals/feed",["rare_earth"]],
  doe_official_critical_materials_news:["https://www.energy.gov/rss/energygov/2193718",["rare_earth"]],
- rbi_official_press_releases:["https://www.rbi.org.in/pressreleases_rss.xml",["macro"]]
+ rbi_official_press_releases:["https://www.rbi.org.in/pressreleases_rss.xml",["macro"]],
+ aus_rba_official_speeches:["https://www.rba.gov.au/rss/rss-cb-speeches.xml",["macro"]],
+ bel_nbb_official_news:["https://www.nbb.be/en/news_rss.xml",["macro"]],
+ ecb_official_press_releases:["https://www.ecb.europa.eu/rss/press.html",["macro"]],
+ sarb_official_publications:["https://www.resbank.co.za/bin/sarb/solr/publications/rss",["macro"]],
+ esp_bde_official_news:["https://www.bde.es/wbe/en/inicio/rss/rss-noticias/",["macro"]],
+ esp_bde_official_studies_publications:["https://www.bde.es/wbe/en/inicio/rss/rss-estudios-publicaciones/",["macro"]],
+ swe_riksbank_official_press_releases:["https://www.riksbank.se/en-gb/rss/press-releases/",["macro"]],
+ nor_norges_bank_official_press_releases:["https://www.norges-bank.no/en/rss-feeds/Press-releases---Norges-Bank/",["macro"]],
+ bis_central_bank_speeches:["https://www.bis.org/doclist/cbspeeches.rss",["macro"]],
+ bis_official_press_releases:["https://www.bis.org/doclist/all_pressrels.rss",["macro"]],
+ us_cbp_official_trade_tariffs:["https://www.cbp.gov/rss/trade",["geopolitics","macro"]],
+ ita_bancaditalia_official_news:["https://www.bancaditalia.it/util/index.rss.html",["macro"]],
+ eu_commission_official_press_releases:["https://ec.europa.eu/commission/presscorner/api/rss",["geopolitics","macro"]],
+ decrypt_crypto_macro_news:["https://decrypt.co/feed",["macro"]]
 });
 const ROUTES=new Set(["strait_of_hormuz","bab_el_mandeb","suez_canal","panama_canal",
  "strait_of_malacca","singapore_strait","south_china_sea","taiwan_strait","red_sea",
