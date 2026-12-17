@@ -4,7 +4,7 @@
 
 This document defines the target commercial architecture for the next Risk Gate iteration. It is a build specification, not a claim that every item below is already live.
 
-Risk Gate v1 remains the current implemented Private Pilot contract until v2 components are built, tested, deployed and verified.
+Risk Gate v1 remains the current implemented Live contract until v2 components are built, tested, deployed and verified.
 
 The permanent product boundary does not change:
 
