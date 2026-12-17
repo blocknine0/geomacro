@@ -91,7 +91,9 @@ const assetForChainCurrency = (chainId: MainnetUsdcChainId, currency: string) =>
 };
 const extraForChain = (chainId: MainnetUsdcChainId, currency = "USDC") =>
   chainId === "xlayer"
-    ? { name: "USD₮0", version: "1" }
+    ? currency === "USDC"
+      ? { name: "USDC", version: "2" }
+      : { name: "USD₮0", version: "1" }
     : chainId === "bsc"
       ? currency === "USDT"
         ? { name: "Tether USD", version: "1", assetTransferMethod: "permit2", decimals: 18 }
