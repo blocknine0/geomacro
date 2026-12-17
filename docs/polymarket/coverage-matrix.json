@@ -1,0 +1,40 @@
+{
+  "schema": "geomacro.polymarket-readiness-matrix.v1",
+  "integration_branch": "feat/polymarket-integration",
+  "verified_at": "2026-12-17",
+  "boundaries": {
+    "no_main_edits": true,
+    "no_duplicate_engine": true,
+    "no_new_database": true,
+    "no_new_mcp_server": true,
+    "no_new_payment_rail": true,
+    "execution_authorized": false
+  },
+  "pricing_usdc": {
+    "BASIC": "0.05",
+    "STANDARD": "0.15",
+    "COMPLEX": "0.25"
+  },
+  "existing_gamma_references": [
+    "config/operator-76-source-attribution-intake.v1.json",
+    "config/operator-country-source-crosswalk.v1.json"
+  ],
+  "components": [
+    { "name": "intelligence_query", "path": "src/routes/api.v1.intelligence.query.ts", "action": "REUSE" },
+    { "name": "risk_gate", "path": "src/routes/api.v1.risk-gate.ts", "action": "REUSE" },
+    { "name": "crypto_macro_gate", "path": "src/routes/api.v1.payments.crypto-macro-gate.ts", "action": "EXTEND_CAREFULLY" },
+    { "name": "x402_usdc_handler", "path": "src/routes/api.v1.payments.usdc-risk-gate.ts", "action": "REUSE" },
+    { "name": "remote_mcp_server", "path": "src/routes/api.mcp.ts", "action": "EXTEND_EXISTING" },
+    { "name": "market_discovery_adapter", "path": null, "action": "BUILD_PR_2" },
+    { "name": "market_intelligence_endpoint", "path": null, "action": "BUILD_PR_3" },
+    { "name": "paid_mcp_tools", "path": null, "action": "BUILD_PR_4" },
+    { "name": "watchlist_delta_monitor", "path": null, "action": "BUILD_PR_5" },
+    { "name": "polymarket_storefront", "path": null, "action": "BUILD_PR_6" }
+  ],
+  "open_pr_exclusions": [
+    { "pr": 4440, "area": "MCP buyer discovery and availability-first selection" },
+    { "pr": 4395, "area": "USDC Risk Gate receipt attribution to signed delivery" },
+    { "pr": 4491, "area": "Autonomous SEO audit foundation" },
+    { "pr": 4500, "area": "GSC and Bing analytics hardening" }
+  ]
+}
