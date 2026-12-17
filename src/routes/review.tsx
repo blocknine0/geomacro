@@ -43,7 +43,7 @@ const testFlows = [
   {
     title: "5. Risk Gate",
     href: "/risk-gate",
-    copy: "Inspect how Geomacro turns governed risk intelligence into controlled decision context. Judge whether the reasoning, evidence and current Private Pilot boundary are clear.",
+    copy: "Inspect how Geomacro turns governed risk intelligence into controlled decision context. Judge whether the reasoning, evidence and current Live boundary are clear.",
   },
   {
     title: "6. Data & API",
@@ -76,7 +76,7 @@ function ReviewPage() {
             This is not a request for a positive review. We want honest feedback, including anything that breaks, feels unclear or should be improved.
           </div>
           <div className="mt-4 rounded-lg border border-border/60 bg-muted/20 p-4 text-sm leading-6 text-muted-foreground">
-            Product boundary: this reviewer flow covers only Geomacro's commercial risk-intelligence product, current Private Pilot machine surfaces and supporting evidence/methodology.
+            Product boundary: this reviewer flow covers only Geomacro's commercial risk-intelligence product, current Live machine surfaces and supporting evidence/methodology.
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 # 28. Partner Architecture
 
-**Status: DESIGN-PARTNER / PRIVATE PILOT DIRECTION**
+**Status: LIVE / PARTNER-READY**
 
 Geomacro's first partner motion should validate a narrow real workflow before broad enterprise packaging.
 

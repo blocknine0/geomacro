@@ -79,8 +79,8 @@ Real-world evidence and data
   -> Normalize, classify and preserve provenance
   -> Structured intelligence state
   +-- Ask Geomacro - Live
-  +-- Country Risk Object - Private Pilot --+
-  +-- Corridor Risk Object - Private Pilot -+-> Risk Gate - Private Pilot
+  +-- Country Risk Object - Live --+
+  +-- Corridor Risk Object - Live -+-> Risk Gate - Live
   +-- Commercial API / agent delivery - Production Gated
 
 Risk Gate advisory response: CONTINUE / REDUCE_LIMIT / REQUIRE_APPROVAL / PAUSE

@@ -1,6 +1,6 @@
 # 26. Agent Intelligence
 
-**Status: PRIVATE PILOT FOUNDATION**
+**Status: LIVE FOUNDATION**
 
 Geomacro is designed so financial agents and programmable systems can request external geopolitical and macro risk context before they act.
 
@@ -11,7 +11,7 @@ agent intent / proposed action
         ↓
 Risk API / signed country or directional corridor GRO
         ↓
-Risk Gate - Private Pilot
+Risk Gate - Live
         ↓
 Risk Gate advisory response: CONTINUE / REDUCE_LIMIT / REQUIRE_APPROVAL / PAUSE
         ↓

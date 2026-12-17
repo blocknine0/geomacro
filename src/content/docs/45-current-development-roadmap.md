@@ -15,14 +15,14 @@ Geomacro's commercialization order is deliberately staged so public claims follo
 - real staging HTTP/DB load evidence
 - signing-key rotation/recovery drill
 - remaining security remediation and re-test
-- Early Access / Private Pilot package and pricing
+- Early Access / Live package and pricing
 - design-partner validation
 
 ## After product truth is stable
 
 - permanent commercial demo
 - reusable master pitch deck and audience variants
-- paid pilot / recurring commercial validation
+- live recurring commercial access
 - broader production/mainnet integrations where justified
 
 Permanent demo/deck creation is intentionally downstream of product, repo, website and security alignment so fundraising material does not become stale or overstate capability.

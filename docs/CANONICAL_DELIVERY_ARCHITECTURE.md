@@ -20,11 +20,11 @@ Real-world evidence and data
         -> Structured intelligence state
              +-- Separate Risk Indices - Live
              +-- Ask Geomacro - Live
-             +-- Country Risk Object - Private Pilot --+
-             +-- Corridor Risk Object - Private Pilot -+-> Risk Gate - Private Pilot
+             +-- Country Risk Object - Live --+
+             +-- Corridor Risk Object - Live -+-> Risk Gate - Live
              +-- Commercial API / agent delivery - Production Gated
 
-Risk Gate - Private Pilot
+Risk Gate - Live
         -> Customer identity + permissions + policy
         -> Customer-controlled action
 ```
@@ -33,7 +33,7 @@ The separate public Risk Indices expose geopolitical, macroeconomic and critical
 
 The customer owns identity, permissions and policy enforcement. Geomacro may evaluate bounded caller-supplied context, but it does not authorize or submit a downstream action. The external boundary remains `execution_authorized=false`.
 
-Event-specific Risk Objects are a broader product direction only. Current Private Pilot scope is country and directional corridor risk unless a separately implemented and verified contract expands it.
+Event-specific Risk Objects are a broader product direction only. Current Live scope is country and directional corridor risk unless a separately implemented and verified contract expands it.
 
 ## Canonical surface classification
 
@@ -42,10 +42,10 @@ Event-specific Risk Objects are a broader product direction only. Current Privat
 | `/intelligence` and event pages | Public structured intelligence | LIVE |
 | `/global-risk`, `/risk-indices` | Separate risk-domain indices | LIVE |
 | `/ask-geomacro` | Grounded query surface | LIVE |
-| Country Risk Objects | Signed machine context | PRIVATE PILOT |
-| Directional corridor Risk Objects | Signed endpoint-composed machine context | PRIVATE PILOT |
-| `/risk-gate` and Risk Gate services | Non-authorizing decision context | PRIVATE PILOT |
-| `/data-api`, commercial APIs, A2A | Entitled machine delivery | PRIVATE PILOT / PRODUCTION GATED |
+| Country Risk Objects | Signed machine context | LIVE |
+| Directional corridor Risk Objects | Signed endpoint-composed machine context | LIVE |
+| `/risk-gate` and Risk Gate services | Non-authorizing decision context | LIVE |
+| `/data-api`, commercial APIs, A2A | Entitled machine delivery | LIVE |
 | x402 provider adapters | Payment transport around canonical delivery | PRODUCTION GATED |
 | `/institutional` | Buyer/workflow presentation | Commercial |
 | `/research`, `/docs`, `/about` | Evidence, methodology and trust | LIVE reference |

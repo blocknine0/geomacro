@@ -2,7 +2,7 @@
 
 A technically working endpoint is not enough for a production institutional launch.
 
-Before Geomacro expands a risk surface from Private Pilot to broader commercial availability, evidence should satisfy the relevant gates.
+Before Geomacro expands a risk surface from Live to broader commercial availability, evidence should satisfy the relevant gates.
 
 ## Data and methodology
 

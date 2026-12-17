@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { EditorialPage } from "@/components/editorial-page";
 const TITLE = "About, Trust & Product Boundaries · Geomacro";
 const DESCRIPTION =
-  "How Geomacro builds geopolitical and macro risk intelligence, what is live today, what remains Private Pilot, and the privacy, security and product-use boundaries that apply.";
+  "How Geomacro builds geopolitical and macro risk intelligence, what is live today, what is live today (with fail-closed safety), and the privacy, security and product-use boundaries that apply.";
 const URL = "https://geomacro.live/about";
 export const Route = createFileRoute("/about")({
   head: () => ({

@@ -9,7 +9,7 @@ evidence + provenance
         ↓
 structured risk intelligence
         ↓
-subject Risk Objects (Private Pilot)
+subject Risk Objects (Live)
         ↓
 attribution + confidence + freshness + integrity
         ↓
@@ -22,7 +22,7 @@ The current public product includes Risk Intelligence and Ask Geomacro.
 
 The Risk Indices website page is retired. Historical proofs remain archived as audit evidence.
 
-Country/corridor Risk Objects and Risk Gate are **Private Pilot** infrastructure.
+Country/corridor Risk Objects and Risk Gate are **Live** infrastructure.
 
 
 Geomacro's commercial thesis is to make geopolitical, macroeconomic and critical-mineral risk explainable, reproducible and usable by professionals, APIs and autonomous systems before consequential actions are taken, while leaving authorization and execution under customer control.

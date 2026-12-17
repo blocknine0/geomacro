@@ -1,6 +1,6 @@
 # 22. Machine-Readable Risk Objects
 
-**Status: PRIVATE PILOT**
+**Status: LIVE**
 
 The Geomacro Risk Object (GRO) is the versioned machine-readable primitive used by the current Risk Gate architecture.
 
@@ -31,7 +31,7 @@ Ed25519 signature
         ↓
 verification + freshness checks
         ↓
-Risk Gate - Private Pilot
+Risk Gate - Live
         ↓
 customer identity + permissions + policy
         ↓
@@ -40,4 +40,4 @@ customer-controlled action
 
 The exact canonical schema lives in versioned code. Examples in documentation are illustrative and must not override the implemented contract.
 
-Current Private Pilot support covers country and directional corridor Risk Objects. Event-specific Risk Objects are a broader direction only. This does not imply full route modelling, customer transaction authorization or general availability. `execution_authorized=false` remains the current external Risk Gate boundary.
+Current Live support covers country and directional corridor Risk Objects. Event-specific Risk Objects are a broader direction only. This does not imply full route modelling, customer transaction authorization or general availability. `execution_authorized=false` remains the current external Risk Gate boundary.

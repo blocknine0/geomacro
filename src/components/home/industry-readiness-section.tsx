@@ -87,7 +87,7 @@ export function IndustryReadinessSection() {
 
         <div className="mt-8 grid gap-3 border-t border-border/60 pt-6 text-sm text-muted-foreground md:grid-cols-3">
           <p><span className="font-medium text-foreground">Public intelligence:</span> available without a wallet or machine payment.</p>
-          <p><span className="font-medium text-foreground">Risk Gate:</span> controlled Private Pilot with fail-closed verification.</p>
+          <p><span className="font-medium text-foreground">Risk Gate:</span> Live x402 v2 API with fail-closed verification.</p>
           <p><span className="font-medium text-foreground">Paid agent access:</span> staged behind availability, entitlement and settlement controls; real-funds activation is a separate launch gate.</p>
         </div>
 

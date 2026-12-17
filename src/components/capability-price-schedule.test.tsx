@@ -42,7 +42,7 @@ describe("store catalog and launch availability", () => {
     const html = renderToStaticMarkup(createElement(CapabilityPriceSchedule));
     expect((html.match(/mailto:contact@geomacro.live/g) ?? [])).toHaveLength(7);
     expect(html).toContain("Published product · enquire for current access");
-    expect(html).toContain("Private pilot");
+    expect(html).toContain("Live API");
     expect(html).toContain("physical routes are not modeled");
     expect(html).not.toContain('data-capability="gri_read"');
     expect(html).not.toContain("Buy now");

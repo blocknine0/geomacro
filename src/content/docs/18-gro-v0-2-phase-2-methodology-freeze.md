@@ -1,8 +1,8 @@
 # 18. Signed Risk Object Contract
 
-**Status: PRIVATE PILOT**
+**Status: LIVE**
 
-The current machine-readable primitive is the **Geomacro Risk Object (GRO)**. Signed GRO infrastructure is implemented for the Private Pilot Risk Gate architecture.
+The current machine-readable primitive is the **Geomacro Risk Object (GRO)**. Signed GRO infrastructure is implemented for the Live Risk Gate architecture.
 
 The current signing path:
 
@@ -26,7 +26,7 @@ Ed25519 issuer signature
 verification + policy evaluation
 ```
 
-Country and directional corridor GROs are the current Private Pilot commercial wedge.
+Country and directional corridor GROs are the current Live commercial wedge.
 
 `execution_authorized` remains `false` at the Geomacro boundary. A signed Risk Object supplies verifiable decision context; it does not authorize a customer transaction.
 

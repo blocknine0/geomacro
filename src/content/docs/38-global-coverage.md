@@ -8,7 +8,7 @@ The public intelligence layer presents dated evidence and derived findings acros
 
 ## Subject-specific layer
 
-Country and corridor Risk Objects are currently a **Private Pilot** product wedge. Coverage should be described only for subjects and inputs actually supported by the pilot data path. A dated controlled coverage census is evidence about that specific workflow and date, not a promise that every country, product or request shape is commercially deliverable.
+Country and corridor Risk Objects are currently a **Live** product wedge. Coverage should be described only for subjects and inputs actually supported by the pilot data path. A dated controlled coverage census is evidence about that specific workflow and date, not a promise that every country, product or request shape is commercially deliverable.
 
 ## Historical layer
 

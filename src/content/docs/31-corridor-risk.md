@@ -1,6 +1,6 @@
 # 31. Corridor Risk
 
-**Status: PRIVATE PILOT**
+**Status: LIVE**
 
 The current corridor implementation is a **directional endpoint-composed pilot**.
 

@@ -6,10 +6,10 @@ Geomacro is in controlled commercial launch preparation with public intelligence
 |---|---|
 | Public Risk Intelligence | LIVE |
 | Ask Geomacro | LIVE |
-| Risk API / signed Risk Objects | PRIVATE PILOT |
-| Risk Gate | PRIVATE PILOT |
+| Risk API / signed Risk Objects | LIVE |
+| Risk Gate | LIVE |
 | x402 paid machine delivery | PRODUCTION GATED |
-| Institutional / enterprise delivery | PRIVATE PILOT / CONTRACT-SCOPED |
+| Institutional / enterprise delivery | LIVE / CONTRACT-SCOPED |
 
 The public Risk Indices page has been retired. Historic evidence is retained only for audit.
 
@@ -17,6 +17,6 @@ Geomacro publishes a launch price for successful commercial machine deliveries, 
 
 Customer-specific quotas, support commitments and contractual service levels are agreed only through the applicable commercial agreement and only where current operational evidence supports them.
 
-Private Pilot Risk Gate remains non-authorizing with `execution_authorized=false`; customer identity, permissions, policy, funds and downstream execution remain customer-controlled.
+Live Risk Gate remains non-authorizing with `execution_authorized=false`; customer identity, permissions, policy, funds and downstream execution remain customer-controlled.
 
 Contact `contact@geomacro.live` for commercial access.

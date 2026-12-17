@@ -1,6 +1,6 @@
 # 2. Product Architecture
 
-Geomacro uses one shared evidence and provenance foundation. Public Risk Intelligence, Ask Geomacro, Private Pilot Risk Objects and Risk Gate must not maintain conflicting versions of the same underlying risk state.
+Geomacro uses one shared evidence and provenance foundation. Public Risk Intelligence, Ask Geomacro, Live Risk Objects and Risk Gate must not maintain conflicting versions of the same underlying risk state.
 
 The canonical current architecture is:
 
@@ -9,10 +9,10 @@ flowchart TD
     EVIDENCE["Real-world evidence and data"] --> NORMALIZE["Normalize, classify and preserve provenance"]
     NORMALIZE --> STATE["Structured intelligence state"]
     STATE --> ASK["Ask Geomacro - Live"]
-    STATE --> COUNTRY["Country Risk Object - Private Pilot"]
-    STATE --> CORRIDOR["Corridor Risk Object - Private Pilot"]
+    STATE --> COUNTRY["Country Risk Object - Live"]
+    STATE --> CORRIDOR["Corridor Risk Object - Live"]
     STATE --> DELIVERY["Commercial API / agent delivery - Production Gated"]
-    COUNTRY --> GATE["Risk Gate - Private Pilot"]
+    COUNTRY --> GATE["Risk Gate - Live"]
     CORRIDOR --> GATE
     GATE --> POLICY["Customer identity + permissions + policy"]
     POLICY --> ACTION["Customer-controlled action"]
@@ -21,11 +21,11 @@ flowchart TD
 This architecture preserves three boundaries:
 
 - **Live public intelligence**: Risk Intelligence and Ask Geomacro expose the current shared intelligence state for human use.
-- **Private Pilot machine decisions**: current signed Risk Object and Risk Gate delivery is scoped to country and directional corridor risk. Risk Gate supplies external risk context; the customer keeps identity, permissions, policy, funds and final execution control.
+- **Live machine decisions**: current signed Risk Object and Risk Gate delivery is scoped to country and directional corridor risk. Risk Gate supplies external risk context; the customer keeps identity, permissions, policy, funds and final execution control.
 
 Historical GRI proofs remain available for audit, not as a live public Risk Indices page.
 
-`execution_authorized=false` remains the current Risk Gate execution boundary. Event-specific Risk Objects may be explored in the broader architecture, but they are not part of the current country/corridor Private Pilot contract unless a separately implemented and verified production contract says otherwise.
+`execution_authorized=false` remains the current Risk Gate execution boundary. Event-specific Risk Objects may be explored in the broader architecture, but they are not part of the current country/corridor Live contract unless a separately implemented and verified production contract says otherwise.
 
 The customer owns the identity, permissions and policy layer shown downstream of Risk Gate. An integration may supply a customer-owned policy profile to a bounded Risk Gate request, but that is an evaluation input only: Geomacro does not own or enforce the customer's policy and does not authorize the customer's downstream action.
 
