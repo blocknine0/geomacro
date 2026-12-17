@@ -86,7 +86,7 @@ const atomicForChain = (base6Atomic: string, chainId: MainnetUsdcChainId) => {
 const BSC_USDT = "0x55d398326f99059fF775485246999027B3197955" as const;
 const assetForChainCurrency = (chainId: MainnetUsdcChainId, currency: string) => {
   if (chainId === "bsc" && currency === "USDT") return BSC_USDT;
-  if (chainId === "xlayer" && currency === "USDC") return "0x74b7F16337b8972027F6196A17a631aC6dE26d22";
+  if (chainId === "xlayer" && currency === "USDC") return "0xB6CEceAB302E2E4948951eE7843FC24E92933061";
   return MAINNET_USDC_PAY_PER_CALL_CHAINS[chainId].asset;
 };
 const extraForChain = (chainId: MainnetUsdcChainId, currency = "USDC") =>
@@ -280,8 +280,8 @@ export async function handleUsdcPayPerCall(
               mimeType: "application/json",
               payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
               maxTimeoutSeconds: 300,
-              asset: "0x74b7F16337b8972027F6196A17a631aC6dE26d22",
-              extra: { name: "USD Coin", version: "2" },
+              asset: "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
+              extra: { name: "USDC", version: "2" },
             },
           ]
         : []),
@@ -297,8 +297,8 @@ export async function handleUsdcPayPerCall(
               mimeType: "application/json",
               payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
               maxTimeoutSeconds: 300,
-              asset: "0x74b7F16337b8972027F6196A17a631aC6dE26d22",
-              extra: { name: "USD Coin", version: "2" },
+              asset: "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
+              extra: { name: "USDC", version: "2" },
             },
           ]
         : []),
@@ -572,8 +572,8 @@ export async function handleUsdcPayPerCall(
               mimeType: "application/json",
               payTo: GEOMACRO_MAINNET_USDC_RECIPIENT,
               maxTimeoutSeconds: 300,
-              asset: "0x74b7F16337b8972027F6196A17a631aC6dE26d22",
-              extra: { name: "USD Coin", version: "2" },
+              asset: "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
+              extra: { name: "USDC", version: "2" },
             },
           ]
         : []),
@@ -690,11 +690,11 @@ export async function handleUsdcPayPerCall(
           return bad("OKX_FACILITATOR_CREDENTIALS_MISSING", 503);
         }
         const acceptedAsset = String((paymentPayload as { accepted?: { asset?: string } })?.accepted?.asset ?? "").trim();
-        const isXlayerUsdc = acceptedAsset.toLowerCase() === "0x74b7f16337b8972027f6196a17a631ac6de26d22";
+        const isXlayerUsdc = acceptedAsset.toLowerCase() === "0xb6ceceab302e2e4948951ee7843fc24e92933061";
         const okxReq = {
           ...reqForFacilitator,
-          asset: isXlayerUsdc ? "0x74b7F16337b8972027F6196A17a631aC6dE26d22" : chain.asset,
-          extra: isXlayerUsdc ? { name: "USD Coin", version: "2" } : { name: "USD₮0", version: "1" },
+          asset: isXlayerUsdc ? "0xB6CEceAB302E2E4948951eE7843FC24E92933061" : chain.asset,
+          extra: isXlayerUsdc ? { name: "USDC", version: "2" } : { name: "USD₮0", version: "1" },
         };
         const callOkx = async (subPath: "/verify" | "/settle", timeoutMs: number) => {
           const fullPath = "/api/v6/pay/x402" + subPath;
