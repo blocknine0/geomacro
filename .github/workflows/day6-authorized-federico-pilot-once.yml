@@ -70,10 +70,6 @@ concurrency:
 
 jobs:
   authorize-and-run:
-    permissions:
-      contents: read
-      actions: write
-      issues: write
     if: github.repository == 'blocknine0/geomacro' && github.run_attempt == 1 && !contains(github.event.head_commit.message, '[federico-diagnostics-only]')
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -84,7 +80,7 @@ jobs:
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
       LIVE_STRUCTURE_TOKEN: ${{ secrets.LIVE_STRUCTURE_TOKEN }}
-      GH_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GRI_DB_MODE: direct_postgres
       GEOMACRO_COMMERCE_LEDGER_TOKEN: ${{ secrets.GEOMACRO_COMMERCE_LEDGER_TOKEN }}
       GRO_CONTINUITY_COUNTRY_ISO3: USA
@@ -634,7 +630,7 @@ jobs:
       - name: Retire the three-slot preflight schedule after the final slot
         if: ${{ always() && github.event_name == 'schedule' }}
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
