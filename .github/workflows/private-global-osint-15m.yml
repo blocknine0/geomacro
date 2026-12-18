@@ -593,7 +593,8 @@ jobs:
 
   collect-source-intake-only:
     name: Governed source-only original news and optional canonical-to-static website delivery
-    permissions: read-all
+    permissions:
+      contents: read
       actions: read
     # One quota-admitted private micro-bundle on schedule OR a verified
     # successful same-repo main control-plane deployment. Never from a push
