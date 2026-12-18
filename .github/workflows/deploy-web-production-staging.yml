@@ -146,7 +146,9 @@ jobs:
           PLAYWRIGHT_PACKAGE_ROOT: /tmp/geomacro-playwright
         run: |
           mkdir -p /tmp/geomacro-playwright
-          npm --prefix /tmp/geomacro-playwright install --no-save --no-package-lock playwright@1.56.1
+          cp scripts/security/dependency-locks/playwright/package.json /tmp/geomacro-playwright/package.json
+          cp scripts/security/dependency-locks/playwright/package-lock.json /tmp/geomacro-playwright/package-lock.json
+          npm ci --prefix /tmp/geomacro-playwright --ignore-scripts --no-audit --no-fund
           npx --prefix /tmp/geomacro-playwright playwright install --with-deps chromium
           node scripts/ops/verify-web-production-browser.mjs
 
