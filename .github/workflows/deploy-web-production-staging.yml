@@ -99,12 +99,17 @@ jobs:
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN"
           [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-f0-9]{32}$ ]]
-          npx -y wrangler@4.136.3 deploy --config .output/server/production-wrangler.json
-          printf '%s' "$B2_ARCHIVE_READ_KEY_ID" | npx -y wrangler@4.136.3 secret put B2_ARCHIVE_READ_KEY_ID --config .output/server/production-wrangler.json >/dev/null
-          printf '%s' "$B2_ARCHIVE_READ_APPLICATION_KEY" | npx -y wrangler@4.136.3 secret put B2_ARCHIVE_READ_APPLICATION_KEY --config .output/server/production-wrangler.json >/dev/null
+          mkdir -p "$RUNNER_TEMP/wrangler-bin"
+          cp scripts/security/dependency-locks/wrangler/package.json "$RUNNER_TEMP/wrangler-bin/package.json"
+          cp scripts/security/dependency-locks/wrangler/package-lock.json "$RUNNER_TEMP/wrangler-bin/package-lock.json"
+          npm ci --prefix "$RUNNER_TEMP/wrangler-bin" --ignore-scripts --no-audit --no-fund
+          WRANGLER="$RUNNER_TEMP/wrangler-bin/node_modules/.bin/wrangler"
+          "$WRANGLER" deploy --config .output/server/production-wrangler.json
+          printf '%s' "$B2_ARCHIVE_READ_KEY_ID" | "$WRANGLER" secret put B2_ARCHIVE_READ_KEY_ID --config .output/server/production-wrangler.json >/dev/null
+          printf '%s' "$B2_ARCHIVE_READ_APPLICATION_KEY" | "$WRANGLER" secret put B2_ARCHIVE_READ_APPLICATION_KEY --config .output/server/production-wrangler.json >/dev/null
           if [[ "$FINGERPRINT_PEPPER_PRESENT" != true ]]; then
             node -e 'process.stdout.write(require("node:crypto").randomBytes(32).toString("base64url"))' |
-              npx -y wrangler@4.136.3 secret put GEOMACRO_SECURITY_FINGERPRINT_PEPPER --config .output/server/production-wrangler.json >/dev/null
+              "$WRANGLER" secret put GEOMACRO_SECURITY_FINGERPRINT_PEPPER --config .output/server/production-wrangler.json >/dev/null
             echo 'WEB_STAGING_FINGERPRINT_PEPPER_PROVISIONED'
           else
             echo 'WEB_STAGING_FINGERPRINT_PEPPER_RETAINED'
@@ -149,7 +154,7 @@ jobs:
           cp scripts/security/dependency-locks/playwright/package.json /tmp/geomacro-playwright/package.json
           cp scripts/security/dependency-locks/playwright/package-lock.json /tmp/geomacro-playwright/package-lock.json
           npm ci --prefix /tmp/geomacro-playwright --ignore-scripts --no-audit --no-fund
-          npx --prefix /tmp/geomacro-playwright playwright install --with-deps chromium
+          /tmp/geomacro-playwright/node_modules/.bin/playwright install --with-deps chromium
           node scripts/ops/verify-web-production-browser.mjs
 
       - name: Final exact-head check after all live acceptance probes
