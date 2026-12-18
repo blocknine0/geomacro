@@ -818,8 +818,12 @@ jobs:
           fi
           echo "deploy_needed=$deploy_needed" >> "$GITHUB_OUTPUT"
           if [[ "$deploy_needed" == "true" ]]; then
+            mkdir -p "$RUNNER_TEMP/wrangler-bin"
+            cp "$GITHUB_WORKSPACE/scripts/security/dependency-locks/wrangler/package.json" "$RUNNER_TEMP/wrangler-bin/package.json"
+            cp "$GITHUB_WORKSPACE/scripts/security/dependency-locks/wrangler/package-lock.json" "$RUNNER_TEMP/wrangler-bin/package-lock.json"
+            npm ci --prefix "$RUNNER_TEMP/wrangler-bin" --ignore-scripts --no-audit --no-fund
             cd workers/public-finds-archive
-            npx -y wrangler@4.136.3 deploy --config wrangler.jsonc
+            "$RUNNER_TEMP/wrangler-bin/node_modules/.bin/wrangler" deploy --config wrangler.jsonc
           else
             echo "::notice::SOURCE_WEBSITE_PUBLIC_ARCHIVE_ALREADY_EXACT"
           fi
@@ -975,8 +979,12 @@ jobs:
             git -C "$archive_dir" -c http.extraheader="$auth_header" push origin HEAD:refs/heads/geomacro-permanent-finds-archive
           fi
           if [[ "$deploy_needed" == "true" ]]; then
+            mkdir -p "$RUNNER_TEMP/wrangler-bin"
+            cp "$GITHUB_WORKSPACE/scripts/security/dependency-locks/wrangler/package.json" "$RUNNER_TEMP/wrangler-bin/package.json"
+            cp "$GITHUB_WORKSPACE/scripts/security/dependency-locks/wrangler/package-lock.json" "$RUNNER_TEMP/wrangler-bin/package-lock.json"
+            npm ci --prefix "$RUNNER_TEMP/wrangler-bin" --ignore-scripts --no-audit --no-fund
             cd workers/public-finds-archive
-            npx -y wrangler@4.136.3 deploy --config wrangler.jsonc
+            "$RUNNER_TEMP/wrangler-bin/node_modules/.bin/wrangler" deploy --config wrangler.jsonc
           else
             echo "::notice::HELD_OSINT_PUBLIC_ARCHIVE_ALREADY_EXACT"
           fi
