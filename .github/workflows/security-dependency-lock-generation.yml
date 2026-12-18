@@ -1,0 +1,98 @@
+name: Security Dependency Lock Generation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/security-dependency-lock-generation.yml"
+      - "workers/telegram-flash/requirements.txt"
+      - "workers/risk-gate-live/requirements.txt"
+      - "workers/risk-gate-live/offline-test-requirements.in"
+      - "scripts/security/dependency-locks/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-dependency-lock-generation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  generate-verified-locks:
+    if: github.repository == 'blocknine0/geomacro' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact pull request revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install checksum-verified uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.12"
+          require-checksums: true
+          enable-cache: false
+
+      - name: Compile complete Python dependency graphs with SHA-256 hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv pip compile --python-version 3.12 --universal --generate-hashes --no-annotate --no-header --no-emit-index-url \
+            workers/telegram-flash/requirements.txt \
+            --output-file workers/telegram-flash/requirements.lock
+          uv pip compile --python-version 3.12 --universal --generate-hashes --no-annotate --no-header --no-emit-index-url \
+            workers/risk-gate-live/requirements.txt \
+            --output-file workers/risk-gate-live/requirements.lock
+          uv pip compile --python-version 3.12 --universal --generate-hashes --no-annotate --no-header --no-emit-index-url \
+            workers/risk-gate-live/offline-test-requirements.in \
+            --output-file workers/risk-gate-live/offline-test-requirements.lock
+          for lock in \
+            workers/telegram-flash/requirements.lock \
+            workers/risk-gate-live/requirements.lock \
+            workers/risk-gate-live/offline-test-requirements.lock; do
+            grep -q -- '--hash=sha256:' "$lock" || { echo "Missing SHA-256 hashes in $lock"; exit 1; }
+          done
+
+      - name: Generate exact npm integrity lockfiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix scripts/security/dependency-locks/wrangler --package-lock-only --ignore-scripts --no-audit --no-fund --save-exact wrangler@4.136.3
+          npm install --prefix scripts/security/dependency-locks/miniflare --package-lock-only --ignore-scripts --no-audit --no-fund --save-exact miniflare@3
+          npm install --prefix scripts/security/dependency-locks/playwright --package-lock-only --ignore-scripts --no-audit --no-fund --save-exact playwright@1.56.1
+          for dir in wrangler miniflare playwright; do
+            test -s "scripts/security/dependency-locks/$dir/package.json"
+            test -s "scripts/security/dependency-locks/$dir/package-lock.json"
+            node -e 'const p=require(process.argv[1]); if(p.lockfileVersion<3) process.exit(1)' "scripts/security/dependency-locks/$dir/package-lock.json"
+          done
+
+      - name: Verify each npm lock can be installed by npm ci
+        shell: bash
+        run: |
+          set -euo pipefail
+          for dir in wrangler miniflare playwright; do
+            target="$RUNNER_TEMP/geomacro-lock-$dir"
+            mkdir -p "$target"
+            cp "scripts/security/dependency-locks/$dir/package.json" "$target/package.json"
+            cp "scripts/security/dependency-locks/$dir/package-lock.json" "$target/package-lock.json"
+            npm ci --prefix "$target" --ignore-scripts --no-audit --no-fund
+          done
+
+      - name: Upload generated hash-verified dependency locks
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: geomacro-security-dependency-locks-${{ github.run_id }}
+          path: |
+            workers/telegram-flash/requirements.lock
+            workers/risk-gate-live/requirements.lock
+            workers/risk-gate-live/offline-test-requirements.lock
+            scripts/security/dependency-locks/wrangler/package.json
+            scripts/security/dependency-locks/wrangler/package-lock.json
+            scripts/security/dependency-locks/miniflare/package.json
+            scripts/security/dependency-locks/miniflare/package-lock.json
+            scripts/security/dependency-locks/playwright/package.json
+            scripts/security/dependency-locks/playwright/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
