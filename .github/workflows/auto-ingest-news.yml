@@ -114,9 +114,7 @@ jobs:
     if: github.repository == 'blocknine0/geomacro' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 4
-    permissions:
-      contents: read
-      actions: write
+    permissions: read-all
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
