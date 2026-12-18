@@ -31,10 +31,12 @@ jobs:
         with:
           node-version: "24"
       - name: Verify exact main and live D1 identity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "${GITHUB_SHA}" = "$(git rev-parse HEAD)"
-          test "${GITHUB_SHA}" = "$(curl --fail --silent --show-error -H "Authorization: Bearer ${GITHUB_TOKEN}" https://api.github.com/repos/blocknine0/geomacro/branches/main | node -e 'let s="";process.stdin.on("data",x=>s+=x).on("end",()=>process.stdout.write(JSON.parse(s).commit.sha))')"
+          node scripts/ops/assert-main-branch-sha.mjs "$GITHUB_SHA"
           node --input-type=module <<'NODE'
           const id=process.env.D1_DATABASE_ID;
           if(!/^[a-f0-9-]{36}$/iu.test(id??'')) throw Error('COUNTRY_SOURCE_D1_ID_INVALID');
