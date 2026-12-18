@@ -59,7 +59,10 @@ jobs:
           fi
           test -n "$CLOUDFLARE_API_TOKEN" -a -n "$CLOUDFLARE_ACCOUNT_ID" -a -n "$CLOUDFLARE_BILLING_READ_TOKEN"
           mkdir -p "$RUNNER_TEMP/geomacro-0214" artifacts/risk-stream-0214
-          npm install --prefix "$RUNNER_TEMP/wrangler-bin" --no-save --ignore-scripts --no-audit --no-fund wrangler@4.136.3
+          mkdir -p "$RUNNER_TEMP/wrangler-bin"
+          cp scripts/security/dependency-locks/wrangler/package.json "$RUNNER_TEMP/wrangler-bin/package.json"
+          cp scripts/security/dependency-locks/wrangler/package-lock.json "$RUNNER_TEMP/wrangler-bin/package-lock.json"
+          npm ci --prefix "$RUNNER_TEMP/wrangler-bin" --ignore-scripts --no-audit --no-fund
       - name: Verify production D1 identity and build D1-only config
         shell: bash
         run: |
