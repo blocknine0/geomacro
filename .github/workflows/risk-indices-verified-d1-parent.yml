@@ -117,7 +117,11 @@ jobs:
         run: |
           set -euo pipefail
           test -z "${SUPABASE_DB_URL:-}${SUPABASE_SERVICE_ROLE_KEY:-}${APP_SUPABASE_SERVICE_ROLE_KEY:-}"
-          npx --yes wrangler@4.136.3 d1 list --json > /tmp/geomacro-d1-list.json
+          mkdir -p "$RUNNER_TEMP/wrangler-bin"
+          cp scripts/security/dependency-locks/wrangler/package.json "$RUNNER_TEMP/wrangler-bin/package.json"
+          cp scripts/security/dependency-locks/wrangler/package-lock.json "$RUNNER_TEMP/wrangler-bin/package-lock.json"
+          npm ci --prefix "$RUNNER_TEMP/wrangler-bin" --ignore-scripts --no-audit --no-fund
+          "$RUNNER_TEMP/wrangler-bin/node_modules/.bin/wrangler" d1 list --json > /tmp/geomacro-d1-list.json
           id="$(node -e 'const a=require("/tmp/geomacro-d1-list.json");const v=a.find(x=>x.name==="geomacro-control-plane");if(!v||!v.uuid)process.exit(2);process.stdout.write(v.uuid)')"
           echo "D1_DATABASE_ID=$id" >> "$GITHUB_ENV"
       - name: Promote only genuinely current verified parent with B2 readbacks
@@ -129,6 +133,4 @@ jobs:
       - name: Verify live product (no funds)
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --max-time 20 \
-            "https://geomacro-control-plane.daspallab202391.workers.dev/v1/public/hot-snapshot/risk-indices" \
-            | node -e 'let s="";process.stdin.on("data",x=>s+=x).on("end",()=>{const p=JSON.parse(s);if(p.ok!==true||p.proof_schema!=="geomacro.public-risk-indices-live-proof.v1")process.exit(3);console.log("Verified current risk-indices D1 response");})'
+          node scripts/ops/verify-risk-indices-public-response.mjs
