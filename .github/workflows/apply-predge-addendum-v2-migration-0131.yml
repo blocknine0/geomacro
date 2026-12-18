@@ -59,11 +59,13 @@ jobs:
           echo "$WRANGLER_PREFIX/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Verify reviewed main, D1 identity, fresh paid headroom, and unapplied history
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$MODE" = preflight -o "$MODE" = apply
           test "$EXPECTED_MAIN_SHA" = "$(git rev-parse HEAD)"
-          test "$EXPECTED_MAIN_SHA" = "$(curl --fail --silent --show-error https://api.github.com/repos/blocknine0/geomacro/branches/main | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(JSON.parse(s).commit.sha))')"
+          node scripts/ops/assert-main-branch-sha.mjs "$EXPECTED_MAIN_SHA"
           test "$APPROVAL" = APPROVE_PREDGE_ADDENDUM_V2_0131_PRODUCTION
           test -n "$CLOUDFLARE_ACCOUNT_ID" -a -n "$CLOUDFLARE_API_TOKEN" -a -n "$CLOUDFLARE_BILLING_READ_TOKEN"
           if [ "$MODE" = apply ]; then test "${#SIGNING_JWK}" -ge 40; fi
