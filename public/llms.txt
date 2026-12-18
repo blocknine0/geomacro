@@ -21,19 +21,19 @@ The public Risk Indices page has been retired. Historical GRI proofs are interna
 
 ## Canonical product pages
 
-- Home: https://geomacro.live/
-- Risk Intelligence: https://geomacro.live/intelligence
-- Risk Gate: https://geomacro.live/risk-gate
-- Ask Geomacro: https://geomacro.live/ask-geomacro
-- Data & API: https://geomacro.live/data-api
-- Pricing: https://geomacro.live/pricing
-- Daily Proof Blog: https://geomacro.live/blog
-- Daily Proof JSON: https://geomacro.live/api/v1/finds
-- For Institutions: https://geomacro.live/institutional
-- Research: https://geomacro.live/research
-- Documentation: https://geomacro.live/docs
-- About & Trust: https://geomacro.live/about
-- Contact: https://geomacro.live/contact
+- [Home](https://geomacro.live/)
+- [Risk Intelligence](https://geomacro.live/intelligence)
+- [Risk Gate](https://geomacro.live/risk-gate)
+- [Ask Geomacro](https://geomacro.live/ask-geomacro)
+- [Data & API](https://geomacro.live/data-api)
+- [Pricing](https://geomacro.live/pricing)
+- [Daily Proof Blog](https://geomacro.live/blog)
+- [Daily Proof JSON](https://geomacro.live/api/v1/finds)
+- [For Institutions](https://geomacro.live/institutional)
+- [Research](https://geomacro.live/research)
+- [Documentation](https://geomacro.live/docs)
+- [About & Trust](https://geomacro.live/about)
+- [Contact](https://geomacro.live/contact)
 
 ## Risk Gate and customer-control boundary
 
@@ -63,14 +63,14 @@ Country category aliases use the same engine:
 
 Category aliases bind topics and accept country subjects. Use the canonical query for corridors and multiple categories. `GET` on the category paths provides discovery or explicit research views (`view=finds`, `latest`, `open-data`, `combined`). Research observations are not signed risk intelligence.
 
-- Endpoint directory and valid JSON/cURL examples: https://geomacro.live/pricing#api-endpoints
-- Official agent discovery: https://geomacro.live/api/v1/agent
-- Live OpenAPI 3.1: https://geomacro.live/api/v1/agent?view=openapi
-- Exact approved USDC prices: https://geomacro.live/api/v1/pricing
-- Network discovery: https://geomacro.live/api/v1/payments/networks
+- [Endpoint directory and valid JSON/cURL examples](https://geomacro.live/pricing#api-endpoints)
+- [Official agent discovery](https://geomacro.live/api/v1/agent)
+- [Live OpenAPI 3.1](https://geomacro.live/api/v1/agent?view=openapi)
+- [Exact approved USDC prices](https://geomacro.live/api/v1/pricing)
+- [Network discovery](https://geomacro.live/api/v1/payments/networks)
 - Non-payable price preview: `geomacro.live /api/v1/payments/preflight` (HTTP POST)
 - Structural baseline availability only: `geomacro.live /api/v1/intelligence/availability` (HTTP GET/POST)
-- Public unscored Finds: https://geomacro.live/api/v1/finds
+- [Public unscored Finds](https://geomacro.live/api/v1/finds)
 - No-funds structured research: `geomacro.live /api/v1/intelligence/live-structured` (HTTP GET/POST)
 - MCP JSON-RPC tools: `geomacro.live /api/mcp` (HTTP POST)
 
@@ -84,10 +84,10 @@ Existing entitlement-controlled partner integrations retain their own access rul
 
 Machine discovery:
 
-- Agent discovery: https://geomacro.live/.well-known/geomacro-agent.json
-- Commerce discovery: https://geomacro.live/.well-known/geomacro-commerce.json
-- x402 discovery: https://geomacro.live/.well-known/x402.json
-- OpenAPI: https://geomacro.live/openapi-x402.json
+- [Agent discovery](https://geomacro.live/.well-known/geomacro-agent.json)
+- [Commerce discovery](https://geomacro.live/.well-known/geomacro-commerce.json)
+- [x402 discovery](https://geomacro.live/.well-known/x402.json)
+- [OpenAPI](https://geomacro.live/openapi-x402.json)
 
 A commercial entitlement defines the permitted capability, subject scope, history depth and response limits. Payment rails do not widen the underlying Geomacro entitlement.
 
@@ -129,15 +129,15 @@ Email: contact@geomacro.live
 GeoMacro is a live **Pre-Execution Risk Gate** and explainable global risk intelligence platform for AI agents, wallets, treasury teams, and cross-border payment workflows.
 
 - **Free Public Exploration (No Wallet Required)**:
-  - Live Risk Gate Overview & Playground: https://geomacro.live/risk-gate
-  - Live Risk Intelligence Feed: https://geomacro.live/intelligence
-  - Ask Geomacro (Grounded Q&A): https://geomacro.live/ask-geomacro
-  - Public Unscored Finds JSON: https://geomacro.live/api/v1/finds
-  - Research & Methodology: https://geomacro.live/research
+  - [Live Risk Gate Overview & Playground](https://geomacro.live/risk-gate)
+  - [Live Risk Intelligence Feed](https://geomacro.live/intelligence)
+  - [Ask Geomacro (Grounded Q&A)](https://geomacro.live/ask-geomacro)
+  - [Public Unscored Finds JSON](https://geomacro.live/api/v1/finds)
+  - [Research & Methodology](https://geomacro.live/research)
 - **Live MCP Server (Streamable HTTP, 13 Tools, Free Tool Discovery)**:
   - Endpoint: `https://geomacro.live/api/mcp` (HTTP POST)
   - Official MCP Registry ID: `io.github.blocknine0/geomacro`
-  - Glama Connector: https://glama.ai/mcp/connectors/io.github.blocknine0/geomacro
+  - [Glama Connector](https://glama.ai/mcp/connectors/io.github.blocknine0/geomacro)
   - Key MCP Tools: `geopolitics_query`, `macro_fx_query`, `critical_minerals_query`, `country_risk`, `corridor_risk`, `risk_gate_decision_context`, `verify_risk_object`
 - **Live Pay-Per-Call USDC Risk Gate (No Account Needed)**:
   - Endpoint: `POST https://geomacro.live/api/v1/payments/usdc-risk-gate`
