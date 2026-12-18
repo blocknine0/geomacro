@@ -1,5 +1,8 @@
 {
   "name": "geomacro-lock-wrangler",
   "version": "1.0.0",
-  "private": true
+  "private": true,
+  "dependencies": {
+    "wrangler": "4.136.3"
+  }
 }

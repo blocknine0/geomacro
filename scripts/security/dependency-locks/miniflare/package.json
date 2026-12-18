@@ -1,5 +1,8 @@
 {
   "name": "geomacro-lock-miniflare",
   "version": "1.0.0",
-  "private": true
+  "private": true,
+  "dependencies": {
+    "miniflare": "3.20250718.3"
+  }
 }
