@@ -9,6 +9,7 @@
  * additional non-priority direct feeds instead of discarding them. No catalog
  * entry implies feed HTTP success, publisher rights or a verified event.
  */
+import {readFileSync} from "node:fs";
 import {HOT50_COUNTRY_SET} from "./hot-50-country-watch.mjs";
 import {hot50Direct20mPublisherRegistry} from "./hot-50-direct-20m-sources.mjs";
 import {hot50RetiredBackupSources} from "./hot-50-retired-backup-sources.mjs";
@@ -95,6 +96,25 @@ export function threeDomainGlobal20mPublisherRegistry(now=new Date(),{
  for(const s of backups.registry)add(s,true);
  const hot50PriorityWithBackups=hotUrls.size;
  for(const s of raw)add(s,false);
+ // Wire already-verified Hot-100 open feeds (RSS/Atom) into the remaining
+ // direct 20m slots with strict URL dedupe and zero priority drift.
+ if(base===null){
+  const hot100OpenCatMap={MACRO_FX:"macro",CRITICAL_MINERALS:"rare_earth",GEOPOLITICS:"geopolitics"};
+  const hot100OpenDoc=JSON.parse(readFileSync(new URL("../../config/hot100-verified-open-sources.v1.json",import.meta.url),"utf8"));
+  const hot100OpenList=Array.isArray(hot100OpenDoc)?hot100OpenDoc:(hot100OpenDoc.sources??[]);
+  for(const item of hot100OpenList){
+   const mappedCat=hot100OpenCatMap[item?.category];
+   if(!mappedCat||typeof item?.feed_url!=="string"||typeof item?.source_id!=="string")continue;
+   add({
+    id:"private_hot100_open_"+item.source_id,
+    url:item.feed_url,
+    type:item.format==="atom"?"atom":"rss",
+    categories:[mappedCat],
+    publisher_country_iso3:item.owner_country_iso3??null,
+    supported:true,
+   },false);
+  }
+ }
  // Geopolitics only: prefer existing source IDs for already registered URLs,
  // so a priority promotion cannot invalidate native-origin dedupe identities.
  // Sources that remain 403/denied stay failed; these are independent alternate
