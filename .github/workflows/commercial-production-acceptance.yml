@@ -27,8 +27,6 @@ concurrency:
 
 jobs:
   acceptance:
-    permissions:
-      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: staging
@@ -44,7 +42,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.ref_name }}
-          persist-credentials: false
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
 
       - name: Verify exact replay revision
         shell: bash
