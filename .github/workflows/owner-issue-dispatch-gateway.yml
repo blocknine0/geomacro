@@ -56,8 +56,6 @@ jobs:
     # applies production environment approval and physical provider safety gates.
     permissions:
       contents: read
-      issues: write
-      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -69,5 +67,5 @@ jobs:
         run: node --test scripts/tests/owner-issue-dispatch-gateway.test.mjs scripts/tests/owner-gateway-canary-stages.test.mjs
       - name: One-shot allowlisted workflow_dispatch with ephemeral token
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/ops/owner-issue-dispatch-gateway.mjs
