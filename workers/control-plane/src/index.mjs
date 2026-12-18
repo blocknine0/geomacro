@@ -2051,16 +2051,17 @@ export default {
       // journal. No arbitrary SQL offsets or raw publisher payloads.
       const q=url.searchParams;
       const allowMaterialized=eligiblePublicFreeD1MaterializedNewsPageRequest(request)||env?.GEOMACRO_D1_READ_HOTSPOT_V2==="1";
+      const allowR2Snapshot=eligiblePublicFreeD1CacheRequest(request);
       if(q.size===0)return withPublicEtag(request,await publicReadCache(async()=>
-        await readPublicNewsR2Snapshot(request,env) ??
+        (allowR2Snapshot?await readPublicNewsR2Snapshot(request,env):null) ??
         await readDerivedStories(env,Date.now(),0,legacyDelay,
           allowMaterialized)),{
-            cacheControl:eligiblePublicFreeD1CacheRequest(request)?"public, max-age=60, stale-while-revalidate=300":"no-store"});
+            cacheControl:allowR2Snapshot?"public, max-age=60, stale-while-revalidate=300":"no-store"});
       if(q.size!==1||q.getAll("offset").length!==1||
          !["250","500"].includes(q.get("offset")))
         return json({ok:false,error:"DERIVED_NEWS_PAGE_INVALID",chargeable:false},400);
       return withPublicEtag(request,await publicReadCache(async()=>
-        await readPublicNewsR2Snapshot(request,env) ??
+        (allowR2Snapshot?await readPublicNewsR2Snapshot(request,env):null) ??
         await readDerivedStories(env,Date.now(),Number(q.get("offset")),legacyDelay,
           allowMaterialized)));
     }
