@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install pinned dependencies
-        run: python -m pip install -r workers/risk-gate-live/requirements.txt
+        run: python -m pip install --require-hashes -r workers/risk-gate-live/requirements.lock
       - name: Run streaming contract tests
         working-directory: workers/risk-gate-live
         run: |
