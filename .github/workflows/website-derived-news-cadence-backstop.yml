@@ -209,9 +209,7 @@ jobs:
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    permissions:
-      contents: read
-      actions: write
+    permissions: read-all
     concurrency:
       group: geomacro-news-self-heal-controller
       cancel-in-progress: false
@@ -230,7 +228,7 @@ jobs:
           node --test scripts/lib/news-self-healing-policy.test.mjs
       - name: Crosscheck live D1, static archive, daily highlights and website; dispatch only permitted repair
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEOMACRO_RECOVERY_RESEARCH_ADMITTED: ${{ needs.quota-admission.outputs.research }}
           GEOMACRO_RECOVERY_QUOTA_JOB_OK: ${{ needs.quota-admission.result == 'success' }}
         run: bun scripts/ops/news-self-healing-watchdog.ts
@@ -250,9 +248,7 @@ jobs:
         contains(fromJSON('["success","failure","timed_out"]'), github.event.workflow_run.conclusion)))
     runs-on: ubuntu-24.04
     timeout-minutes: 3
-    permissions:
-      contents: read
-      actions: write
+    permissions: read-all
     steps:
       - name: Checkout immutable watchdog and existing official-source contract
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -285,8 +281,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: production
-    permissions:
-      contents: write
+    permissions: read-all
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -319,7 +314,7 @@ jobs:
           # reads, while source-derived append-only publication continues.
           GEOMACRO_CANONICAL_D1_CATCHUP: ${{ needs.quota-admission.result == 'success' && needs.quota-admission.outputs.research == 'true' }}
           GEOMACRO_COMMERCE_LEDGER_TOKEN: ${{ secrets.GEOMACRO_COMMERCE_LEDGER_TOKEN }}
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         shell: bash
