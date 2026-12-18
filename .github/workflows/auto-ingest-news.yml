@@ -304,7 +304,11 @@ jobs:
           set -euo pipefail
           test -n "${CLOUDFLARE_API_TOKEN:-}"
           test -n "${CLOUDFLARE_ACCOUNT_ID:-}"
-          LIST_JSON="$(npx -y "wrangler@${WRANGLER_VERSION}" d1 list --json)"
+          mkdir -p "$RUNNER_TEMP/wrangler-bin"
+          cp scripts/security/dependency-locks/wrangler/package.json "$RUNNER_TEMP/wrangler-bin/package.json"
+          cp scripts/security/dependency-locks/wrangler/package-lock.json "$RUNNER_TEMP/wrangler-bin/package-lock.json"
+          npm ci --prefix "$RUNNER_TEMP/wrangler-bin" --ignore-scripts --no-audit --no-fund
+          LIST_JSON="$("$RUNNER_TEMP/wrangler-bin/node_modules/.bin/wrangler" d1 list --json)"
           DB_ID="$(printf '%s' "$LIST_JSON" | node -e '
             let s="";
             process.stdin.on("data", d => s += d);
