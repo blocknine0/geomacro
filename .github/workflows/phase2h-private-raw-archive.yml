@@ -324,8 +324,7 @@ jobs:
       github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    permissions:
-      contents: write
+    permissions: read-all
       actions: read
     env:
       PHASE2IB_MAINTENANCE: ${{ needs.quota-admission.outputs.raw_archive || 'unknown' }}
