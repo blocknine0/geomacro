@@ -91,8 +91,8 @@ export async function verifyAllNewsSignedPublications({fetchImpl=fetch,keys=publ
  let staleJournalRetriesLeft=1;
  // Keep source and SQL contents out of GitHub logs even when an unexpected
  // exception originates BEFORE the private proof endpoint is accessed.
- const readCanonicalJournal=async()=>{
-  try{return await readJournal(fetchImpl,now)}
+ const readCanonicalJournal=async({fresh=false,at=now}={})=>{
+  try{return await (fresh?readJournal(fetchImpl,at,{fresh:true}):readJournal(fetchImpl,at))}
   catch(error){
    if(safeSignedNewsReason(error)==='SIGNED_NEWS_UNCLASSIFIED_OR_NETWORK_FAILURE')
     throw Error('SIGNED_NEWS_CANONICAL_JOURNAL_READ_UNCLASSIFIED');
@@ -109,7 +109,7 @@ export async function verifyAllNewsSignedPublications({fetchImpl=fetch,keys=publ
      throw error;
    staleJournalRetriesLeft--;
    await waitBeforeRetry(1);
-   journal=await readCanonicalJournal();
+   journal=await readCanonicalJournal({fresh:true,at:Date.now()});
   }
   const expected=new Set(),contentOrder=new Map();
   try{

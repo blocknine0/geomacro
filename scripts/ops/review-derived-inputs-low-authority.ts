@@ -116,7 +116,14 @@ if(import.meta.main){
  try{
   const now=new Date(),{trust}=lowReviewerMaterial();await assertLowReviewTrust(trust);
   const retained=await readPrivateSourceHandoffs({keys:loadRiskObjectVerificationKeysFromEnv(),trust,now});
-  const signals=await fetchAllDerivedNews(fetch,now.getTime());
+  let signals;
+  try{signals=await fetchAllDerivedNews(fetch,now.getTime());}
+  catch(error){
+   const code=error instanceof Error?error.message:"";
+   if(code!=="DERIVED_NEWS_PAGE_STALE_READBACK"&&code!=="DERIVED_NEWS_BUNDLE_STALE_READBACK")throw error;
+   await new Promise((resolve)=>setTimeout(resolve,1000));
+   signals=await fetchAllDerivedNews(fetch,Date.now(),{fresh:true});
+  }
   const originalRefs=new Map();
   for(const signal of signals){const ref=retained.originals.get(await automatedInputId(signal));if(ref)originalRefs.set(signal.id,ref);}
   const result=await reviewDerivedInputs({signals,originalRefs,previousReviews:retained.previous,now,
