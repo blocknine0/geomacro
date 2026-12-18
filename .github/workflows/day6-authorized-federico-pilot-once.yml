@@ -289,7 +289,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check --retries 5 --timeout 30 -r workers/telegram-flash/requirements.txt >/tmp/day6-rss-deps.log
+          python -m pip install --disable-pip-version-check --retries 5 --timeout 30 --require-hashes -r workers/telegram-flash/requirements.lock >/tmp/day6-rss-deps.log
           node scripts/run-rss-live-cycle.mjs | tee /tmp/day6-rss-fast.log
           jq -e '
             .ok == true and
