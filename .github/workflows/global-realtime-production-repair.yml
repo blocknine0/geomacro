@@ -65,7 +65,7 @@ jobs:
           set -euo pipefail
           python3 -m venv .venv
           . .venv/bin/activate
-          python -m pip install --disable-pip-version-check --no-input -r workers/telegram-flash/requirements.txt
+          python -m pip install --disable-pip-version-check --no-input --require-hashes -r workers/telegram-flash/requirements.lock
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
       - name: Verify authoritative production target
