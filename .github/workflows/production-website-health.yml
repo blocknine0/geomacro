@@ -636,7 +636,7 @@ jobs:
         run: |
           set -euo pipefail
           routes="$(cat <<'EOF'
-          /|What changed.
+          /|x402 &amp; MCP Geopolitical &amp; Macro Risk API
           /intelligence|Risk Intelligence
           /global-risk|Geomacro Global Risk
           /risk-indices|Geomacro Risk Indices

@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CommercialHome } from "@/components/home/commercial-home";
 
-const TITLE = "Geomacro | What changed. Why it matters. | Geopolitical, Macro FX & Critical Minerals Risk API";
+const TITLE = "GeoMacro | x402 & MCP Geopolitical & Macro Risk API";
 const DESCRIPTION =
-  "Geomacro is a global intelligence platform for Geopolitics, Macro / FX and Critical Minerals. Read findings, ask questions and explore structured data for applications and AI agents.";
+  "Fail-closed geopolitical, macro/FX, and critical minerals risk-gate API for cross-border payments and AI agents. Pay via MCP or x402 USDC from $0.05/call.";
 const URL = "https://geomacro.live/";
 const IMAGE = "https://geomacro.live/og-image-v2.png";
 
