@@ -84,7 +84,11 @@ jobs:
         with:
           node-version: "24"
       - name: Install local workerd/Miniflare test engine only
-        run: npm install --prefix scripts/ops --no-save --ignore-scripts --package-lock=false miniflare@3
+        run: |
+          set -euo pipefail
+          cp scripts/security/dependency-locks/miniflare/package.json scripts/ops/package.json
+          cp scripts/security/dependency-locks/miniflare/package-lock.json scripts/ops/package-lock.json
+          npm ci --prefix scripts/ops --ignore-scripts --no-audit --no-fund
       - name: Self-contained shadow D1 expand, dual simulated Workers, R2 bytes and signed local attestation
         run: node scripts/ops/run-step3-local-workerd-rehearsal.mjs
       - name: Preserve local-only signed receipt, NEVER authorize production Stage2 with this proof
