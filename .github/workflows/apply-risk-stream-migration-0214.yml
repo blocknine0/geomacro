@@ -45,11 +45,13 @@ jobs:
           node-version: "24"
       - name: Verify exact main, hold, secrets and approval
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$MODE" = preflight -o "$MODE" = apply -o "$MODE" = verify
           test "$EXPECTED_MAIN_SHA" = "$(git rev-parse HEAD)"
-          test "$EXPECTED_MAIN_SHA" = "$(curl --fail --silent --show-error https://api.github.com/repos/blocknine0/geomacro/branches/main | node -e 'let s="";process.stdin.on("data",x=>s+=x).on("end",()=>process.stdout.write(JSON.parse(s).commit.sha))')"
+          node scripts/ops/assert-main-branch-sha.mjs "$EXPECTED_MAIN_SHA"
           test -f config/d1-hotspot-v2-canary.hold
           if [ "$MODE" = apply ]; then
             test "$APPROVAL" = APPLY_RISK_STREAM_0214_PRODUCTION
@@ -153,10 +155,12 @@ jobs:
       - name: Apply only additive migration 0214
         if: inputs.mode == 'apply'
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$EXPECTED_MAIN_SHA" = "$(git rev-parse HEAD)"
-          test "$EXPECTED_MAIN_SHA" = "$(curl --fail --silent --show-error https://api.github.com/repos/blocknine0/geomacro/branches/main | node -e 'let s="";process.stdin.on("data",x=>s+=x).on("end",()=>process.stdout.write(JSON.parse(s).commit.sha))')"
+          node scripts/ops/assert-main-branch-sha.mjs "$EXPECTED_MAIN_SHA"
           test -f config/d1-hotspot-v2-canary.hold
           "$RUNNER_TEMP/wrangler-bin/node_modules/.bin/wrangler" d1 execute geomacro-control-plane --remote --config "$RUNNER_TEMP/geomacro-0214/wrangler.json" --file workers/control-plane/migrations/0214_risk_stream_event_driven.sql
           "$RUNNER_TEMP/wrangler-bin/node_modules/.bin/wrangler" d1 execute geomacro-control-plane --remote --config "$RUNNER_TEMP/geomacro-0214/wrangler.json" --command "INSERT INTO d1_migrations(name) SELECT '0214_risk_stream_event_driven.sql' WHERE NOT EXISTS (SELECT 1 FROM d1_migrations WHERE name='0214_risk_stream_event_driven.sql')"
