@@ -53,12 +53,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     environment: production
-    permissions:
-      contents: read
-      actions: write
+    permissions: read-all
     env:
       EXPECTED_CANONICAL_MAIN_SHA: ${{ github.sha }}
-      GITHUB_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GRI_READY_REVIEWED_SHA256: ${{ vars.GRI_READY_REVIEWED_SHA256 }}
       GRI_READY_CERTIFICATES_SHA256: ${{ vars.GRI_READY_CERTIFICATES_SHA256 }}
       GRI_READY_APPROVED_AT: ${{ vars.GRI_READY_APPROVED_AT }}
