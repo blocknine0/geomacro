@@ -66,9 +66,7 @@ jobs:
     timeout-minutes: 8
     # Only the protected signed readiness job may wake the existing
     # governed archive workflow. No source/payment/issuer write scope.
-    permissions:
-      contents: read
-      actions: write
+    permissions: read-all
     env:
       EXPECTED_CANONICAL_MAIN_SHA: ${{ github.sha }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -117,7 +115,7 @@ jobs:
       - name: One-shot wake existing immutable B2 recovery after verified quota headroom (push only, no cycle)
         if: github.event_name == 'push'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/ops/dispatch-gri-immutable-history-once.mjs
       - name: Preserve safe no-funds Phase 2 readiness receipt
         if: always()
