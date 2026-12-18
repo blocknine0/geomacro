@@ -172,16 +172,24 @@ export async function emitRiskStreamCandidates({originals,sourceRegistry,now=Dat
  const readbackUrl=new URL("/v1/internal/risk-stream/readback",controlPlaneUrl).href;
  for(let offset=0;offset<observationIds.length;offset+=100){
   const ids=observationIds.slice(offset,offset+100);
+  let lastReadbackCount=0;
   for(let attempt=1;attempt<=90;attempt++){
    const readback=await requestJson(fetchImpl,readbackUrl,{method:"POST",
     headers:{Authorization:"Bearer "+controlPlaneToken,"Content-Type":"application/json"},
     body:JSON.stringify({schema:"geomacro.risk-stream-readback-request.v1",
      observation_ids:ids})},{sleepImpl});
+   if(typeof readback?.readback_count==="number")lastReadbackCount=readback.readback_count;
    if(readback?.ok===true&&readback.readback_verified===true&&
       readback.requested===ids.length&&readback.readback_count===ids.length&&
       Array.isArray(readback.observation_ids)&&
       ids.every(id=>readback.observation_ids.includes(id)))break;
-   if(attempt===90)fail("D1_READBACK_TIMEOUT");
+   if(attempt===90){
+    console.error(JSON.stringify({schema:"geomacro.risk-stream-readback-timeout.v1",
+     chunk_offset:offset,total_candidates:observationIds.length,
+     requested:ids.length,readback_count:lastReadbackCount,
+     missing_count:Math.max(0,ids.length-lastReadbackCount),attempts:attempt}));
+    fail("D1_READBACK_TIMEOUT");
+   }
    await sleepImpl(2000);
   }
  }
