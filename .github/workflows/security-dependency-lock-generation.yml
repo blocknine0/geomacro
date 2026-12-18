@@ -92,10 +92,11 @@ jobs:
             workers/risk-gate-live/requirements.lock \
             workers/risk-gate-live/offline-test-requirements.lock \
             scripts/security/dependency-locks/wrangler/package.json \
-            scripts/security/dependency-locks/wrangler/package-lock.json \
             scripts/security/dependency-locks/miniflare/package.json \
+            scripts/security/dependency-locks/playwright/package.json
+          git add -f \
+            scripts/security/dependency-locks/wrangler/package-lock.json \
             scripts/security/dependency-locks/miniflare/package-lock.json \
-            scripts/security/dependency-locks/playwright/package.json \
             scripts/security/dependency-locks/playwright/package-lock.json
           if git diff --cached --quiet; then
             echo "Dependency lockfiles are already current."
