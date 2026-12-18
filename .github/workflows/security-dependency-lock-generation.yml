@@ -65,7 +65,7 @@ jobs:
           for dir in wrangler miniflare playwright; do
             test -s "scripts/security/dependency-locks/$dir/package.json"
             test -s "scripts/security/dependency-locks/$dir/package-lock.json"
-            node -e 'const p=require(process.argv[1]); if(p.lockfileVersion<3) process.exit(1)' "scripts/security/dependency-locks/$dir/package-lock.json"
+            node -e 'const p=require('./'+process.argv[1]); if(p.lockfileVersion<3) process.exit(1)' "scripts/security/dependency-locks/$dir/package-lock.json"
           done
 
       - name: Verify each npm lock can be installed by npm ci
