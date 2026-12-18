@@ -593,8 +593,7 @@ jobs:
 
   collect-source-intake-only:
     name: Governed source-only original news and optional canonical-to-static website delivery
-    permissions:
-      contents: write
+    permissions: read-all
       actions: read
     # One quota-admitted private micro-bundle on schedule OR a verified
     # successful same-repo main control-plane deployment. Never from a push
@@ -661,7 +660,7 @@ jobs:
       # This optional GitHub artifact is NOT D1 and cannot grant paid rights.
       - name: Restore previous 72h source original queue into protected runner memory
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEOMACRO_COMMERCE_LEDGER_TOKEN: ${{ secrets.GEOMACRO_COMMERCE_LEDGER_TOKEN }}
           GEOMACRO_SOURCE_INTAKE_ONLY: "1"
           PHASE2I_PROVIDER_SOURCE_INTAKE: ${{ needs.quota-admission.outputs.source_intake }}
@@ -784,7 +783,7 @@ jobs:
         id: static-finds
         if: needs.quota-admission.outputs.critical == 'true' && needs.quota-admission.outputs.research == 'true'
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         shell: bash
@@ -912,8 +911,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: production
-    permissions:
-      contents: write
+    permissions: read-all
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -933,7 +931,7 @@ jobs:
       - name: Publish source-neutral Private OSINT cards to the existing static Website Intelligence archive
         id: held-publication
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           RUNNER_TEMP: ${{ runner.temp }}
@@ -1057,9 +1055,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     environment: production
-    permissions:
-      contents: read
-      actions: write
+    permissions: read-all
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -1075,7 +1071,7 @@ jobs:
         env:
           GEOMACRO_COMMERCE_LEDGER_TOKEN: ${{ secrets.GEOMACRO_COMMERCE_LEDGER_TOKEN }}
           GEOMACRO_OSINT_SPOOL_RECOVERY_ADMISSION: "CRITICAL_TRUE"
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1090,7 +1086,7 @@ jobs:
         env:
           GEOMACRO_PHASE2I_DURABLE_URL: ${{ vars.GEOMACRO_PHASE2I_DURABLE_URL }}
           GEOMACRO_PHASE2I_DURABLE_TOKEN: ${{ secrets.GEOMACRO_PHASE2I_DURABLE_TOKEN }}
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEOMACRO_COMMERCE_LEDGER_TOKEN: ${{ secrets.GEOMACRO_COMMERCE_LEDGER_TOKEN }}
           GEOMACRO_SOURCE_INTAKE_ONLY: "1"
           PHASE2I_PROVIDER_SOURCE_INTAKE: ${{ needs.quota-admission.outputs.source_intake }}
