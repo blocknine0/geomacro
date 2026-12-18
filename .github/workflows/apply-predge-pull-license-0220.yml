@@ -45,11 +45,13 @@ jobs:
           node-version: "24"
       - name: Verify exact-main, provider D1 identity and paid quota
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$MODE" = preflight -o "$MODE" = apply
           test "$EXPECTED_MAIN_SHA" = "$(git rev-parse HEAD)"
-          test "$EXPECTED_MAIN_SHA" = "$(curl --fail --silent --show-error https://api.github.com/repos/blocknine0/geomacro/branches/main | node -e 'let s="";process.stdin.on("data",x=>s+=x).on("end",()=>process.stdout.write(JSON.parse(s).commit.sha))')"
+          node scripts/ops/assert-main-branch-sha.mjs "$EXPECTED_MAIN_SHA"
           test -f config/d1-hotspot-v2-canary.hold
           if [ "$MODE" = apply ]; then
             test "$APPROVAL" = APPLY_PREDGE_PULL_LICENSES_0220_PRODUCTION
