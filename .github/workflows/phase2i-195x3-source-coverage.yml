@@ -58,8 +58,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     environment: production
-    permissions:
-      contents: write
+    permissions: read-all
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -70,7 +69,7 @@ jobs:
           node-version: "22"
       - name: Read previous persistent source HTTP receipts
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -95,7 +94,7 @@ jobs:
           if-no-files-found: error
       - name: Commit metadata-only full ledger to isolated evidence branch
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
