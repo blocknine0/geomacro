@@ -57,7 +57,10 @@ jobs:
           fi
           test -n "$CLOUDFLARE_API_TOKEN" -a -n "$CLOUDFLARE_ACCOUNT_ID" -a -n "$CLOUDFLARE_BILLING_READ_TOKEN"
           mkdir -p "$RUNNER_TEMP/geomacro-predge-pull-0220" artifacts/predge-pull-license
-          npm install --prefix "$RUNNER_TEMP/wrangler-bin" --no-save --ignore-scripts --no-audit --no-fund wrangler@4.136.3
+          mkdir -p "$RUNNER_TEMP/wrangler-bin"
+          cp scripts/security/dependency-locks/wrangler/package.json "$RUNNER_TEMP/wrangler-bin/package.json"
+          cp scripts/security/dependency-locks/wrangler/package-lock.json "$RUNNER_TEMP/wrangler-bin/package-lock.json"
+          npm ci --prefix "$RUNNER_TEMP/wrangler-bin" --ignore-scripts --no-audit --no-fund
           node --input-type=module <<'NODE'
           import {readFileSync,writeFileSync} from 'node:fs';
           import {assertD1DatabaseIdentity} from './scripts/ops/predge-addendum-v2-d1-identity.mjs';
