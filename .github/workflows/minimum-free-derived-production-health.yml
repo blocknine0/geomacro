@@ -196,7 +196,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/geomacro-browser-qa
-          npm install --prefix /tmp/geomacro-browser-qa --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          cp scripts/security/dependency-locks/playwright/package.json /tmp/geomacro-browser-qa/package.json
+          cp scripts/security/dependency-locks/playwright/package-lock.json /tmp/geomacro-browser-qa/package-lock.json
+          npm ci --prefix /tmp/geomacro-browser-qa --ignore-scripts --no-audit --no-fund
           /tmp/geomacro-browser-qa/node_modules/.bin/playwright install chromium
       - name: Verify published desktop/mobile JavaScript, navigation, Ask and source parity
         env:
