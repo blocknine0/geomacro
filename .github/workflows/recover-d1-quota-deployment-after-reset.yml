@@ -13,9 +13,6 @@ concurrency:
 
 jobs:
   retry-quota-blocked-deployment:
-    permissions:
-      actions: write
-      contents: read
     if: github.repository == 'blocknine0/geomacro' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -23,7 +20,7 @@ jobs:
       - name: Detect exact D1 row-read 7500 or B2 native-auth 429 protected deployment failure
         id: diagnose
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -181,7 +178,7 @@ jobs:
       - name: Dispatch canonical Worker deployment after quota reset
         if: steps.diagnose.outputs.retry == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -200,7 +197,7 @@ jobs:
         # independently verifies today's account quota and actual due clock.
         if: always() && steps.diagnose.outcome == 'success'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
