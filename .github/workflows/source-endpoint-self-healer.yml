@@ -5,10 +5,7 @@ on:
     - cron: "17 */6 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+permissions: read-all
 
 jobs:
   heal-sources:
@@ -34,7 +31,7 @@ jobs:
 
       - name: Open or update auto-heal PR when verified replacements exist
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if git diff --quiet config/unified-rss-feed-registry.v1.json; then
             echo "NO_REGISTRY_UPDATES"
@@ -63,7 +60,7 @@ jobs:
 
       - name: Alert or close deduplicated dead-endpoint issue
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           DEAD_COUNT=$(node -e 'const r=JSON.parse(require("fs").readFileSync("artifacts/source-self-healer/report.json","utf8"));console.log(r.summary.dead_unresolved);')
           TITLE="[Source Watchdog] Dead RSS Endpoints"
