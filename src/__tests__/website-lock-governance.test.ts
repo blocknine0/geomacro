@@ -80,7 +80,7 @@ describe("website lock governance", () => {
     expect(seoApproval.previous_baseline_sha).toBe(intelligenceDistinctTakeawaysApproval.approved_ui_commit);
     expect(seoApproval.website_lock_remains_active).toBe(true);
     expect(seoApproval.global_risk_final_lock_unmodified).toBe(true);
-    expect(config.baseline_sha).toBe("b04c88aaa40461bc63df6f8782beda408c4f0cf8");
+    expect(config.baseline_sha).toBe("04ea0175bf1a7449df5d17d87ca7b23d407e577d");
     expect(intelligenceDistinctTakeawaysApproval.website_lock_remains_active).toBe(true);
     expect(intelligenceDistinctTakeawaysApproval.global_risk_final_lock_unmodified).toBe(true);
     expect(intelligenceFullPoolApproval.website_lock_remains_active).toBe(true);
