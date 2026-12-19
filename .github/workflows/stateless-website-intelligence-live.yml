@@ -53,7 +53,7 @@ jobs:
             if(server.includes(x)||page.includes(x)) throw Error("STATELESS_WEBSITE_WRITE_SURFACE:"+x);
           }
           if(!model.includes("STATELESS_WEBSITE_DELAY_MS = 0") ||
-             !page.includes("What changed") || !page.includes("Why it matters") ||
+             !page.includes("What changed") || !page.includes("Affected FX / commodity / corridor") ||
              !page.includes('No added publication delay'))
             throw Error("STATELESS_PUBLIC_UI_CONTRACT_NOT_READY");
           NODE
