@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-19T17:36:11.325Z",
+  "checked_at": "2026-12-19T18:30:38.206Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -15,10 +15,10 @@
   "item_count": 600,
   "counts": {
     "geopolitics": 349,
-    "macro": 210,
-    "rare_earth": 41
+    "macro": 209,
+    "rare_earth": 42
   },
-  "source_native_ids_sha256": "9fcda4499a14c9288a9801bc13a30cb52c572abe1e57976baa0355c5b293fc9e",
+  "source_native_ids_sha256": "72be6a250b57589b835757953e81350bfce0e800c9ce2e5a051b2da7bd90f741",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,27 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "rare_earth-c5a32d63",
+      "category": "rare_earth",
+      "title": "GeoMacro Critical Minerals Brief · Copper Supply & Processing — Chile (CHL)",
+      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported supply or operations disruption by mineral processors and refining operators, affecting Copper Supply & Processing in Chile; direction is tightening (tightening or disruption pressure).",
+      "why_it_matters": "WHY IT MATTERS — Risk: tightening Copper Supply & Processing pressure in Chile → Downstream effect: processor access, conversion capacity and industrial input availability may shift → Price impact channel: LME copper benchmark and regional concentrate premiums. Action Posture: REDUCE_LIMIT.",
+      "topic": "Copper Supply & Processing",
+      "geography": "Chile",
+      "country_iso3": "CHL",
+      "corridor": null,
+      "event_direction": "tightening",
+      "event_action": "Reported Supply or Operations Disruption",
+      "development_type": "unverified OSINT feed observation",
+      "published_at": "2026-12-19T17:32:03.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "rare_earth-4b60f9ca",
       "category": "rare_earth",
@@ -12585,27 +12606,6 @@
     },
     {
       "id": "macro-5495bbba",
-      "category": "macro",
-      "title": "GeoMacro Macro/FX Brief · Inflation And Prices — Japan (JPN)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by national statistical and fiscal authorities, affecting inflation and prices in Japan; direction is uncertain (a watchpoint with direction not yet established).",
-      "why_it_matters": "WHY IT MATTERS — Risk: uncertain inflation and prices pressure in Japan → Downstream effect: local funding, settlement and import costs may shift → Price impact channel: JPY/USD and Japan sovereign spreads. Action Posture: REQUIRE_APPROVAL.",
-      "topic": "inflation and prices",
-      "geography": "Japan",
-      "country_iso3": "JPN",
-      "corridor": null,
-      "event_direction": "uncertain",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-18T00:01:00.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-ef49d3dd",
       "category": "macro",
       "title": "GeoMacro Macro/FX Brief · Inflation And Prices — Japan (JPN)",
       "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by national statistical and fiscal authorities, affecting inflation and prices in Japan; direction is uncertain (a watchpoint with direction not yet established).",
