@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-19T14:47:50.046Z",
+  "checked_at": "2026-12-19T15:10:19.063Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -15,10 +15,10 @@
   "item_count": 600,
   "counts": {
     "geopolitics": 351,
-    "macro": 211,
-    "rare_earth": 38
+    "macro": 210,
+    "rare_earth": 39
   },
-  "source_native_ids_sha256": "b34d8fe4080ce0560e0d39b35f6f2277f55ead8b13b10b8717fefc97baa40ff3",
+  "source_native_ids_sha256": "5db15bcd1c26e072926a041c2e7a3c9c7603f73f6d60fe7feff9b69a2d68042e",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,27 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "rare_earth-abbe03b8",
+      "category": "rare_earth",
+      "title": "GeoMacro Critical Minerals Brief · Copper Supply & Processing — Chile (CHL)",
+      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported supply or operations disruption by mineral processors and refining operators, affecting Copper Supply & Processing in Chile; direction is tightening (tightening or disruption pressure).",
+      "why_it_matters": "WHY IT MATTERS — Risk: tightening Copper Supply & Processing pressure in Chile → Downstream effect: processor access, conversion capacity and industrial input availability may shift → Price impact channel: LME copper benchmark and regional concentrate premiums. Action Posture: REDUCE_LIMIT.",
+      "topic": "Copper Supply & Processing",
+      "geography": "Chile",
+      "country_iso3": "CHL",
+      "corridor": null,
+      "event_direction": "tightening",
+      "event_action": "Reported Supply or Operations Disruption",
+      "development_type": "unverified OSINT feed observation",
+      "published_at": "2026-12-19T14:36:41.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-4bee4464",
       "category": "geopolitics",
@@ -12601,27 +12622,6 @@
       "event_action": "Reported Update",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-17T23:54:36.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-caefb026",
-      "category": "macro",
-      "title": "GeoMacro Macro/FX Brief · Monetary Policy — Japan (JPN)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported exposure to supply constraints by central-bank, treasury or currency-policy actors, affecting monetary policy in Japan; direction is tightening (tightening or disruption pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: tightening monetary policy pressure in Japan → Downstream effect: local funding, settlement and import costs may shift → Price impact channel: JPY/USD and Japan sovereign spreads. Action Posture: REDUCE_LIMIT.",
-      "topic": "monetary policy",
-      "geography": "Japan",
-      "country_iso3": "JPN",
-      "corridor": null,
-      "event_direction": "tightening",
-      "event_action": "Reported Exposure to Supply Constraints",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-17T23:50:13.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
