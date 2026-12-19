@@ -1590,6 +1590,104 @@
       "feed_url": "https://www.mining-technology.com/feed/",
       "format": "rss",
       "owner_country_iso3": "GBR"
+    },
+    {
+      "source_id": "bel_eu_council_press_rss",
+      "owner_country_iso3": "BEL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
+      "format": "rss"
+    },
+    {
+      "source_id": "aus_rba_rdp_rss",
+      "owner_country_iso3": "AUS",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.rba.gov.au/rss/rss-cb-rdp.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "aus_rba_speeches_rss",
+      "owner_country_iso3": "AUS",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.rba.gov.au/rss/rss-cb-speeches.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_fed_h10_fx_rss",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalreserve.gov/feeds/h10.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_treasury_yield_xml",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+      "format": "atom"
+    },
+    {
+      "source_id": "ita_bancaditalia_press_rss",
+      "owner_country_iso3": "ITA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bancaditalia.it/util/index.rss.html?lingua=en&dotcache=refresh",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_state_dept_releases_rss",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.state.gov/rss-feed/press-releases/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_state_dept_briefings_rss",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.state.gov/rss-feed/department-press-briefings/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_state_dept_africa_rss",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.state.gov/rss-feed/africa/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_state_dept_eap_rss",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.state.gov/rss-feed/east-asia-and-the-pacific/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_state_dept_sca_rss",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.state.gov/rss-feed/south-and-central-asia/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_state_dept_nea_rss",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.state.gov/rss-feed/near-east/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_usgs_sig_quakes_atom",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "usa_usgs_m6_quakes_atom",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.atom",
+      "format": "atom"
     }
   ]
 }
