@@ -30,7 +30,7 @@ const polishWhyItMatters = (text: string, iso3: string, posture: string) => {
     .replace(/^Risk:\s*/iu, "")
     .replace(/\s*→\s*Downstream effect:\s*/iu, ". ")
     .replace(/\s*→\s*Price impact channel:\s*/iu, ". Key price channel: ")
-    .replace(/\s*Action Posture:\s*[A-Z_]+;?\s*$/iu, "")
+    .replace(/[.;\s]*Action Posture:\s*[A-Z_]+[.;\s]*$/iu, "")
     .trim()
     .replace(/[.;]+$/u, "");
   return `${cleaned}. Action posture: ${posture} (${iso3}).`;
