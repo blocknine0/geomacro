@@ -243,6 +243,28 @@ function buildStandardPlaybook(
   ];
 }
 
+function computeRiskBand(score: number): "LOW" | "ELEVATED" | "HIGH" | "CRITICAL" {
+  if (score >= 75) return "CRITICAL";
+  if (score >= 55) return "HIGH";
+  if (score >= 30) return "ELEVATED";
+  return "LOW";
+}
+
+function computeEvidenceGrade(corroboratingSourcesCount: number, freshnessMinutes: number | null): "A" | "B" | "C" {
+  const isFresh = freshnessMinutes !== null && freshnessMinutes <= 120;
+  const isRecent = freshnessMinutes !== null && freshnessMinutes <= 360;
+  if (corroboratingSourcesCount >= 4 && isFresh) return "A";
+  if (corroboratingSourcesCount >= 2 && (isRecent || freshnessMinutes === null)) return "B";
+  return "C";
+}
+
+function computeRecheckMinutes(posture: string): number {
+  if (posture === "PAUSE") return 15;
+  if (posture === "REDUCE_LIMIT") return 30;
+  if (posture === "REQUIRE_APPROVAL") return 60;
+  return 180;
+}
+
 export function buildTieredRiskGateFields(input: BuildTieredRiskGateInput): Record<string, unknown> {
   const tierName = normalizeTierName(input.tier);
   const posture = normalizePosture(input.rgObj.decision);
@@ -270,7 +292,14 @@ export function buildTieredRiskGateFields(input: BuildTieredRiskGateInput): Reco
         ? "Upgrade to COMPLEX ($0.25) for full corridor_matrix, evidence_summary, escalation_thresholds, executive_playbook, counterfactuals & HS/FEOC/sanctions compliance."
         : null;
 
+  const nowMs = input.nowMs ?? Date.now();
+  const riskBand = computeRiskBand(riskScore);
+  const evidenceGrade = computeEvidenceGrade(input.corroboratingSourcesCount, freshness_minutes);
+  const recheckMinutes = computeRecheckMinutes(posture);
+  const validUntilIso = new Date(nowMs + recheckMinutes * 60_000).toISOString();
+
   const focusedFields: Record<string, unknown> = {
+    schema_version: "geomacro.paid-risk-gate.v2",
     tier: tierName,
     country_iso3: input.countryIso3,
     category: input.category.toUpperCase(),
@@ -281,6 +310,16 @@ export function buildTieredRiskGateFields(input: BuildTieredRiskGateInput): Reco
     primary_driver: primaryDriver,
     freshness_minutes,
     why,
+    risk_band: riskBand,
+    evidence_grade: evidenceGrade,
+    decision_ttl: {
+      recheck_after_minutes: recheckMinutes,
+      valid_until_iso: validUntilIso,
+    },
+    verification: {
+      algorithm: "Ed25519",
+      keys_url: "https://geomacro.live/.well-known/geomacro-risk-keys.json",
+    },
     ed25519_signature: ed25519Signature,
     ...(typeof input.value.decision_signature_key_id === "string" ? { ed25519_key_id: input.value.decision_signature_key_id } : {}),
     ...(typeof input.value.decision_payload_sha256 === "string" ? { decision_payload_sha256: input.value.decision_payload_sha256 } : {}),
@@ -373,7 +412,12 @@ export function buildTieredRiskGateFields(input: BuildTieredRiskGateInput): Reco
     evidence_summary: {
       count: input.recentDerivedEvents.length,
       corroborating_sources_count: input.corroboratingSourcesCount,
-      independence: input.corroboratingSourcesCount >= 3 ? "MULTI_SOURCE_CORROBORATED" : "DUAL_SOURCE_VERIFIED",
+      independence:
+        input.corroboratingSourcesCount >= 3
+          ? "MULTI_SOURCE_CORROBORATED"
+          : input.corroboratingSourcesCount === 2
+            ? "DUAL_SOURCE_VERIFIED"
+            : "SINGLE_SOURCE_OBSERVED",
       freshest_observed_at,
       freshness_minutes,
     },
