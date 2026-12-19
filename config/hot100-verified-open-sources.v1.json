@@ -1369,7 +1369,7 @@
     },
     {
       "source_id": "hkg_hkma_press_rss",
-      "owner_country_iso3": "HKG",
+      "owner_country_iso3": "CHN",
       "category": "MACRO_FX",
       "feed_url": "https://www.hkma.gov.hk/eng/other-information/rss/rss_press-release.xml",
       "format": "rss"
