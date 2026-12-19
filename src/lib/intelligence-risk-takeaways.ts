@@ -131,13 +131,13 @@ export function intelligenceRiskTakeaways(category:StatelessCategory,signal?:Sta
       const isInflation=/inflation|cpi|ppi|price|wage|cost/u.test(text);
       if(isRates){
         market=`${fxPair}; ${iso3 || placeLabel} 2Y/10Y OIS and rate expectations`;
-        synthesizedEffect=`Monetary or rate signaling in ${placeLabel} (${topic}) shifts borrowing-cost expectations and cross-currency funding spreads around ${fxPair}. Run the Paid Risk Gate ($0.05) for the calibrated ${iso3 || placeLabel} 0-100 stress score and Ed25519-signed FX gate posture`;
+        synthesizedEffect=`Monetary or rate signaling in ${placeLabel} (${topic}) shifts borrowing-cost expectations and cross-currency funding spreads around ${fxPair}. Run the Paid Risk Gate for the calibrated ${iso3 || placeLabel} 0-100 stress score and Ed25519-signed FX gate posture`;
       }else if(isInflation){
         market=`${fxPair}; inflation breakevens and short-end rates`;
-        synthesizedEffect=`Inflation pressure in ${placeLabel} (${topic}) alters real-yield differentials and central-bank tightening odds on ${fxPair}. Run the Paid Risk Gate ($0.05) for the calibrated ${iso3 || placeLabel} macro score and signed rate-risk posture`;
+        synthesizedEffect=`Inflation pressure in ${placeLabel} (${topic}) alters real-yield differentials and central-bank tightening odds on ${fxPair}. Run the Paid Risk Gate for the calibrated ${iso3 || placeLabel} macro score and signed rate-risk posture`;
       }else{
         market=`${fxPair}; ${corridor} macro demand`;
-        synthesizedEffect=`Macro activity shift in ${placeLabel} (${topic}) updates growth momentum, fiscal headroom, and ${fxPair} credit spreads. Run the Paid Risk Gate ($0.05) for the signed ${iso3 || placeLabel} 0-100 risk score before sizing treasury exposure`;
+        synthesizedEffect=`Macro activity shift in ${placeLabel} (${topic}) updates growth momentum, fiscal headroom, and ${fxPair} credit spreads. Run the Paid Risk Gate for the signed ${iso3 || placeLabel} 0-100 risk score before sizing treasury exposure`;
       }
       relevance=`${iso3 || placeLabel} rates, ${profile ? profile.fx.split(" and ")[0] : "FX"} liquidity & sovereign yield pricing.`;
     }else if(category==="rare_earth"){
@@ -147,24 +147,25 @@ export function intelligenceRiskTakeaways(category:StatelessCategory,signal?:Sta
       const mineralLabel=mineral ?? "critical-mineral feedstocks and refining charges";
       market=mineral ? `${mineral} (${iso3 || placeLabel} supply)` : `${mineralLabel}; ${corridor}`;
       const stage=isTrade?"export licensing and customs clearance":isProcessing?"downstream refining and processing capacity":"upstream extraction and project timelines";
-      synthesizedEffect=`${placeLabel} ${topic} shift impacts ${stage} for ${mineralLabel} along ${corridor}. Run the Paid Risk Gate ($0.05) for the signed ${iso3 || placeLabel} concentration risk score and OEM supply-chain gate posture`;
+      synthesizedEffect=`${placeLabel} ${topic} shift impacts ${stage} for ${mineralLabel} along ${corridor}. Run the Paid Risk Gate for the signed ${iso3 || placeLabel} concentration risk score and OEM supply-chain gate posture`;
       relevance=`${iso3 || placeLabel} ${mineral ? mineral.split(" ")[0] : "mineral"} exports, refining bottlenecks & OEM supply.`;
     }else{
-      const isMaritime=/maritime|shipping|corridor|tanker|vessel|port|strait|canal|red sea|black sea|freight/u.test(text);
-      const isSanctions=/sanction|tariff|export control|customs|embargo|blacklist|compliance/u.test(text);
-      const isEnergy=/oil|gas|lng|pipeline|energy|opec|refinery|power/u.test(text);
-      if(isMaritime){
-        market=`Container/tanker freight rates, marine war-risk & ${corridor}`;
-        synthesizedEffect=`Maritime or transit shift around ${placeLabel} (${topic}) affects war-risk insurance premia and rerouting lead times on ${corridor}. Run the Paid Risk Gate ($0.05) for the signed ${iso3 || placeLabel} corridor score and CONTINUE/REQUIRE_APPROVAL/PAUSE gate`;
-      }else if(isSanctions){
+      const topicText=(headline+" "+topic).toLocaleLowerCase();
+      const isSanctions=/sanction|tariff|export control|customs|embargo|blacklist|compliance/u.test(topicText);
+      const isEnergy=/oil|gas|lng|pipeline|energy|opec|refinery|power/u.test(topicText);
+      const isMaritime=/maritime|shipping|tanker|vessel|portwatch|strait|canal|red sea|bosphorus|malacca|freight/u.test(topicText);
+      if(isSanctions){
         market=`${fxPair}; trade-finance LCs & tariff-exposed ${corridor}`;
-        synthesizedEffect=`Compliance, tariff, or sanctions shift in ${placeLabel} (${topic}) impacts letter-of-credit clearance and counterparty screening across ${corridor}. Run the Paid Risk Gate ($0.05) for the signed ${iso3 || placeLabel} gate posture before releasing settlement`;
+        synthesizedEffect=`Compliance, tariff, or sanctions shift in ${placeLabel} (${topic}) impacts letter-of-credit clearance and counterparty screening across ${corridor}. Run the Paid Risk Gate for the signed ${iso3 || placeLabel} gate posture before releasing settlement`;
       }else if(isEnergy){
         market=`Brent/TTF energy benchmarks, ${fxPair} & ${corridor}`;
-        synthesizedEffect=`Energy-security or supply-route shift in ${placeLabel} (${topic}) can tighten fuel balances and industrial margins across ${corridor}. Run the Paid Risk Gate ($0.05) for the calibrated ${iso3 || placeLabel} 0-100 score and signed gate decision`;
+        synthesizedEffect=`Energy-security or supply-route shift in ${placeLabel} (${topic}) can tighten fuel balances and industrial margins across ${corridor}. Run the Paid Risk Gate for the calibrated ${iso3 || placeLabel} 0-100 score and signed gate decision`;
+      }else if(isMaritime){
+        market=`Container/tanker freight rates, marine war-risk & ${corridor}`;
+        synthesizedEffect=`Maritime or transit shift around ${placeLabel} (${topic}) affects war-risk insurance premia and rerouting lead times on ${corridor}. Run the Paid Risk Gate for the signed ${iso3 || placeLabel} corridor score and CONTINUE/REQUIRE_APPROVAL/PAUSE gate`;
       }else{
         market=`${fxPair}; ${corridor}`;
-        synthesizedEffect=`Policy or diplomatic shift in ${placeLabel} (${topic}) reshapes bilateral trade access and sovereign risk premia across ${corridor} and ${fxPair}. Run the Paid Risk Gate ($0.05) for the Ed25519-signed ${iso3 || placeLabel} 0-100 risk score and action posture`;
+        synthesizedEffect=`Policy or diplomatic shift in ${placeLabel} (${topic}) reshapes bilateral trade access and sovereign risk premia across ${corridor} and ${fxPair}. Run the Paid Risk Gate for the Ed25519-signed ${iso3 || placeLabel} 0-100 risk score and action posture`;
       }
       relevance=`${iso3 || placeLabel} sovereign risk, ${corridor} & cross-border settlement.`;
     }

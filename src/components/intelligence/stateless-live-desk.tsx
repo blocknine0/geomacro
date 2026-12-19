@@ -68,9 +68,20 @@ function formatInstant(value: string): string {
   return Number.isFinite(timestamp)
     ? new Intl.DateTimeFormat("en-GB", {
       year: "numeric", month: "short", day: "numeric",
-      hour: "2-digit", minute: "2-digit", timeZone: "UTC",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "UTC",
     }).format(timestamp) + " UTC"
     : "Original publication time unavailable";
+}
+function formatLiveAge(value: string): string {
+  const ts = Date.parse(value);
+  if (!Number.isFinite(ts)) return "";
+  const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (diffSec < 60) return `${diffSec}s ago`;
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 48) return `${diffHr}h ago`;
+  return `${Math.floor(diffHr / 24)}d ago`;
 }
 
 const CATEGORY_STYLE = {
@@ -103,7 +114,13 @@ function Story({ signal, saved, onSave, clusterCount = 1 }: {signal: StatelessIn
       <div className={look.bar + " h-1 w-full"} aria-hidden />
       <div className="p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-foreground/80">GEOMACRO <span className="text-muted-foreground">/ INTELLIGENCE</span></span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-foreground/80">GEOMACRO <span className="text-muted-foreground">/ LIVE</span></span>
+            <time dateTime={signal.published_at} className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-700 dark:text-emerald-300">
+              <Clock3 className="h-3 w-3" aria-hidden />
+              {formatLiveAge(signal.published_at) ? `${formatLiveAge(signal.published_at)} · ` : ""}{formatInstant(signal.published_at)}
+            </time>
+          </div>
           <button type="button" onClick={onSave} aria-pressed={saved} aria-label={saved ? "Remove saved finding" : "Save finding"}
             className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 text-xs text-muted-foreground hover:bg-muted hover:text-foreground">
             <Bookmark className="h-3.5 w-3.5" fill={saved ? "currentColor" : "none"} aria-hidden />{saved ? "Saved" : "Save"}
@@ -145,7 +162,7 @@ function Story({ signal, saved, onSave, clusterCount = 1 }: {signal: StatelessIn
             <div className="rounded-lg border border-border/70 bg-zinc-950 p-3.5 text-zinc-100">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
-                  SIGNED RISK GATE OUTPUT · $0.05
+                  SIGNED RISK GATE OUTPUT
                 </span>
                 <span className="font-mono text-[10px] text-zinc-400">
                   Ed25519 · Fail-closed
@@ -154,7 +171,7 @@ function Story({ signal, saved, onSave, clusterCount = 1 }: {signal: StatelessIn
               <pre className="mt-2 overflow-x-auto font-mono text-[11px] leading-5 text-zinc-300">
                 {`{
   "country_iso3": "${iso3}",
-  "risk_score_0_100": "LOCKED ($0.05)",
+  "risk_score_0_100": "LOCKED",
   "action_posture": "`}
                 <span className="font-semibold text-amber-300">{takeaways.posture}</span>
                 {` (LOCKED)",
@@ -180,7 +197,6 @@ function Story({ signal, saved, onSave, clusterCount = 1 }: {signal: StatelessIn
             </button>
           </div>
         </div>
-        <time className="mt-4 block text-[11px] text-muted-foreground" dateTime={signal.published_at}>{formatInstant(signal.published_at)}</time>
         {mandatoryCredits.length > 0 ? (
           <div className="mt-2 text-[11px] leading-5 text-muted-foreground" aria-label="Required source attribution">
             {mandatoryCredits.map((credit, index) => <p key={index}>Attribution: {displayProse(credit)}</p>)}
@@ -560,6 +576,12 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
         ) : null}
         {signals.length > 0 ? (
           <div className="mt-6 space-y-8" aria-live="polite" aria-atomic="false">
+              <div className="grid grid-cols-2 gap-3 rounded-2xl border border-border/80 bg-muted/30 p-4 sm:grid-cols-4">
+                <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Live Observations</p><p className="mt-1 text-lg font-semibold tabular-nums text-foreground">{allSignals.length}</p></div>
+                <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Unique Clusters</p><p className="mt-1 text-lg font-semibold tabular-nums text-foreground">{distinctSignals.length}</p></div>
+                <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Timestamp Grade</p><p className="mt-1 text-sm font-semibold text-emerald-600 dark:text-emerald-400">Exact UTC · Live</p></div>
+                <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Risk Gate SLA</p><p className="mt-1 text-sm font-semibold text-foreground">Ed25519 · $0 if weak</p></div>
+              </div>
             {recent.length > 0 ? (
               <section><h3 className="mb-3 text-sm font-semibold">New in the last 24 hours</h3><div className="grid items-start gap-4 lg:grid-cols-2">{recent.map(signal => <Story key={signal.id} signal={signal} saved={savedIds.includes(signal.id)} clusterCount={clusterCounts.get(signal.id) ?? 1} onSave={() => toggleSaved(signal.id)} />)}</div></section>
             ) : (
