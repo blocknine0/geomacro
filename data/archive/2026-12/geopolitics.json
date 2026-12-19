@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-19T15:10:19.063Z",
+  "updated_at": "2026-12-19T17:14:52.607Z",
   "signals": [
     {
       "id": "geopolitics-4bee4464",
@@ -4474,6 +4474,23 @@
       "observed_release_count": 1,
       "sources_credited": [],
       "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-90e535d9",
+      "category": "geopolitics",
+      "title": "Geomacro finds Lebanon: warned of ‘vacuum we must avoid’ as UN peacekeepers prepare to leave · Lebanon",
+      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
+      "what_changed": "Lebanon warned of ‘vacuum we must avoid’ as UN peacekeepers prepare to leave. Country or region mentioned: Lebanon.",
+      "geography": "Lebanon",
+      "development_type": "risk update",
+      "topic": "foreign policy",
+      "published_at": "2026-12-18T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
     },
