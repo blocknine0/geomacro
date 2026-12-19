@@ -42,6 +42,28 @@ const MINERALS_BY_ISO3: Readonly<Record<string, readonly string[]>> = {
   MMR: ["Heavy Rare Earths", "Tin"],
   RUS: ["Palladium", "Nickel", "Titanium", "Aluminum", "Uranium"],
   ARG: ["Lithium", "Copper"],
+  BOL: ["Lithium", "Tin", "Silver", "Zinc"],
+  UZB: ["Uranium", "Copper", "Gold", "Tungsten"],
+  CUB: ["Nickel", "Cobalt"],
+  LAO: ["Tin", "Rare Earths", "Copper"],
+  NER: ["Uranium"],
+  MLI: ["Lithium", "Gold"],
+  GHA: ["Bauxite", "Manganese", "Gold"],
+  BWA: ["Copper", "Nickel", "Diamonds"],
+  UKR: ["Titanium", "Graphite", "Lithium", "Iron Ore"],
+  SWE: ["Iron Ore", "Copper", "Zinc", "Rare Earths"],
+  NOR: ["Nickel", "Titanium", "Silicon"],
+  POL: ["Copper", "Silver"],
+  TZA: ["Graphite", "Nickel", "Gold"],
+  AGO: ["Iron Ore", "Diamonds", "Copper"],
+  COL: ["Nickel", "Copper"],
+  ECU: ["Copper", "Gold"],
+  ARM: ["Copper", "Molybdenum"],
+  GEO: ["Manganese", "Copper"],
+  IRN: ["Copper", "Zinc", "Iron Ore"],
+  VEN: ["Bauxite", "Iron Ore", "Gold"],
+  ETH: ["Tantalum", "Gold"],
+  SDN: ["Gold"],
   MEX: ["Silver", "Fluorspar", "Copper", "Graphite"],
   MAR: ["Phosphate", "Cobalt"],
   TUR: ["Boron", "Chromium", "Feldspar"],
@@ -69,7 +91,7 @@ const HS_BY_ISO3: Readonly<Record<string, readonly string[]>> = {
   BRA: ["2615", "2504", "2846", "7501"],
 };
 
-const UPSTREAM_PRODUCERS = new Set(["AUS", "CHL", "COD", "IDN", "PER", "BRA", "ZAF", "CAN", "ZMB", "ZWE", "GIN", "MDG", "MOZ", "NAM", "KAZ", "MNG", "MMR", "RUS", "ARG", "MEX", "MAR", "PHL"]);
+const UPSTREAM_PRODUCERS = new Set(["AUS", "CHL", "COD", "IDN", "PER", "BRA", "ZAF", "CAN", "ZMB", "ZWE", "GIN", "MDG", "MOZ", "NAM", "KAZ", "MNG", "MMR", "RUS", "ARG", "MEX", "MAR", "PHL", "BOL", "UZB", "CUB", "LAO", "NER", "MLI", "GHA", "BWA", "UKR", "SWE", "NOR", "TZA", "AGO", "COL", "ECU", "ARM", "GEO", "IRN", "VEN", "ETH", "SDN"]);
 const PROCESSING_HUBS = new Set(["USA", "JPN", "KOR", "DEU", "FRA", "GBR", "BEL", "NLD", "FIN", "SGP", "MYS", "VNM", "IND", "SAU", "ARE", "TWN", "TUR", "POL", "ESP"]);
 const ACTIVE_CONTROLS = new Set(["CHN", "IDN", "MMR", "ZWE", "RUS", "BLR"]);
 const ROYALTY_WATCH = new Set(["COD", "CHL", "PER", "ZMB", "GIN", "ZAF", "MEX", "ARG", "NAM", "PHL"]);
