@@ -18,12 +18,20 @@ const DOMAINS: readonly { key: StatelessCategory; label: string }[] = [
   { key: "rare_earth", label: "Critical Minerals" },
 ];
 const displayProse = (text: string) => text.replace(/\s*\u2014\s*/gu, "; ");
+const polishHeadline = (text: string) =>
+  displayProse(text)
+    .replace(/^GeoMacro\s+(?:Geopolitics|Macro\/FX|Critical Minerals)\s+Brief\s*[·\-]\s*/iu, "")
+    .replace(/\s*\([A-Z]{3}\)\s*$/u, "")
+    .trim();
 const polishWhatChanged = (text: string) =>
   displayProse(text)
     .replace(/^WHAT CHANGED:\s*/iu, "")
-    .replace(/^GeoMacro[’']s dated observation records a reported update by\s+/iu, "Reported update by ")
+    .replace(/^GeoMacro[’']s dated observation records a\s+/iu, "")
     .replace(/;\s*direction is uncertain \(a watchpoint with direction not yet established\)\.?$/iu, "")
+    .replace(/\s*\(tightening or disruption pressure\)\.?$/iu, "")
+    .replace(/\s*\(easing or stabilizing pressure\)\.?$/iu, "")
     .trim()
+    .replace(/^([a-z])/, (_, c: string) => c.toUpperCase())
     .replace(/[.;]+$/u, "") + ".";
 const polishWhyItMatters = (text: string, iso3: string, posture: string) => {
   const cleaned = displayProse(text)
@@ -73,7 +81,7 @@ const CATEGORY_STYLE = {
 
 // LOCKED PRESENTATION CONTRACT: OSINT and official-derived findings share this Story component,
 // category styling, layout, save action, What changed and Risk → Effect → Price Impact.
-function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;saved:boolean;onSave:()=>void}) {
+function Story({ signal, saved, onSave, clusterCount = 1 }: {signal: StatelessIntelligenceSignal;saved:boolean;onSave:()=>void;clusterCount?:number}) {
   const [copiedCurl, setCopiedCurl] = useState(false);
   const look = CATEGORY_STYLE[signal.category];
   const mandatoryCredits=intelligenceRequiredSourceCredits(signal);
@@ -110,9 +118,14 @@ function Story({ signal, saved, onSave }: {signal: StatelessIntelligenceSignal;s
           <span className="inline-flex items-center rounded-full border border-border/70 bg-muted/40 px-2.5 py-1 font-mono text-[10px] text-muted-foreground">
             {evidenceLabel}
           </span>
+          {clusterCount > 1 ? (
+            <span className="inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-primary">
+              {clusterCount} observations clustered
+            </span>
+          ) : null}
         </div>
         <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{look.reading}</p>
-        <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight text-foreground">{displayProse(concreteIntelligenceHeadline(signal) ?? "")}</h3>
+        <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight text-foreground">{polishHeadline(concreteIntelligenceHeadline(signal) ?? "")}</h3>
         {signal.geography ? <p className="mt-2 text-xs text-muted-foreground">{displayProse(signal.geography)}</p> : null}
         <p className="mt-4 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">What changed</p>
         <p className="mt-1 text-sm leading-relaxed text-foreground/85">{polishWhatChanged(intelligenceActorChange(signal))}</p>
@@ -406,16 +419,22 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
   const signals = filterIntelligenceDesk(curatedSignals, {category:view,query,period}, checkedAt).filter(signal => !savedOnly || savedIds.includes(signal.id));
   const newSinceVisit = lastVisit === null ? null : categorySignals.filter(signal => Date.parse(signal.published_at) > lastVisit).length;
   const recentCount = categorySignals.filter(signal => Date.parse(signal.published_at) >= checkedAt - 86_400_000).length;
-  const distinctSignals = (() => {
-    const seen = new Set<string>();
+  const { distinctSignals, clusterCounts } = (() => {
+    const seen = new Map<string, StatelessIntelligenceSignal>();
+    const countsByKey = new Map<string, number>();
     const out: StatelessIntelligenceSignal[] = [];
     for (const s of signals) {
       const key = `${s.category}|${String(s.country_iso3 || s.geography || "").toUpperCase()}|${String(s.topic || "").toLowerCase()}`;
+      countsByKey.set(key, (countsByKey.get(key) ?? 0) + 1);
       if (seen.has(key)) continue;
-      seen.add(key);
+      seen.set(key, s);
       out.push(s);
     }
-    return out;
+    const countsById = new Map<string, number>();
+    for (const [key, rep] of seen.entries()) {
+      countsById.set(rep.id, countsByKey.get(key) ?? 1);
+    }
+    return { distinctSignals: out, clusterCounts: countsById };
   })();
   const shown = distinctSignals.slice(0, visibleCount);
   const recent = shown.filter(signal => Date.parse(signal.published_at) >= checkedAt - 86_400_000);
@@ -542,14 +561,14 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
         {signals.length > 0 ? (
           <div className="mt-6 space-y-8" aria-live="polite" aria-atomic="false">
             {recent.length > 0 ? (
-              <section><h3 className="mb-3 text-sm font-semibold">New in the last 24 hours</h3><div className="grid items-start gap-4 lg:grid-cols-2">{recent.map(signal => <Story key={signal.id} signal={signal} saved={savedIds.includes(signal.id)} onSave={() => toggleSaved(signal.id)} />)}</div></section>
+              <section><h3 className="mb-3 text-sm font-semibold">New in the last 24 hours</h3><div className="grid items-start gap-4 lg:grid-cols-2">{recent.map(signal => <Story key={signal.id} signal={signal} saved={savedIds.includes(signal.id)} clusterCount={clusterCounts.get(signal.id) ?? 1} onSave={() => toggleSaved(signal.id)} />)}</div></section>
             ) : (
               <p className="text-sm text-muted-foreground">
                 No eligible concrete news in this view during the last 24 hours.
               </p>
             )}
             {earlier.length > 0 ? (
-              <section><h3 className="mb-3 text-sm font-semibold">Earlier news · Dated</h3><div className="grid items-start gap-4 lg:grid-cols-2">{earlier.map(signal => <Story key={signal.id} signal={signal} saved={savedIds.includes(signal.id)} onSave={() => toggleSaved(signal.id)} />)}</div></section>
+              <section><h3 className="mb-3 text-sm font-semibold">Earlier news · Dated</h3><div className="grid items-start gap-4 lg:grid-cols-2">{earlier.map(signal => <Story key={signal.id} signal={signal} saved={savedIds.includes(signal.id)} clusterCount={clusterCounts.get(signal.id) ?? 1} onSave={() => toggleSaved(signal.id)} />)}</div></section>
             ) : null}
           </div>
         ) : missing.length === 0 ? (
