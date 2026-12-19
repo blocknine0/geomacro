@@ -153,7 +153,6 @@ function Story({ signal, saved, onSave, clusterCount = 1 }: {signal: StatelessIn
           </div>
           <dl className="mt-3 grid gap-3 text-sm leading-6">
             <div><dt className="font-semibold text-foreground">Risk mechanism</dt><dd className="text-foreground/80">{displayProse(takeaways.mechanism)}</dd></div>
-            <div><dt className="font-semibold text-foreground">Why it matters · Downstream effect &amp; watchpoint</dt><dd className="text-foreground/80">{polishWhyItMatters(takeaways.effect, iso3, takeaways.posture)}</dd></div>
             <div>
               <dt className="font-semibold text-foreground">Affected FX / commodity / corridor</dt>
               <dd className="font-medium text-foreground">{displayProse(takeaways.market)}</dd>
@@ -579,7 +578,7 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
               <div className="grid grid-cols-2 gap-3 rounded-2xl border border-border/80 bg-muted/30 p-4 sm:grid-cols-4">
                 <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Live Observations</p><p className="mt-1 text-lg font-semibold tabular-nums text-foreground">{allSignals.length}</p></div>
                 <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Unique Clusters</p><p className="mt-1 text-lg font-semibold tabular-nums text-foreground">{distinctSignals.length}</p></div>
-                <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Timestamp Grade</p><p className="mt-1 text-sm font-semibold text-emerald-600 dark:text-emerald-400">Exact UTC · Live</p></div>
+                <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Stream Status</p><p className="mt-1 flex items-center gap-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" /></span>LIVE · Exact UTC</p></div>
                 <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Risk Gate SLA</p><p className="mt-1 text-sm font-semibold text-foreground">Ed25519 · $0 if weak</p></div>
               </div>
             {recent.length > 0 ? (
