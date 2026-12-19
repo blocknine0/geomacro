@@ -1219,6 +1219,125 @@
       "category": "GEOPOLITICS",
       "feed_url": "https://www.gulf-times.com/rssFeed/8",
       "format": "rss"
+    },
+    {
+      "source_id": "bwa_bob_fx_rss",
+      "owner_country_iso3": "BWA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bankofbotswana.bw/rss/exchanges",
+      "format": "rss"
+    },
+    {
+      "source_id": "bwa_bob_press_rss",
+      "owner_country_iso3": "BWA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bankofbotswana.bw/rss/press_releases",
+      "format": "rss"
+    },
+    {
+      "source_id": "ken_cbk_press_rss",
+      "owner_country_iso3": "KEN",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.centralbank.go.ke/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_doe_minerals_rss",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.energy.gov/rss/energygov/2193718",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_fedreg_critical_minerals_rss",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bterm%5D=critical+minerals",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_gov_critical_minerals_atom",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gov.uk/search/news-and-communications.atom?keywords=critical+minerals",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_mra_minerals_atom",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gov.uk/government/organisations/mining-remediation-authority.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "aus_australian_mining_rss",
+      "owner_country_iso3": "AUS",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.australianmining.com.au/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "can_mining_com_rss",
+      "owner_country_iso3": "CAN",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.mining.com/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_mining_technology_rss",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.mining-technology.com/news/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "cod_radio_okapi_rss",
+      "owner_country_iso3": "COD",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.radiookapi.net/rss.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "cod_actualite_cd_rss",
+      "owner_country_iso3": "COD",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://actualite.cd/feed",
+      "format": "rss"
+    },
+    {
+      "source_id": "omn_oman_observer_rss",
+      "owner_country_iso3": "OMN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.omanobserver.om/rssFeed/1",
+      "format": "rss"
+    },
+    {
+      "source_id": "sdn_dabanga_sudan_rss",
+      "owner_country_iso3": "SDN",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.dabangasudan.org/en/feed",
+      "format": "rss"
+    },
+    {
+      "source_id": "syr_syria_direct_rss",
+      "owner_country_iso3": "SYR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://syriadirect.org/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "tcd_alwihda_info_rss",
+      "owner_country_iso3": "TCD",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.alwihdainfo.com/rss/",
+      "format": "rss"
+    },
+    {
+      "source_id": "tcd_tchadinfos_rss",
+      "owner_country_iso3": "TCD",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://tchadinfos.com/feed/",
+      "format": "rss"
     }
   ]
 }
