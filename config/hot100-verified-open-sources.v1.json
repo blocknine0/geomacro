@@ -1338,6 +1338,90 @@
       "category": "GEOPOLITICS",
       "feed_url": "https://tchadinfos.com/feed/",
       "format": "rss"
+    },
+    {
+      "source_id": "aus_rba_media_rss",
+      "owner_country_iso3": "AUS",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "can_boc_fx_rss",
+      "owner_country_iso3": "CAN",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bankofcanada.ca/valet/fx_rss/FXUSDCAD",
+      "format": "rss"
+    },
+    {
+      "source_id": "can_boc_press_rss",
+      "owner_country_iso3": "CAN",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bankofcanada.ca/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "che_snb_press_rss",
+      "owner_country_iso3": "CHE",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.snb.ch/public/en/rss/pressrel",
+      "format": "rss"
+    },
+    {
+      "source_id": "hkg_hkma_press_rss",
+      "owner_country_iso3": "HKG",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.hkma.gov.hk/eng/other-information/rss/rss_press-release.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_fed_speeches_rss",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalreserve.gov/feeds/speeches.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "can_northernminer_rss",
+      "owner_country_iso3": "CAN",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.northernminer.com/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "chl_sernageomin_rss",
+      "owner_country_iso3": "CHL",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.sernageomin.cl/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_bgs_news_rss",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.bgs.ac.uk/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_eia_whatsnew_rss",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.eia.gov/rss/todayinenergy.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_oilprice_rss",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://oilprice.com/rss/main",
+      "format": "rss"
+    },
+    {
+      "source_id": "zaf_mining_weekly_rss",
+      "owner_country_iso3": "ZAF",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.miningweekly.com/page/home/feed",
+      "format": "rss"
     }
   ]
 }
