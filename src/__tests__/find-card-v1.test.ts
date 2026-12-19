@@ -128,7 +128,7 @@ describe("Geomacro Find Card v1—supplied exact public JSON Schema",()=>{
   expect(code).toContain("LOCKED PRESENTATION CONTRACT");
   expect(code.toLowerCase()).not.toContain("unscored");
   expect(code).not.toContain("Source-reported observation · Not independently verified");
-  expect(code).toContain("function Story({ signal, saved, onSave }");
+  expect(code).toContain("function Story({ signal, saved, onSave, clusterCount = 1 }");
   expect(code.split("<Story key={signal.id} signal={signal}").length-1).toBe(2);
   expect(code).toContain("RISK → EFFECT → PRICE IMPACT");
   expect(code).toContain("Risk mechanism");
