@@ -260,6 +260,25 @@ jobs:
           elif [[ "$GROQ_API_KEY_PRESENT" == true ]]; then echo 'WEB_PRODUCTION_GROQ_API_KEY_RETAINED'
           else echo 'WEB_PRODUCTION_GROQ_API_KEY_OPTIONAL_UNSET'; fi
 
+      - name: Purge Cloudflare edge cache after deploy
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          ZONE_ID="$(curl -sf -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            "https://api.cloudflare.com/client/v4/zones?name=geomacro.live&account.id=${CLOUDFLARE_ACCOUNT_ID}" \
+            | jq -r '.result[0].id // empty')"
+          if [ -n "$ZONE_ID" ]; then
+            curl -sf -X POST "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache" \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              --data '{"purge_everything":true}' | jq -c '{success,errors}'
+          else
+            echo "CF_ZONE_ID_NOT_FOUND_SKIP_PURGE"
+          fi
+
       - name: Verify exact SHA and audit production DNS, Worker domains, and public serving
         env:
           GH_TOKEN: ${{ github.token }}
