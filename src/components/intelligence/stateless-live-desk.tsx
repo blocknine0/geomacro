@@ -21,7 +21,7 @@ const displayProse = (text: string) => text.replace(/\s*\u2014\s*/gu, "; ");
 const polishWhatChanged = (text: string) =>
   displayProse(text)
     .replace(/^WHAT CHANGED:\s*/iu, "")
-    .replace(/^GeoMacro[’']s dated observation records a reported update by\s+/iu, "")
+    .replace(/^GeoMacro[’']s dated observation records a reported update by\s+/iu, "Reported update by ")
     .replace(/;\s*direction is uncertain \(a watchpoint with direction not yet established\)\.?$/iu, "")
     .trim()
     .replace(/[.;]+$/u, "") + ".";
@@ -406,7 +406,18 @@ export function StatelessLiveDesk({ initial, initialFeeds = EMPTY_FEEDS, initial
   const signals = filterIntelligenceDesk(curatedSignals, {category:view,query,period}, checkedAt).filter(signal => !savedOnly || savedIds.includes(signal.id));
   const newSinceVisit = lastVisit === null ? null : categorySignals.filter(signal => Date.parse(signal.published_at) > lastVisit).length;
   const recentCount = categorySignals.filter(signal => Date.parse(signal.published_at) >= checkedAt - 86_400_000).length;
-  const shown = signals.slice(0, visibleCount);
+  const distinctSignals = (() => {
+    const seen = new Set<string>();
+    const out: StatelessIntelligenceSignal[] = [];
+    for (const s of signals) {
+      const key = `${s.category}|${String(s.country_iso3 || s.geography || "").toUpperCase()}|${String(s.topic || "").toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(s);
+    }
+    return out;
+  })();
+  const shown = distinctSignals.slice(0, visibleCount);
   const recent = shown.filter(signal => Date.parse(signal.published_at) >= checkedAt - 86_400_000);
   const earlier = shown.filter(signal => Date.parse(signal.published_at) < checkedAt - 86_400_000);
   const active = DOMAINS.filter(domain => domain.key === view);
