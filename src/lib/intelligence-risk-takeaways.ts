@@ -93,7 +93,9 @@ function detectMineral(text: string): string | null {
 /** Source-neutral educational pathways; these do not score or verify events. */
 export function intelligenceRiskTakeaways(category:StatelessCategory,signal?:StatelessIntelligenceSignal){
   const concrete=signal?.why_it_matters?.match(/^Risk: (.+?) Effect: (.+?) Price channel to monitor: (.+?) Action Posture: (CONTINUE|REDUCE_LIMIT|REQUIRE_APPROVAL|PAUSE);/u);
-  if(concrete){
+  const concretePosture=concrete?.[4];
+  const isConcreteBoilerplate=Boolean(concrete && BOILERPLATE_RE.test(concrete[2]));
+  if(concrete && !isConcreteBoilerplate){
     const iso = signal?.country_iso3 && /^[A-Z]{3}$/u.test(signal.country_iso3) ? signal.country_iso3 : "regional";
     const relevance = category === "macro"
       ? `${iso} policy rates, sovereign curve & FX liquidity.`
@@ -117,7 +119,7 @@ export function intelligenceRiskTakeaways(category:StatelessCategory,signal?:Sta
     const topic=(signal.topic || category).trim();
     const subject=rawGeo ? `${topic}, ${rawGeo}` : topic;
     const text=(headline+" "+topic+" "+(signal.what_changed??"")).toLocaleLowerCase();
-    const posture=signal.status==="osint_feed_observed_unverified"?"REQUIRE_APPROVAL":"CONTINUE";
+    const posture=concretePosture ?? (signal.status==="osint_feed_observed_unverified"?"REQUIRE_APPROVAL":"CONTINUE");
 
     let market: string;
     let relevance: string;
@@ -128,13 +130,13 @@ export function intelligenceRiskTakeaways(category:StatelessCategory,signal?:Sta
       const isInflation=/inflation|cpi|ppi|price|wage|cost/u.test(text);
       if(isRates){
         market=`${fxPair}; ${iso3 || placeLabel} 2Y/10Y OIS and rate expectations`;
-        synthesizedEffect=`Monetary or rate signaling in ${placeLabel} (${topic}) shifts borrowing-cost expectations and cross-currency funding spreads. Watch ${fxPair} repricing and ${iso3 || placeLabel} bond auction demand`;
+        synthesizedEffect=`Monetary or rate signaling in ${placeLabel} (${topic}) shifts borrowing-cost expectations and cross-currency funding spreads around ${fxPair}. Run the Paid Risk Gate ($0.05) for the calibrated ${iso3 || placeLabel} 0-100 stress score and Ed25519-signed FX gate posture`;
       }else if(isInflation){
         market=`${fxPair}; inflation breakevens and short-end rates`;
-        synthesizedEffect=`Inflation and price-level pressure in ${placeLabel} (${topic}) alters real-yield differentials and central-bank tightening odds. Watch ${fxPair} volatility and sovereign yield curve steepening`;
+        synthesizedEffect=`Inflation pressure in ${placeLabel} (${topic}) alters real-yield differentials and central-bank tightening odds on ${fxPair}. Run the Paid Risk Gate ($0.05) for the calibrated ${iso3 || placeLabel} macro score and signed rate-risk posture`;
       }else{
         market=`${fxPair}; ${corridor} macro demand`;
-        synthesizedEffect=`Macro activity update in ${placeLabel} (${topic}) informs growth momentum, fiscal headroom, and external-balance resilience. Watch ${fxPair} and sovereign credit spreads before adjusting ${iso3 || placeLabel} allocation`;
+        synthesizedEffect=`Macro activity shift in ${placeLabel} (${topic}) updates growth momentum, fiscal headroom, and ${fxPair} credit spreads. Run the Paid Risk Gate ($0.05) for the signed ${iso3 || placeLabel} 0-100 risk score before sizing treasury exposure`;
       }
       relevance=`${iso3 || placeLabel} rates, ${profile ? profile.fx.split(" and ")[0] : "FX"} liquidity & sovereign yield pricing.`;
     }else if(category==="rare_earth"){
@@ -144,7 +146,7 @@ export function intelligenceRiskTakeaways(category:StatelessCategory,signal?:Sta
       const mineralLabel=mineral ?? "critical-mineral feedstocks and refining charges";
       market=mineral ? `${mineral} (${iso3 || placeLabel} supply)` : `${mineralLabel}; ${corridor}`;
       const stage=isTrade?"export licensing and customs clearance":isProcessing?"downstream refining and processing capacity":"upstream extraction and project timelines";
-      synthesizedEffect=`${placeLabel} ${topic} development impacts ${stage} for ${mineralLabel}. Watch ${iso3 || placeLabel} shipment quotas, ${corridor}, and downstream OEM restocking spreads`;
+      synthesizedEffect=`${placeLabel} ${topic} shift impacts ${stage} for ${mineralLabel} along ${corridor}. Run the Paid Risk Gate ($0.05) for the signed ${iso3 || placeLabel} concentration risk score and OEM supply-chain gate posture`;
       relevance=`${iso3 || placeLabel} ${mineral ? mineral.split(" ")[0] : "mineral"} exports, refining bottlenecks & OEM supply.`;
     }else{
       const isMaritime=/maritime|shipping|corridor|tanker|vessel|port|strait|canal|red sea|black sea|freight/u.test(text);
@@ -152,25 +154,26 @@ export function intelligenceRiskTakeaways(category:StatelessCategory,signal?:Sta
       const isEnergy=/oil|gas|lng|pipeline|energy|opec|refinery|power/u.test(text);
       if(isMaritime){
         market=`Container/tanker freight rates, marine war-risk & ${corridor}`;
-        synthesizedEffect=`Maritime or transit development around ${placeLabel} (${topic}) can lift war-risk insurance premia and lengthen vessel rerouting along ${corridor}. Watch freight indices and ${fxPair}`;
+        synthesizedEffect=`Maritime or transit shift around ${placeLabel} (${topic}) affects war-risk insurance premia and rerouting lead times on ${corridor}. Run the Paid Risk Gate ($0.05) for the signed ${iso3 || placeLabel} corridor score and CONTINUE/REQUIRE_APPROVAL/PAUSE gate`;
       }else if(isSanctions){
         market=`${fxPair}; trade-finance LCs & tariff-exposed ${corridor}`;
-        synthesizedEffect=`Compliance, tariff, or counterparty shift in ${placeLabel} (${topic}) directly affects letter-of-credit clearance and sanctioned-entity screening across ${corridor}. Watch ${fxPair} and customs lead times`;
+        synthesizedEffect=`Compliance, tariff, or sanctions shift in ${placeLabel} (${topic}) impacts letter-of-credit clearance and counterparty screening across ${corridor}. Run the Paid Risk Gate ($0.05) for the signed ${iso3 || placeLabel} gate posture before releasing settlement`;
       }else if(isEnergy){
         market=`Brent/TTF energy benchmarks, ${fxPair} & ${corridor}`;
-        synthesizedEffect=`Energy-security or supply-route update involving ${placeLabel} (${topic}) can tighten regional fuel balances and pass through to industrial margins. Watch ${fxPair} and ${corridor} throughput`;
+        synthesizedEffect=`Energy-security or supply-route shift in ${placeLabel} (${topic}) can tighten fuel balances and industrial margins across ${corridor}. Run the Paid Risk Gate ($0.05) for the calibrated ${iso3 || placeLabel} 0-100 score and signed gate decision`;
       }else{
         market=`${fxPair}; ${corridor}`;
-        synthesizedEffect=`Policy or diplomatic shift in ${placeLabel} (${topic}) can reshape bilateral trade access, regulatory alignment, and sovereign risk premia along ${corridor}. Watch ${iso3 || placeLabel} official follow-through and ${fxPair}`;
+        synthesizedEffect=`Policy or diplomatic shift in ${placeLabel} (${topic}) reshapes bilateral trade access and sovereign risk premia across ${corridor} and ${fxPair}. Run the Paid Risk Gate ($0.05) for the Ed25519-signed ${iso3 || placeLabel} 0-100 risk score and action posture`;
       }
       relevance=`${iso3 || placeLabel} sovereign risk, ${corridor} & cross-border settlement.`;
     }
 
     const rawEffect=(signal.why_it_matters??"").trim();
-    const hasCustomEffect=rawEffect.length>25 && !BOILERPLATE_RE.test(rawEffect);
+    const hasCustomEffect=!concrete && rawEffect.length>25 && !BOILERPLATE_RE.test(rawEffect);
     const effect=hasCustomEffect ? rawEffect : synthesizedEffect;
 
-    return {mechanism:subject+" · "+headline,effect,market,posture,relevance};
+    const cleanMechanism=concrete && !isConcreteBoilerplate ? concrete[1] : `${subject} · ${placeLabel} ${category === "rare_earth" ? "mineral supply" : category === "macro" ? "macro signal" : "risk watchpoint"}`;
+    return {mechanism:cleanMechanism,effect,market,posture,relevance};
   }
   switch(category){
     case "geopolitics":return {
