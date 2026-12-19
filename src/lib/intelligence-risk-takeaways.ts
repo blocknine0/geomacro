@@ -73,7 +73,7 @@ const NAME_TO_ISO3: Record<string, string> = {
   "pakistan": "PAK", "bangladesh": "BGD", "kazakhstan": "KAZ", "congo": "COD", "zambia": "ZMB",
 };
 
-const BOILERPLATE_RE = /^Risk mechanism:.*Downstream effects:|Priority assets:|Changes in access, counterparties|Counterparty access, transit reliability|Track implementation, affected jurisdictions|Compare the published period|Verify material, supply-chain stage/iu;
+const BOILERPLATE_RE = /^WHY IT MATTERS|^Risk mechanism:.*Downstream effects:|→\s*Downstream effect:|Price impact channel:|routing, transit continuity and insurance costs|Priority assets:|Changes in access, counterparties|Counterparty access, transit reliability|Track implementation, affected jurisdictions|Compare the published period|Verify material, supply-chain stage/iu;
 
 function detectMineral(text: string): string | null {
   if (/\bcopper\b/u.test(text)) return "copper concentrate and COMEX/LME cathode";
@@ -93,7 +93,8 @@ function detectMineral(text: string): string | null {
 /** Source-neutral educational pathways; these do not score or verify events. */
 export function intelligenceRiskTakeaways(category:StatelessCategory,signal?:StatelessIntelligenceSignal){
   const concrete=signal?.why_it_matters?.match(/^Risk: (.+?) Effect: (.+?) Price channel to monitor: (.+?) Action Posture: (CONTINUE|REDUCE_LIMIT|REQUIRE_APPROVAL|PAUSE);/u);
-  const concretePosture=concrete?.[4];
+  const extractedPosture=signal?.why_it_matters?.match(/Action Posture:\s*(CONTINUE|REDUCE_LIMIT|REQUIRE_APPROVAL|PAUSE)/iu)?.[1]?.toUpperCase() as "CONTINUE"|"REDUCE_LIMIT"|"REQUIRE_APPROVAL"|"PAUSE"|undefined;
+  const concretePosture=concrete?.[4] ?? extractedPosture;
   const isConcreteBoilerplate=Boolean(concrete && BOILERPLATE_RE.test(concrete[2]));
   if(concrete && !isConcreteBoilerplate){
     const iso = signal?.country_iso3 && /^[A-Z]{3}$/u.test(signal.country_iso3) ? signal.country_iso3 : "regional";
