@@ -1422,6 +1422,174 @@
       "category": "CRITICAL_MINERALS",
       "feed_url": "https://www.miningweekly.com/page/home/feed",
       "format": "rss"
+    },
+    {
+      "source_id": "bra_agenciabrasil_econ_rss",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+      "format": "rss",
+      "owner_country_iso3": "BRA"
+    },
+    {
+      "source_id": "can_canadianmining_rss",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.canadianminingjournal.com/feed/",
+      "format": "rss",
+      "owner_country_iso3": "CAN"
+    },
+    {
+      "source_id": "per_elcomercio_econ_rss",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://elcomercio.pe/arcio/rss/category/economia/",
+      "format": "rss",
+      "owner_country_iso3": "PER"
+    },
+    {
+      "source_id": "usa_eia_press_rss",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.eia.gov/rss/press_rss.xml",
+      "format": "rss",
+      "owner_country_iso3": "USA"
+    },
+    {
+      "source_id": "usa_electrek_battery_rss",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://electrek.co/feed/",
+      "format": "rss",
+      "owner_country_iso3": "USA"
+    },
+    {
+      "source_id": "usa_globalmining_rss",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://im-mining.com/feed/",
+      "format": "rss",
+      "owner_country_iso3": "USA"
+    },
+    {
+      "source_id": "usa_supplychaindive_rss",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.supplychaindive.com/feeds/news/",
+      "format": "rss",
+      "owner_country_iso3": "USA"
+    },
+    {
+      "source_id": "usa_utilitydive_rss",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.utilitydive.com/feeds/news/",
+      "format": "rss",
+      "owner_country_iso3": "USA"
+    },
+    {
+      "source_id": "zaf_creamermedia_eng_rss",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.engineeringnews.co.za/page/mining/feed",
+      "format": "rss",
+      "owner_country_iso3": "ZAF"
+    },
+    {
+      "source_id": "che_bis_working_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bis.org/doclist/wppubls.rss",
+      "format": "rss",
+      "owner_country_iso3": "CHE"
+    },
+    {
+      "source_id": "col_banrep_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.banrep.gov.co/en/rss.xml",
+      "format": "rss",
+      "owner_country_iso3": "COL"
+    },
+    {
+      "source_id": "deu_ecb_stat_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.ecb.europa.eu/rss/statpress.html",
+      "format": "rss",
+      "owner_country_iso3": "DEU"
+    },
+    {
+      "source_id": "gha_bog_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bog.gov.gh/feed/",
+      "format": "rss",
+      "owner_country_iso3": "GHA"
+    },
+    {
+      "source_id": "ind_rbi_notifications_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.rbi.org.in/notifications_rss.xml",
+      "format": "rss",
+      "owner_country_iso3": "IND"
+    },
+    {
+      "source_id": "ind_rbi_speeches_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.rbi.org.in/speeches_rss.xml",
+      "format": "rss",
+      "owner_country_iso3": "IND"
+    },
+    {
+      "source_id": "ind_sebi_press_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.sebi.gov.in/sebirss.xml",
+      "format": "rss",
+      "owner_country_iso3": "IND"
+    },
+    {
+      "source_id": "usa_cftc_press_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.cftc.gov/RSS/RSSGP/rssgp.xml",
+      "format": "rss",
+      "owner_country_iso3": "USA"
+    },
+    {
+      "source_id": "usa_fed_all_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "format": "rss",
+      "owner_country_iso3": "USA"
+    },
+    {
+      "source_id": "usa_fed_banking_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalreserve.gov/feeds/press_bcreg.xml",
+      "format": "rss",
+      "owner_country_iso3": "USA"
+    },
+    {
+      "source_id": "usa_sec_press_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.sec.gov/news/pressreleases.rss",
+      "format": "rss",
+      "owner_country_iso3": "USA"
+    },
+    {
+      "source_id": "idn_antaranews_biz_rss",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://en.antaranews.com/rss/business-investment.xml",
+      "format": "rss",
+      "owner_country_iso3": "IDN"
+    },
+    {
+      "source_id": "idn_antaranews_world_rss",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://en.antaranews.com/rss/world.xml",
+      "format": "rss",
+      "owner_country_iso3": "IDN"
+    },
+    {
+      "source_id": "idn_antaranews_press_rss",
+      "category": "MACRO_FX",
+      "feed_url": "https://en.antaranews.com/rss/press-release.xml",
+      "format": "rss",
+      "owner_country_iso3": "IDN"
+    },
+    {
+      "source_id": "gbr_miningtech_rss",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.mining-technology.com/feed/",
+      "format": "rss",
+      "owner_country_iso3": "GBR"
     }
   ]
 }
