@@ -33,7 +33,7 @@ describe("website lock governance", () => {
     const workflow = read(".github/workflows/website-lock.yml");
     const verifier = read("scripts/ops/verify-website-lock.mjs");
 
-    expect(verifier).toContain('const GLOBAL_RISK_FROZEN_BASELINE = "a0e9511cb5d39b383a5a6fca3f93beffd38b89a5"');
+    expect(verifier).toContain('const GLOBAL_RISK_FROZEN_BASELINE = "0270ab7876cabe372c246f76fbcf299ed1b0e1fc"');
     expect(verifier).toContain('"src/routes/global-risk.tsx"');
     expect(verifier).toContain('"src/components/gri/global-risk-domain-indices.tsx"');
     expect(verifier).toContain("GEOMACRO GLOBAL RISK FINAL LOCK VIOLATION");
@@ -80,7 +80,7 @@ describe("website lock governance", () => {
     expect(seoApproval.previous_baseline_sha).toBe(intelligenceDistinctTakeawaysApproval.approved_ui_commit);
     expect(seoApproval.website_lock_remains_active).toBe(true);
     expect(seoApproval.global_risk_final_lock_unmodified).toBe(true);
-    expect(config.baseline_sha).toBe("5740f4fd34efd6df6ca2966a7d721f48d9f91633");
+    expect(config.baseline_sha).toBe("a0e9511cb5d39b383a5a6fca3f93beffd38b89a5");
     expect(intelligenceDistinctTakeawaysApproval.website_lock_remains_active).toBe(true);
     expect(intelligenceDistinctTakeawaysApproval.global_risk_final_lock_unmodified).toBe(true);
     expect(intelligenceFullPoolApproval.website_lock_remains_active).toBe(true);
