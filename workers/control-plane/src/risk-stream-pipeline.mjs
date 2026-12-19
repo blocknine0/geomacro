@@ -841,6 +841,22 @@ export async function consumeRiskStreamQueue(batch,env,ctx){
   // queue processing never grants commercial entitlement or removes HOLD.
   return receipt;
  }catch(error){
+  if(batch.messages.length>1){
+   let lastError=null,acked=0,retried=0;
+   for(const m of batch.messages){
+    try{
+     await processRiskStreamBatch(env,[m.body]);
+     m.ack();
+     acked++;
+    }catch(itemError){
+     lastError=itemError;
+     m.retry({delaySeconds:Math.min(300,5*2**Math.min(6,m.attempts??0))});
+     retried++;
+    }
+   }
+   if(retried===0)return {ok:true,acked,retried,isolated_fallback:true};
+   throw lastError??error;
+  }
   for(const m of batch.messages)m.retry({delaySeconds:Math.min(300,5*2**Math.min(6,m.attempts??0))});
   throw error;
  }
