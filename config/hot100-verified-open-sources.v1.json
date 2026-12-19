@@ -1023,6 +1023,202 @@
       "category": "GEOPOLITICS",
       "feed_url": "https://globalvoices.org/-/world/latin-america/dominican-republic/feed/",
       "format": "rss"
+    },
+    {
+      "source_id": "chl_cochilco_minerals_rss",
+      "owner_country_iso3": "CHL",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.cochilco.cl/web/noticias/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "zaf_dmpr_minerals_rss",
+      "owner_country_iso3": "ZAF",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.dmpr.gov.za/Media-Centre/News/ctl/rss/mid/2215",
+      "format": "rss"
+    },
+    {
+      "source_id": "can_nrcan_minerals_atom",
+      "owner_country_iso3": "CAN",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=naturalresourcescanada&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=Natural%20Resources%20Canada",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_dbt_minerals_atom",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gov.uk/government/organisations/department-for-business-and-trade.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_desnz_minerals_atom",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gov.uk/government/organisations/department-for-energy-security-and-net-zero.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_bist_minerals_atom",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gov.uk/government/organisations/department-for-business-innovation-science-and-trade.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_ukri_minerals_atom",
+      "owner_country_iso3": "GBR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gov.uk/government/organisations/uk-research-and-innovation.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "usa_fed_h10_fx_xml",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.federalreserve.gov/feeds/data/H10_H10_RXI$US_N.B.EU.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "che_bis_fsi_publs_rss",
+      "owner_country_iso3": "CHE",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bis.org/doclist/bis_fsi_publs.rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "deu_ecb_fxref_usd_rss",
+      "owner_country_iso3": "DEU",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.ecb.europa.eu/rss/fxref-usd.html",
+      "format": "rss"
+    },
+    {
+      "source_id": "deu_ecb_press_rss",
+      "owner_country_iso3": "DEU",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.ecb.europa.eu/rss/press.html",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_hmt_macro_atom",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.gov.uk/government/organisations/hm-treasury.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_obr_macro_atom",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.gov.uk/government/organisations/office-for-budget-responsibility.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_ukef_macro_atom",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.gov.uk/government/organisations/uk-export-finance.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "bhr_alayam_local_rss",
+      "owner_country_iso3": "BHR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://feeds.feedburner.com/alayam-online-local-news",
+      "format": "rss"
+    },
+    {
+      "source_id": "pry_ultimahora_atom",
+      "owner_country_iso3": "PRY",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.ultimahora.com/ultimas-noticias.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_ofsi_sanctions_atom",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.gov.uk/government/organisations/office-of-financial-sanctions-implementation.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_otsi_sanctions_atom",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.gov.uk/government/organisations/office-of-trade-sanctions-implementation.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_fcdo_official_atom",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_mod_security_atom",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.gov.uk/government/organisations/ministry-of-defence.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_cabinet_security_atom",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.gov.uk/government/organisations/cabinet-office.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "gbr_dft_transport_atom",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.gov.uk/government/organisations/department-for-transport.atom",
+      "format": "atom"
+    },
+    {
+      "source_id": "ukr_kmu_cabinet_rss",
+      "owner_country_iso3": "UKR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.kmu.gov.ua/api/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "arm_newsam_rss",
+      "owner_country_iso3": "ARM",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://news.am/ru/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "chl_cooperativa_rss",
+      "owner_country_iso3": "CHL",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.cooperativa.cl/noticias/site/tax/port/all/rss____1.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "jor_ammon_news_rss",
+      "owner_country_iso3": "JOR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://en.ammonnews.net/rss.php?id=2&type=news",
+      "format": "rss"
+    },
+    {
+      "source_id": "mys_malaymail_rss",
+      "owner_country_iso3": "MYS",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.malaymail.com/feed/rss/malaysia",
+      "format": "rss"
+    },
+    {
+      "source_id": "qat_gulftimes_rss",
+      "owner_country_iso3": "QAT",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.gulf-times.com/rssFeed/8",
+      "format": "rss"
     }
   ]
 }
