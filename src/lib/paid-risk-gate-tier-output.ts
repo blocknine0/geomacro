@@ -336,7 +336,7 @@ export function buildTieredRiskGateFields(input: BuildTieredRiskGateInput): Reco
   const obsCount = Number(input.rgObj.observation_count ?? input.recentDerivedEvents.length);
   const changeSinceLast =
     obsCount > 1
-      ? `${obsCount} observations in 72h window; 24h velocity ${input.catalyst.country_news_velocity_24h} matched wires (${input.catalyst.catalyst_keyword_hits} catalyst hits, +${input.catalyst.news_risk_surcharge_bps} bps surcharge).`
+      ? `${obsCount} observation${obsCount === 1 ? "" : "s"} in 72h window; 24h velocity ${input.catalyst.country_news_velocity_24h} matched wires (${input.catalyst.catalyst_keyword_hits} catalyst hits, +${input.catalyst.news_risk_surcharge_bps} bps surcharge).`
       : `Baseline observation active; 24h velocity ${input.catalyst.country_news_velocity_24h} matched wires (+${input.catalyst.news_risk_surcharge_bps} bps surcharge).`;
 
   const standardFields: Record<string, unknown> = {
@@ -438,7 +438,7 @@ export function buildTieredRiskGateFields(input: BuildTieredRiskGateInput): Reco
       news_velocity_24h: input.catalyst.country_news_velocity_24h,
       catalyst_keyword_hits: input.catalyst.catalyst_keyword_hits,
       live_adjusted_cost_bps: input.catalyst.live_adjusted_cost_bps,
-      summary: `${input.countryIso3} ${input.category.toUpperCase()} score ${riskScore}/100 attributed to ${obsCount} 72h observations, ${input.corroboratingSourcesCount} corroborating sources, and ${input.catalyst.catalyst_keyword_hits} live catalyst hits (${input.catalyst.live_adjusted_cost_bps} bps total adjusted cost).`,
+      summary: `${input.countryIso3} ${input.category.toUpperCase()} score ${riskScore}/100 attributed to ${obsCount} 72h observation${obsCount === 1 ? "" : "s"}, ${input.corroboratingSourcesCount} corroborating sources, and ${input.catalyst.catalyst_keyword_hits} live catalyst hits (${input.catalyst.live_adjusted_cost_bps} bps total adjusted cost).`,
     },
   };
 }
