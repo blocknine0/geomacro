@@ -267,14 +267,17 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         shell: bash
         run: |
-          ZONE_ID="$(curl -sf -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
-            "https://api.cloudflare.com/client/v4/zones?name=geomacro.live&account.id=${CLOUDFLARE_ACCOUNT_ID}" \
-            | jq -r '.result[0].id // empty')"
+          ZONE_RESP="$(curl -sS -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            "https://api.cloudflare.com/client/v4/zones?name=geomacro.live&account.id=${CLOUDFLARE_ACCOUNT_ID}" || true)"
+          ZONE_ID="$(printf '%s' "$ZONE_RESP" | jq -r '.result[0].id // empty' 2>/dev/null || true)"
           if [ -n "$ZONE_ID" ]; then
-            curl -sf -X POST "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache" \
+            PURGE_RESP="$(curl -sS -w "\n%{http_code}" -X POST "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache" \
               -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
               -H "Content-Type: application/json" \
-              --data '{"purge_everything":true}' | jq -c '{success,errors}'
+              --data '{"purge_everything":true}' || true)"
+            HTTP_CODE="$(printf '%s' "$PURGE_RESP" | tail -n1)"
+            BODY="$(printf '%s' "$PURGE_RESP" | sed '$d')"
+            echo "CF_PURGE_HTTP=${HTTP_CODE} BODY=$(printf '%s' "$BODY" | jq -c '{success,errors}' 2>/dev/null || echo 'non-json')"
           else
             echo "CF_ZONE_ID_NOT_FOUND_SKIP_PURGE"
           fi
