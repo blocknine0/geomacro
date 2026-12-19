@@ -56,10 +56,12 @@ import { Route as ApiRiskGateRouteImport } from './routes/api.risk-gate'
 import { Route as ApiRiskGateReadinessRouteImport } from './routes/api.risk-gate-readiness'
 import { Route as ApiRiskObjectKeysRouteImport } from './routes/api.risk-object-keys'
 import { Route as AvChatRouteImport } from './routes/av.chat'
+import { Route as CorridorsSlugRouteImport } from './routes/corridors_.$slug'
 import { Route as CountriesIso3RouteImport } from './routes/countries.$iso3'
 import { Route as DocsSlugRouteImport } from './routes/docs_.$slug'
 import { Route as DocsGriArchitectureRouteImport } from './routes/docs_.gri-architecture'
 import { Route as EventEventIdRouteImport } from './routes/event.$eventId'
+import { Route as MineralsSlugRouteImport } from './routes/minerals.$slug'
 import { Route as ApiAgentRiskRouteImport } from './routes/api.agent.risk'
 import { Route as ApiDemoFeedbackRouteImport } from './routes/api.demo.feedback'
 import { Route as ApiDemoPreflightRouteImport } from './routes/api.demo.preflight'
@@ -350,6 +352,11 @@ const AvChatRoute = AvChatRouteImport.update({
   path: '/av/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CorridorsSlugRoute = CorridorsSlugRouteImport.update({
+  id: '/corridors_/$slug',
+  path: '/corridors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CountriesIso3Route = CountriesIso3RouteImport.update({
   id: '/countries/$iso3',
   path: '/countries/$iso3',
@@ -368,6 +375,11 @@ const DocsGriArchitectureRoute = DocsGriArchitectureRouteImport.update({
 const EventEventIdRoute = EventEventIdRouteImport.update({
   id: '/event/$eventId',
   path: '/event/$eventId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MineralsSlugRoute = MineralsSlugRouteImport.update({
+  id: '/minerals/$slug',
+  path: '/minerals/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAgentRiskRoute = ApiAgentRiskRouteImport.update({
@@ -712,10 +724,12 @@ export interface FileRoutesByFullPath {
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
   '/av/chat': typeof AvChatRoute
+  '/corridors/$slug': typeof CorridorsSlugRoute
   '/countries/$iso3': typeof CountriesIso3Route
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
+  '/minerals/$slug': typeof MineralsSlugRoute
   '/api/agent/risk': typeof ApiAgentRiskRoute
   '/api/demo/feedback': typeof ApiDemoFeedbackRoute
   '/api/demo/preflight': typeof ApiDemoPreflightRoute
@@ -819,10 +833,12 @@ export interface FileRoutesByTo {
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
   '/av/chat': typeof AvChatRoute
+  '/corridors/$slug': typeof CorridorsSlugRoute
   '/countries/$iso3': typeof CountriesIso3Route
   '/docs/$slug': typeof DocsSlugRoute
   '/docs/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
+  '/minerals/$slug': typeof MineralsSlugRoute
   '/api/agent/risk': typeof ApiAgentRiskRoute
   '/api/demo/feedback': typeof ApiDemoFeedbackRoute
   '/api/demo/preflight': typeof ApiDemoPreflightRoute
@@ -927,10 +943,12 @@ export interface FileRoutesById {
   '/api/risk-gate-readiness': typeof ApiRiskGateReadinessRoute
   '/api/risk-object-keys': typeof ApiRiskObjectKeysRoute
   '/av/chat': typeof AvChatRoute
+  '/corridors_/$slug': typeof CorridorsSlugRoute
   '/countries/$iso3': typeof CountriesIso3Route
   '/docs_/$slug': typeof DocsSlugRoute
   '/docs_/gri-architecture': typeof DocsGriArchitectureRoute
   '/event/$eventId': typeof EventEventIdRoute
+  '/minerals/$slug': typeof MineralsSlugRoute
   '/api/agent/risk': typeof ApiAgentRiskRoute
   '/api/demo/feedback': typeof ApiDemoFeedbackRoute
   '/api/demo/preflight': typeof ApiDemoPreflightRoute
@@ -1036,10 +1054,12 @@ export interface FileRouteTypes {
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
     | '/av/chat'
+    | '/corridors/$slug'
     | '/countries/$iso3'
     | '/docs/$slug'
     | '/docs/gri-architecture'
     | '/event/$eventId'
+    | '/minerals/$slug'
     | '/api/agent/risk'
     | '/api/demo/feedback'
     | '/api/demo/preflight'
@@ -1143,10 +1163,12 @@ export interface FileRouteTypes {
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
     | '/av/chat'
+    | '/corridors/$slug'
     | '/countries/$iso3'
     | '/docs/$slug'
     | '/docs/gri-architecture'
     | '/event/$eventId'
+    | '/minerals/$slug'
     | '/api/agent/risk'
     | '/api/demo/feedback'
     | '/api/demo/preflight'
@@ -1250,10 +1272,12 @@ export interface FileRouteTypes {
     | '/api/risk-gate-readiness'
     | '/api/risk-object-keys'
     | '/av/chat'
+    | '/corridors_/$slug'
     | '/countries/$iso3'
     | '/docs_/$slug'
     | '/docs_/gri-architecture'
     | '/event/$eventId'
+    | '/minerals/$slug'
     | '/api/agent/risk'
     | '/api/demo/feedback'
     | '/api/demo/preflight'
@@ -1358,10 +1382,12 @@ export interface RootRouteChildren {
   ApiRiskGateReadinessRoute: typeof ApiRiskGateReadinessRoute
   ApiRiskObjectKeysRoute: typeof ApiRiskObjectKeysRoute
   AvChatRoute: typeof AvChatRoute
+  CorridorsSlugRoute: typeof CorridorsSlugRoute
   CountriesIso3Route: typeof CountriesIso3Route
   DocsSlugRoute: typeof DocsSlugRoute
   DocsGriArchitectureRoute: typeof DocsGriArchitectureRoute
   EventEventIdRoute: typeof EventEventIdRoute
+  MineralsSlugRoute: typeof MineralsSlugRoute
   ApiAgentRiskRoute: typeof ApiAgentRiskRoute
   ApiDemoFeedbackRoute: typeof ApiDemoFeedbackRoute
   ApiDemoPreflightRoute: typeof ApiDemoPreflightRoute
@@ -1749,6 +1775,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AvChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/corridors_/$slug': {
+      id: '/corridors_/$slug'
+      path: '/corridors/$slug'
+      fullPath: '/corridors/$slug'
+      preLoaderRoute: typeof CorridorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/countries/$iso3': {
       id: '/countries/$iso3'
       path: '/countries/$iso3'
@@ -1775,6 +1808,13 @@ declare module '@tanstack/react-router' {
       path: '/event/$eventId'
       fullPath: '/event/$eventId'
       preLoaderRoute: typeof EventEventIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/minerals/$slug': {
+      id: '/minerals/$slug'
+      path: '/minerals/$slug'
+      fullPath: '/minerals/$slug'
+      preLoaderRoute: typeof MineralsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/agent/risk': {
@@ -2206,10 +2246,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiRiskGateReadinessRoute: ApiRiskGateReadinessRoute,
   ApiRiskObjectKeysRoute: ApiRiskObjectKeysRoute,
   AvChatRoute: AvChatRoute,
+  CorridorsSlugRoute: CorridorsSlugRoute,
   CountriesIso3Route: CountriesIso3Route,
   DocsSlugRoute: DocsSlugRoute,
   DocsGriArchitectureRoute: DocsGriArchitectureRoute,
   EventEventIdRoute: EventEventIdRoute,
+  MineralsSlugRoute: MineralsSlugRoute,
   ApiAgentRiskRoute: ApiAgentRiskRoute,
   ApiDemoFeedbackRoute: ApiDemoFeedbackRoute,
   ApiDemoPreflightRoute: ApiDemoPreflightRoute,

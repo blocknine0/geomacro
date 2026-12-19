@@ -420,6 +420,14 @@
     "/v2/partner/predge/paid-risk-gate": {
       "classification": "PRODUCTION",
       "status": "PRIVATE_PILOT"
+    },
+    "/corridors/$slug": {
+      "classification": "PRODUCTION",
+      "status": "Live programmatic SEO maritime chokepoint risk pages"
+    },
+    "/minerals/$slug": {
+      "classification": "PRODUCTION",
+      "status": "Live programmatic SEO critical minerals risk pages"
     }
   }
 }
