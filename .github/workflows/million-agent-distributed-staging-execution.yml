@@ -117,7 +117,7 @@ jobs:
           ref: ${{ inputs.candidate_sha }}
           persist-credentials: false
       - name: Setup Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
       - name: Prove this generator is load-ready without traffic
@@ -182,7 +182,7 @@ jobs:
           ref: ${{ inputs.candidate_sha }}
           persist-credentials: false
       - name: Setup Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
       - name: Download all 40 burst shard summaries
@@ -274,7 +274,7 @@ jobs:
           ref: ${{ inputs.candidate_sha }}
           persist-credentials: false
       - name: Setup Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
       - name: Prove this generator is load-ready without traffic
@@ -339,7 +339,7 @@ jobs:
           ref: ${{ inputs.candidate_sha }}
           persist-credentials: false
       - name: Setup Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
       - name: Download all 40 soak shard summaries
