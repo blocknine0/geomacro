@@ -30,6 +30,8 @@ const CURRENCY_BY_ISO3: Readonly<Record<string, string>> = {
   SVK: "EUR", HRV: "EUR", SRB: "RSD", NZL: "NZD", PAN: "PAB", ECU: "USD", VEN: "VES",
   CUB: "CUP", NIC: "NIO", DOM: "DOP", CRI: "CRC", MMR: "MMK", KHM: "KHR", LAO: "LAK",
   PRK: "KPW", AFG: "AFN", HKG: "HKD",
+  BHR: "BHD", BWA: "BWP", BOL: "BOB", PRY: "PYG", URY: "UYU",
+  GEO: "GEL", ARM: "AMD", AZE: "AZN", NPL: "NPR", TCD: "XAF",
 };
 
 const CENTRAL_BANK_BY_ISO3: Readonly<Record<string, string>> = {
@@ -46,6 +48,38 @@ const CENTRAL_BANK_BY_ISO3: Readonly<Record<string, string>> = {
   PAK: "State Bank of Pakistan", BGD: "Bangladesh Bank", LKA: "Central Bank of Sri Lanka",
   ETH: "National Bank of Ethiopia", KEN: "Central Bank of Kenya", GHA: "Bank of Ghana",
   HKG: "Hong Kong Monetary Authority (HKMA)",
+  MYS: "Bank Negara Malaysia (BNM)", THA: "Bank of Thailand (BOT)",
+  VNM: "State Bank of Vietnam (SBV)", PHL: "Bangko Sentral ng Pilipinas (BSP)",
+  ISR: "Bank of Israel", COL: "Banco de la Republica",
+  BEL: "ECB / National Bank of Belgium", SWE: "Sveriges Riksbank",
+  NOR: "Norges Bank", AUT: "ECB / Oesterreichische Nationalbank",
+  IRL: "ECB / Central Bank of Ireland", GRC: "ECB / Bank of Greece",
+  PRT: "ECB / Banco de Portugal", DNK: "Danmarks Nationalbank",
+  FIN: "ECB / Bank of Finland", CZE: "Czech National Bank (CNB)",
+  HUN: "Magyar Nemzeti Bank (MNB)", ROU: "National Bank of Romania (BNR)",
+  NZL: "Reserve Bank of New Zealand (RBNZ)", QAT: "Qatar Central Bank (QCB)",
+  KWT: "Central Bank of Kuwait (CBK)", OMN: "Central Bank of Oman (CBO)",
+  BHR: "Central Bank of Bahrain (CBB)", JOR: "Central Bank of Jordan (CBJ)",
+  IRQ: "Central Bank of Iraq (CBI)", LBN: "Banque du Liban (BDL)",
+  SYR: "Central Bank of Syria", YEM: "Central Bank of Yemen",
+  IRN: "Central Bank of Iran (CBI)", KAZ: "National Bank of Kazakhstan",
+  UZB: "Central Bank of Uzbekistan", MNG: "Bank of Mongolia",
+  MMR: "Central Bank of Myanmar", KHM: "National Bank of Cambodia",
+  LAO: "Bank of the Lao PDR", NPL: "Nepal Rastra Bank (NRB)",
+  MAR: "Bank Al-Maghrib", DZA: "Bank of Algeria", TUN: "Central Bank of Tunisia",
+  COD: "Banque Centrale du Congo", ZMB: "Bank of Zambia",
+  TZA: "Bank of Tanzania", AGO: "Banco Nacional de Angola",
+  MOZ: "Banco de Mocambique", NAM: "Bank of Namibia",
+  BWA: "Bank of Botswana", SDN: "Central Bank of Sudan",
+  LBY: "Central Bank of Libya", TCD: "BEAC (Bank of Central African States)",
+  MLI: "BCEAO (West African Central Bank)", NER: "BCEAO (West African Central Bank)",
+  VEN: "Banco Central de Venezuela (BCV)", ECU: "Banco Central del Ecuador",
+  BOL: "Banco Central de Bolivia (BCB)", PRY: "Banco Central del Paraguay (BCP)",
+  URY: "Banco Central del Uruguay (BCU)", PAN: "Superintendencia de Bancos de Panama",
+  CRI: "Banco Central de Costa Rica", DOM: "Banco Central RD",
+  CUB: "Banco Central de Cuba", BLR: "National Bank of Belarus",
+  GEO: "National Bank of Georgia (NBG)", ARM: "Central Bank of Armenia (CBA)",
+  AZE: "Central Bank of Azerbaijan (CBAR)",
 };
 
 const G10_FREE_FLOAT = new Set([
@@ -54,9 +88,9 @@ const G10_FREE_FLOAT = new Set([
 ]);
 
 const PARALLEL_STRESS = new Set(["ARG", "NGA", "EGY", "ETH", "LBN", "VEN", "ZWE", "SDN", "SYR", "IRN", "MMR", "YEM"]);
-const CAPITAL_CONTROLS = new Set(["CHN", "IND", "BRA", "ZAF", "TUR", "PAK", "BGD", "LKA", "RUS", "UKR", "DZA", "TUN", "AGO", "GHA", "ZMB", "CUB", "BLR"]);
+const CAPITAL_CONTROLS = new Set(["CHN", "IND", "BRA", "ZAF", "TUR", "PAK", "BGD", "LKA", "RUS", "UKR", "DZA", "TUN", "AGO", "GHA", "ZMB", "CUB", "BLR", "BOL"]);
 const RESERVE_STRESS = new Set(["ARG", "EGY", "PAK", "LKA", "ETH", "LBN", "ZWE", "SDN", "VEN", "GHA", "ZMB", "YEM"]);
-const WATCH_RESERVES = new Set(["TUR", "NGA", "BGD", "KEN", "TUN", "UKR", "MMR", "LAO", "MNG"]);
+const WATCH_RESERVES = new Set(["TUR", "NGA", "BGD", "KEN", "TUN", "UKR", "MMR", "LAO", "MNG", "BOL", "TCD"]);
 
 function profileFor(iso: string): MacroCountryProfile {
   const currency = CURRENCY_BY_ISO3[iso] ?? "USD";
