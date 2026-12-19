@@ -77,10 +77,10 @@ export function summarizeHot50DailyRows(rows,{day,countries,manifestEntries=[]}=
   payment_activation_authorized:false};
 }
 
-function buildQuery(countryCount,reviewedSourceCount){
+function buildQuery(){
  const dates="created_at >= ? AND created_at < ?";
- const inCountries=Array.from({length:countryCount},()=>"?").join(",");
- const inSources=Array.from({length:reviewedSourceCount},()=>"?").join(",");
+ const inCountries="SELECT value FROM json_each(?)";
+ const inSources="SELECT value FROM json_each(?)";
  return [
   `SELECT 'gro_category' AS kind,category AS dimension,COUNT(*) AS count,NULL AS country_iso3,NULL AS source_role,NULL AS approved FROM risk_stream_signed_gro WHERE ${dates} GROUP BY category`,
   `SELECT 'license_category' AS kind,category AS dimension,COUNT(*) AS count,NULL AS country_iso3,NULL AS source_role,NULL AS approved FROM risk_stream_predge_pull_licenses WHERE ${dates} GROUP BY category`,
@@ -115,7 +115,7 @@ export async function readHot50RiskStreamDailyAudit({env=process.env,now=new Dat
  const end=new Date(Date.parse(start)+86_400_000).toISOString();
  const params=[];
  for(let i=0;i<3;i++)params.push(start,end);
- params.push(start,end,...countries,...rights.entries.filter(x=>x.status==="APPROVED").map(x=>x.source_id));
+ params.push(start,end,JSON.stringify(countries),JSON.stringify(rights.entries.filter(x=>x.status==="APPROVED").map(x=>x.source_id)));
  const endpoint=`https://api.cloudflare.com/client/v4/accounts/${account}/d1/database/${DATABASE_ID}/query`;
  const query=async(sql,queryParams=[])=>{
   let response;
