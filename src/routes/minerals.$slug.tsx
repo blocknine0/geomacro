@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Gem, Globe2, ShieldAlert, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Copy, Gem, Globe2, Lock, ShieldAlert, ShieldCheck, Terminal } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { country195ByIso3 } from "@/lib/canonical-country-registry-195";
@@ -41,14 +42,50 @@ function prettyEnum(val: string) {
   return val.replaceAll("_", " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+function mineralProfilesFor(spec: MineralSeoSpec) {
+  return listCriticalMineralProfiles().filter((p) =>
+    p.key_minerals.some((km) => spec.match.some((m) => km.toLowerCase().includes(m))),
+  );
+}
+
 export const Route = createFileRoute("/minerals/$slug")({
   head: ({ params }) => {
     const spec = findMineralSpec(params.slug || "");
     const label = spec?.label ?? params.slug;
-    const title = `${label} Supply Chain & Export Control Risk API | GeoMacro`;
-    const description =
-      spec?.summary ??
-      `Live country-level ${label} supply risk, HS codes, export restrictions, and FEOC compliance signals.`;
+    const profiles = spec ? mineralProfilesFor(spec) : [];
+    const restricted = profiles.filter((p) => p.export_restriction_tier === "EXPORT_CONTROLS_OR_QUOTA_ACTIVE").length;
+    const gateStatus = restricted >= 2 ? "REDUCE_LIMIT" : restricted === 1 ? "REQUIRE_APPROVAL" : "CONTINUE";
+    const title = `${label} Export & Supply Risk (${gateStatus}) | GeoMacro`;
+    const description = spec
+      ? `${label} risk across ${profiles.length} countries (${restricted} export-controlled). Status: ${gateStatus}. Inspect verified tables or pull Ed25519-signed JSON via x402 API.`
+      : `Live country-level ${label} supply risk, HS codes, export restrictions, and FEOC compliance signals.`;
+    const canonical = `https://geomacro.live/minerals/${params.slug}`;
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Dataset",
+          name: `${label} Supply Chain & Export Control Risk Intelligence`,
+          description,
+          url: canonical,
+          creator: { "@type": "Organization", name: "GeoMacro", url: "https://geomacro.live" },
+          isAccessibleForFree: true,
+          license: "https://geomacro.live/terms",
+          variableMeasured: [
+            { "@type": "PropertyValue", name: "Exposed Countries", value: String(profiles.length) },
+            { "@type": "PropertyValue", name: "Active Export Controls", value: String(restricted) },
+            { "@type": "PropertyValue", name: "Gate Status", value: gateStatus },
+          ],
+        },
+        {
+          "@type": "TechArticle",
+          headline: `${label} Supply Chain & Export Control Risk Status`,
+          author: { "@type": "Organization", name: "GeoMacro Intelligence" },
+          publisher: { "@type": "Organization", name: "GeoMacro", url: "https://geomacro.live" },
+          mainEntityOfPage: canonical,
+        },
+      ],
+    };
     return {
       meta: [
         { title },
@@ -56,8 +93,9 @@ export const Route = createFileRoute("/minerals/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: `https://geomacro.live/minerals/${params.slug}` },
+        { property: "og:url", content: canonical },
       ],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
     };
   },
   component: MineralRiskSeoPage,
@@ -65,6 +103,8 @@ export const Route = createFileRoute("/minerals/$slug")({
 
 function MineralRiskSeoPage() {
   const { slug } = Route.useParams();
+  const [devTab, setDevTab] = useState<"curl" | "mcp">("curl");
+  const [copied, setCopied] = useState(false);
   const spec = findMineralSpec(slug);
 
   if (!spec) {
@@ -73,38 +113,59 @@ function MineralRiskSeoPage() {
         <h1 className="text-2xl font-bold">Mineral not found: {slug}</h1>
         <p className="text-muted-foreground">Browse our live critical minerals matrix and trade corridors.</p>
         <div className="flex justify-center gap-3">
-          <Link to="/corridors"><Button>Open Corridors & Minerals</Button></Link>
+          <Link to="/corridors"><Button>Open Corridors &amp; Minerals</Button></Link>
           <Link to="/risk-gate"><Button variant="outline">Open Risk Gate</Button></Link>
         </div>
       </div>
     );
   }
 
-  const profiles = listCriticalMineralProfiles().filter((p) =>
-    p.key_minerals.some((km) => spec.match.some((m) => km.toLowerCase().includes(m))),
-  );
-
+  const profiles = mineralProfilesFor(spec);
+  const restrictedCount = profiles.filter((p) => p.export_restriction_tier === "EXPORT_CONTROLS_OR_QUOTA_ACTIVE").length;
+  const feocCount = profiles.filter((p) => p.feoc_compliance_flag === "US_IRA_FEOC_RESTRICTED").length;
+  const gateStatus = restrictedCount >= 2 ? "REDUCE_LIMIT" : restrictedCount === 1 ? "REQUIRE_APPROVAL" : "CONTINUE";
   const primaryIso = profiles[0]?.country_iso3 ?? "CHN";
+
   const curlCmd = `curl -X POST https://geomacro.live/api/v1/risk-gate \
   -H "Authorization: Bearer YOUR_GEOMACRO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"request_id":"req_${spec.slug.replaceAll("-", "_")}_001","category":"critical_minerals","country_iso3":"${primaryIso}","tier":"standard"}'`;
+  const mcpCmd = "npx -y geomacro-risk-gate-mcp";
+  const activeSnippet = devTab === "curl" ? curlCmd : mcpCmd;
+
+  const copySnippet = () => {
+    navigator.clipboard?.writeText(activeSnippet);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 space-y-8">
-      <div className="space-y-3">
+    <div className="mx-auto max-w-5xl px-4 py-10 space-y-8">
+      <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
+        <span className="font-medium text-foreground">Circle Alliance Partner</span>
+        <span>·</span>
+        <span>Ed25519-Signed Objects</span>
+        <span>·</span>
+        <span className="font-semibold text-foreground">Insufficient evidence = $0</span>
+        <span>·</span>
+        <span>1,195+ npm downloads</span>
+      </div>
+
+      <section className="rounded-xl border bg-card p-6 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="secondary"><Gem className="mr-1 h-3.5 w-3.5" /> Critical Mineral Monitor</Badge>
+          <Badge variant={gateStatus === "CONTINUE" ? "outline" : "destructive"}>Status: {gateStatus}</Badge>
           <Badge variant="outline">{profiles.length} Key Countries</Badge>
-          <Badge variant="outline">FEOC &amp; Export Controls</Badge>
+          <Badge variant="outline">{restrictedCount} Active Export Controls</Badge>
+          {feocCount > 0 && <Badge variant="outline">{feocCount} FEOC Restricted</Badge>}
         </div>
         <h1 className="text-3xl font-bold tracking-tight">
           {spec.label} Supply Chain &amp; Export Control Risk
         </h1>
-        <p className="text-muted-foreground text-base max-w-3xl">
-          {spec.summary} Screen procurement orders, supplier origin, and HS-code exposure programmatically with Ed25519-signed risk gates.
+        <p className="text-sm sm:text-base text-muted-foreground max-w-3xl">
+          <strong className="text-foreground">Risk Summary:</strong> {spec.summary} GeoMacro tracks {profiles.length} key {spec.label.toLowerCase()} countries, with {restrictedCount} under active export controls or quotas and {feocCount} flagged as US IRA FEOC restricted. Current recommended baseline posture: <strong className="text-foreground">{gateStatus}</strong>.
         </p>
-      </div>
+      </section>
 
       <div className="rounded-lg border overflow-x-auto">
         <table className="w-full text-sm">
@@ -151,10 +212,42 @@ function MineralRiskSeoPage() {
         </table>
       </div>
 
-      <div className="space-y-2">
-        <h2 className="text-xl font-semibold">API Quickstart for {spec.label}</h2>
-        <pre className="overflow-x-auto rounded-lg border bg-muted p-4 text-xs">{curlCmd}</pre>
-      </div>
+      <section className="relative overflow-hidden rounded-xl border p-6 space-y-4">
+        <div className="flex items-center gap-2 text-sm font-semibold">
+          <Lock className="h-4 w-4 text-primary" />
+          Need the signed audit trail behind this {spec.label} exposure?
+        </div>
+        <div className="select-none blur-[3px] opacity-60 text-xs font-mono space-y-1 pointer-events-none" aria-hidden="true">
+          <div>{`{ "decision": "${gateStatus}", "mineral": "${spec.slug}", "country_iso3": "${primaryIso}",`}</div>
+          <div>{`  "exposure_multiplier": ${restrictedCount > 0 ? "0.5" : "1.0"}, "procurement_checklist": ["Verify export license", "Screen FEOC origin"],`}</div>
+          <div>{`  "ed25519_signature": "SIGNED_AT_EXECUTION_BASE64..." }`}</div>
+        </div>
+        <p className="text-sm text-muted-foreground">
+          Unlock second-order FEOC/supply-chain impact, HS-code checklists, and a cryptographically signed Ed25519 receipt. Zero charge if evidence is insufficient.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link to="/risk-gate"><Button>Run Live Risk Gate (3 Free Checks/Day) <ArrowRight className="ml-1.5 h-4 w-4" /></Button></Link>
+          <Link to="/pricing"><Button variant="outline">Pay-per-call via x402 USDC ($0.05)</Button></Link>
+        </div>
+      </section>
+
+      <section className="rounded-xl border p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 font-semibold">
+            <Terminal className="h-4 w-4" /> Plug {spec.label} risk into your app or AI agent
+          </div>
+          <div className="flex gap-1">
+            <Button size="sm" variant={devTab === "curl" ? "default" : "outline"} onClick={() => setDevTab("curl")}>cURL / REST</Button>
+            <Button size="sm" variant={devTab === "mcp" ? "default" : "outline"} onClick={() => setDevTab("mcp")}>MCP Server</Button>
+          </div>
+        </div>
+        <div className="relative">
+          <pre className="overflow-x-auto rounded-lg border bg-muted p-4 pr-20 text-xs">{activeSnippet}</pre>
+          <Button size="sm" variant="secondary" className="absolute right-2 top-2" onClick={copySnippet}>
+            {copied ? <><Check className="mr-1 h-3.5 w-3.5" /> Copied</> : <><Copy className="mr-1 h-3.5 w-3.5" /> Copy</>}
+          </Button>
+        </div>
+      </section>
 
       <div className="space-y-3">
         <h2 className="text-lg font-semibold">Explore Other Critical Minerals</h2>
@@ -165,12 +258,6 @@ function MineralRiskSeoPage() {
             </Link>
           ))}
         </div>
-      </div>
-
-      <div className="flex flex-wrap gap-3 pt-2">
-        <Link to="/risk-gate"><Button>Open Risk Gate <ArrowRight className="ml-1.5 h-4 w-4" /></Button></Link>
-        <Link to="/corridors"><Button variant="outline">View All Corridors &amp; Minerals</Button></Link>
-        <Link to="/pricing"><Button variant="outline">View Pricing</Button></Link>
       </div>
     </div>
   );

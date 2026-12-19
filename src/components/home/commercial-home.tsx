@@ -56,7 +56,7 @@ export function CommercialHome() {
               </Button>
             </div>
             <p className="mt-5 text-xs text-muted-foreground">
-              Circle Alliance Partner · 880+ npm week-1 pulls · OpenSSF 7.4/10 · CSA STAR L1 · 5 EVM Chains
+              Circle Alliance Partner · 1,195+ npm downloads · OpenSSF 7.4/10 · CSA STAR L1 · 5 EVM Chains
             </p>
             <div className="mt-3 flex flex-wrap gap-4 text-xs">
               <Link to="/blog" className="font-medium text-primary hover:underline">Daily Real Proof &amp; Comparison →</Link>
