@@ -33,7 +33,7 @@ describe("website lock governance", () => {
     const workflow = read(".github/workflows/website-lock.yml");
     const verifier = read("scripts/ops/verify-website-lock.mjs");
 
-    expect(verifier).toContain('const GLOBAL_RISK_FROZEN_BASELINE = "0270ab7876cabe372c246f76fbcf299ed1b0e1fc"');
+    expect(verifier).toContain('const GLOBAL_RISK_FROZEN_BASELINE = "a0e9511cb5d39b383a5a6fca3f93beffd38b89a5"');
     expect(verifier).toContain('"src/routes/global-risk.tsx"');
     expect(verifier).toContain('"src/components/gri/global-risk-domain-indices.tsx"');
     expect(verifier).toContain("GEOMACRO GLOBAL RISK FINAL LOCK VIOLATION");
