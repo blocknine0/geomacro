@@ -1996,5 +1996,16 @@
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_final_5chain_parity_20261220": {
+    "approval": "Founder directed completing 5-chain x402 parity across category-api-pricing.tsx, public/.well-known/x402.json, and src/routes/blog.tsx on 2026-12-20.",
+    "approved_source_commit": "943c4e5e17b9ba927fd6dbe17bc3c0bbee81004f",
+    "approved_paths": [
+      "src/components/category-api-pricing.tsx",
+      "public/.well-known/x402.json",
+      "src/routes/blog.tsx"
+    ],
+    "exact_blob_lock": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
