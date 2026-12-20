@@ -13,7 +13,7 @@ Geomacro turns real-world geopolitical, macroeconomic and strategic-resource dev
 - Ask Geomacro: LIVE
 - Research and methodology: LIVE
 - Risk API: LIVE (Structured intelligence and signed Risk Objects)
-- Risk Gate: LIVE (Free explorer at https://geomacro.live/risk-gate; MCP at https://geomacro.live/api/mcp)
+- Risk Gate: LIVE (Free explorer at https://geomacro.live/risk-gate; MCP at https://geomacro.live/api/mcp; npm package: geomacro-risk-gate-mcp)
 - Signed country and directional-corridor Risk Objects: LIVE (Ed25519 signed; execution_authorized=false)
 - Paid agent / x402 access: LIVE ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX USDC on Base, Polygon, Arc, X Layer, and BNB Smart Chain via https://geomacro.live/api/v1/payments/usdc-risk-gate)
 
