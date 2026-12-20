@@ -60,11 +60,12 @@
             "schema": {
               "type": "string",
               "enum": [
+                "FOCUSED",
                 "BASIC",
                 "STANDARD",
                 "COMPLEX"
               ],
-              "default": "BASIC"
+              "default": "FOCUSED"
             }
           },
           {
@@ -107,7 +108,7 @@
                     },
                     "tier": {
                       "type": "string",
-                      "example": "BASIC"
+                      "example": "FOCUSED"
                     },
                     "verdict": {
                       "type": "string",
@@ -183,12 +184,13 @@
                   "tier": {
                     "type": "string",
                     "enum": [
+                      "FOCUSED",
                       "BASIC",
                       "STANDARD",
                       "COMPLEX"
                     ],
-                    "default": "BASIC",
-                    "example": "BASIC"
+                    "default": "FOCUSED",
+                    "example": "FOCUSED"
                   },
                   "network": {
                     "type": "string",
@@ -230,7 +232,7 @@
                     },
                     "tier": {
                       "type": "string",
-                      "example": "BASIC"
+                      "example": "FOCUSED"
                     },
                     "verdict": {
                       "type": "string",

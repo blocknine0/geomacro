@@ -195,7 +195,7 @@ export function officialGeomacroAgentOpenApi(){
         request_id:{type:"string",minLength:1,maxLength:256},
         country_iso3:{type:"string",pattern:"^[A-Z]{3}$"},
         category:{enum:["GEOPOLITICS","MACRO_FX","CRITICAL_MINERALS"]},
-        tier:{enum:["BASIC","STANDARD","COMPLEX","basic_focused","standard","complex_full"]},
+        tier:{enum:["FOCUSED","BASIC","STANDARD","COMPLEX","basic_focused","standard","complex_full"]},
       }},example:GEOMACRO_API_EXAMPLES.risk_gate}}},
    }},
    // The old category query resources remain compatibility aliases. Commercial
