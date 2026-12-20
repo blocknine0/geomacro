@@ -33,9 +33,9 @@ export const PROVIDER_ENDPOINTS: Readonly<Record<NoCardX402Provider,string>> = O
   dexter_x402: "https://x402.dexter.cash",
 });
 export const NO_CARD_X402_TIER_PRICING=Object.freeze({
-  BASIC:Object.freeze({price_usdc:"0.15",amount_atomic:"150000"}),
-  STANDARD:Object.freeze({price_usdc:"0.20",amount_atomic:"200000"}),
-  COMPLEX:Object.freeze({price_usdc:"0.30",amount_atomic:"300000"}),
+  BASIC:Object.freeze({price_usdc:"0.05",amount_atomic:"50000"}),
+  STANDARD:Object.freeze({price_usdc:"0.15",amount_atomic:"150000"}),
+  COMPLEX:Object.freeze({price_usdc:"0.25",amount_atomic:"250000"}),
 } as const);
 const SHARED_MAINNET_RECEIVER="0x95ba71d21c41bda8bba9533f96d25f793e4137b5" as const;
 export const NO_CARD_X402_OPTIONAL_SECONDARY=Object.freeze({

@@ -35,9 +35,9 @@ export const COINBASE_X402_ARC_MAINNET_USDC =
 export const COINBASE_X402_MAINNET_RECIPIENT =
   "0x95ba71d21c41bda8bba9533f96d25f793e4137b5" as const;
 export const COINBASE_X402_TIER_PRICING = Object.freeze({
-  BASIC: { priceUsdc: "0.15", amountAtomic: "150000" },
-  STANDARD: { priceUsdc: "0.20", amountAtomic: "200000" },
-  COMPLEX: { priceUsdc: "0.30", amountAtomic: "300000" },
+  BASIC: { priceUsdc: "0.05", amountAtomic: "50000" },
+  STANDARD: { priceUsdc: "0.15", amountAtomic: "150000" },
+  COMPLEX: { priceUsdc: "0.25", amountAtomic: "250000" },
 } as const);
 export type CoinbaseX402Tier = keyof typeof COINBASE_X402_TIER_PRICING;
 export type CoinbaseX402MainnetNetwork =
