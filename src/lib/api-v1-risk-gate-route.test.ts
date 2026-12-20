@@ -14,8 +14,8 @@ function preparationRequest(body:Record<string,unknown>){return new Request("htt
   method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),
 });}
 function signedResponse(tier:string){
-  const price={basic_focused:"0.15",standard:"0.20",complex_full:"0.30"}[tier as "basic_focused"|"standard"|"complex_full"];
-  const credits={basic_focused:15,standard:20,complex_full:30}[tier as "basic_focused"|"standard"|"complex_full"];
+  const price={basic_focused:"0.05",standard:"0.15",complex_full:"0.25"}[tier as "basic_focused"|"standard"|"complex_full"];
+  const credits={basic_focused:5,standard:15,complex_full:25}[tier as "basic_focused"|"standard"|"complex_full"];
   const payload={schema:"geomacro.progressive-risk-gate-decision.v1",execution_authorized:false,
     tier,billable:true,entry_status:"DELIVERED",billing_mode:"GEOMACRO_STORE_MONTHLY_RECHARGE",
     charge_usdc:price,credit_equivalent:credits,risk_gate:{execution_authorized:false}};
@@ -48,8 +48,8 @@ describe("unified direct Risk Gate endpoint",()=>{
   const unused=(async()=>{throw new Error("preparation must not fetch") }) as typeof fetch;
   for(const [category,canonical] of [["GEOPOLITICS","geopolitics"],
     ["MACRO_FX","macro_fx"],["CRITICAL_MINERALS","critical_minerals"]] as const){
-    for(const [tier,price,credits] of [["BASIC","0.15",15],["STANDARD","0.20",20],
-      ["COMPLEX","0.30",30]] as const){
+    for(const [tier,price,credits] of [["FOCUSED","0.05",5],["BASIC","0.05",5],["STANDARD","0.15",15],
+      ["COMPLEX","0.25",25]] as const){
       const response=await forwardDirectRiskGate(preparationRequest({mode:"prepare",
         category,country_iso3:"ind",tier}),unused);
       expect(response.status).toBe(200);
@@ -70,8 +70,8 @@ describe("unified direct Risk Gate endpoint",()=>{
   }
  });
  it("maps all three Predge tier names and the category to the guarded Store endpoint",async()=>{
-  for(const [inputTier,internalTier,price] of [["BASIC","basic_focused","0.15"],
-    ["STANDARD","standard","0.20"],["COMPLEX","complex_full","0.30"]] as const){
+  for(const [inputTier,internalTier,price] of [["FOCUSED","basic_focused","0.05"],["BASIC","basic_focused","0.05"],
+    ["STANDARD","standard","0.15"],["COMPLEX","complex_full","0.25"]] as const){
     const seen:{url?:string;body?:Record<string,unknown>}={};
     const response=await forwardDirectRiskGate(request({request_id:`direct-${inputTier}`,country_iso3:"IND",
       category:"MACRO_FX",tier:inputTier}),fetcherFor(signedResponse(internalTier),seen));
@@ -81,7 +81,7 @@ describe("unified direct Risk Gate endpoint",()=>{
     const result=await response.json();
     expect(result.charge_usdc).toBe(price);
     expect(result.credit_equivalent).toBe(
-      internalTier==="basic_focused"?15:internalTier==="standard"?20:30);
+      internalTier==="basic_focused"?5:internalTier==="standard"?15:25);
   }
  });
  it("rejects invalid category, country, tier and missing customer credential before forwarding",async()=>{
