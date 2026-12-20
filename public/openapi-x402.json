@@ -788,6 +788,16 @@
                                   }
                                 }
                               }
+                            ],
+                            "default": {
+                              "capability": "structural_country_digest",
+                              "variant": "standard"
+                            },
+                            "examples": [
+                              {
+                                "capability": "structural_country_digest",
+                                "variant": "standard"
+                              }
                             ]
                           },
                           "schema_version": {
@@ -841,7 +851,21 @@
                                   "description": "Origin and destination must differ."
                                 }
                               ]
-                            }
+                            },
+                            "default": [
+                              {
+                                "type": "country",
+                                "country_iso3": "USA"
+                              }
+                            ],
+                            "examples": [
+                              [
+                                {
+                                  "type": "country",
+                                  "country_iso3": "USA"
+                                }
+                              ]
+                            ]
                           },
                           "question": {
                             "type": "string",
@@ -1952,7 +1976,7 @@
                   }
                 },
                 "paid_structured_answer": {
-                  "summary": "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Keyless x402 v2 Risk Gate is live across Base, Polygon, Arc, and X Layer; no raw news, direct execution or unsupported paid charge.",
+                  "summary": "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Keyless x402 v2 Risk Gate is live across Base, Polygon, Arc, X Layer, and BNB Smart Chain; no raw news, direct execution or unsupported paid charge.",
                   "value": {
                     "tool": "paid_structured_answer",
                     "arguments": {

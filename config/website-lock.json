@@ -2028,5 +2028,14 @@
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_mcp_5chain_openapi_sync_20261220": {
+    "approval": "Founder approved syncing store_product_query defaults/examples and 5-chain description in public/openapi-x402.json on 2026-12-20.",
+    "approved_source_commit": "5d013b34999ab52f9cad95e167f22d6f17719e19",
+    "approved_paths": [
+      "public/openapi-x402.json"
+    ],
+    "exact_blob_lock": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
