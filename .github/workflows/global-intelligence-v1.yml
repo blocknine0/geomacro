@@ -16,6 +16,7 @@ permissions: read-all
 jobs:
   structural-and-unit:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: global-intelligence
@@ -34,6 +35,7 @@ jobs:
   canonical-coverage:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: global-intelligence

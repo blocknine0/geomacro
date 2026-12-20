@@ -54,6 +54,7 @@ jobs:
   validate-workflow:
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -85,6 +86,7 @@ jobs:
     # immutable and use existing D1/B2-native replacements instead.
     if: ${{ false }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Keep isolated signal project active
         shell: bash
@@ -115,6 +117,7 @@ jobs:
     # immutable and use existing D1/B2-native replacements instead.
     if: ${{ false }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.TELEGRAM_SIGNAL_SUPABASE_ACCESS_TOKEN }}
       SUPABASE_PROJECT_ID: ${{ secrets.TELEGRAM_SIGNAL_SUPABASE_PROJECT_ID }}
