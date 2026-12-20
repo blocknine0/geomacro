@@ -1,8 +1,8 @@
 name: Predge Daily Internal Excel Ledger
 
 on:
-  schedule:
-    - cron: '55 23 * * *'
+  # Disabled 2026-12-20 (cancelled Predge / completed recovery): schedule:
+#     - cron: '55 23 * * *'
   workflow_dispatch:
     inputs:
       day_utc:
