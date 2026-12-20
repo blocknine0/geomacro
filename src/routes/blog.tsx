@@ -34,7 +34,7 @@ const VERIFIED_SEED_CARDS: FindCard[] = [
     date_precision: "exact",
     headline: "GeoMacro Critical Minerals Brief · Rare-Earth Supply - Pakistan (PAK)",
     what_changed:
-      "WHAT CHANGED: GeoMacro's dated observation records a reported update by mineral regulators and supply-chain operators, affecting rare-earth supply in Pakistan; direction is uncertain (a watchpoint with direction not yet established).",
+      "WHAT CHANGED: GeoMacro's dated observation records a reported update by mineral regulators and supply-chain operators, affecting rare-earth supply in Pakistan.",
   },
   {
     id: "geopolitics-345fd188",
@@ -43,7 +43,7 @@ const VERIFIED_SEED_CARDS: FindCard[] = [
     date_precision: "exact",
     headline: "GeoMacro Geopolitics Brief · Geopolitical Security - Japan (JPN)",
     what_changed:
-      "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Japan; direction is uncertain (a watchpoint with direction not yet established).",
+      "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Japan.",
   },
 ];
 
@@ -83,7 +83,7 @@ function shareOnXUrl(card: FindCard): string {
   const text =
     `[${domainLabel} Signal] ${title}\n\n` +
     `${summary}.\n\n` +
-    `Skip $20k/yr terminals. Signed Risk Gate verdicts: $0.05/call or $15/mo (100+ countries).\n` +
+    `Skip $20k/yr terminals. Signed Risk Gate verdicts: $0.05/call or $15/mo (110+ countries).\n` +
     `Proof (${card.id}):`;
   return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(URL)}`;
 }
@@ -91,7 +91,7 @@ function shareOnXUrl(card: FindCard): string {
 function shareDailySummaryOnXUrl(): string {
   const text =
     `Live GeoMacro Risk Gate Proof (${new Date().toISOString().slice(0, 10)})\n\n` +
-    `Real-time Geopolitics, Macro/FX & Critical Minerals verdicts across 100+ countries.\n\n` +
+    `Real-time Geopolitics, Macro/FX & Critical Minerals verdicts across 110+ countries.\n\n` +
     `Skip $20k/yr terminals: $0.05/call (x402) or $15/mo (1,800 credits):`;
   return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(URL)}`;
 }
@@ -273,7 +273,7 @@ function BlogPage() {
               Built for small teams that cannot justify $20,000/yr terminal fees
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Get automated geopolitical, macro/FX, and critical-minerals verdicts across 100+ countries. Start with a $15/mo pack (1,800 credits, fiat or USDC) or pay $0.05 per call via x402.
+              Get automated geopolitical, macro/FX, and critical-minerals verdicts across 110+ countries. Start with a $15/mo pack (1,800 credits, fiat or USDC) or pay $0.05 per call via x402.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
