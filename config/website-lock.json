@@ -2018,5 +2018,15 @@
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_openapi_focused_defaults_20261220": {
+    "approval": "Founder approved updating OpenAPI tier defaults and examples from legacy BASIC to FOCUSED while preserving BASIC in enum for backward compatibility on 2026-12-20.",
+    "approved_source_commit": "cffc29a8dff0f0c61b5e6fa32b222562caf93d17",
+    "approved_paths": [
+      "public/openapi.json",
+      "public/openapi-x402.json"
+    ],
+    "exact_blob_lock": true,
+    "global_risk_final_lock_unmodified": true
   }
 }

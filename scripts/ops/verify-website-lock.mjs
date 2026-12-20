@@ -231,6 +231,7 @@ const approvedPricing = [
   config.approved_risk_gate_4chain_live_20261203,
   config.approved_csa_star_listed_20261215,
   config.approved_pricing_pilot_and_risk_gate_demo_20261216,
+  config.approved_openapi_focused_defaults_20261220,
   config.approved_bsc_ui_and_discovery_20261216,
   config.approved_p1_ui_focused_defaults_20261220,
   config.approved_final_5chain_parity_20261220,
