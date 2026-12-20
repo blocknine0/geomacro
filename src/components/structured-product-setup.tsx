@@ -13,7 +13,7 @@ const RISK_GATE_TIERS = [
 export function StructuredProductSetup() {
   const [riskGateCategory, setRiskGateCategory] = useState<(typeof RISK_GATE_CATEGORIES)[number]["value"]>("GEOPOLITICS");
   const [riskGateCountry, setRiskGateCountry] = useState("IND");
-  const [riskGateTier, setRiskGateTier] = useState<(typeof RISK_GATE_TIERS)[number]["value"]>("BASIC");
+  const [riskGateTier, setRiskGateTier] = useState<(typeof RISK_GATE_TIERS)[number]["value"]>("FOCUSED");
   const [riskGateResult, setRiskGateResult] = useState<string | null>(null);
   const riskGateRequest = {
     mode: "prepare",
