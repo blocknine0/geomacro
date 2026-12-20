@@ -233,6 +233,7 @@ const approvedPricing = [
   config.approved_pricing_pilot_and_risk_gate_demo_20261216,
   config.approved_openapi_focused_defaults_20261220,
   config.approved_mcp_5chain_openapi_sync_20261220,
+  config.approved_mcp_topics_openapi_sync_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
   config.approved_p1_ui_focused_defaults_20261220,
   config.approved_final_5chain_parity_20261220,

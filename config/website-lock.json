@@ -2037,5 +2037,14 @@
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_mcp_topics_openapi_sync_20261221": {
+    "approval": "Founder approved adding topics/detail defaults and examples to store_product_query in public/openapi-x402.json on 2026-12-21.",
+    "approved_source_commit": "80d73a36be1389483957d8b7df5308708ab3dce5",
+    "approved_paths": [
+      "public/openapi-x402.json"
+    ],
+    "exact_blob_lock": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
