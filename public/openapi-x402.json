@@ -584,7 +584,10 @@
                         "additionalProperties": false,
                         "required": [
                           "subjects",
-                          "product"
+                          "product",
+                          "topics",
+                          "fulfillment_mode",
+                          "delivery_tier"
                         ],
                         "description": "Provide topics, intent or a classifiable question. Subject routing does not establish current verified coverage.",
                         "properties": {
@@ -993,14 +996,20 @@
                               "published_only",
                               "live_on_demand"
                             ],
-                            "default": "published_only"
+                            "default": "published_only",
+                            "examples": [
+                              "published_only"
+                            ]
                           },
                           "delivery_tier": {
                             "enum": [
                               "signed_risk_intelligence",
                               "structural_baseline"
                             ],
-                            "default": "signed_risk_intelligence"
+                            "default": "structural_baseline",
+                            "examples": [
+                              "structural_baseline"
+                            ]
                           },
                           "risk_gate_context": {
                             "type": "object",

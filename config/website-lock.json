@@ -2046,5 +2046,14 @@
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_mcp_required_defaults_sync_20261221": {
+    "approval": "Founder approved updating store_product_query required/defaults in public/openapi-x402.json on 2026-12-21.",
+    "approved_source_commit": "0138c527329e5cd98bfca687615a72294ca27260",
+    "approved_paths": [
+      "public/openapi-x402.json"
+    ],
+    "exact_blob_lock": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
