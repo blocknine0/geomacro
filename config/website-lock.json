@@ -1977,5 +1977,14 @@
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_sitemap_lastmod_20261220": {
+    "approval": "Founder directed adding lastmod 2026-12-20 to all public/sitemap.xml URLs for crawl freshness on 2026-12-20.",
+    "approved_source_commit": "d93874561fcb20731158f9d7676eb80511081777",
+    "approved_paths": [
+      "public/sitemap.xml"
+    ],
+    "exact_blob_lock": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
