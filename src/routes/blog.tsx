@@ -100,7 +100,7 @@ const COMPARISON = [
   { feature: "Hallucination & Rumor Guard", llm: "Generates plausible guesses even with no data", legacy: "Manual analyst judgment, delayed", geomacro: "Returns INSUFFICIENT_EVIDENCE at $0 cost" },
   { feature: "Source Provenance", llm: "Opaque web scrape, copyright risk", legacy: "Paywalled narrative PDFs", geomacro: "2 independent open-license official wires, zero raw text" },
   { feature: "Auditability", llm: "No signature or replay proof", legacy: "No machine-verifiable receipt", geomacro: "Ed25519 cryptographic receipt + execution_authorized: false" },
-  { feature: "Workflow Integration", llm: "Unstructured prose", legacy: "Human reading required", geomacro: "10s JSON, 13-tool MCP, 4-chain x402 & API" },
+  { feature: "Workflow Integration", llm: "Unstructured prose", legacy: "Human reading required", geomacro: "35ms edge / structured JSON, 13-tool MCP, 5-chain x402 & API" },
   { feature: "Pricing for Lean Teams", llm: "Token burn + wrong decisions", legacy: "$15,000-$50,000/yr enterprise seats", geomacro: "$15/mo (1,800 credits) or $0.05/call pay-per-use" },
 ];
 
