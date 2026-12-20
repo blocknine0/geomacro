@@ -106,7 +106,7 @@ function Story({ signal, saved, onSave, clusterCount = 1 }: {signal: StatelessIn
     ? "Official release · Medium confidence · Single-source"
     : "OSINT · Early watchpoint · Single-source";
   const x402Category = signal.category === "rare_earth" ? "critical_minerals" : signal.category;
-  const x402Curl = `curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate -H "Content-Type: application/json" -d '{"country_iso3":"${iso3}","category":"${x402Category}","tier":"BASIC"}'`;
+  const x402Curl = `curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate -H "Content-Type: application/json" -d '{"country_iso3":"${iso3}","category":"${x402Category}","tier":"FOCUSED"}'`;
   return (
     <article data-testid="geomacro-concrete-intelligence-card"
       data-geomacro-story-id={signal.id}

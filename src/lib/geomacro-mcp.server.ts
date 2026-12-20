@@ -598,7 +598,7 @@ export const geomacroMcpHandlers = {
           version: GEOMACRO_MCP_SERVER_VERSION,
         },
         instructions:
-          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. For a free-form question or unknown product SKU, start with paid_structured_answer and omit product; use store_product_query only when the exact capability and variant are already known. Check current prices and eligibility at GET https://geomacro.live/api/v1/pricing and GET https://geomacro.live/api/v1/agent?view=openapi. For live pay-per-call USDC Risk Gate ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX on Base, Polygon and Arc; $0 on insufficient evidence), use POST https://geomacro.live/api/v1/payments/usdc-risk-gate. No tool authorizes trading, payments or financial execution."
+          "Geomacro is a read-only geopolitical, macro/FX and critical-minerals intelligence agent. For a free-form question or unknown product SKU, start with paid_structured_answer and omit product; use store_product_query only when the exact capability and variant are already known. Check current prices and eligibility at GET https://geomacro.live/api/v1/pricing and GET https://geomacro.live/api/v1/agent?view=openapi. For live pay-per-call USDC Risk Gate ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX on Base, Polygon, Arc, X Layer and BNB Smart Chain; $0 on insufficient evidence), use POST https://geomacro.live/api/v1/payments/usdc-risk-gate. No tool authorizes trading, payments or financial execution."
       });
     }
 
