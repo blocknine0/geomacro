@@ -845,9 +845,11 @@ export const mainnetIntelligenceHandlers = {
               requestFingerprint,rail:"coinbase_x402",network:config.network,asset:config.asset,recipient:config.payTo,
             });
             return paymentRequiredResponse(request,config,plan.query_plan_hash,offered.quote);
-          } catch {
+          } catch (err) {
+            const msg = err instanceof Error ? err.message : "";
+            const reason = /^[A-Z0-9_]{3,80}$/.test(msg) ? msg : undefined;
             return json({ok:false,chargeable:false,payment_required_now:false,
-              error:{code:"CAPABILITY_SIGNED_PREQUOTE_UNAVAILABLE"},execution_authorized:false},422);
+              error:{code:"CAPABILITY_SIGNED_PREQUOTE_UNAVAILABLE",...(reason?{reason}:{})},execution_authorized:false},422);
           }
         }
         let capabilityQuote:CapabilityQuote;
