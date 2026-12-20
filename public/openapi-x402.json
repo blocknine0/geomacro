@@ -2666,6 +2666,7 @@
                   },
                   "tier": {
                     "enum": [
+                      "FOCUSED",
                       "BASIC",
                       "STANDARD",
                       "COMPLEX",
@@ -5529,11 +5530,12 @@
           "tier": {
             "type": "string",
             "enum": [
+              "FOCUSED",
               "BASIC",
               "STANDARD",
               "COMPLEX"
             ],
-            "default": "BASIC"
+            "default": "FOCUSED"
           },
           "network": {
             "type": "string",
