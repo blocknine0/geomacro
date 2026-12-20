@@ -417,6 +417,8 @@ export const GEOMACRO_AGENT_TOOLS = [
           ...base.properties,
           subjects: { ...base.properties.subjects, default: ex.subjects, examples: [ex.subjects] },
           product: { ...base.properties.product, default: ex.product, examples: [ex.product] },
+          topics: { ...base.properties.topics, default: ex.topics, examples: [ex.topics] },
+          detail: { ...base.properties.detail, default: ex.detail, examples: [ex.detail] },
         },
       };
     })(),

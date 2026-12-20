@@ -903,7 +903,15 @@
                                 "risk_object",
                                 "gri_context"
                               ]
-                            }
+                            },
+                            "default": [
+                              "critical_minerals"
+                            ],
+                            "examples": [
+                              [
+                                "critical_minerals"
+                              ]
+                            ]
                           },
                           "intent": {
                             "enum": [
@@ -975,7 +983,10 @@
                               "standard",
                               "full"
                             ],
-                            "default": "standard"
+                            "default": "compact",
+                            "examples": [
+                              "compact"
+                            ]
                           },
                           "fulfillment_mode": {
                             "enum": [
