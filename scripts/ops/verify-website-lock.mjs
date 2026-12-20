@@ -232,6 +232,7 @@ const approvedPricing = [
   config.approved_csa_star_listed_20261215,
   config.approved_pricing_pilot_and_risk_gate_demo_20261216,
   config.approved_bsc_ui_and_discovery_20261216,
+  config.approved_readme_5chain_sync_20261220,
   config.approved_llms_5chain_mcp_sync_20261220,
   config.approved_sitemap_lastmod_20261220,
 ];
