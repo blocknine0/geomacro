@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-20T19:20:36.235Z",
+  "generated_at": "2026-12-20T20:29:16.351Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,25 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-0616b903",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom: invested in sovereign AI infrastructure to accelerate military innovation with Ukraine · United Kingdom",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "United Kingdom invested in sovereign AI infrastructure to accelerate military innovation with Ukraine. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "funding",
+      "topic": "geopolitical security",
+      "published_at": "2026-12-20T18:57:55.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-daebd1e7",
       "category": "geopolitics",
@@ -327,25 +346,6 @@
       "observed_release_count": 1,
       "sources_credited": [
         "United Nations"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-032e8ff6",
-      "category": "geopolitics",
-      "title": "Geomacro finds United Kingdom issued a statement concerning The Taliban's policies towards women and girls are a profound violation of fundamental rights · United Kingdom",
-      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
-      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning The Taliban's policies towards women and girls are a profound violation of fundamental rights. Country or region mentioned: United Kingdom.",
-      "geography": "United Kingdom",
-      "development_type": "security",
-      "topic": "security and diplomacy",
-      "published_at": "2026-12-10T16:53:05.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Contains public sector information licensed under the Open Government Licence v3.0."
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,

@@ -2,8 +2,27 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-20T19:20:36.235Z",
+  "updated_at": "2026-12-20T20:29:16.351Z",
   "signals": [
+    {
+      "id": "geopolitics-0616b903",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom: invested in sovereign AI infrastructure to accelerate military innovation with Ukraine · United Kingdom",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "United Kingdom invested in sovereign AI infrastructure to accelerate military innovation with Ukraine. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "funding",
+      "topic": "geopolitical security",
+      "published_at": "2026-12-20T18:57:55.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-d489b504",
       "category": "geopolitics",
