@@ -1986,5 +1986,15 @@
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_readme_5chain_sync_20261220": {
+    "approval": "Founder directed syncing README.md and src/routes/blog.tsx to 5-chain x402 v2, FOCUSED tier, Live status, and removing legacy Polymarket heading on 2026-12-20.",
+    "approved_source_commit": "5565c42c993cf6c049c2d6b7e7a2c08ce12ad707",
+    "approved_paths": [
+      "README.md",
+      "src/routes/blog.tsx"
+    ],
+    "exact_blob_lock": true,
+    "global_risk_final_lock_unmodified": true
   }
 }

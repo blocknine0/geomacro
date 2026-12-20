@@ -14,7 +14,7 @@ GeoMacro gives autonomous agents, algo-trading bots, and cross-border payment pi
 flowchart LR
   A[AI Agents, Traders & Treasury Systems] -->|MCP / OpenAPI / llms.txt| B[GeoMacro Discovery Layer]
   B -->|Free Interactive Check| C[Risk Gate Explorer]
-  B -->|x402 v2 USDC: Base / Polygon / Arc| D[GeoMacro Risk Gate API]
+  B -->|x402 v2 USDC: Base / Polygon / Arc / X Layer / BSC| D[GeoMacro Risk Gate API]
   D -->|Ed25519-Signed Verdict| E[CONTINUE / REDUCE_LIMIT / REQUIRE_APPROVAL / PAUSE]
   E -->|execution_authorized = false| F[Customer Policy & Execution]
 ```
@@ -41,10 +41,10 @@ Compatible with **Claude, Cursor, VS Code, and Cline**:
 ```
 
 ### 2. Call the x402 v2 USDC Risk Gate
-Pay per call in USDC (`$0.05` FOCUSED / `$0.15` STANDARD / `$0.25` COMPLEX) across **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, and **Arc (`eip155:5042`)**:
+Pay per call in USDC (`$0.05` FOCUSED / `$0.15` STANDARD / `$0.25` COMPLEX) across **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, **Arc (`eip155:5042`)**, **X Layer (`eip155:196`)**, and **BNB Smart Chain (`eip155:56`)**:
 
 ```bash
-curl -sS "https://geomacro.live/api/v1/payments/usdc-risk-gate?country=IND&category=GEOPOLITICS&tier=BASIC&network=base"
+curl -sS "https://geomacro.live/api/v1/payments/usdc-risk-gate?country=IND&category=GEOPOLITICS&tier=FOCUSED&network=base"
 ```
 
 ### 3. Verify Ed25519 Signed Receipts
@@ -110,9 +110,9 @@ GeoMacro application code and product implementation are proprietary unless a fi
 
 Instead of polling and reconciling 30+ disparate feeds (OFAC/BIS, US State Dept 195-country advisories, World Bank WDI, IMF WEO, ECB FX, US Treasury yields, Kraken crypto/stablecoin peg, and 26 continental RSS wires), a single paid call returns deterministic, decision-ready JSON with `news_risk_surcharge_bps`, `recommended_exposure_multiplier`, and an `Ed25519` cryptographic signature (`execution_authorized: false`).
 
-## 3 Live Commercial Demos (x402 v2 Mainnet: Base, Polygon, Arc, X Layer)
+## 3 Live Commercial Demos (x402 v2 Mainnet: Base, Polygon, Arc, X Layer, BNB Smart Chain)
 
-### 1. AI Trading, DeFi & Polymarket Guardrail (`POST /api/v1/payments/crypto-macro-gate`)
+### 1. AI Trading & DeFi Guardrail (`POST /api/v1/payments/crypto-macro-gate`)
 ```bash
 curl -sS -X POST https://geomacro.live/api/v1/payments/crypto-macro-gate \
   -H "Content-Type: application/json" \
