@@ -17,7 +17,9 @@
       "networks": [
         "eip155:8453",
         "eip155:137",
-        "eip155:5042"
+        "eip155:5042",
+        "eip155:196",
+        "eip155:56"
       ],
       "asset": "USDC",
       "pricing_usdc": {
