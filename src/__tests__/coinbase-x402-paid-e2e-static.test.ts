@@ -22,9 +22,9 @@ describe("Coinbase x402 Base Sepolia paid E2E safety contract", () => {
     expect(config).toContain('"eip155:8453"');
     expect(config).toContain('"eip155:137"');
     expect(config).toContain('"eip155:5042"');
-    expect(config).toContain('BASIC: { priceUsdc: "0.15", amountAtomic: "150000" }');
-    expect(config).toContain('STANDARD: { priceUsdc: "0.20", amountAtomic: "200000" }');
-    expect(config).toContain('COMPLEX: { priceUsdc: "0.30", amountAtomic: "300000" }');
+    expect(config).toContain('BASIC: { priceUsdc: "0.05", amountAtomic: "50000" }');
+    expect(config).toContain('STANDARD: { priceUsdc: "0.15", amountAtomic: "150000" }');
+    expect(config).toContain('COMPLEX: { priceUsdc: "0.25", amountAtomic: "250000" }');
     expect(config).toContain('"0x95ba71d21c41bda8bba9533f96d25f793e4137b5"');
     expect(route).toContain("minimum_countries: 47");
     expect(route).toContain("FIXED_TIERED_MAINNET_USDC");
