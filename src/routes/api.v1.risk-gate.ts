@@ -16,8 +16,8 @@ const CATEGORIES={
   critical_minerals:"critical_minerals",
 } as const;
 const TIERS=new Set(["basic_focused","standard","complex_full"]);
-const PRICE_BY_TIER={basic_focused:"0.15",standard:"0.20",complex_full:"0.30"} as const;
-const TIER_ALIASES={BASIC:"basic_focused",STANDARD:"standard",COMPLEX:"complex_full"} as const;
+const PRICE_BY_TIER={basic_focused:"0.05",standard:"0.15",complex_full:"0.25"} as const;
+const TIER_ALIASES={FOCUSED:"basic_focused",BASIC:"basic_focused",STANDARD:"standard",COMPLEX:"complex_full"} as const;
 const DEFAULT_POLICY={policy_id:"geomacro-direct-risk-gate-default",policy_version:"v1",
   continue_max_score:35,reduce_limit_max_score:55,require_approval_max_score:75,
   minimum_confidence_for_auto_continue:0.8,require_commercial_verification_for_continue:true,
