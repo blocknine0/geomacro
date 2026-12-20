@@ -5,7 +5,7 @@ const RISK_GATE_CATEGORIES = [
   { value: "CRITICAL_MINERALS", label: "Critical Minerals" },
 ] as const;
 const RISK_GATE_TIERS = [
-  { value: "BASIC", label: "Focused · FOCUSED · 0.05 USDC / 5 credits" },
+  { value: "FOCUSED", label: "Focused · FOCUSED · 0.05 USDC / 5 credits" },
   { value: "STANDARD", label: "Standard · STANDARD · 0.15 USDC / 15 credits" },
   { value: "COMPLEX", label: "Complex multi-source · 0.25 USDC / 25 credits" },
 ] as const;
@@ -13,7 +13,7 @@ const RISK_GATE_TIERS = [
 export function StructuredProductSetup() {
   const [riskGateCategory, setRiskGateCategory] = useState<(typeof RISK_GATE_CATEGORIES)[number]["value"]>("GEOPOLITICS");
   const [riskGateCountry, setRiskGateCountry] = useState("IND");
-  const [riskGateTier, setRiskGateTier] = useState<(typeof RISK_GATE_TIERS)[number]["value"]>("BASIC");
+  const [riskGateTier, setRiskGateTier] = useState<(typeof RISK_GATE_TIERS)[number]["value"]>("FOCUSED");
   const [riskGateResult, setRiskGateResult] = useState<string | null>(null);
   const riskGateRequest = {
     mode: "prepare",
