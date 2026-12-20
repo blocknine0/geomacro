@@ -81,7 +81,7 @@ Real-world evidence and data
   +-- Ask Geomacro - Live
   +-- Country Risk Object - Live --+
   +-- Corridor Risk Object - Live -+-> Risk Gate - Live
-  +-- Commercial API / agent delivery - Live (5-chain x402 v2 & prepaid credits)
+  +-- Commercial API / agent delivery - Production Gated
 
 Risk Gate advisory response: CONTINUE / REDUCE_LIMIT / REQUIRE_APPROVAL / PAUSE
   -> Customer identity + permissions + policy enforcement
