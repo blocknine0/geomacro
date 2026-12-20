@@ -562,7 +562,7 @@ export async function handleUsdcPayPerCall(
             },
           ]
         : []),
-      ...(chain.id === "xlayer"
+      ...(chain.id === "xlayer" && reqCurrency !== "USDC"
         ? [
             {
               scheme: "exact",
@@ -597,7 +597,10 @@ export async function handleUsdcPayPerCall(
         network: chain.caip2,
         caip2: chain.caip2,
         chain_id: chain.chainId,
-        asset: chain.asset,
+        asset:
+          chain.id === "xlayer" && reqCurrency === "USDC"
+            ? "0xB6CEceAB302E2E4948951eE7843FC24E92933061"
+            : chain.asset,
         recipient: GEOMACRO_MAINNET_USDC_RECIPIENT,
         amount_usdc: price.usdc,
         amount_atomic: chainAtomic,
