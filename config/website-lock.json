@@ -2008,5 +2008,15 @@
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_p1_ui_focused_defaults_20261220": {
+    "approval": "Founder directed switching legacy BASIC defaults to FOCUSED in stateless-live-desk.tsx and structured-product-setup.tsx on 2026-12-20.",
+    "approved_source_commit": "fbc92bbf190be2892d092789ea3b87b46bac5025",
+    "approved_paths": [
+      "src/components/intelligence/stateless-live-desk.tsx",
+      "src/components/structured-product-setup.tsx"
+    ],
+    "exact_blob_lock": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
