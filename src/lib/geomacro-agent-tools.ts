@@ -407,13 +407,25 @@ export const GEOMACRO_AGENT_TOOLS = [
     name: "store_product_query",
     description: "Request an exact active Geomacro Store product and price variant through the canonical evidence-qualified x402 engine. Never supplies rights, signatures or payment authorization.",
     paid: true,
-    inputSchema: { ...publicQueryOpenApiSchema(), required: ["subjects", "product"] },
+    inputSchema: (() => {
+      const base = publicQueryOpenApiSchema() as { properties: Record<string, Record<string, unknown>>; [k: string]: unknown };
+      const ex = GEOMACRO_STORE_REQUEST_EXAMPLES.country_digest;
+      return {
+        ...base,
+        required: ["subjects", "product"],
+        properties: {
+          ...base.properties,
+          subjects: { ...base.properties.subjects, default: ex.subjects, examples: [ex.subjects] },
+          product: { ...base.properties.product, default: ex.product, examples: [ex.product] },
+        },
+      };
+    })(),
     outputSchema: intelligenceOutputSchema,
     example: GEOMACRO_STORE_REQUEST_EXAMPLES.country_digest,
   },
   {
     name: "paid_structured_answer",
-    description: "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Keyless x402 v2 Risk Gate is live across Base, Polygon, Arc, and X Layer; no raw news, direct execution or unsupported paid charge.",
+    description: "One question to a founder-priced GeoMacro structured intelligence product: deterministic multilingual SKU selection, qualified OSINT/news-derived market watch, canonical USDC x402 payment challenge and exact immutable JSON delivery. Signed Risk Objects require authentic GeoMacro Ed25519 proof. Keyless x402 v2 Risk Gate is live across Base, Polygon, Arc, X Layer, and BNB Smart Chain; no raw news, direct execution or unsupported paid charge.",
     paid:true,
     inputSchema:objectSchema({
       question:{type:"string",minLength:3,maxLength:2000},
