@@ -222,7 +222,8 @@
       "eip155:8453",
       "eip155:137",
       "eip155:5042",
-      "eip155:196"
+      "eip155:196",
+      "eip155:56"
     ]
   },
   "monthly_packs": {
@@ -242,6 +243,7 @@
       "credit_usd": 90,
       "bonus_pct": 50,
       "renew_rollover_pct": 25
-    }
+    },
+    "purchase_url": "https://geomacro.live/pricing"
   }
 }

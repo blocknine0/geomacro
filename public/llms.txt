@@ -138,6 +138,7 @@ GeoMacro is a live **Pre-Execution Risk Gate** and explainable global risk intel
   - Endpoint: `https://geomacro.live/api/mcp` (HTTP POST)
   - Official MCP Registry ID: `io.github.blocknine0/geomacro`
   - Glama Connector: https://glama.ai/mcp/connectors/io.github.blocknine0/geomacro
+  - MCP Package (npm): geomacro-risk-gate-mcp
   - Key MCP Tools: `geopolitics_query`, `macro_fx_query`, `critical_minerals_query`, `country_risk`, `corridor_risk`, `risk_gate_decision_context`, `verify_risk_object`
 - **Live Pay-Per-Call USDC Risk Gate (No Account Needed)**:
   - Endpoint: `POST https://geomacro.live/api/v1/payments/usdc-risk-gate`
