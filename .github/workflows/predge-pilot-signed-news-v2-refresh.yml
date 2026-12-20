@@ -7,10 +7,10 @@ on:
         description: "One-time owner approval (PREDGE_V2_SIGN_ONCE_NO_FUNDS)"
         type: string
         required: true
-  schedule:
-    # Shifted to re-register the GitHub scheduler actor after confirmed absent cron events.
-    # GitHub schedule remains best-effort; trusted source workflows wake the fallback.
-    - cron: "14,44 * * * *"
+  # Disabled 2026-12-20 (cancelled Predge / completed recovery): schedule:
+#     # Shifted to re-register the GitHub scheduler actor after confirmed absent cron events.
+#     # GitHub schedule remains best-effort; trusted source workflows wake the fallback.
+#     - cron: "14,44 * * * *"
   # Independent bounded source/pilot continuity jobs also wake the signer.
   # A failed protected research check also wakes an independently verified\n  # retry; signed recency, failed-attempt cooldown and 48/day cap bound load.
   workflow_run:

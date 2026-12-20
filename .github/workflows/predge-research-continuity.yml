@@ -1,8 +1,8 @@
 name: Predge Research Continuity and Pilot Renewal (No Funds)
 on:
-  schedule:
-    # Hourly independent watchdog; normal post-ingest reads add about 24/day.
-    - cron: "17 * * * *"
+  # Disabled 2026-12-20 (cancelled Predge / completed recovery): schedule:
+#     # Hourly independent watchdog; normal post-ingest reads add about 24/day.
+#     - cron: "17 * * * *"
   workflow_dispatch: {}
   workflow_run:
     workflows: ["Website Derived News Continuity"]
