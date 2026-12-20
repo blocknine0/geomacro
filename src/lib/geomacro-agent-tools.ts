@@ -412,13 +412,15 @@ export const GEOMACRO_AGENT_TOOLS = [
       const ex = GEOMACRO_STORE_REQUEST_EXAMPLES.country_digest;
       return {
         ...base,
-        required: ["subjects", "product"],
+        required: ["subjects", "product", "topics", "fulfillment_mode", "delivery_tier"],
         properties: {
           ...base.properties,
           subjects: { ...base.properties.subjects, default: ex.subjects, examples: [ex.subjects] },
           product: { ...base.properties.product, default: ex.product, examples: [ex.product] },
           topics: { ...base.properties.topics, default: ex.topics, examples: [ex.topics] },
           detail: { ...base.properties.detail, default: ex.detail, examples: [ex.detail] },
+          fulfillment_mode: { ...base.properties.fulfillment_mode, default: ex.fulfillment_mode, examples: [ex.fulfillment_mode] },
+          delivery_tier: { ...base.properties.delivery_tier, default: ex.delivery_tier, examples: [ex.delivery_tier] },
         },
       };
     })(),
