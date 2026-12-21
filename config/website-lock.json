@@ -2064,5 +2064,15 @@
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_security_skillspector_20261221": {
+    "approval": "Founder approved adding verified NVIDIA SkillSpector v2.14.0 risk_score 0 Official MCP Registry scan result to src/routes/security.tsx and README.md on 2026-12-21.",
+    "approved_source_commit": "205d178951996a921eb4b75bbccd452a9465b6c6",
+    "approved_paths": [
+      "src/routes/security.tsx",
+      "README.md"
+    ],
+    "exact_blob_lock": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
