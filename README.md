@@ -21,6 +21,7 @@ flowchart LR
 
 * **Zero Raw Content Leakage:** GeoMacro never resells or exposes raw third-party article bodies or private source internals.
 * **Fail-Closed by Default:** Stale, incomplete, or uncorroborated signals never authorize execution (`execution_authorized=false`).
+* **NVIDIA SkillSpector (v2.14.0):** Static Official MCP Registry scan returned `risk_score: 0` across all 3 GeoMacro entries (checked Dec 21, 2026; 1 `info` note `MCP-PACKAGE-SHA256` unavailable on `geomacro-risk-gate-mcp@1.0.2`).
 
 ---
 
