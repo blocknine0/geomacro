@@ -2,8 +2,25 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-21T13:34:04.584Z",
+  "updated_at": "2026-12-21T16:18:52.645Z",
   "signals": [
+    {
+      "id": "geopolitics-9ce548bd",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council: met Monday as efforts to secure a ceasefire remain stalled and famine conditions persist in parts of the country · Sudan",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "Security Council met Monday as efforts to secure a ceasefire remain stalled and famine conditions persist in parts of the country. Country or region mentioned: Sudan.",
+      "geography": "Sudan",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-21T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-76966f4e",
       "category": "geopolitics",

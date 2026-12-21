@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-21T13:34:04.584Z",
+  "generated_at": "2026-12-21T16:18:52.645Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,23 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-9ce548bd",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council: met Monday as efforts to secure a ceasefire remain stalled and famine conditions persist in parts of the country · Sudan",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "Security Council met Monday as efforts to secure a ceasefire remain stalled and famine conditions persist in parts of the country. Country or region mentioned: Sudan.",
+      "geography": "Sudan",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-21T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-0616b903",
       "category": "geopolitics",
@@ -327,25 +344,6 @@
       "observed_release_count": 1,
       "sources_credited": [
         "Contains public sector information licensed under the Open Government Licence v3.0."
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-b0cc6ec2",
-      "category": "geopolitics",
-      "title": "Geomacro finds Security Council: told Restrictions on Women Undermining Afghanistan’s Future · Afghanistan",
-      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
-      "what_changed": "Security Council told Restrictions on Women Undermining Afghanistan’s Future. Country or region mentioned: Afghanistan.",
-      "geography": "Afghanistan",
-      "development_type": "security",
-      "topic": "security and diplomacy",
-      "published_at": "2026-12-10T21:06:30.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "United Nations"
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
