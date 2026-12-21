@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-21T20:05:04.685Z",
+  "checked_at": "2026-12-21T21:13:37.576Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -14,11 +14,11 @@
   "max_items": 600,
   "item_count": 600,
   "counts": {
-    "geopolitics": 405,
-    "macro": 125,
+    "geopolitics": 406,
+    "macro": 124,
     "rare_earth": 70
   },
-  "source_native_ids_sha256": "6529dd7a41775e0a187d57bf0bda1fc3d177e3dd5cac2271e92c9fefa096358f",
+  "source_native_ids_sha256": "caaba0f0367d813439a3e9b5445a31e74ddf21f032ae2827ab161df3913a729d",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,25 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "geopolitics-f78491b0",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council Sanctions Committee Concerning South Sudan Discusses Interim: reported of Panel of Experts · Sudan",
+      "why_it_matters": "Official sanctions-related developments can affect settlement, trade routing and cross-border exposure. The direction and enforceability of any change still need case-specific review.",
+      "what_changed": "Security Council Sanctions Committee Concerning South Sudan Discusses Interim reported of Panel of Experts. Country or region mentioned: Sudan.",
+      "geography": "Sudan",
+      "development_type": "trade restriction",
+      "topic": "sanctions and trade restrictions",
+      "published_at": "2026-12-21T20:25:31.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "rare_earth-2af07d36",
       "category": "rare_earth",
@@ -12589,27 +12608,6 @@
       "event_action": "Reported Update",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-18T23:15:21.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-b7a75300",
-      "category": "macro",
-      "title": "GeoMacro Macro/FX Brief · Inflation And Prices — Jordan (JOR)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported increase by national statistical and fiscal authorities, affecting inflation and prices in Jordan; direction is easing (easing or restoration pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: easing inflation and prices pressure in Jordan → Downstream effect: local funding, settlement and import costs may shift → Price impact channel: the local currency versus USD and sovereign spreads. Action Posture: CONTINUE.",
-      "topic": "inflation and prices",
-      "geography": "Jordan",
-      "country_iso3": "JOR",
-      "corridor": null,
-      "event_direction": "easing",
-      "event_action": "Reported Increase",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-18T23:11:01.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
