@@ -1688,6 +1688,34 @@
       "category": "CRITICAL_MINERALS",
       "feed_url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.atom",
       "format": "atom"
+    },
+    {
+      "source_id": "un_news_global_all_rss",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "un_news_peace_security_rss",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "un_news_economic_dev_rss",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://news.un.org/feed/subscribe/en/news/topic/economic-development/feed/rss.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "rbi_press_releases_rss",
+      "owner_country_iso3": "IND",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.rbi.org.in/pressreleases_rss.xml",
+      "format": "rss"
     }
   ]
 }
