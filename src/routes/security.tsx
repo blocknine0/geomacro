@@ -3,7 +3,7 @@ import { EditorialPage } from "@/components/editorial-page";
 
 const TITLE = "Security, Audits & Data Provenance · Geomacro";
 const DESCRIPTION =
-  "Automated security posture, OpenSSF Scorecard 7.4/10, CSA STAR Level 1 listing, Ed25519 signed Risk Gate verification, and clean commercial data provenance for Geomacro.";
+  "Automated security posture, OpenSSF Scorecard 7.4/10, CSA STAR Level 1 listing, NVIDIA SkillSpector v2.14.0 risk score 0/100, Ed25519 signed Risk Gate verification, and clean commercial data provenance for Geomacro.";
 const URL = "https://geomacro.live/security";
 
 export const Route = createFileRoute("/security")({
@@ -47,6 +47,12 @@ function SecurityPage() {
           label: "About CSA STAR",
         },
         {
+          title: "NVIDIA SkillSpector v2.14.0: 0 / 100",
+          text: "Static Official MCP Registry scan across 3 GeoMacro entries returned risk_score 0 (0 findings on io.github.blocknine0/geomacro 1.0.0 & 1.1.0; 1 info note MCP-PACKAGE-SHA256 unavailable on geomacro-risk-gate-mcp 1.0.2). Scanned Dec 21, 2026.",
+          href: "https://github.com/NVIDIA/SkillSpector",
+          label: "About NVIDIA SkillSpector",
+        },
+        {
           title: "Ed25519 Signed & Fail-Closed",
           text: "Every Risk Object is cryptographically signed via Ed25519. Calls with insufficient evidence fail closed at $0 charge.",
           href: "/v1/risk-stream/commercial-public-key",
@@ -72,6 +78,14 @@ function SecurityPage() {
             alt="OpenSSF Scorecard"
             className="h-5"
           />
+        </a>
+        <a
+          href="https://github.com/NVIDIA/SkillSpector"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-5 items-center rounded border border-emerald-500/30 bg-emerald-500/10 px-2 font-mono text-[11px] font-medium text-emerald-500"
+        >
+          SkillSpector v2.14.0 · Risk Score 0/100
         </a>
       </div>
     </EditorialPage>
