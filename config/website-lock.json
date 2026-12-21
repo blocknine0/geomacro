@@ -2055,5 +2055,14 @@
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_ecosystem_xsi_ai_and_okx_live_20261221": {
+    "approval": "Founder approved institutional /ecosystem update (OKX.AI #16453 live, trust summary strip, and XSI-AI complementary risk gate blurb) on 2026-12-21.",
+    "approved_source_commit": "c645a583977c2989e993ee9d95c16d1246ffd31b",
+    "approved_paths": [
+      "src/routes/ecosystem.tsx"
+    ],
+    "exact_blob_lock": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
