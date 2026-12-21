@@ -2,7 +2,7 @@
 
 ## Status
 
-Risk Gate is a **Private Pilot** capability.
+Risk Gate is **live in production** at `https://geomacro.live` with 5-chain x402 v2 machine payments, metered API credit packs (`gmk_live`), and a 13-tool MCP server (`geomacro-risk-gate-mcp`).
 
 The current repository implements the commercial backend foundation for country and directional corridor pre-flight risk evaluation, including:
 
@@ -16,7 +16,7 @@ The current repository implements the commercial backend foundation for country 
 - immutable decision audit records;
 - caller-owned execution after an explicit customer-controlled decision.
 
-These capabilities are implemented and tested as Private Pilot infrastructure. They **must not** be represented as generally available production service, production wallet interception, autonomous transaction authorization, full corridor/logistics modelling or independently validated institutional risk methodology.
+These capabilities run in live production for API and MCP consumers. They **must not** be represented as custody of user funds, autonomous transaction authorization, forced wallet-level blocking without partner integration, full physical-route logistics modelling, or independently audited financial/legal advice.
 
 `execution_authorized` remains `false` at the Geomacro boundary. Geomacro supplies risk context and a bounded recommendation; the customer retains identity, permissions, policy, funds and control of any downstream execution.
 
@@ -63,15 +63,15 @@ Real-world evidence and data
         -> Structured intelligence state
              +-- Separate Risk Indices - Live
              +-- Ask Geomacro - Live
-             +-- Country Risk Object - Private Pilot --+
-             +-- Corridor Risk Object - Private Pilot -+-> Risk Gate - Private Pilot
+             +-- Country Risk Object - Live --+
+             +-- Corridor Risk Object - Live -+-> Risk Gate - Live
 
-Risk Gate - Private Pilot
+Risk Gate - Live
         -> Customer identity + permissions + policy
         -> Customer-controlled action
 ```
 
-Country and directional corridor Risk Objects are the current Private Pilot commercial wedge. Event-specific Risk Objects remain a broader product direction only and must not be labelled part of the current Private Pilot until the corresponding implementation, production contract, verification path and commercial-eligibility boundary are separately established.
+Country and directional corridor Risk Objects are the current live commercial wedge. Event-specific Risk Objects remain a broader product direction only and must not be labelled part of the current live scope until the corresponding implementation, production contract, verification path and commercial-eligibility boundary are separately established.
 
 ## First commercial wedge
 
@@ -115,7 +115,7 @@ The current corridor pilot must not be described as modelling all of the followi
 
 ## Geomacro Risk Object (GRO)
 
-The **Geomacro Risk Object (GRO)** is the machine-readable risk primitive used by the Private Pilot architecture.
+The **Geomacro Risk Object (GRO)** is the machine-readable risk primitive used by the live Risk Gate architecture.
 
 A GRO is designed to carry subject, risk, attribution, evidence/confidence, freshness, methodology and integrity information so a downstream system can inspect and verify the context rather than trusting a naked score.
 
@@ -154,7 +154,7 @@ The exact canonical schema is defined in code and versioned contracts. Documenta
 
 ## Signing and verification
 
-Private Pilot GRO signing is implemented with Ed25519 issuer keys.
+Live GRO signing is implemented with Ed25519 issuer keys.
 
 The signing path:
 
@@ -238,7 +238,7 @@ The canonical product boundary is:
 
 ```text
 Country / directional corridor Risk Object
-        -> Risk Gate - Private Pilot
+        -> Risk Gate - Live
         -> Customer identity + permissions + policy
         -> Customer-controlled action
 ```
@@ -255,7 +255,7 @@ Geomacro Risk Gate does not itself:
 - replace sanctions/compliance screening;
 - make the customer's final fiduciary or investment decision.
 
-## Private Pilot external API
+## External API (Live)
 
 The current external Risk Gate API foundation supports authenticated country and directional corridor requests.
 
@@ -275,7 +275,7 @@ Key controls include:
 
 Legacy country request compatibility is retained while subject-aware requests provide the forward interface.
 
-The API remains **Private Pilot**. Authentication, rate limiting and real test calls do not imply a generally available SLA or production support commitment.
+The API is **live** for production API and MCP integrations. Authentication, rate limiting, and signed responses remain subject to the published commercial terms and do not imply an unnegotiated custom enterprise SLA.
 
 ## Audit trail
 
@@ -342,7 +342,14 @@ Customer identity + permissions + policy
 Customer-controlled action
 ```
 
-x402 or another machine-payment/access mechanism may become a commercial rail, but it is not part of the core risk methodology and must never be required for the risk engine/database to function.
+x402 v2 machine payments are live as a commercial rail alongside metered API credit packs (`gmk_live`), while remaining cleanly decoupled from the core risk methodology:
+
+- **Per-request x402 v2 (USDC):** `$0.05` `FOCUSED` / `$0.15` `STANDARD` / `$0.25` `COMPLEX` across Base, Polygon, Arc, X Layer, and BNB Smart Chain (`$0` charge on `insufficient_evidence`).
+- **Metered API Credit Packs:** `5` / `15` / `25` credits per tier via `$15` / `$30` / `$60` packs (`$30` pack = `4,000` credits).
+- **Recommended B2B Payer Model (zero end-user checkout friction):**
+  1. **DApps / Payment Apps / Payroll Platforms:** Backend calls GeoMacro using a prepaid `gmk_live` credit pack or server-side x402 v2 auto-pay; end users see the risk insight without a per-transaction payment popup.
+  2. **DAO / Treasury Teams (e.g., Safe Apps):** Organization connects one prepaid `gmk_live` key once; proposal checks draw from the shared credit balance.
+  3. **AI Agent Wallets:** Agents pay per request programmatically via x402 v2 over HTTP or MCP (`geomacro-risk-gate-mcp`).
 
 A payment, transport or agent protocol is an adapter over canonical Geomacro intelligence, not a separate risk engine and never an execution authorization path.
 
@@ -428,9 +435,16 @@ Geomacro commercializes structured/derived risk intelligence, not unrestricted c
 
 Source rights must be evaluated **before** paid delivery. Payment or access mechanisms must never bypass source-license restrictions.
 
-## Private Pilot -> production launch gates
+## Production security posture & ongoing expansion gates
 
-Risk Gate must remain labelled **Private Pilot** until deployed evidence satisfies the relevant launch gates.
+Independent public verification currently in place:
+
+- **OpenSSF Scorecard:** `7.4/10` (`10/10` Vulnerabilities, SAST, Fuzzing, Dangerous-Workflow)
+- **CSA STAR Level 1:** CAIQ v4.1.0 **Listed** (`2026-12-14`)
+- **NVIDIA SkillSpector v2.14.0:** `risk_score: 0` / `max_risk_score: 0` across 3 Official MCP Registry entries
+- **Non-custodial boundary:** `execution_authorized` remains `false`; Geomacro never holds private keys or signing authority.
+
+Ongoing expansion gates (for higher-tier institutional SLAs and partner-native wallet integrations):
 
 ### Product gates
 
