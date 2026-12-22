@@ -238,6 +238,7 @@ const approvedPricing = [
   config.approved_ecosystem_xsi_ai_and_okx_live_20261221,
   config.approved_ecosystem_xsi_ai_ref_price_20261222,
   config.approved_home_daily_pulse_pill_20261222,
+  config.approved_risk_gate_self_serve_closer_20261222,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
   config.approved_p1_ui_focused_defaults_20261220,
