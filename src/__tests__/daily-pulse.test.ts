@@ -1,5 +1,10 @@
-import { describe, expect, it } from "vitest";
-import { buildDailyPulsePayload, classifyPulseStatus, dailyPulseResponse } from "../lib/daily-pulse.server";
+import { beforeEach, describe, expect, it } from "vitest";
+import {
+  buildDailyPulsePayload,
+  classifyPulseStatus,
+  dailyPulseResponse,
+  resetDailyPulseCacheForTests,
+} from "../lib/daily-pulse.server";
 
 const NOW = Date.parse("2026-12-22T06:00:00.000Z");
 
@@ -15,6 +20,10 @@ function card(domain: string, hoursAgo: number, freshness = "daily", id = "c1") 
 }
 
 describe("daily-pulse.server", () => {
+  beforeEach(() => {
+    resetDailyPulseCacheForTests();
+  });
+
   it("returns GREEN and does not recommend paid check when no signals in last 24h", () => {
     const payload = buildDailyPulsePayload([card("geopolitics", 30, "weekly", "old")], NOW);
     expect(payload.status).toBe("GREEN");
@@ -48,7 +57,7 @@ describe("daily-pulse.server", () => {
     ).toBe("RED");
   });
 
-  it("fails closed with HTTP 503 UNKNOWN when upstream fails", async () => {
+  it("fails closed with HTTP 503 UNKNOWN when upstream fails and no snapshot exists", async () => {
     const res = await dailyPulseResponse(
       new Request("https://geomacro.live/api/v1/pulse"),
       async () => Response.json({ ok: false }, { status: 500 }),
@@ -59,6 +68,44 @@ describe("daily-pulse.server", () => {
     expect(body.status).toBe("UNKNOWN");
     expect(body.chargeable).toBe(false);
     expect(body.execution_authorized).toBe(false);
+  });
+
+  it("serves bounded stale_cache within 30 min when upstream briefly fails", async () => {
+    const okRes = await dailyPulseResponse(
+      new Request("https://geomacro.live/api/v1/pulse"),
+      async () => Response.json({ cards: [card("macro", 2, "daily", "m1")] }, { status: 200 }),
+      NOW,
+    );
+    expect(okRes.status).toBe(200);
+    expect(okRes.headers.get("Cache-Control")).toContain("stale-while-revalidate=600");
+
+    const staleRes = await dailyPulseResponse(
+      new Request("https://geomacro.live/api/v1/pulse"),
+      async () => Response.json({ ok: false }, { status: 502 }),
+      NOW + 5 * 60 * 1000,
+    );
+    expect(staleRes.status).toBe(200);
+    const staleBody = (await staleRes.json()) as any;
+    expect(staleBody.status).toBe("YELLOW");
+    expect(staleBody.data_freshness).toBe("stale_cache");
+    expect(staleBody.stale_age_seconds).toBe(300);
+    expect(staleBody.chargeable).toBe(false);
+  });
+
+  it("fails closed again once cached snapshot exceeds 30 min", async () => {
+    await dailyPulseResponse(
+      new Request("https://geomacro.live/api/v1/pulse"),
+      async () => Response.json({ cards: [card("macro", 2, "daily", "m1")] }, { status: 200 }),
+      NOW,
+    );
+    const expiredRes = await dailyPulseResponse(
+      new Request("https://geomacro.live/api/v1/pulse"),
+      async () => Response.json({ ok: false }, { status: 503 }),
+      NOW + 31 * 60 * 1000,
+    );
+    expect(expiredRes.status).toBe(503);
+    const body = (await expiredRes.json()) as any;
+    expect(body.status).toBe("UNKNOWN");
   });
 
   it("rejects unexpected query params with HTTP 400", async () => {

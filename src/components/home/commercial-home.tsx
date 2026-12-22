@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Bot, BookOpen, Globe2, Landmark, Layers3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DailyPulsePill } from "@/components/home/daily-pulse-pill";
 
 const DOMAINS = [
   {
@@ -30,6 +31,7 @@ export function CommercialHome() {
         <div className="gm-container grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-14">
           <div>
             <p className="gm-eyebrow">Global risk intelligence · For people & AI agents</p>
+            <DailyPulsePill />
             <h1 className="mt-6 text-[clamp(2.5rem,4.5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
               Understand global risk.
               <br />
