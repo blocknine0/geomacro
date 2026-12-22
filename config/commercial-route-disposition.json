@@ -221,6 +221,10 @@
       "classification": "PRODUCTION",
       "status": "LIVE_NO_FUNDS_DISCOVERY"
     },
+    "/api/v1/pulse": {
+      "classification": "PRODUCTION",
+      "status": "FREE_DERIVED_ONLY"
+    },
     "/api/v1/risk-gate": {
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
@@ -289,6 +293,10 @@
       "classification": "PRODUCTION",
       "status": "LIVE"
     },
+    "/corridors/$slug": {
+      "classification": "PRODUCTION",
+      "status": "Live programmatic SEO maritime chokepoint risk pages"
+    },
     "/countries/$iso3": {
       "classification": "PRODUCTION",
       "status": "Live Hot 100 programmatic SEO country risk gate pages"
@@ -344,6 +352,10 @@
     "/intelligence": {
       "classification": "PRODUCTION",
       "status": "LIVE"
+    },
+    "/minerals/$slug": {
+      "classification": "PRODUCTION",
+      "status": "Live programmatic SEO critical minerals risk pages"
     },
     "/onchain": {
       "classification": "REMOVE",
@@ -420,14 +432,6 @@
     "/v2/partner/predge/paid-risk-gate": {
       "classification": "PRODUCTION",
       "status": "PRIVATE_PILOT"
-    },
-    "/corridors/$slug": {
-      "classification": "PRODUCTION",
-      "status": "Live programmatic SEO maritime chokepoint risk pages"
-    },
-    "/minerals/$slug": {
-      "classification": "PRODUCTION",
-      "status": "Live programmatic SEO critical minerals risk pages"
     }
   }
 }
