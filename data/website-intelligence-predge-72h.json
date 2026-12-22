@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-22T15:01:13.815Z",
+  "checked_at": "2026-12-22T17:30:53.221Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -15,10 +15,10 @@
   "item_count": 600,
   "counts": {
     "geopolitics": 373,
-    "macro": 158,
-    "rare_earth": 69
+    "macro": 159,
+    "rare_earth": 68
   },
-  "source_native_ids_sha256": "d453ede951af13af7cc869cbfe18637deb5fc2e8745af956780979fc39084005",
+  "source_native_ids_sha256": "365e20ad7d0b486a9fea274adc75ddf76d0874b6cab32624361ab7b26210d225",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -10077,6 +10077,44 @@
       "severity": null
     },
     {
+      "id": "macro-6b355a6d",
+      "category": "macro",
+      "title": "Geomacro finds Statistics Canada published employment figures for October 2026 · Canada",
+      "why_it_matters": "Official economic and labour statistics can inform macroeconomic demand, income and currency-risk context. Data values and period-specific direction require the underlying published table.",
+      "what_changed": "Statistics Canada published employment figures for October 2026. The available metadata does not establish the numerical value or change. Country or region mentioned: Canada.",
+      "geography": "Canada",
+      "development_type": "official update",
+      "topic": "official economic statistics",
+      "published_at": "2026-12-21",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Statistics Canada"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "macro-beb899d2",
+      "category": "macro",
+      "title": "Geomacro finds Monthly estimated of business openings and closures, September 2026",
+      "why_it_matters": "An original-dated first-party economic statistical release may inform macroeconomic context; no metric direction, materiality or risk score is inferred from its headline.",
+      "what_changed": "Monthly estimated of business openings and closures, September 2026.",
+      "geography": null,
+      "development_type": "official update",
+      "topic": "official economic statistics",
+      "published_at": "2026-12-21",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Statistics Canada"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
       "id": "geopolitics-7941d200",
       "category": "geopolitics",
       "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Iran (IRN)",
@@ -12566,48 +12604,6 @@
       "event_action": "Reported Update",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-20T11:27:04.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-a39c6603",
-      "category": "macro",
-      "title": "GeoMacro Macro/FX Brief · Inflation And Prices — China (CHN)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported increase by national statistical and fiscal authorities, affecting inflation and prices in China; direction is easing (easing or restoration pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: easing inflation and prices pressure in China → Downstream effect: local funding, settlement and import costs may shift → Price impact channel: CNY/USD and China sovereign spreads. Action Posture: CONTINUE.",
-      "topic": "inflation and prices",
-      "geography": "China",
-      "country_iso3": "CHN",
-      "corridor": null,
-      "event_direction": "easing",
-      "event_action": "Reported Increase",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-20T11:16:38.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "rare_earth-02e107d6",
-      "category": "rare_earth",
-      "title": "GeoMacro Critical Minerals Brief · Rare-Earth Supply — Canada (CAN)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by mineral regulators and supply-chain operators, affecting rare-earth supply in Canada; direction is uncertain (a watchpoint with direction not yet established).",
-      "why_it_matters": "WHY IT MATTERS — Risk: uncertain rare-earth supply pressure in Canada → Downstream effect: processor access, conversion capacity and industrial input availability may shift → Price impact channel: critical-mineral benchmark and regional concentrate premiums. Action Posture: REQUIRE_APPROVAL.",
-      "topic": "rare-earth supply",
-      "geography": "Canada",
-      "country_iso3": "CAN",
-      "corridor": null,
-      "event_direction": "uncertain",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-20T11:00:00.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],

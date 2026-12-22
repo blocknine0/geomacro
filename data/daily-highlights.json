@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-22T15:01:13.815Z",
+  "generated_at": "2026-12-22T17:30:53.221Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -62,6 +62,25 @@
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "macro-6b355a6d",
+      "category": "macro",
+      "title": "Geomacro finds Statistics Canada published employment figures for October 2026 · Canada",
+      "why_it_matters": "Official economic and labour statistics can inform macroeconomic demand, income and currency-risk context. Data values and period-specific direction require the underlying published table.",
+      "what_changed": "Statistics Canada published employment figures for October 2026. The available metadata does not establish the numerical value or change. Country or region mentioned: Canada.",
+      "geography": "Canada",
+      "development_type": "official update",
+      "topic": "official economic statistics",
+      "published_at": "2026-12-21",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Statistics Canada"
+      ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
@@ -496,25 +515,6 @@
       "observed_release_count": 1,
       "sources_credited": [
         "Bank for International Settlements"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-d781288b",
-      "category": "macro",
-      "title": "Geomacro finds Statistics Canada published employment figures for September 2026 · Canada",
-      "why_it_matters": "Official economic and labour statistics can inform macroeconomic demand, income and currency-risk context. Data values and period-specific direction require the underlying published table.",
-      "what_changed": "Statistics Canada published employment figures for September 2026. The available metadata does not establish the numerical value or change. Country or region mentioned: Canada.",
-      "geography": "Canada",
-      "development_type": "official update",
-      "topic": "official economic statistics",
-      "published_at": "2026-11-23",
-      "date_precision": "day",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Statistics Canada"
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
