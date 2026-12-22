@@ -1,0 +1,27 @@
+{
+  "schema": "geomacro.hot100.verified_json_sources.v1",
+  "note": "Live-verified HTTPS JSON multilateral and official government feeds. Separate from RSS/Atom registry to preserve strict schema compatibility.",
+  "sources": [
+    {
+      "source_id": "us_fed_reg_critical_minerals_json",
+      "owner_country_iso3": "USA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=critical+minerals&per_page=10",
+      "format": "json",
+      "parser": "federal_register_documents_v1",
+      "max_bytes": 524288,
+      "commercial_rights_verified": false
+    },
+    {
+      "source_id": "imf_datamapper_pcpipch_json",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.imf.org/external/datamapper/api/v1/PCPIPCH",
+      "format": "json",
+      "parser": "imf_datamapper_v1",
+      "indicator": "PCPIPCH",
+      "max_bytes": 2097152,
+      "commercial_rights_verified": false
+    }
+  ]
+}
