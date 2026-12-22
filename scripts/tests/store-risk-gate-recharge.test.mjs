@@ -49,7 +49,7 @@ test("Store stays locked by default and exposes the published receipt-backed cen
  const response=await storeRiskGateD1(request(fixture),env,Date.parse("2026-11-12T12:00:00Z"));
  assert.equal(response.status,403);
  assert.equal((await response.json()).error,"STORE_PAID_CHECKOUT_LOCKED");
- assert.deepEqual(STORE_RISK_GATE_PRICE_CENTS,{basic_focused:15,standard:20,complex_full:30});
+ assert.deepEqual(STORE_RISK_GATE_PRICE_CENTS,{basic_focused:5,standard:15,complex_full:25});
  const migration=readFileSync("workers/control-plane/migrations/0133_customer_store_risk_gate_recharge.sql","utf8");
  for(const [tier,cents] of Object.entries(STORE_RISK_GATE_PRICE_CENTS))
   assert.match(migration,new RegExp(`WHEN '${tier}' THEN ${cents}`,"u"));

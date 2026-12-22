@@ -10,7 +10,7 @@ import {sevenDayRollupIsReady} from "./progressive-risk-gate.mjs";
 const headers={"Cache-Control":"private,no-store","X-Content-Type-Options":"nosniff",
  "Vary":"Authorization"};
 const json=(body,status)=>Response.json(body,{status,headers});
-export const STORE_RISK_GATE_PRICE_CENTS=Object.freeze({basic_focused:15,standard:20,complex_full:30});
+export const STORE_RISK_GATE_PRICE_CENTS=Object.freeze({basic_focused:5,standard:15,complex_full:25});
 const tokenPattern=/^gmk_live_[0-9a-f]{64}$/;
 export function storePaidCheckoutLocked(){
  return json({ok:false,error:"STORE_PAID_CHECKOUT_LOCKED",
