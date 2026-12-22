@@ -197,6 +197,7 @@
     "global-open-signal-monitor.yml",
     "global-p0-source-probe.yml",
     "global-production-coverage-gate.yml",
+    "global-realtime-feeds-30m.yml",
     "global-realtime-production-repair.yml",
     "global-realtime-source-proof.yml",
     "global-risk-cadence.yml",
