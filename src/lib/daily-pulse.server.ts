@@ -3,7 +3,14 @@ import { publicFindCardsResponse } from "./public-find-card-feed.server";
 export const DAILY_PULSE_SCHEMA = "geomacro.daily_pulse.v1";
 
 const PULSE_HEADERS = {
-  "Cache-Control": "public, max-age=120, must-revalidate",
+  "Cache-Control": "public, max-age=120, s-maxage=300, stale-while-revalidate=600",
+  "X-Content-Type-Options": "nosniff",
+  "Access-Control-Allow-Origin": "*",
+  "Referrer-Policy": "no-referrer",
+};
+
+const STALE_HEADERS = {
+  "Cache-Control": "public, max-age=30, must-revalidate",
   "X-Content-Type-Options": "nosniff",
   "Access-Control-Allow-Origin": "*",
   "Referrer-Policy": "no-referrer",
@@ -15,6 +22,14 @@ const NO_STORE_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Referrer-Policy": "no-referrer",
 };
+
+const STALE_MAX_AGE_MS = 30 * 60 * 1000;
+
+let lastGoodSnapshot: { payload: ReturnType<typeof buildDailyPulsePayload>; storedAtMs: number } | null = null;
+
+export function resetDailyPulseCacheForTests() {
+  lastGoodSnapshot = null;
+}
 
 export type PulseStatus = "GREEN" | "YELLOW" | "RED" | "UNKNOWN";
 
@@ -69,6 +84,7 @@ export function buildDailyPulsePayload(cards: any[], nowMs: number) {
     schema: DAILY_PULSE_SCHEMA,
     ok: true,
     status,
+    data_freshness: "live" as const,
     generated_at: new Date(nowMs).toISOString(),
     window_hours: 24,
     active_signal_count: recent.length,
@@ -87,6 +103,47 @@ export function buildDailyPulsePayload(cards: any[], nowMs: number) {
       chains: ["base", "polygon", "arc", "xlayer", "bsc"],
     },
   };
+}
+
+function failClosedOrStale(errorCode: string, nowMs: number): Response {
+  if (lastGoodSnapshot && nowMs >= lastGoodSnapshot.storedAtMs) {
+    const ageMs = nowMs - lastGoodSnapshot.storedAtMs;
+    if (ageMs <= STALE_MAX_AGE_MS) {
+      return Response.json(
+        {
+          ...lastGoodSnapshot.payload,
+          data_freshness: "stale_cache",
+          stale_age_seconds: Math.round(ageMs / 1000),
+          upstream_error: errorCode,
+        },
+        { status: 200, headers: STALE_HEADERS },
+      );
+    }
+  }
+  return Response.json(
+    {
+      schema: DAILY_PULSE_SCHEMA,
+      ok: false,
+      status: "UNKNOWN",
+      error: errorCode,
+      chargeable: false,
+      execution_authorized: false,
+    },
+    { status: 503, headers: NO_STORE_HEADERS },
+  );
+}
+
+async function fetchCardsWithSingleRetry(
+  fetchCards: (req: Request) => Promise<Response>,
+  internalReq: Request,
+): Promise<Response> {
+  try {
+    const first = await fetchCards(internalReq);
+    if (first && first.status < 500) return first;
+  } catch {
+    // Retry once on transient throw.
+  }
+  return fetchCards(internalReq.clone());
 }
 
 export async function dailyPulseResponse(
@@ -111,19 +168,9 @@ export async function dailyPulseResponse(
 
   try {
     const internalReq = new Request("https://geomacro.live/api/v1/finds", { method: "GET" });
-    const upstream = await fetchCards(internalReq);
+    const upstream = await fetchCardsWithSingleRetry(fetchCards, internalReq);
     if (!upstream || upstream.status !== 200) {
-      return Response.json(
-        {
-          schema: DAILY_PULSE_SCHEMA,
-          ok: false,
-          status: "UNKNOWN",
-          error: "PULSE_UPSTREAM_UNAVAILABLE",
-          chargeable: false,
-          execution_authorized: false,
-        },
-        { status: 503, headers: NO_STORE_HEADERS },
-      );
+      return failClosedOrStale("PULSE_UPSTREAM_UNAVAILABLE", nowMs);
     }
     const body = (await upstream.json().catch(() => null)) as any;
     const cards = Array.isArray(body?.cards)
@@ -134,33 +181,15 @@ export async function dailyPulseResponse(
           ? body.data
           : null;
     if (cards === null) {
-      return Response.json(
-        {
-          schema: DAILY_PULSE_SCHEMA,
-          ok: false,
-          status: "UNKNOWN",
-          error: "PULSE_UPSTREAM_INVALID",
-          chargeable: false,
-          execution_authorized: false,
-        },
-        { status: 503, headers: NO_STORE_HEADERS },
-      );
+      return failClosedOrStale("PULSE_UPSTREAM_INVALID", nowMs);
     }
-    return Response.json(buildDailyPulsePayload(cards, nowMs), {
+    const payload = buildDailyPulsePayload(cards, nowMs);
+    lastGoodSnapshot = { payload, storedAtMs: nowMs };
+    return Response.json(payload, {
       status: 200,
       headers: PULSE_HEADERS,
     });
   } catch {
-    return Response.json(
-      {
-        schema: DAILY_PULSE_SCHEMA,
-        ok: false,
-        status: "UNKNOWN",
-        error: "PULSE_UPSTREAM_ERROR",
-        chargeable: false,
-        execution_authorized: false,
-      },
-      { status: 503, headers: NO_STORE_HEADERS },
-    );
+    return failClosedOrStale("PULSE_UPSTREAM_ERROR", nowMs);
   }
 }
