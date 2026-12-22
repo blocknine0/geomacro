@@ -277,6 +277,25 @@ function RiskGatePage() {
         </div>
       </section>
 
+      <section className="mx-auto w-full max-w-7xl px-4 pb-6 pt-14 sm:px-6 sm:pt-18">
+        <div className="rounded-[1.75rem] border border-primary/25 bg-card/50 p-6 sm:p-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">Start self-serve in 30 seconds</p>
+              <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">Ship the Risk Gate before your next automated execution.</h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Pay per call via x402 USDC ($0.05 FOCUSED, $0.15 STANDARD, $0.25 COMPLEX on Base, Polygon, Arc, X Layer, and BNB Smart Chain) or buy prepaid credit packs ($15 / $30 for 4,000 credits / $60). $0 charged on insufficient evidence.
+              </p>
+              <pre className="mt-4 overflow-x-auto rounded-xl border border-border/60 bg-background/80 p-3 font-mono text-xs text-foreground">{`curl -sS -X POST https://geomacro.live/api/v1/risk-gate -H "Content-Type: application/json" -d '{"mode":"demo","country_iso3":"IND","category":"GEOPOLITICS","tier":"basic_focused"}'`}</pre>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+              <Button asChild size="lg" className="gap-2"><Link to="/pricing">Buy Credit Pack ($15 / $30 / $60) <ArrowRight className="h-4 w-4" /></Link></Button>
+              <Button asChild variant="outline" size="lg"><a href="/.well-known/x402.json">x402 & MCP Discovery</a></Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="overflow-hidden rounded-[1.75rem] border border-primary/20 bg-[linear-gradient(135deg,color-mix(in_oklab,var(--primary)_10%,transparent),transparent_58%)] p-6 sm:p-9 lg:flex lg:items-center lg:justify-between lg:gap-10">
           <div className="max-w-3xl">
