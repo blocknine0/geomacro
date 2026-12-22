@@ -75,6 +75,7 @@ import { Route as ApiV1AgentRouteImport } from './routes/api.v1.agent'
 import { Route as ApiV1CatalystsRouteImport } from './routes/api.v1.catalysts'
 import { Route as ApiV1FindsRouteImport } from './routes/api.v1.finds'
 import { Route as ApiV1PricingRouteImport } from './routes/api.v1.pricing'
+import { Route as ApiV1PulseRouteImport } from './routes/api.v1.pulse'
 import { Route as ApiV1RiskGateRouteImport } from './routes/api.v1.risk-gate'
 import { Route as ApiX402IntelligenceRouteImport } from './routes/api.x402.intelligence'
 import { Route as ApiX402RiskRouteImport } from './routes/api.x402.risk'
@@ -448,6 +449,11 @@ const ApiV1PricingRoute = ApiV1PricingRouteImport.update({
   path: '/api/v1/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1PulseRoute = ApiV1PulseRouteImport.update({
+  id: '/api/v1/pulse',
+  path: '/api/v1/pulse',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1RiskGateRoute = ApiV1RiskGateRouteImport.update({
   id: '/api/v1/risk-gate',
   path: '/api/v1/risk-gate',
@@ -743,6 +749,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
+  '/api/v1/pulse': typeof ApiV1PulseRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
   '/api/x402/intelligence': typeof ApiX402IntelligenceRoute
   '/api/x402/risk': typeof ApiX402RiskRoute
@@ -852,6 +859,7 @@ export interface FileRoutesByTo {
   '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
+  '/api/v1/pulse': typeof ApiV1PulseRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
   '/api/x402/intelligence': typeof ApiX402IntelligenceRoute
   '/api/x402/risk': typeof ApiX402RiskRoute
@@ -962,6 +970,7 @@ export interface FileRoutesById {
   '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
+  '/api/v1/pulse': typeof ApiV1PulseRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
   '/api/x402/intelligence': typeof ApiX402IntelligenceRoute
   '/api/x402/risk': typeof ApiX402RiskRoute
@@ -1073,6 +1082,7 @@ export interface FileRouteTypes {
     | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
+    | '/api/v1/pulse'
     | '/api/v1/risk-gate'
     | '/api/x402/intelligence'
     | '/api/x402/risk'
@@ -1182,6 +1192,7 @@ export interface FileRouteTypes {
     | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
+    | '/api/v1/pulse'
     | '/api/v1/risk-gate'
     | '/api/x402/intelligence'
     | '/api/x402/risk'
@@ -1291,6 +1302,7 @@ export interface FileRouteTypes {
     | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
+    | '/api/v1/pulse'
     | '/api/v1/risk-gate'
     | '/api/x402/intelligence'
     | '/api/x402/risk'
@@ -1401,6 +1413,7 @@ export interface RootRouteChildren {
   ApiV1CatalystsRoute: typeof ApiV1CatalystsRoute
   ApiV1FindsRoute: typeof ApiV1FindsRoute
   ApiV1PricingRoute: typeof ApiV1PricingRoute
+  ApiV1PulseRoute: typeof ApiV1PulseRoute
   ApiV1RiskGateRoute: typeof ApiV1RiskGateRoute
   ApiX402IntelligenceRoute: typeof ApiX402IntelligenceRoute
   ApiX402RiskRoute: typeof ApiX402RiskRoute
@@ -1908,6 +1921,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/pulse': {
+      id: '/api/v1/pulse'
+      path: '/api/v1/pulse'
+      fullPath: '/api/v1/pulse'
+      preLoaderRoute: typeof ApiV1PulseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/risk-gate': {
       id: '/api/v1/risk-gate'
       path: '/api/v1/risk-gate'
@@ -2265,6 +2285,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1CatalystsRoute: ApiV1CatalystsRoute,
   ApiV1FindsRoute: ApiV1FindsRoute,
   ApiV1PricingRoute: ApiV1PricingRoute,
+  ApiV1PulseRoute: ApiV1PulseRoute,
   ApiV1RiskGateRoute: ApiV1RiskGateRoute,
   ApiX402IntelligenceRoute: ApiX402IntelligenceRoute,
   ApiX402RiskRoute: ApiX402RiskRoute,
