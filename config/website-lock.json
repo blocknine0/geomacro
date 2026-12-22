@@ -2074,5 +2074,14 @@
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_ecosystem_xsi_ai_ref_price_20261222": {
+    "approval": "Founder approved XSI-AI ?ref=geomacro tracking link and live-verified $0.009/call price update on /ecosystem (2026-12-22).",
+    "approved_source_commit": "3a3a0446b06a745606e215f3e2f46e25f844764f",
+    "approved_paths": [
+      "src/routes/ecosystem.tsx"
+    ],
+    "exact_blob_lock": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
