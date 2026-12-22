@@ -164,19 +164,23 @@ export async function forwardDirectRiskGate(request:Request,
     const responseText=await upstream.text();
     if(new TextEncoder().encode(responseText).byteLength>128*1024)throw Error("RESPONSE_OVERSIZED");
     let value:Record<string,unknown>;try{value=JSON.parse(responseText)}catch{throw Error("RESPONSE_INVALID_JSON");}
-    if(value.execution_authorized!==false)throw Error("EXECUTION_BOUNDARY");
     if(upstream.status===200){
+      if(value.execution_authorized!==false)throw Error("EXECUTION_BOUNDARY");
       if(value.tier!==tier||typeof value.billable!=="boolean"||
         !["DELIVERED","INSUFFICIENT_EVIDENCE"].includes(String(value.entry_status)))
         throw Error("RISK_GATE_RESPONSE_INVALID");
       const trusted=await resolveDecisionKey(origin,fetcher);
       if(!validateSignedStoreDecision(value,trusted.key,trusted.id))throw Error("RISK_GATE_SIGNATURE_INVALID");
+      return Response.json(
+        demoMeta?{...value,_demo:demoMeta,decision_support_notice:DECISION_SUPPORT_NOTICE}:
+          {...value,decision_support_notice:DECISION_SUPPORT_NOTICE},
+        {status:200,headers:HEADERS},
+      );
     }
-    return Response.json(
-      demoMeta?{...value,_demo:demoMeta,decision_support_notice:DECISION_SUPPORT_NOTICE}:
-        {...value,decision_support_notice:DECISION_SUPPORT_NOTICE},
-      {status:upstream.status,headers:HEADERS},
-    );
+    if(value.execution_authorized===true)throw Error("EXECUTION_BOUNDARY");
+    const safeError=typeof value.error==="string"&&/^[A-Z0-9_]{1,80}$/.test(value.error)
+      ?value.error:"RISK_GATE_UPSTREAM_ERROR";
+    return bad(safeError,upstream.status);
   }catch{
     return bad("RISK_GATE_D1_TRANSPORT_UNAVAILABLE",503);
   }
