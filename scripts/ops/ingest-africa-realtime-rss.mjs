@@ -9,25 +9,16 @@ const FETCH_TIMEOUT_MS = 15_000;
 const ALLOWED_CATEGORIES = new Set(["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"]);
 
 export function decodeXmlEntities(value) {
-  return String(value ?? "")
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gu, "$1")
-    .replace(/&amp;/gu, "&")
-    .replace(/&lt;/gu, "<")
-    .replace(/&gt;/gu, ">")
-    .replace(/&quot;/gu, '"')
-    .replace(/&#39;|&apos;/gu, "'")
-    .replace(/&#(\d+);/gu, (_, n) => {
-      const code = Number(n);
-      return Number.isInteger(code) && code > 0 && code < 0x110000
-        ? String.fromCodePoint(code)
-        : "";
-    })
-    .replace(/&#x([0-9a-fA-F]+);/gu, (_, hex) => {
-      const code = Number.parseInt(hex, 16);
-      return Number.isInteger(code) && code > 0 && code < 0x110000
-        ? String.fromCodePoint(code)
-        : "";
-    });
+  const unwrapped = String(value ?? "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gu, "$1");
+  return unwrapped.replace(/&(?:(amp|lt|gt|quot|apos|#39)|#(\d+)|#x([0-9a-fA-F]+));/gu, (_, named, dec, hex) => {
+    if (named === "amp") return "&";
+    if (named === "lt") return "<";
+    if (named === "gt") return ">";
+    if (named === "quot") return '"';
+    if (named === "apos" || named === "#39") return "'";
+    const code = dec ? Number(dec) : Number.parseInt(hex, 16);
+    return Number.isInteger(code) && code > 0 && code < 0x110000 ? String.fromCodePoint(code) : "";
+  });
 }
 
 export function stripHtml(value) {
