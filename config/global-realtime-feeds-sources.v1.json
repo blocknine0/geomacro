@@ -1,0 +1,89 @@
+{
+  "schema": "geomacro.global-realtime-feeds-sources.v1",
+  "note": "Live-verified HTTP 200 global feeds (4 RSS 2.0, 3 RSS 1.0/RDF, 2 public key-free JSON APIs) across MACRO_FX and CRITICAL_MINERALS.",
+  "sources": [
+    {
+      "id": "ecb_press_releases",
+      "category": "MACRO_FX",
+      "format": "rss",
+      "scope": "regional_eu",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "label": "European Central Bank Press Releases",
+      "attribution_url": "https://www.ecb.europa.eu"
+    },
+    {
+      "id": "ecb_stat_press_releases",
+      "category": "MACRO_FX",
+      "format": "rss",
+      "scope": "regional_eu",
+      "url": "https://www.ecb.europa.eu/rss/statpress.html",
+      "label": "European Central Bank Statistical Press Releases",
+      "attribution_url": "https://www.ecb.europa.eu"
+    },
+    {
+      "id": "adb_news_apac",
+      "category": "MACRO_FX",
+      "format": "rss",
+      "scope": "regional_apac",
+      "url": "https://feeds.feedburner.com/adb_news",
+      "label": "Asian Development Bank News",
+      "attribution_url": "https://www.adb.org"
+    },
+    {
+      "id": "mining_com_global",
+      "category": "CRITICAL_MINERALS",
+      "format": "rss",
+      "scope": "global",
+      "url": "https://www.mining.com/feed/",
+      "label": "MINING.com Global Metals & Mining Feed",
+      "attribution_url": "https://www.mining.com"
+    },
+    {
+      "id": "bis_all_press_releases",
+      "category": "MACRO_FX",
+      "format": "rss",
+      "scope": "global",
+      "url": "https://www.bis.org/doclist/all_pressrels.rss",
+      "label": "BIS All Press Releases (RSS 1.0/RDF)",
+      "attribution_url": "https://www.bis.org"
+    },
+    {
+      "id": "bis_central_bank_speeches",
+      "category": "MACRO_FX",
+      "format": "rss",
+      "scope": "global",
+      "url": "https://www.bis.org/doclist/cbspeeches.rss",
+      "label": "BIS Central Bank Speeches (RSS 1.0/RDF)",
+      "attribution_url": "https://www.bis.org"
+    },
+    {
+      "id": "fed_h10_fx",
+      "category": "MACRO_FX",
+      "format": "rss",
+      "scope": "global_us_fx",
+      "url": "https://www.federalreserve.gov/feeds/h10.xml",
+      "label": "Federal Reserve H.10 Foreign Exchange Rates (RSS 1.0/RDF)",
+      "attribution_url": "https://www.federalreserve.gov"
+    },
+    {
+      "id": "frankfurter_v2_fx_rates",
+      "category": "MACRO_FX",
+      "format": "json",
+      "auth": "none",
+      "scope": "global",
+      "url": "https://api.frankfurter.dev/v2/rates?quotes=usd,inr,brl,zar,clp,idr",
+      "label": "Frankfurter v2 Official Central Bank FX Rates",
+      "attribution_url": "https://api.frankfurter.dev"
+    },
+    {
+      "id": "un_comtrade_public_copper_hs2603",
+      "category": "CRITICAL_MINERALS",
+      "format": "json",
+      "auth": "none",
+      "scope": "global",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=152&period=2024&cmdCode=2603&flowCode=X",
+      "label": "UN Comtrade Public Preview API (HS 2603 Copper Ores, Chile example)",
+      "attribution_url": "https://comtradeplus.un.org"
+    }
+  ]
+}
