@@ -142,10 +142,11 @@ export function auditStep30212ExactPartialIndex(query){
   fail("D1_QUICK_CHECK_NOT_OK");
  if(read(query,"PRAGMA foreign_key_check("+q(TABLE)+")",1).length!==0)
   fail("D1_FOREIGN_KEYS_UNVERIFIED");
+ const indexPlan=read(query,"EXPLAIN QUERY PLAN "+indexedSQL,20);
  if(!plan(read(query,"EXPLAIN QUERY PLAN "+tableSQL,20),
      "SCAN "+TABLE)||
-    !plan(read(query,"EXPLAIN QUERY PLAN "+indexedSQL,20),
-     "USING INDEX "+INDEX))
+    !(plan(indexPlan,"USING INDEX "+INDEX)||
+      plan(indexPlan,"USING COVERING INDEX "+INDEX)))
   fail("FORCED_PARTIAL_INDEX_PLAN_UNVERIFIED");
  const before=read(query,tableSQL,LIMIT);
  const fromIndex=read(query,indexedSQL,LIMIT);
