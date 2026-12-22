@@ -4,6 +4,7 @@
   "retainedWorkflowFiles": [
     "active-supabase-dependency-inventory.yml",
     "adb-key-indicators-fiscal-discovery.yml",
+    "africa-realtime-rss-3cat.yml",
     "agent-global-discovery-health.yml",
     "agent-query-production-readiness.yml",
     "agent-risk-live-diagnostic.yml",

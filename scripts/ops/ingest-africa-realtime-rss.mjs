@@ -48,8 +48,7 @@ export function isXmlFeedBody(body, contentType = "") {
 
 function extractTag(block, names) {
   for (const name of names) {
-    const escaped = name.replace(":", "\\:");
-    const re = new RegExp(`<${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${escaped}>`, "iu");
+    const re = new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${name}>`, "iu");
     const m = block.match(re);
     if (m && m[1]) return m[1];
   }

@@ -46,3 +46,24 @@ test("parseFeedItems extracts RSS 2.0 items with attribution and plain text summ
   assert.equal(items[0].attribution_url, "https://allafrica.com");
   assert.equal(items[0].published_at, "2026-12-22T12:00:00.000Z");
 });
+
+test("parseFeedItems handles dc:date namespaced tags without unicode regex SyntaxError", () => {
+  const xml = `<?xml version="1.0" encoding="utf-8"?>
+  <rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0"><channel>
+    <item>
+      <title>CBN Monetary Policy Circular</title>
+      <link>https://www.cbn.gov.ng/news/1</link>
+      <dc:date>2026-12-22T10:00:00Z</dc:date>
+      <description>Official FX rule update.</description>
+    </item>
+  </channel></rss>`;
+  const items = parseFeedItems(xml, {
+    id: "cbn_nigeria_newsfeed",
+    category: "MACRO_FX",
+    scope: "country_nga",
+    label: "Central Bank of Nigeria Official News & Circulars",
+    attribution_url: "https://www.cbn.gov.ng"
+  });
+  assert.equal(items.length, 1);
+  assert.equal(items[0].published_at, "2026-12-22T10:00:00.000Z");
+});
