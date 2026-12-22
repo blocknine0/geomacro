@@ -1,0 +1,126 @@
+{
+  "schema": "geomacro.africa-realtime-rss-sources.v1",
+  "note": "Live-verified HTTP 200 RSS 2.0 feeds covering all 54 African countries across GEOPOLITICS, MACRO_FX, and CRITICAL_MINERALS. Separate from single-country public-domain hot100-verified-open-sources.v1.json.",
+  "sources": [
+    {
+      "id": "allafrica_latest",
+      "category": "GEOPOLITICS",
+      "format": "rss",
+      "scope": "regional_africa_all54",
+      "url": "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
+      "label": "AllAfrica Latest Headlines (54 African Countries)",
+      "attribution_required": true,
+      "attribution_url": "https://allafrica.com"
+    },
+    {
+      "id": "allafrica_conflict",
+      "category": "GEOPOLITICS",
+      "format": "rss",
+      "scope": "regional_africa_all54",
+      "url": "https://allafrica.com/tools/headlines/rdf/conflict/headlines.rdf",
+      "label": "AllAfrica Conflict, Peace & Security",
+      "attribution_required": true,
+      "attribution_url": "https://allafrica.com"
+    },
+    {
+      "id": "allafrica_west_africa",
+      "category": "GEOPOLITICS",
+      "format": "rss",
+      "scope": "regional_africa_west",
+      "url": "https://allafrica.com/tools/headlines/rdf/westafrica/headlines.rdf",
+      "label": "AllAfrica West Africa",
+      "attribution_required": true,
+      "attribution_url": "https://allafrica.com"
+    },
+    {
+      "id": "allafrica_east_africa",
+      "category": "GEOPOLITICS",
+      "format": "rss",
+      "scope": "regional_africa_east",
+      "url": "https://allafrica.com/tools/headlines/rdf/eastafrica/headlines.rdf",
+      "label": "AllAfrica East Africa",
+      "attribution_required": true,
+      "attribution_url": "https://allafrica.com"
+    },
+    {
+      "id": "allafrica_southern_africa",
+      "category": "GEOPOLITICS",
+      "format": "rss",
+      "scope": "regional_africa_southern",
+      "url": "https://allafrica.com/tools/headlines/rdf/southernafrica/headlines.rdf",
+      "label": "AllAfrica Southern Africa",
+      "attribution_required": true,
+      "attribution_url": "https://allafrica.com"
+    },
+    {
+      "id": "allafrica_central_africa",
+      "category": "GEOPOLITICS",
+      "format": "rss",
+      "scope": "regional_africa_central",
+      "url": "https://allafrica.com/tools/headlines/rdf/centralafrica/headlines.rdf",
+      "label": "AllAfrica Central Africa",
+      "attribution_required": true,
+      "attribution_url": "https://allafrica.com"
+    },
+    {
+      "id": "allafrica_north_africa",
+      "category": "GEOPOLITICS",
+      "format": "rss",
+      "scope": "regional_africa_north",
+      "url": "https://allafrica.com/tools/headlines/rdf/northafrica/headlines.rdf",
+      "label": "AllAfrica North Africa",
+      "attribution_required": true,
+      "attribution_url": "https://allafrica.com"
+    },
+    {
+      "id": "africanews_pan_africa",
+      "category": "GEOPOLITICS",
+      "format": "rss",
+      "scope": "regional_africa_all54",
+      "url": "https://www.africanews.com/feed/",
+      "label": "Africanews Pan-African News Feed",
+      "attribution_required": true,
+      "attribution_url": "https://www.africanews.com"
+    },
+    {
+      "id": "cbn_nigeria_newsfeed",
+      "category": "MACRO_FX",
+      "format": "rss",
+      "scope": "country_nga",
+      "url": "https://www.cbn.gov.ng/api/rssfeed/newsfeed",
+      "label": "Central Bank of Nigeria Official News & Circulars",
+      "attribution_required": true,
+      "attribution_url": "https://www.cbn.gov.ng"
+    },
+    {
+      "id": "allafrica_business",
+      "category": "MACRO_FX",
+      "format": "rss",
+      "scope": "regional_africa_all54",
+      "url": "https://allafrica.com/tools/headlines/rdf/business/headlines.rdf",
+      "label": "AllAfrica Business, Economy & Finance",
+      "attribution_required": true,
+      "attribution_url": "https://allafrica.com"
+    },
+    {
+      "id": "allafrica_mining",
+      "category": "CRITICAL_MINERALS",
+      "format": "rss",
+      "scope": "regional_africa_all54",
+      "url": "https://allafrica.com/tools/headlines/rdf/mining/headlines.rdf",
+      "label": "AllAfrica Mineral Resources & Mining",
+      "attribution_required": true,
+      "attribution_url": "https://allafrica.com"
+    },
+    {
+      "id": "miningreview_africa",
+      "category": "CRITICAL_MINERALS",
+      "format": "rss",
+      "scope": "regional_africa_all54",
+      "url": "https://www.miningreview.com/feed/",
+      "label": "Mining Review Africa",
+      "attribution_required": true,
+      "attribution_url": "https://www.miningreview.com"
+    }
+  ]
+}
