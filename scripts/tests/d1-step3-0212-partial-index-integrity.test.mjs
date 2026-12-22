@@ -112,3 +112,17 @@ test("no mutation nor 0212 schema deployment in the pure index auditor",()=>{
  assert.match(s,/PRAGMA quick_check/);
  assert.doesNotMatch(s,/\bwrangler\s+d1\s+migrations\s+apply\b/);
 });
+
+test("accepts SQLite USING COVERING INDEX plan for primary 0212 partial index",()=>{
+ const db=sample();
+ try{
+  const result=auditStep30212ExactPartialIndex(q(db,(sql,r)=>
+   sql.startsWith("EXPLAIN QUERY PLAN ")&&
+   sql.includes("INDEXED BY")&&
+   sql.includes("idx_phase2h_pending_recent_ingested_category")?
+    r.map(x=>({...x,detail:String(x.detail??"").replace(
+     "USING INDEX idx_phase2h_pending_recent_ingested_category",
+     "USING COVERING INDEX idx_phase2h_pending_recent_ingested_category")})):r));
+  assert.equal(result.status,"PASS_D1_0212_BOTH_REVIEWED_PARTIAL_PREDICATE_INDEX_PARITY");
+ }finally{db.close()}
+});
