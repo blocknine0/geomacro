@@ -86,9 +86,9 @@ test("0133 debit trigger prices delivery and rejects a depleted prepaid receipt 
   (user_id,request_id,key_id,grant_id,receipt_id,tier,charge_cents)
   VALUES(?,?,?,?,?,?,?)`);
  insert.run("store-customer-00000001","store-usage-001","store-key-00000001",
-  "store-grant-1","store-receipt-1","basic_focused",15);
+  "store-grant-1","store-receipt-1","basic_focused",5);
  assert.throws(()=>insert.run("store-customer-00000001","store-usage-002","store-key-00000001",
-  "store-grant-1","store-receipt-1","standard",20),/STORE_RISK_GATE_INSUFFICIENT_RECHARGE_BALANCE/u);
+  "store-grant-1","store-receipt-1","standard",15),/STORE_RISK_GATE_INSUFFICIENT_RECHARGE_BALANCE/u);
  assert.equal(db.prepare("SELECT COUNT(*) n FROM customer_store_risk_gate_usage").get().n,1);
  db.close();
 });
