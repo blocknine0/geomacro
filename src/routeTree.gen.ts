@@ -72,6 +72,7 @@ import { Route as ApiTameionConfirmRouteImport } from './routes/api.tameion.conf
 import { Route as ApiTameionDecisionRouteImport } from './routes/api.tameion.decision'
 import { Route as ApiTestnetTesterSplatRouteImport } from './routes/api/testnet-tester/$'
 import { Route as ApiV1AgentRouteImport } from './routes/api.v1.agent'
+import { Route as ApiV1BadgeRouteImport } from './routes/api.v1.badge'
 import { Route as ApiV1CatalystsRouteImport } from './routes/api.v1.catalysts'
 import { Route as ApiV1FindsRouteImport } from './routes/api.v1.finds'
 import { Route as ApiV1PricingRouteImport } from './routes/api.v1.pricing'
@@ -434,6 +435,11 @@ const ApiV1AgentRoute = ApiV1AgentRouteImport.update({
   path: '/api/v1/agent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1BadgeRoute = ApiV1BadgeRouteImport.update({
+  id: '/api/v1/badge',
+  path: '/api/v1/badge',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1CatalystsRoute = ApiV1CatalystsRouteImport.update({
   id: '/api/v1/catalysts',
   path: '/api/v1/catalysts',
@@ -746,6 +752,7 @@ export interface FileRoutesByFullPath {
   '/api/tameion/decision': typeof ApiTameionDecisionRoute
   '/api/testnet-tester/$': typeof ApiTestnetTesterSplatRoute
   '/api/v1/agent': typeof ApiV1AgentRoute
+  '/api/v1/badge': typeof ApiV1BadgeRoute
   '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
@@ -856,6 +863,7 @@ export interface FileRoutesByTo {
   '/api/tameion/decision': typeof ApiTameionDecisionRoute
   '/api/testnet-tester/$': typeof ApiTestnetTesterSplatRoute
   '/api/v1/agent': typeof ApiV1AgentRoute
+  '/api/v1/badge': typeof ApiV1BadgeRoute
   '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
@@ -967,6 +975,7 @@ export interface FileRoutesById {
   '/api/tameion/decision': typeof ApiTameionDecisionRoute
   '/api/testnet-tester/$': typeof ApiTestnetTesterSplatRoute
   '/api/v1/agent': typeof ApiV1AgentRoute
+  '/api/v1/badge': typeof ApiV1BadgeRoute
   '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
@@ -1079,6 +1088,7 @@ export interface FileRouteTypes {
     | '/api/tameion/decision'
     | '/api/testnet-tester/$'
     | '/api/v1/agent'
+    | '/api/v1/badge'
     | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
@@ -1189,6 +1199,7 @@ export interface FileRouteTypes {
     | '/api/tameion/decision'
     | '/api/testnet-tester/$'
     | '/api/v1/agent'
+    | '/api/v1/badge'
     | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
@@ -1299,6 +1310,7 @@ export interface FileRouteTypes {
     | '/api/tameion/decision'
     | '/api/testnet-tester/$'
     | '/api/v1/agent'
+    | '/api/v1/badge'
     | '/api/v1/catalysts'
     | '/api/v1/finds'
     | '/api/v1/pricing'
@@ -1410,6 +1422,7 @@ export interface RootRouteChildren {
   ApiTameionDecisionRoute: typeof ApiTameionDecisionRoute
   ApiTestnetTesterSplatRoute: typeof ApiTestnetTesterSplatRoute
   ApiV1AgentRoute: typeof ApiV1AgentRoute
+  ApiV1BadgeRoute: typeof ApiV1BadgeRoute
   ApiV1CatalystsRoute: typeof ApiV1CatalystsRoute
   ApiV1FindsRoute: typeof ApiV1FindsRoute
   ApiV1PricingRoute: typeof ApiV1PricingRoute
@@ -1900,6 +1913,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1AgentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/badge': {
+      id: '/api/v1/badge'
+      path: '/api/v1/badge'
+      fullPath: '/api/v1/badge'
+      preLoaderRoute: typeof ApiV1BadgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/catalysts': {
       id: '/api/v1/catalysts'
       path: '/api/v1/catalysts'
@@ -2282,6 +2302,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiTameionDecisionRoute: ApiTameionDecisionRoute,
   ApiTestnetTesterSplatRoute: ApiTestnetTesterSplatRoute,
   ApiV1AgentRoute: ApiV1AgentRoute,
+  ApiV1BadgeRoute: ApiV1BadgeRoute,
   ApiV1CatalystsRoute: ApiV1CatalystsRoute,
   ApiV1FindsRoute: ApiV1FindsRoute,
   ApiV1PricingRoute: ApiV1PricingRoute,

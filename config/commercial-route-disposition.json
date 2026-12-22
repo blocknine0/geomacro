@@ -432,6 +432,10 @@
     "/v2/partner/predge/paid-risk-gate": {
       "classification": "PRODUCTION",
       "status": "PRIVATE_PILOT"
+    },
+    "/api/v1/badge": {
+      "classification": "PRODUCTION",
+      "status": "FREE_DERIVED_ONLY"
     }
   }
 }
