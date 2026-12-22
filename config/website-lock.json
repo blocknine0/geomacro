@@ -2088,7 +2088,8 @@
     "approval": "Founder approved adding live fail-closed Daily Pulse pill (GREEN/YELLOW/RED/UNKNOWN) to homepage hero in src/components/home/commercial-home.tsx (2026-12-22).",
     "approved_source_commit": "69070209618d0cf699915783f41f2c5fed5d9b3b",
     "approved_paths": [
-      "src/components/home/commercial-home.tsx"
+      "src/components/home/commercial-home.tsx",
+      "src/components/home/daily-pulse-pill.tsx"
     ],
     "exact_blob_lock": true,
     "global_risk_final_lock_unmodified": true
