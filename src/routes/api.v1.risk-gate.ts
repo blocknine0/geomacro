@@ -28,7 +28,13 @@ const DEMO_WINDOW_MS=24*60*60*1000;
 const demoIpUsage=new Map<string,{count:number;resetAt:number}>();
 
 const isRecord=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==="object"&&!Array.isArray(v);
-const bad=(error:string,status:number)=>Response.json({ok:false,error,
+const ALLOWED_REASONS=new Set([
+  "REDIRECT_FORBIDDEN","RESPONSE_OVERSIZED","RESPONSE_INVALID_JSON",
+  "EXECUTION_BOUNDARY","RISK_GATE_RESPONSE_INVALID",
+  "RISK_GATE_DECISION_KEY_UNAVAILABLE","RISK_GATE_SIGNATURE_INVALID",
+]);
+const bad=(error:string,status:number,reason?:string)=>Response.json({ok:false,error,
+  ...(reason?{reason}:{}),
   execution_authorized:false,chargeable:false,decision_support_notice:DECISION_SUPPORT_NOTICE},{status,headers:HEADERS});
 
 function consumeDemoQuota(request:Request):{allowed:boolean;remaining:number}{
@@ -181,8 +187,10 @@ export async function forwardDirectRiskGate(request:Request,
     const safeError=typeof value.error==="string"&&/^[A-Z0-9_]{1,80}$/.test(value.error)
       ?value.error:"RISK_GATE_UPSTREAM_ERROR";
     return bad(safeError,upstream.status);
-  }catch{
-    return bad("RISK_GATE_D1_TRANSPORT_UNAVAILABLE",503);
+  }catch(err){
+    const msg=err instanceof Error?err.message:"";
+    const reason=ALLOWED_REASONS.has(msg)?msg:"UPSTREAM_FETCH_ERROR";
+    return bad("RISK_GATE_D1_TRANSPORT_UNAVAILABLE",503,reason);
   }
 }
 
