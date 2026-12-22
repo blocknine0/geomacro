@@ -218,7 +218,7 @@ function EcosystemPage() {
           <div className="rounded-2xl border border-border bg-card/95 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <a
-                href="https://xsi-ai.com"
+                href="https://xsi-ai.com/?ref=geomacro"
                 target="_blank"
                 rel="noreferrer"
                 className="group inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-primary"
@@ -231,7 +231,7 @@ function EcosystemPage() {
               </span>
             </div>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              XSI-AI - EU supplier-payment screen (https://xsi-ai.com | POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu): advisory micro-level allow/review/block check of EU supplier, IBAN, company and EU/OFAC/UK sanctions alignment, with Ed25519-signed proof, $0.059/call via x402 (USDC on Base), no account or API key. Limits: advisory only, not KYB or payment authorization; UN sanctions, IBAN holder name and UBOs remain unknown.
+              XSI-AI - EU supplier-payment screen (https://xsi-ai.com/?ref=geomacro | POST https://api.xsi-ai.com/v1/supplier-payment-screen-eu): advisory micro-level allow/review/block check of EU supplier, IBAN, company and EU/OFAC/UK sanctions alignment, with Ed25519-signed proof, $0.009/call via x402 (USDC on Base), no account or API key. Limits: advisory only, not KYB or payment authorization; UN sanctions, IBAN holder name and UBOs remain unknown.
             </p>
           </div>
         </section>
