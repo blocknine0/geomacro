@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-22T23:47:55.883Z",
+  "generated_at": "2026-12-23T00:50:52.242Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -515,25 +515,6 @@
       "observed_release_count": 1,
       "sources_credited": [
         "Bank for International Settlements"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "rare_earth-9961d2a4",
-      "category": "rare_earth",
-      "title": "Geomacro finds Canada: invested in new mineral exploration capabilities through the Canadian Digital Core Library · Canada",
-      "why_it_matters": "Extractive-sector updates can affect long-run supply expectations, but an announcement is not proof of operating capacity or delivered output.",
-      "what_changed": "Canada invested in new mineral exploration capabilities through the Canadian Digital Core Library. Country or region mentioned: Canada.",
-      "geography": "Canada",
-      "development_type": "funding",
-      "topic": "mineral exploration and production",
-      "published_at": "2026-11-23",
-      "date_precision": "day",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Natural Resources Canada"
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
