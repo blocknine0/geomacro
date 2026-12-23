@@ -253,7 +253,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <Link
                   key={item.to}
                   to={item.to}
-                  activeOptions={{ exact: item.to === "/" }}
+                  activeOptions={{ exact: (item.to as string) === "/" }}
                   className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-1 py-2 transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   activeProps={{ className: "text-foreground font-medium", "aria-current": "page" }}
                 >
