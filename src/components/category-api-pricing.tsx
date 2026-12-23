@@ -154,13 +154,14 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
               price: "0.05",
               credits: 5,
               desc: "25/25 live signals across Crypto Macro (13), On-Chain Exploits (7), and Equities Hidden Signals (5) with Ed25519 verdict.",
-              sample: '{"tier":"basic_focused","action_type":"swap","chain":"base","asset":"USDC","amount_usd":2500}',
+              sample: '{"tier":"standard","ticker":"NVDA"}',
+              fullWidth: true,
             },
           ].map((endpoint) => (
             <article
               key={endpoint.path}
               data-store-endpoint={endpoint.path}
-              className="flex flex-col justify-between rounded-xl border border-border bg-card/50 p-4 transition-colors hover:border-primary/40"
+              className={`flex flex-col justify-between rounded-xl border border-border bg-card/50 p-4 transition-colors hover:border-primary/40 ${"fullWidth" in endpoint && endpoint.fullWidth ? "md:col-span-2" : ""}`}
             >
               <div>
                 <div className="flex items-start justify-between gap-3">

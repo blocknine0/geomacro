@@ -59,13 +59,7 @@ const LAYERS = [
 const CURL_SNIPPET = `curl -X POST https://guard.geomacro.live/api/v1/pre-action-guard \\
   -H "Content-Type: application/json" \\
   -H "X-API-Key: gmk_live_YOUR_KEY" \\
-  -d '{
-    "tier": "basic_focused",
-    "action_type": "swap",
-    "chain": "base",
-    "asset": "USDC",
-    "amount_usd": 2500
-  }'`;
+  -d '{"tier": "standard", "ticker": "NVDA"}'`;
 
 export const Route = createFileRoute("/pre-action-guard")({
   head: () => ({

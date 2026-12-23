@@ -2129,5 +2129,16 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_pre_action_guard_schema_fix_20261223": {
+    "approval": "Founder approved fixing Pre-Action Guard sample JSON to match live guard.geomacro.live schema and spanning card across 2 columns on /pricing (2026-12-23).",
+    "approved_source_commit": "8a9d751115bc712c04dda940200f90aabfc4fbd9",
+    "approved_paths": [
+      "src/components/category-api-pricing.tsx",
+      "src/routes/pre-action-guard.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
