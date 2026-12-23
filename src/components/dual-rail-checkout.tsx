@@ -155,6 +155,36 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
     setTxHash(result);await submitTransferHash(result);
   }
   async function safely(run:()=>Promise<void>){setBusy(true);setNotice("");try{await run();}catch(error){setNotice(errorCode(error));}finally{setBusy(false);}}
+  async function startPayPalCheckout(){
+    if(!user)throw Error("VERIFY_EMAIL_BEFORE_PAYPAL");
+    const response=await fetch("/api/v1/payments/paypal/create-order",{method:"POST",credentials:"same-origin",
+      headers:{"content-type":"application/json"},body:JSON.stringify({sku:activeSelection.id})});
+    const value=await response.json() as {ok?:boolean;code?:string;error?:string;approval_url?:string;order_id?:string};
+    if(!response.ok||value.ok!==true||!value.approval_url)throw Error(value.error??value.code??"PAYPAL_CREATE_ORDER_FAILED");
+    window.location.assign(value.approval_url);
+  }
+  useEffect(()=>{
+    const params=new URLSearchParams(window.location.search);
+    const token=params.get("token")?.trim()||"";
+    const payerId=params.get("PayerID")?.trim()||"";
+    if(!token||!payerId||!/^[A-Z0-9]{8,32}$/.test(token))return;
+    let active=true;
+    setNotice("Verifying approved PayPal payment…");
+    void fetch("/api/v1/payments/paypal/capture-order",{method:"POST",credentials:"same-origin",
+      headers:{"content-type":"application/json"},body:JSON.stringify({order_id:token})})
+      .then(async response=>({response,value:await response.json() as ApiResult}))
+      .then(({response,value})=>{
+        if(!active)return;
+        if(response.ok&&value.ok===true){
+          setNotice(`PayPal payment verified. ${Number(value.credits_funded??0).toLocaleString("en-US")} credits added to your account.`);
+          const url=new URL(window.location.href);url.searchParams.delete("token");url.searchParams.delete("PayerID");
+          window.history.replaceState({},"",url.toString());
+        }else{
+          setNotice(value.error??value.code??"PAYPAL_CAPTURE_RECONCILIATION_REQUIRED");
+        }
+      }).catch(()=>{if(active)setNotice("PAYPAL_CAPTURE_RECONCILIATION_REQUIRED");});
+    return ()=>{active=false;};
+  },[]);
 
   return (
     <section id="payment-checkout" aria-labelledby="gm-checkout-heading" data-dual-rail-checkout="mainnet-usdc"
@@ -163,7 +193,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
         <p className="gm-eyebrow">Mainnet USDC & International USD</p>
         <h2 id="gm-checkout-heading" className="mt-2 text-2xl font-semibold tracking-tight">Complete your pack checkout</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Pay instantly with native USDC on Base, Polygon PoS, or Arc. International USD checkout via PayPal Business is being activated.
+          Pay instantly with native USDC on Base, Polygon PoS, or Arc. International buyers can also pay in USD with PayPal Business (cross-border only).
         </p>
       </div></div>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
@@ -183,11 +213,21 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           </div>
           <a href="#plans" onClick={e => { e.preventDefault(); window.dispatchEvent(new CustomEvent("geomacro:change-pack")); }} className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Change pack</a>
           <div className="mt-5 border-t border-border pt-4">
-            <p className="rounded-lg border border-dashed border-border bg-muted/30 p-3 text-xs leading-5 text-muted-foreground">
-              {user
-                ? "Mainnet USDC checkout is active on the right. International USD checkout via PayPal Business is being activated."
-                : "Step 1: Sign in with your email to unlock Mainnet USDC pack checkout."}
-            </p>
+            {user ? (
+              <>
+                <button type="button" disabled={busy} onClick={()=>void safely(startPayPalCheckout)}
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#0070ba] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#005ea6] disabled:opacity-50">
+                  Pay {"$"}{activeSelection.amountUsd} USD with PayPal
+                </button>
+                <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                  Cross-border international USD buyers only (India domestic payments are not supported by PayPal).
+                </p>
+              </>
+            ) : (
+              <p className="rounded-lg border border-dashed border-border bg-muted/30 p-3 text-xs leading-5 text-muted-foreground">
+                Step 1: Sign in with your email to unlock PayPal USD (international) and Mainnet USDC pack checkout.
+              </p>
+            )}
           </div>
         </aside>
         <div className="rounded-xl border border-border bg-background p-4 sm:p-5">

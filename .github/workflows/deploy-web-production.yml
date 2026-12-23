@@ -124,7 +124,7 @@ jobs:
             echo 'WEB_PRODUCTION_WORKER_NOT_YET_DEPLOYED'
           elif [[ "$status" == 200 ]]; then
             jq -e '.success == true and (.result.bindings | type == "array")' "$settings_file" >/dev/null || { echo 'WEB_PRODUCTION_BINDING_INVENTORY_INVALID'; exit 2; }
-            jq -e 'all(.result.bindings[]; if .type == "assets" then .name == "ASSETS" elif .type == "plain_text" then (.name == "GEOMACRO_SUPABASE_RUNTIME_MODE" and .text == "standby") or (.name == "GEOMACRO_ASK_FREE_GROQ_ENABLED" and .text == "true") elif .type == "secret_text" then (.name as $name | ["B2_ARCHIVE_READ_KEY_ID", "B2_ARCHIVE_READ_APPLICATION_KEY", "GEOMACRO_SECURITY_FINGERPRINT_PEPPER", "GEOMACRO_COMMERCE_LEDGER_TOKEN", "GROQ_API_KEY", "GEOMACRO_CUSTOMER_SSR_TOKEN", "GEOMACRO_CUSTOMER_WORKER_URL", "GEOMACRO_CUSTOMER_TRUSTED_EDGE", "CDP_API_KEY_ID", "CDP_API_KEY_SECRET", "COINBASE_X402_ENVIRONMENT", "COINBASE_X402_MAINNET_ACK", "COINBASE_X402_PAY_TO", "GEOMACRO_COMMERCIAL_LAUNCH_ACK", "GEOMACRO_CENTRAL_SECURITY_MODE", "GEOMACRO_REAL_FUNDS_SECURITY_ACK", "GEOMACRO_API_CREDENTIAL_PEPPER", "OKX_API_KEY", "OKX_SECRET_KEY", "OKX_PASSPHRASE", "APIFY_BRIDGE_KEY", "GEOMACRO_DEMO_API_KEY"] | index($name) != null) else false end)' "$settings_file" >/dev/null || { echo 'WEB_PRODUCTION_UNKNOWN_OR_UNSAFE_BINDING_PRESENT'; exit 2; }
+            jq -e 'all(.result.bindings[]; if .type == "assets" then .name == "ASSETS" elif .type == "plain_text" then (.name == "GEOMACRO_SUPABASE_RUNTIME_MODE" and .text == "standby") or (.name == "GEOMACRO_ASK_FREE_GROQ_ENABLED" and .text == "true") elif .type == "secret_text" then (.name as $name | ["B2_ARCHIVE_READ_KEY_ID", "B2_ARCHIVE_READ_APPLICATION_KEY", "GEOMACRO_SECURITY_FINGERPRINT_PEPPER", "GEOMACRO_COMMERCE_LEDGER_TOKEN", "GROQ_API_KEY", "GEOMACRO_CUSTOMER_SSR_TOKEN", "GEOMACRO_CUSTOMER_WORKER_URL", "GEOMACRO_CUSTOMER_TRUSTED_EDGE", "CDP_API_KEY_ID", "CDP_API_KEY_SECRET", "COINBASE_X402_ENVIRONMENT", "COINBASE_X402_MAINNET_ACK", "COINBASE_X402_PAY_TO", "GEOMACRO_COMMERCIAL_LAUNCH_ACK", "GEOMACRO_CENTRAL_SECURITY_MODE", "GEOMACRO_REAL_FUNDS_SECURITY_ACK", "GEOMACRO_API_CREDENTIAL_PEPPER", "OKX_API_KEY", "OKX_SECRET_KEY", "OKX_PASSPHRASE", "APIFY_BRIDGE_KEY", "GEOMACRO_DEMO_API_KEY", "GEOMACRO_PAYPAL_ENVIRONMENT", "GEOMACRO_PAYPAL_CLIENT_ID", "GEOMACRO_PAYPAL_CLIENT_SECRET", "GEOMACRO_PAYPAL_MERCHANT_ID", "GEOMACRO_PAYPAL_FUNDING_ATTESTATION_KEY", "GEOMACRO_PAYPAL_KYC_RECEIVE_ACK", "GEOMACRO_PAYPAL_WEBHOOK_ID", "GEOMACRO_CUSTOMER_PAID_SSR_ACCEPTANCE"] | index($name) != null) else false end)' "$settings_file" >/dev/null || { echo 'WEB_PRODUCTION_UNKNOWN_OR_UNSAFE_BINDING_PRESENT'; exit 2; }
             for binding in B2_ARCHIVE_READ_KEY_ID B2_ARCHIVE_READ_APPLICATION_KEY GEOMACRO_SECURITY_FINGERPRINT_PEPPER GEOMACRO_COMMERCE_LEDGER_TOKEN GEOMACRO_CUSTOMER_SSR_TOKEN GEOMACRO_CUSTOMER_WORKER_URL GEOMACRO_CUSTOMER_TRUSTED_EDGE CDP_API_KEY_ID CDP_API_KEY_SECRET COINBASE_X402_ENVIRONMENT COINBASE_X402_MAINNET_ACK COINBASE_X402_PAY_TO GEOMACRO_COMMERCIAL_LAUNCH_ACK GROQ_API_KEY GEOMACRO_CENTRAL_SECURITY_MODE GEOMACRO_REAL_FUNDS_SECURITY_ACK GEOMACRO_API_CREDENTIAL_PEPPER; do
               present="$(jq -r --arg name "$binding" 'any(.result.bindings[]; .type == "secret_text" and .name == $name)' "$settings_file")"
               case "$binding" in
@@ -183,6 +183,13 @@ jobs:
           REAL_FUNDS_ACK_PRESENT: ${{ steps.production-bindings.outputs.real_funds_ack_present }}
           API_CREDENTIAL_PEPPER_PRESENT: ${{ steps.production-bindings.outputs.api_credential_pepper_present }}
           GROQ_API_KEY_PRESENT: ${{ steps.production-bindings.outputs.groq_api_key_present }}
+          GEOMACRO_PAYPAL_ENVIRONMENT: ${{ secrets.GEOMACRO_PAYPAL_ENVIRONMENT }}
+          GEOMACRO_PAYPAL_CLIENT_ID: ${{ secrets.GEOMACRO_PAYPAL_CLIENT_ID }}
+          GEOMACRO_PAYPAL_CLIENT_SECRET: ${{ secrets.GEOMACRO_PAYPAL_CLIENT_SECRET }}
+          GEOMACRO_PAYPAL_MERCHANT_ID: ${{ secrets.GEOMACRO_PAYPAL_MERCHANT_ID }}
+          GEOMACRO_PAYPAL_FUNDING_ATTESTATION_KEY: ${{ secrets.GEOMACRO_PAYPAL_FUNDING_ATTESTATION_KEY }}
+          GEOMACRO_PAYPAL_KYC_RECEIVE_ACK: ${{ secrets.GEOMACRO_PAYPAL_KYC_RECEIVE_ACK }}
+          GEOMACRO_CUSTOMER_PAID_SSR_ACCEPTANCE: ${{ secrets.GEOMACRO_CUSTOMER_PAID_SSR_ACCEPTANCE }}
         shell: bash
         run: |
           set -euo pipefail
@@ -259,6 +266,15 @@ jobs:
             echo 'WEB_PRODUCTION_ASK_CACHE_TOKEN_SYNCED'
           elif [[ "$GROQ_API_KEY_PRESENT" == true ]]; then echo 'WEB_PRODUCTION_GROQ_API_KEY_RETAINED'
           else echo 'WEB_PRODUCTION_GROQ_API_KEY_OPTIONAL_UNSET'; fi
+          for pp_name in GEOMACRO_PAYPAL_ENVIRONMENT GEOMACRO_PAYPAL_CLIENT_ID GEOMACRO_PAYPAL_CLIENT_SECRET GEOMACRO_PAYPAL_MERCHANT_ID GEOMACRO_PAYPAL_FUNDING_ATTESTATION_KEY GEOMACRO_PAYPAL_KYC_RECEIVE_ACK GEOMACRO_CUSTOMER_PAID_SSR_ACCEPTANCE; do
+            pp_val="${!pp_name:-}"
+            if [[ -n "$pp_val" ]]; then
+              printf '%s' "$pp_val" | npx -y wrangler@4.136.3 secret put "$pp_name" --config .output/server/production-wrangler.json >/dev/null
+              echo "WEB_PRODUCTION_${pp_name}_PROVISIONED"
+            else
+              echo "WEB_PRODUCTION_${pp_name}_UNSET"
+            fi
+          done
 
       - name: Purge Cloudflare edge cache after deploy
         continue-on-error: true
