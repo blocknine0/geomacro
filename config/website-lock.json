@@ -2113,5 +2113,21 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_pre_action_guard_sitewide_20261223": {
+    "approval": "Founder approved sitewide Pre-Action Guard integration across Store & API (/pricing), Homepage, Footer, /pre-action-guard, sitemap.xml, and llms files (2026-12-23).",
+    "approved_source_commit": "b0670ea5bbfe56a514cdf5333e6e09d66c13f66c",
+    "approved_paths": [
+      "src/components/category-api-pricing.tsx",
+      "src/components/site-shell.tsx",
+      "src/components/home/commercial-home.tsx",
+      "src/routes/pre-action-guard.tsx",
+      "public/sitemap.xml",
+      "public/llms.txt",
+      "public/llms-full.txt"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
