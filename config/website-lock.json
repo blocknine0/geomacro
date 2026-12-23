@@ -2143,7 +2143,7 @@
   },
   "approved_institutional_batch1_shell_20261223": {
     "approval": "Founder approved Batch 1 institutional 5-item navbar and invisible Google Translate banner CSS (2026-12-23).",
-    "approved_source_commit": "186f1a5b55315d0899339ca4c92002517567ca52",
+    "approved_source_commit": "1dfd41072c625e6be6b6b53a59091079fb5015d0",
     "approved_paths": [
       "src/components/site-shell.tsx",
       "src/styles.css"
