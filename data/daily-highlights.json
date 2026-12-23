@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-23T17:51:59.169Z",
+  "generated_at": "2026-12-23T19:13:45.630Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,25 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-8619737f",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council: extended African Union Support and Stabilization Mission in Somalia For One Year, Unanimously Adopting Resolution 2847 (2026) · Africa",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "Security Council extended African Union Support and Stabilization Mission in Somalia For One Year, Unanimously Adopting Resolution 2847 (2026). Country or region mentioned: Africa.",
+      "geography": "Africa",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-23T17:49:23.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-f78491b0",
       "category": "geopolitics",
@@ -309,23 +328,6 @@
       "sources_credited": [
         "Contains public sector information licensed under the Open Government Licence v3.0."
       ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-98e78108",
-      "category": "geopolitics",
-      "title": "Geomacro finds Syria: found two more suspected chemical bombs, watchdog tells Security Council · Syria",
-      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
-      "what_changed": "Syria found two more suspected chemical bombs, watchdog tells Security Council. Country or region mentioned: Syria.",
-      "geography": "Syria",
-      "development_type": "security",
-      "topic": "security and diplomacy",
-      "published_at": "2026-12-14T12:00:00.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
