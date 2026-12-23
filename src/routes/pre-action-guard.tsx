@@ -120,7 +120,7 @@ function PreActionGuardPage() {
           <h2 className="text-xl font-semibold">Unified Production Pricing</h2>
         </div>
         <p className="text-sm text-muted-foreground">
-          Same per-call credit schedule as GeoMacro Risk Gate. One key, one balance, no separate
+          Same per-call credit schedule as GeoMacro Risk Gate (1 credit = $0.01 USD; FOCUSED / STANDARD / COMPLEX). One key, one balance, no separate
           subscription required.
         </p>
         <div className="grid gap-4 md:grid-cols-3">

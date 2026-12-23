@@ -8,6 +8,7 @@
 - MCP Server (Remote HTTP): https://geomacro.live/api/mcp
 - MCP Package (npm / Glama): geomacro-risk-gate-mcp
 - Risk Gate Explorer: https://geomacro.live/risk-gate
+- Pre-Action Guard: https://geomacro.live/pre-action-guard (POST https://guard.geomacro.live/api/v1/pre-action-guard; 25/25 live signals; Ed25519 signed; $0.05/$0.15/$0.25 unified credit parity)
 - Store & API Pricing: https://geomacro.live/pricing
 - Daily Verifiable Proof Blog: https://geomacro.live/blog
 - Public Agent Card: https://geomacro.live/.well-known/agent.json

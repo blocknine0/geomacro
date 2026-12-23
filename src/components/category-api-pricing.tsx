@@ -147,6 +147,15 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
               desc: "Batch-evaluate up to 25 ISO3 countries for sanctions, chokepoints, and mineral controls.",
               sample: '{"countries":["CHN","TWN","ARE"]}',
             },
+            {
+              name: "Pre-Action Guard API",
+              host: "guard.geomacro.live",
+              path: "/api/v1/pre-action-guard",
+              price: "0.05",
+              credits: 5,
+              desc: "25/25 live signals across Crypto Macro (13), On-Chain Exploits (7), and Equities Hidden Signals (5) with Ed25519 verdict.",
+              sample: '{"tier":"basic_focused","action_type":"swap","chain":"base","asset":"USDC","amount_usd":2500}',
+            },
           ].map((endpoint) => (
             <article
               key={endpoint.path}
@@ -161,7 +170,7 @@ export function CategoryApiPricing({showPrices=false}:{showPrices?:boolean}={}) 
                   </span>
                 </div>
                 <code className="mt-1.5 block break-all text-xs text-primary">
-                  POST geomacro.live{endpoint.path}
+                  POST {("host" in endpoint && endpoint.host) ? endpoint.host : "geomacro.live"}{endpoint.path}
                 </code>
                 <p className="mt-2 text-xs leading-5 text-muted-foreground">{endpoint.desc}</p>
               </div>

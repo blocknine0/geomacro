@@ -24,6 +24,7 @@ The public Risk Indices page has been retired. Historical GRI proofs are interna
 - [Home](https://geomacro.live/)
 - [Risk Intelligence](https://geomacro.live/intelligence)
 - [Risk Gate](https://geomacro.live/risk-gate)
+- [Pre-Action Guard](https://geomacro.live/pre-action-guard) (25/25 live crypto macro, on-chain exploit, and equities hidden signals at https://guard.geomacro.live/api/v1/pre-action-guard; $0.05/$0.15/$0.25 unified credit parity)
 - [Ask Geomacro](https://geomacro.live/ask-geomacro)
 - [Data & API](https://geomacro.live/data-api)
 - [Pricing](https://geomacro.live/pricing)

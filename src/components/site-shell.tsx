@@ -302,6 +302,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   <Link to="/intelligence" className="hover:text-foreground">Intelligence</Link>
                   <Link to="/ask-geomacro" className="hover:text-foreground">Ask Geomacro</Link>
                   <Link to="/risk-gate" className="hover:text-foreground">Risk Gate</Link>
+                  <Link to="/pre-action-guard" className="hover:text-foreground">Pre-Action Guard</Link>
                   <Link to="/pricing" className="hover:text-foreground">Store & API</Link>
                   <Link to="/faq" className="hover:text-foreground">Q&amp;A</Link>
                 </div>
