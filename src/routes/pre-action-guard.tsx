@@ -169,7 +169,7 @@ function PreActionGuardPage() {
           <h2 className="text-xl font-semibold">Production Endpoint &amp; Curl</h2>
         </div>
         <p className="text-sm text-muted-foreground">
-          Production mode only (no demo mode). Verify signatures against{" "}
+          Production endpoint. Verify signatures against{" "}
           <a
             href="https://guard.geomacro.live/.well-known/guard-keys.json"
             target="_blank"
