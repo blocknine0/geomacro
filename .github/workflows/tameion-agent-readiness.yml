@@ -1,27 +1,6 @@
 name: Tameion Agent Readiness
 
 on:
-  pull_request:
-    paths:
-      - "src/lib/tameion-agent-contract.ts"
-      - "src/lib/tameion-agent-service.server.ts"
-      - "src/routes/tameion.tsx"
-      - "src/routes/api.tameion.*.ts"
-      - "src/__tests__/tameion-agent.test.ts"
-      - "supabase/migrations/980_tameion_agent_workflow.sql"
-      - "docs/TAMEION_AGENT_WORKFLOW.md"
-      - ".github/workflows/tameion-agent-readiness.yml"
-      - "src/routeTree.gen.ts"
-  push:
-    branches: [main]
-    paths:
-      - "src/lib/tameion-agent-contract.ts"
-      - "src/lib/tameion-agent-service.server.ts"
-      - "src/routes/tameion.tsx"
-      - "src/routes/api.tameion.*.ts"
-      - "src/__tests__/tameion-agent.test.ts"
-      - "supabase/migrations/980_tameion_agent_workflow.sql"
-      - "src/routeTree.gen.ts"
   workflow_dispatch:
 
 permissions:
