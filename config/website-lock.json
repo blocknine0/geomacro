@@ -2163,5 +2163,15 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_paypal_live_checkout_20261223": {
+    "approval": "Founder approved live PayPal Business cross-border USD checkout button and return capture handler (2026-12-23).",
+    "approved_source_commit": "54e236bb4e5be3a68c9306208d8a9234570e14d8",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
