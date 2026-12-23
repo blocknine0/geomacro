@@ -43,7 +43,7 @@ const EXPLORE_NAV = [
 ] as const;
 
 const REFERENCE_NAV = [{ to: "/contact", label: "Contact" }] as const;
-const PRODUCTION_EVIDENCE_ROUTES = new Set(["/risk-gate", "/pre-action-guard", "/research"]);
+const PRODUCTION_EVIDENCE_ROUTES = new Set(["/risk-gate", "/research"]);
 
 
 const SITE_LANGUAGES = [
