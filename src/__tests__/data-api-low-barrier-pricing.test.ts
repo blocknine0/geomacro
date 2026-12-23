@@ -66,13 +66,13 @@ describe("unified Store & API: one authoritative low-barrier pricing catalog", (
     expect(rows.find((r) => r.capability === "risk_gate_bundle")?.launch_status)
       .toBe("COMING_SOON");
   });
-  it("keeps USDC checkout gated and removes the PayPal rail", () => {
+  it("keeps USDC checkout gated and removes the Dodo rail", () => {
     const inline = readFileSync("src/components/dual-rail-checkout.tsx", "utf8");
     expect(store).toContain("<LockedDualRailCheckout selection={selection} />");
     expect(store).not.toContain("Card to crypto");
     expect(store).not.toContain("Pay by card. Merchant receives USDC.");
     expect(inline).toContain('id="payment-checkout"');
-    expect(inline).not.toContain("PayPal");
+    expect(inline).not.toContain("Dodo");
     expect(inline).toContain("checkout_enabled");
     expect(inline).toContain("eth_sendTransaction");
     expect(inline).toContain("Base Mainnet");

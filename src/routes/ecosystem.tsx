@@ -47,7 +47,6 @@ const LIVE_LISTINGS = [
   { name: "Circle Agent Marketplace", role: "Live x402 Agent Marketplace · Free Finds + $0.05 USDC Risk Gate", href: "https://agents.circle.com/services/geomacro" },
   { name: "Circle Alliance Partner Directory", role: "Circle Alliance Member Directory Listing", href: "https://partners.circle.com/partner/geomacro" },
   { name: "CSA STAR Level 1 Registry", role: "CAIQ v4.1.0 Listed · Dec 14, 2026", href: "https://cloudsecurityalliance.org/star/registry" },
-  { name: "Dodo Payments (Card / Apple Pay / UPI)", role: "Live Global Card, Apple Pay & UPI Checkout", href: "https://geomacro.live/pricing" },
   { name: "DoraHacks BUIDL", role: "Verified Build #49179", href: "https://dorahacks.io/buidl/49179" },
   { name: "GitHub CodeQL & CI Audits", role: "Automated Security Scans & Open Audit Trail", href: "https://github.com/blocknine0/geomacro/actions" },
   { name: "GitHub Open Source", role: "Public Engine, Schemas & Audit Logs", href: "https://github.com/blocknine0/geomacro" },
