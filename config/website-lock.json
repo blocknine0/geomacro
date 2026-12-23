@@ -2153,14 +2153,15 @@
     "global_risk_final_lock_unmodified": true
   },
   "approved_remove_dodo_prepare_paypal_20261223": {
-    "approved_by": "founder",
-    "approved_on": "2026-12-23",
+    "approval": "Founder approved removing Dodo Payments UI due to India processing issue and preparing cross-border PayPal Business USD checkout notice (2026-12-23).",
     "approved_source_commit": "7af2e4742f88997c7f4a58c0f710fd9bb4de03b3",
-    "scope": [
+    "approved_paths": [
       "src/components/dual-rail-checkout.tsx",
       "src/routes/pricing.tsx",
       "src/routes/ecosystem.tsx"
     ],
-    "reason": "Remove Dodo Payments UI due to India processing issue and prepare cross-border PayPal Business USD checkout notice."
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
