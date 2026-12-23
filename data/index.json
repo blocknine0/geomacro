@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.permanent-derived-news-archive-index.v1",
-  "updated_at": "2026-12-23T22:01:22.426Z",
+  "updated_at": "2026-12-23T22:34:46.499Z",
   "months": [
     "2026-12",
     "2026-11",
@@ -12,5 +12,5 @@
     "rare_earth"
   ],
   "seed_complete": true,
-  "total_signals": 11581
+  "total_signals": 11584
 }
