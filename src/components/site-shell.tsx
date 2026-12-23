@@ -23,15 +23,15 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const PRIMARY_NAV = [
+  { to: "/", label: "Home" },
   { to: "/risk-gate", label: "Risk Gate" },
   { to: "/pre-action-guard", label: "Pre-Action Guard" },
   { to: "/intelligence", label: "Intelligence" },
-  { to: "/pricing", label: "Pricing" },
   { to: "/docs", label: "Docs" },
+  { to: "/pricing", label: "Store & API" },
 ] as const;
 
 const EXPLORE_NAV = [
-  { to: "/", label: "Home", description: "Global risk intelligence overview" },
   { to: "/ask-geomacro", label: "Ask Geomacro", description: "Grounded natural-language Q&A across live findings" },
   { to: "/ecosystem", label: "Ecosystem", description: "MCP registries, x402 networks, and partner integrations" },
   { to: "/faq", label: "Q&A", description: "Integration, pricing, and security answers" },
@@ -253,7 +253,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <Link
                   key={item.to}
                   to={item.to}
-                  activeOptions={{ exact: (item.to as string) === "/" }}
+                  activeOptions={{ exact: item.to === "/" }}
                   className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-1 py-2 transition hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   activeProps={{ className: "text-foreground font-medium", "aria-current": "page" }}
                 >
