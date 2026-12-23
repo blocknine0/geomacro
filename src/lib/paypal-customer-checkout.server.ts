@@ -33,12 +33,14 @@ function merchantReady():MerchantReady{
      String(env.GEOMACRO_API_CREDENTIAL_PEPPER??"").length<32)
      reject(503,"CUSTOMER_PAYPAL_SECURITY_PREREQUISITE_MISSING");
   const config=configuredPayPal();
-  const merchantId=String(env.GEOMACRO_PAYPAL_MERCHANT_ID??"");
-  const fundingAttestationKey=String(env.GEOMACRO_PAYPAL_FUNDING_ATTESTATION_KEY??"");
-  if(config?.environment!=="live"||
-     !PAYPAL_MERCHANT_ID.test(merchantId)||
-     fundingAttestationKey.length<64)
+  const merchantId=String(env.GEOMACRO_PAYPAL_MERCHANT_ID??"").trim();
+  const fundingAttestationKey=String(env.GEOMACRO_PAYPAL_FUNDING_ATTESTATION_KEY??"").trim();
+  if(config?.environment!=="live")
     reject(503,"CUSTOMER_PAYPAL_MERCHANT_NOT_VERIFIED");
+  if(!PAYPAL_MERCHANT_ID.test(merchantId))
+    reject(503,"CUSTOMER_PAYPAL_MERCHANT_ID_INVALID");
+  if(fundingAttestationKey.length<64)
+    reject(503,"CUSTOMER_PAYPAL_ATTESTATION_KEY_INVALID");
   return {config,merchantId,fundingAttestationKey};
 }
 const worker=async(request:Request,action:string,data:WorkerRecord)=>
