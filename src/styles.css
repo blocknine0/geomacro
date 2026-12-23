@@ -345,3 +345,24 @@
   .gm-route-progress-active { animation: none; transform: scaleX(1); }
   .gm-heading-link, .gm-heading-link svg { transition: none; }
 }
+
+
+/* Hide Google Translate chrome while preserving page translation */
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-te-gadget-icon {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+body {
+  top: 0px !important;
+  position: static !important;
+}
+.goog-text-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+}

@@ -25,15 +25,16 @@ import {
 const PRIMARY_NAV = [
   { to: "/", label: "Home" },
   { to: "/risk-gate", label: "Risk Gate" },
+  { to: "/pre-action-guard", label: "Pre-Action Guard" },
   { to: "/intelligence", label: "Intelligence" },
   { to: "/ask-geomacro", label: "Ask" },
   { to: "/docs", label: "Docs" },
-  { to: "/ecosystem", label: "Ecosystem" },
   { to: "/pricing", label: "Store & API" },
-  { to: "/faq", label: "Q&A" },
 ] as const;
 
 const EXPLORE_NAV = [
+  { to: "/ecosystem", label: "Ecosystem", description: "MCP registries, x402 networks, and partner integrations" },
+  { to: "/faq", label: "Q&A", description: "Integration, pricing, and security answers" },
   { to: "/blog", label: "Proof & Blog", description: "Timestamped Risk Gate proof and buyer comparison" },
   { to: "/institutional", label: "For teams", description: "Risk, treasury and supply-chain workflows" },
   { to: "/research", label: "Research & Evidence", description: "Methodology, coverage evidence and limitations" },
