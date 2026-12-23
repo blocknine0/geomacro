@@ -23,17 +23,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const PRIMARY_NAV = [
-  { to: "/", label: "Home" },
   { to: "/risk-gate", label: "Risk Gate" },
+  { to: "/pre-action-guard", label: "Pre-Action Guard" },
   { to: "/intelligence", label: "Intelligence" },
-  { to: "/ask-geomacro", label: "Ask" },
+  { to: "/pricing", label: "Pricing" },
   { to: "/docs", label: "Docs" },
-  { to: "/ecosystem", label: "Ecosystem" },
-  { to: "/pricing", label: "Store & API" },
-  { to: "/faq", label: "Q&A" },
 ] as const;
 
 const EXPLORE_NAV = [
+  { to: "/ask-geomacro", label: "Ask Geomacro", description: "Grounded natural-language Q&A across live findings" },
+  { to: "/ecosystem", label: "Ecosystem", description: "MCP registries, x402 networks, and partner integrations" },
+  { to: "/faq", label: "Q&A", description: "Integration, pricing, and security answers" },
   { to: "/blog", label: "Proof & Blog", description: "Timestamped Risk Gate proof and buyer comparison" },
   { to: "/institutional", label: "For teams", description: "Risk, treasury and supply-chain workflows" },
   { to: "/research", label: "Research & Evidence", description: "Methodology, coverage evidence and limitations" },
@@ -42,7 +42,7 @@ const EXPLORE_NAV = [
 ] as const;
 
 const REFERENCE_NAV = [{ to: "/contact", label: "Contact" }] as const;
-const PRODUCTION_EVIDENCE_ROUTES = new Set(["/risk-gate", "/research"]);
+const PRODUCTION_EVIDENCE_ROUTES = new Set(["/risk-gate", "/pre-action-guard", "/research"]);
 
 
 const SITE_LANGUAGES = [
