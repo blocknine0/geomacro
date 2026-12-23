@@ -242,6 +242,7 @@ const approvedPricing = [
   config.approved_pre_action_guard_route_20261223,
   config.approved_pre_action_guard_sitewide_20261223,
   config.approved_pre_action_guard_schema_fix_20261223,
+  config.approved_institutional_batch1_shell_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
   config.approved_p1_ui_focused_defaults_20261220,

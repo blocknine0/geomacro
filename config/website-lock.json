@@ -2140,5 +2140,16 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_institutional_batch1_shell_20261223": {
+    "approval": "Founder approved Batch 1 institutional 5-item navbar and invisible Google Translate banner CSS (2026-12-23).",
+    "approved_source_commit": "186f1a5b55315d0899339ca4c92002517567ca52",
+    "approved_paths": [
+      "src/components/site-shell.tsx",
+      "src/styles.css"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
