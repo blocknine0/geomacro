@@ -38,7 +38,7 @@ export function LowBarrierPricing({
         <p className="mt-3 text-sm text-muted-foreground">
           Each pack is a monthly purchase amount, not an expiring subscription. 1 credit = $0.01 USD;
           eligible Risk Gate deliveries cost 5 FOCUSED, 15 STANDARD, or 25 COMPLEX credits across all three categories.
-          Select a pack to pay with Card, Apple Pay, UPI, or mainnet USDC.
+          Select a pack to pay with PayPal (international USD) or mainnet USDC.
         </p>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {RISK_GATE_PACKS.map(pack => (

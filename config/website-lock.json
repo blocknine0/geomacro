@@ -2173,5 +2173,16 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_paypal_payment_tab_20261223": {
+    "approval": "Founder approved top-level PayPal USD payment method tab and removing stale Apple Pay/UPI pack copy (2026-12-23).",
+    "approved_source_commit": "a6a1699f67eeb8d2b4ce5fa5f653dfc99c4276ee",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx",
+      "src/components/low-barrier-pricing.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
