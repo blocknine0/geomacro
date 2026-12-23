@@ -15,11 +15,6 @@ export type CheckoutSelection = {
 type Eip1193Provider = { request(args:{method:string;params?:unknown[]|object}):Promise<unknown> };
 type WalletProvider = { name:string; rdns:string; provider:Eip1193Provider };
 
-const DODO_CHECKOUT_URLS: Record<string, string> = {
-  "risk-gate-small": "https://checkout.dodopayments.com/buy/pdt_0NteERHzGH3ZVukgwqTei?quantity=1",
-  "risk-gate-standard": "https://checkout.dodopayments.com/buy/pdt_0NteEosEliAQATCNMWKap?quantity=1",
-  "risk-gate-best": "https://checkout.dodopayments.com/buy/pdt_0NteF85FYGM94UbJob7Vc?quantity=1",
-};
 const QUICK_PACKS: CheckoutSelection[] = [
   { id: "risk-gate-small", name: "Small Risk Gate Pack", amountUsd: 15, credits: 1_800, kind: "monthly_plan" },
   { id: "risk-gate-standard", name: "Standard Risk Gate Pack", amountUsd: 30, credits: 4_000, kind: "monthly_plan" },
@@ -165,10 +160,10 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
     <section id="payment-checkout" aria-labelledby="gm-checkout-heading" data-dual-rail-checkout="mainnet-usdc"
       className="scroll-mt-40 rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:p-7">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3"><div>
-        <p className="gm-eyebrow">Card, Apple Pay, UPI & Mainnet USDC</p>
+        <p className="gm-eyebrow">Mainnet USDC & International USD</p>
         <h2 id="gm-checkout-heading" className="mt-2 text-2xl font-semibold tracking-tight">Complete your pack checkout</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Pay instantly in your local currency with Card, Apple Pay, or UPI via Dodo Payments, or send native USDC on Base, Polygon PoS, or Arc.
+          Pay instantly with native USDC on Base, Polygon PoS, or Arc. International USD checkout via PayPal Business is being activated.
         </p>
       </div></div>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
@@ -187,23 +182,13 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
             ))}
           </div>
           <a href="#plans" onClick={e => { e.preventDefault(); window.dispatchEvent(new CustomEvent("geomacro:change-pack")); }} className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Change pack</a>
-          {DODO_CHECKOUT_URLS[activeSelection.id] && (
-            <div className="mt-5 border-t border-border pt-4">
-              {user ? (
-                <>
-                  <a href={`${DODO_CHECKOUT_URLS[activeSelection.id]}&email=${encodeURIComponent(user)}`} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-semibold text-primary-foreground transition hover:opacity-90">
-                    Pay {"$"}{activeSelection.amountUsd} with Card, Apple Pay, or UPI
-                  </a>
-                  <p className="mt-2 text-xs text-muted-foreground">Instant fiat checkout via Dodo Payments for {user}.</p>
-                </>
-              ) : (
-                <p className="rounded-lg border border-dashed border-border bg-muted/30 p-3 text-xs leading-5 text-muted-foreground">
-                  Step 1: Sign in with your email to unlock Card, Apple Pay, UPI, and USDC payment options.
-                </p>
-              )}
-            </div>
-          )}
+          <div className="mt-5 border-t border-border pt-4">
+            <p className="rounded-lg border border-dashed border-border bg-muted/30 p-3 text-xs leading-5 text-muted-foreground">
+              {user
+                ? "Mainnet USDC checkout is active on the right. International USD checkout via PayPal Business is being activated."
+                : "Step 1: Sign in with your email to unlock Mainnet USDC pack checkout."}
+            </p>
+          </div>
         </aside>
         <div className="rounded-xl border border-border bg-background p-4 sm:p-5">
           <div role="tablist" aria-label="Payment method" className="grid grid-cols-1 gap-2 rounded-xl bg-muted p-1.5 sm:grid-cols-2">
@@ -222,7 +207,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
                 <h3 className="font-semibold">Step 1 · Sign in with your email</h3>
                 {user && <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-500">Verified</span>}
               </div>
-              <p className="text-xs text-muted-foreground">Link your email to receive your API key and credit balance across Card, UPI, and USDC payments.</p>
+              <p className="text-xs text-muted-foreground">Link your email to receive your API key and credit balance across USDC and PayPal USD payments.</p>
               {!user && <label className="block text-sm">Email ID<input type="email" autoComplete="email" placeholder="you@company.com" value={email} onChange={e=>setEmail(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2"/></label>}
               {!user?<div className="flex flex-wrap gap-2"><button type="button" disabled={busy} onClick={()=>void safely(startEmailVerification)}
@@ -272,7 +257,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
             </div>}
             </>) : (
               <div className="rounded-lg border border-dashed border-border p-4 text-xs leading-5 text-muted-foreground">
-                Step 2 · Payment options (Card, Apple Pay, UPI via Dodo Payments and Mainnet USDC) will appear right here after email verification.
+                Step 2 · Payment options (Mainnet USDC) will appear right here after email verification.
               </div>
             )}
           </section>
