@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-23T15:48:40.241Z",
+  "checked_at": "2026-12-23T16:35:08.928Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -15,10 +15,10 @@
   "item_count": 600,
   "counts": {
     "geopolitics": 397,
-    "macro": 130,
-    "rare_earth": 73
+    "macro": 129,
+    "rare_earth": 74
   },
-  "source_native_ids_sha256": "1c280dd9d5c6e0498161b5ca78563e3e36ee065fc076fd63393adf0ffac350d1",
+  "source_native_ids_sha256": "3ce15172ea390682f5f98a784d19ab62ade9dad644efa343ebe05e0213815965",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,27 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "rare_earth-3e49f7ca",
+      "category": "rare_earth",
+      "title": "GeoMacro Critical Minerals Brief · Rare-Earth Supply & Processing — China (CHN)",
+      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported review or discussion by mineral processors and refining operators, affecting Rare-Earth Supply & Processing in China; direction is tightening (tightening or disruption pressure).",
+      "why_it_matters": "WHY IT MATTERS — Risk: tightening Rare-Earth Supply & Processing pressure in China → Downstream effect: processor access, conversion capacity and industrial input availability may shift → Price impact channel: critical-mineral benchmark and regional concentrate premiums. Action Posture: REDUCE_LIMIT.",
+      "topic": "Rare-Earth Supply & Processing",
+      "geography": "China",
+      "country_iso3": "CHN",
+      "corridor": null,
+      "event_direction": "tightening",
+      "event_action": "Reported Review or Discussion",
+      "development_type": "unverified OSINT feed observation",
+      "published_at": "2026-12-23T16:07:03.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "rare_earth-bbf83087",
       "category": "rare_earth",
@@ -12601,27 +12622,6 @@
       "event_action": "Reported Exposure to Supply Constraints",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-22T01:53:18.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-b5e511a4",
-      "category": "macro",
-      "title": "GeoMacro Macro/FX Brief · Monetary Policy — South Korea (KOR)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported exposure to supply constraints by central-bank, treasury or currency-policy actors, affecting monetary policy in South Korea; direction is tightening (tightening or disruption pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: tightening monetary policy pressure in South Korea → Downstream effect: local funding, settlement and import costs may shift → Price impact channel: KRW/USD and South Korea sovereign spreads. Action Posture: REDUCE_LIMIT.",
-      "topic": "monetary policy",
-      "geography": "South Korea",
-      "country_iso3": "KOR",
-      "corridor": null,
-      "event_direction": "tightening",
-      "event_action": "Reported Exposure to Supply Constraints",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-22T01:52:42.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
