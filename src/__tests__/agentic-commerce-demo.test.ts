@@ -32,8 +32,8 @@ describe("Agentic Commerce public demo contract", () => {
     const pkg = read("package.json");
 
     expect(pkg).toContain('"@circle-fin/x402-batching": "3.4.0"');
-    expect(pkg).toContain('"@x402/core": "2.25.0"');
-    expect(pkg).toContain('"@x402/evm": "2.25.0"');
+    expect(pkg).toContain('"@x402/core": "2.35.0"');
+    expect(pkg).toContain('"@x402/evm": "2.35.0"');
     expect(x402).toContain('"eip155:5042002"');
     expect(x402).toContain('"0x3600000000000000000000000000000000000000"');
     expect(x402).toContain('"0x0077777d7EBA4688BDeF3E311b846F25870A19B9"');
