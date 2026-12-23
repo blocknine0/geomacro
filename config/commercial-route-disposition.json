@@ -97,6 +97,10 @@
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
     },
+    "/api/v1/badge": {
+      "classification": "PRODUCTION",
+      "status": "FREE_DERIVED_ONLY"
+    },
     "/api/v1/catalysts": {
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
@@ -369,6 +373,10 @@
       "classification": "REMOVE",
       "status": "REMOVED"
     },
+    "/pre-action-guard": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
     "/pricing": {
       "classification": "PRODUCTION",
       "status": "LIVE"
@@ -432,10 +440,6 @@
     "/v2/partner/predge/paid-risk-gate": {
       "classification": "PRODUCTION",
       "status": "PRIVATE_PILOT"
-    },
-    "/api/v1/badge": {
-      "classification": "PRODUCTION",
-      "status": "FREE_DERIVED_ONLY"
     }
   }
 }

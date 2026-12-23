@@ -32,6 +32,7 @@ import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as OnchainRouteImport } from './routes/onchain'
 import { Route as PipelineRouteImport } from './routes/pipeline'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PreActionGuardRouteImport } from './routes/pre-action-guard'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundRouteImport } from './routes/refund'
@@ -232,6 +233,11 @@ const PipelineRoute = PipelineRouteImport.update({
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreActionGuardRoute = PreActionGuardRouteImport.update({
+  id: '/pre-action-guard',
+  path: '/pre-action-guard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -712,6 +718,7 @@ export interface FileRoutesByFullPath {
   '/onchain': typeof OnchainRoute
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
+  '/pre-action-guard': typeof PreActionGuardRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -823,6 +830,7 @@ export interface FileRoutesByTo {
   '/onchain': typeof OnchainRoute
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
+  '/pre-action-guard': typeof PreActionGuardRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -935,6 +943,7 @@ export interface FileRoutesById {
   '/onchain': typeof OnchainRoute
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
+  '/pre-action-guard': typeof PreActionGuardRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -1048,6 +1057,7 @@ export interface FileRouteTypes {
     | '/onchain'
     | '/pipeline'
     | '/portfolio'
+    | '/pre-action-guard'
     | '/pricing'
     | '/privacy'
     | '/refund'
@@ -1159,6 +1169,7 @@ export interface FileRouteTypes {
     | '/onchain'
     | '/pipeline'
     | '/portfolio'
+    | '/pre-action-guard'
     | '/pricing'
     | '/privacy'
     | '/refund'
@@ -1270,6 +1281,7 @@ export interface FileRouteTypes {
     | '/onchain'
     | '/pipeline'
     | '/portfolio'
+    | '/pre-action-guard'
     | '/pricing'
     | '/privacy'
     | '/refund'
@@ -1382,6 +1394,7 @@ export interface RootRouteChildren {
   OnchainRoute: typeof OnchainRoute
   PipelineRoute: typeof PipelineRoute
   PortfolioRoute: typeof PortfolioRoute
+  PreActionGuardRoute: typeof PreActionGuardRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundRoute: typeof RefundRoute
@@ -1631,6 +1644,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio'
       fullPath: '/portfolio'
       preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pre-action-guard': {
+      id: '/pre-action-guard'
+      path: '/pre-action-guard'
+      fullPath: '/pre-action-guard'
+      preLoaderRoute: typeof PreActionGuardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -2262,6 +2282,7 @@ const rootRouteChildren: RootRouteChildren = {
   OnchainRoute: OnchainRoute,
   PipelineRoute: PipelineRoute,
   PortfolioRoute: PortfolioRoute,
+  PreActionGuardRoute: PreActionGuardRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   RefundRoute: RefundRoute,
