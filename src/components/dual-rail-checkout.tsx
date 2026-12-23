@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { GEOMACRO_USDC_NATIVE_RAILS } from "@/lib/usdc-native-rail-identities";
 import { encodeUsdcPackTransferCalldata, USDC_PACK_RECIPIENT } from "@/lib/usdc-pack-checkout";
-import { Bot, ShieldCheck, Wallet } from "lucide-react";
+import { Bot, CreditCard, ShieldCheck, Wallet } from "lucide-react";
 import { GEOMACRO_AGENT_MICROPAYMENT } from "@/lib/low-barrier-pricing";
 
 export type CheckoutSelection = {
@@ -34,7 +34,7 @@ function errorCode(value:unknown){return value instanceof Error?value.message:"R
 export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelection }) {
   const [activeSelection,setActiveSelection]=useState<CheckoutSelection>(selection);
   useEffect(()=>{setActiveSelection(selection);},[selection]);
-  const [rail,setRail]=useState<"usdc"|"agent_x402">("usdc");
+  const [rail,setRail]=useState<"paypal"|"usdc"|"agent_x402">("paypal");
   const [network,setNetwork]=useState<Network>("base");
   const [wallets,setWallets]=useState<WalletProvider[]>([]);
   const [walletIndex,setWalletIndex]=useState(0);
@@ -231,16 +231,54 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           </div>
         </aside>
         <div className="rounded-xl border border-border bg-background p-4 sm:p-5">
-          <div role="tablist" aria-label="Payment method" className="grid grid-cols-1 gap-2 rounded-xl bg-muted p-1.5 sm:grid-cols-2">
+          <div role="tablist" aria-label="Payment method" className="grid grid-cols-1 gap-2 rounded-xl bg-muted p-1.5 sm:grid-cols-3">
+            <button id="gm-paypal-tab" type="button" role="tab" aria-controls="gm-paypal-panel" aria-selected={rail==="paypal"} tabIndex={rail==="paypal"?0:-1}
+              onClick={()=>setRail("paypal")} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${rail==="paypal"?"bg-background text-foreground shadow-sm":"text-muted-foreground hover:text-foreground"}`}>
+              <CreditCard className="h-4 w-4" aria-hidden/>PayPal USD
+            </button>
             <button id="gm-usdc-tab" type="button" role="tab" aria-controls="gm-usdc-panel" aria-selected={rail==="usdc"} tabIndex={rail==="usdc"?0:-1}
               onClick={()=>setRail("usdc")} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${rail==="usdc"?"bg-background text-foreground shadow-sm":"text-muted-foreground hover:text-foreground"}`}>
               <Wallet className="h-4 w-4" aria-hidden/>Crypto USDC
             </button>
             <button id="gm-agent-x402-tab" type="button" role="tab" aria-controls="gm-agent-x402-panel" aria-selected={rail==="agent_x402"} tabIndex={rail==="agent_x402"?0:-1}
               onClick={()=>setRail("agent_x402")} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${rail==="agent_x402"?"bg-background text-foreground shadow-sm":"text-muted-foreground hover:text-foreground"}`}>
-              <Bot className="h-4 w-4" aria-hidden/>AI Agents Keyless Pay-Per-Call USDC
+              <Bot className="h-4 w-4" aria-hidden/>AI Agents x402
             </button>
           </div>
+          <section id="gm-paypal-panel" role="tabpanel" aria-labelledby="gm-paypal-tab" hidden={rail!=="paypal"} className="mt-5 space-y-4">
+            <div className="rounded-lg border border-border p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-semibold">PayPal Business (International USD)</h3>
+                {user && <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-500">Ready</span>}
+              </div>
+              <p className="text-xs leading-5 text-muted-foreground">
+                One-time USD pack checkout via PayPal Business for cross-border international buyers. India domestic payments are not supported by PayPal.
+              </p>
+              {!user ? (
+                <div className="space-y-3">
+                  <label className="block text-sm">Email ID<input type="email" autoComplete="email" placeholder="you@company.com" value={email} onChange={e=>setEmail(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2"/></label>
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" disabled={busy} onClick={()=>void safely(startEmailVerification)}
+                      className="rounded-lg border border-primary px-3 py-2 text-sm font-semibold text-primary disabled:opacity-50">Send verification code</button>
+                    <input aria-label="Email verification code" placeholder="6-digit code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value)}
+                      className="w-36 rounded-lg border border-input bg-background px-3 py-2"/>
+                    <button type="button" disabled={busy||otp.length!==6} onClick={()=>void safely(verifyEmail)}
+                      className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50">Verify email</button>
+                  </div>
+                  {emailNotice&&<p role="status" className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-foreground">{emailNotice}</p>}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <p className="text-sm font-medium text-emerald-500">Signed in as {user}</p>
+                  <button type="button" disabled={busy} onClick={()=>void safely(startPayPalCheckout)}
+                    className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#0070ba] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#005ea6] disabled:opacity-50">
+                    Pay {"$"}{activeSelection.amountUsd} USD with PayPal
+                  </button>
+                </div>
+              )}
+            </div>
+          </section>
           <section id="gm-usdc-panel" role="tabpanel" aria-labelledby="gm-usdc-tab" hidden={rail!=="usdc"} className="mt-5 space-y-4">
             <div className="rounded-lg border border-border p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
