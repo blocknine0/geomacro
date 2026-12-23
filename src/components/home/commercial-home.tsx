@@ -145,7 +145,7 @@ export function CommercialHome() {
               <li>Live World Bank WDI (CPI inflation %, GDP growth %, Import Cover months)</li>
               <li>Live IMF WEO (Govt Debt &amp; Current Account % GDP 2025/2026) &amp; US Treasury yields</li>
               <li>ECB daily FX rates, Central Bank authorities &amp; FX repatriation delay windows</li>
-              <li>Live BTC/ETH/SOL volatility, USDC/USDT peg bps &amp; algo guardrail (<code className="font-mono">/api/v1/payments/crypto-macro-gate</code>)</li>
+              <li>Live BTC/ETH/SOL volatility, USDC/USDT peg bps &amp; 25/25 <Link to="/pre-action-guard" className="underline underline-offset-2 hover:text-foreground">Pre-Action Guard</Link> (<code className="font-mono">guard.geomacro.live</code>)</li>
             </ul>
           </article>
           <article className="rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/40">
