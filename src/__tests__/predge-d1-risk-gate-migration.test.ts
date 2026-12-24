@@ -7,9 +7,9 @@ import {
 
 const NOW=Date.parse("2026-10-20T17:00:00.000Z");
 const TOKEN="f".repeat(64),RESEARCH_TOKEN="a".repeat(64);
-const base=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
-const corridor=JSON.parse(readFileSync("docs/partners/predge/risk-gate-corridor-request.json","utf8"));
-const signedTest=JSON.parse(readFileSync("docs/partners/predge/gro-signed-test-vector.json","utf8"));
+const base=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-paid-request.json","utf8"));
+const corridor=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-corridor-request.json","utf8"));
+const signedTest=JSON.parse(readFileSync("scripts/tests/fixtures/gro-signed-test-vector.json","utf8"));
 const canonical=v=>v===null||typeof v!=="object"?JSON.stringify(v):
  Array.isArray(v)?"["+v.map(canonical).join(",")+"]":
  "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canonical(v[k])).join(",")+"}";
@@ -125,7 +125,7 @@ describe("Supabase-free Predge Risk Gate v1 migration",()=>{
    const sql=readFileSync("workers/control-plane/migrations/0020_predge_risk_gate_d1.sql","utf8");
    expect(route).toContain("forwardRiskGateToD1");
    expect(route).not.toContain("handleCommercialExternalRiskGateRequest");
-   expect(index).toContain('observedPredgeResponse(request,env,"v1",predgeRiskGateD1)');
+   expect(index).not.toContain('observedPredgeResponse(request,env,"v1",predgeRiskGateD1)');
    expect(worker).toContain("evaluateRiskGate(parsed,gro,new Date(now))");
    expect(worker.indexOf("if(!gro)return fail")).toBeLessThan(worker.indexOf("INSERT OR IGNORE INTO risk_gate_d1_requests"));
    expect(sql).toContain("risk_gate_d1_quota");

@@ -82,7 +82,7 @@ test("Predge and Store adapter share the same facts-only tier generator; Store s
  const index=readFileSync("workers/control-plane/src/index.mjs","utf8");
  assert.match(source,/generateProgressiveRiskGateDecision\(parsed,effectiveFacts,lockedTier/u);
  assert.match(storeSource,/generateProgressiveRiskGateDecision\(parsed,facts,tier/u);
- assert.match(index,/url\.pathname==="\/v2\/partner\/predge\/paid-risk-gate"[\s\S]{0,80}predgePaidRiskGateD1/u);
+ assert.doesNotMatch(index,/url\.pathname==="\/v2\/partner\/predge\/paid-risk-gate"[\s\S]{0,80}predgePaidRiskGateD1/u);
  assert.match(index,/url\.pathname==="\/v1\/store\/risk-gate"[\s\S]{0,80}storeRiskGateD1/u);
  assert.match(source,/predge_paid_risk_gate_usage_ledger/u);
  assert.doesNotMatch(storeSource,/predge_paid_risk_gate_usage_ledger|paidScopeLockId|licensee:"predge"/u);

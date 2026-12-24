@@ -1940,11 +1940,6 @@ export default {
             "source_neutral",false,eligiblePublicFreeD1CacheRequest(request)||env?.GEOMACRO_D1_READ_HOTSPOT_V2==="1");
       });
     // Optional pilot sample; separate from the unchanged production partner Risk Gate.
-    if(url.pathname==="/v1/pilot/check")return predgePilotCheckV2(request,env);
-    if(url.pathname==="/v1/internal/predge-pilot-news-context-publish")
-      return publishPredgePilotCheckV2(request,env);
-    if(request.method==="GET"&&url.pathname==="/v1/partner/predge/derived-structural-72h")
-      return predgeResearchDerivedNewsFeed(request,env);
     // Public verification material only; private signer remains protected.
     // Current genuinely reviewed GRI v1.2 only: Ed25519 delivery receipt.
     // No internal news severity, machine triage, replay or fabricated score.
@@ -1965,10 +1960,6 @@ export default {
     if(request.method==="GET"&&url.pathname==="/v1/public/risk-gate-d1-readiness"&&!url.search)
       return predgeRiskGateD1Readiness(env);
     // Distinct risk-gate credential and D1 quota; never inherit root admin auth.
-    if(url.pathname==="/v1/partner/predge/risk-gate")
-      return observedPredgeResponse(request,env,"v1",predgeRiskGateD1);
-    if(url.pathname==="/v2/partner/predge/paid-risk-gate")
-      return observedPredgeResponse(request,env,"v2",predgePaidRiskGateD1);
     if(url.pathname==="/v1/store/risk-gate")
       return storeRiskGateD1(request,env);
     if(url.pathname==="/v1/store/risk-gate-usdc")
@@ -1977,10 +1968,6 @@ export default {
       return storeUsdcPackActivate(request,env);
     if(url.pathname==="/v1/store/base-usdc-attribution")
       return baseUsdcAttributionHandler(request,env);
-    if(url.pathname==="/v1/store/dodo-webhook")
-      return storeDodoWebhook(request,env);
-    if(url.pathname==="/v2/partner/predge/verify-verdict")
-      return verifyPredgePaidVerdictD1(request,env);
     if(url.pathname==="/v1/risk-gate/unified/evaluate")
       return unifiedRiskGateEvaluate(request,env);
     if(url.pathname==="/v1/risk-gate/commercial/evaluate")
@@ -2092,8 +2079,6 @@ export default {
     if(url.pathname==='/v1/internal/source-handoffs')return handlePrivateSourceHandoffs(request,env);
     const auth = authorized(request, env);
     if (!auth.ok) return json({ ok: false, error: auth.error }, auth.status);
-    if(request.method==="GET"&&url.pathname==="/v1/internal/risk-gate/predge-daily-ledger")
-      return predgeDailyLedgerSummary(env,url);
     if(url.pathname==="/v1/internal/risk-stream/runtime"&&request.method==="GET")
       return json(riskStreamRuntimeStatus(env));
     if(url.pathname==="/v1/internal/risk-stream/readback"&&request.method==="POST")

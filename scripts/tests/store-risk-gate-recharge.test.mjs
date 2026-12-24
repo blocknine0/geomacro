@@ -39,7 +39,7 @@ function envFor({enabled="NO",events=1,publishers=1,depleted=false}={}){
  };
  return {env,debits,publicKey};
 }
-const fixture=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
+const fixture=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-paid-request.json","utf8"));
 function request(body){return new Request("https://worker.example/v1/store/risk-gate",{
  method:"POST",headers:{authorization:"Bearer "+key,"content-type":"application/json"},
  body:JSON.stringify(body)});}

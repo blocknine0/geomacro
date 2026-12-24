@@ -4,7 +4,7 @@ import {predgeRiskGateD1Readiness} from "../../workers/control-plane/src/predge-
 import {validatedOwnerPrivateGRO,promoteOwnerPrivateGRO}
  from "../../scripts/ops/publish-private-signed-gro-d1";
 
-const sample=readFileSync("docs/partners/predge/gro-signed-test-vector.json","utf8");
+const sample=readFileSync("scripts/tests/fixtures/gro-signed-test-vector.json","utf8");
 const parsed=JSON.parse(sample);
 const current=Date.parse("2026-10-20T16:00:00.000Z");
 
