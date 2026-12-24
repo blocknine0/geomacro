@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Bot, BookOpen, Globe2, Landmark, Layers3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DailyPulsePill } from "@/components/home/daily-pulse-pill";
+import { trackEvent } from "@/lib/analytics";
 
 const DOMAINS = [
   {
@@ -43,21 +44,24 @@ export function CommercialHome() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link to="/risk-gate">
+                <Link to="/risk-gate" onClick={() => trackEvent("cta_risk_gate_click", { location: "hero" })}>
                   Try Free Risk Gate (3/day) <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link to="/intelligence">Explore intelligence</Link>
+                <Link to="/intelligence" onClick={() => trackEvent("cta_intelligence_click", { location: "hero" })}>Explore intelligence</Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link to="/pricing">View products &amp; prices</Link>
+                <Link to="/pricing" onClick={() => trackEvent("cta_pricing_click", { location: "hero" })}>View products &amp; prices</Link>
               </Button>
               <Button asChild size="lg" variant="ghost">
                 <Link to="/faq">Q&amp;A</Link>
               </Button>
             </div>
-            <p className="mt-5 text-xs text-muted-foreground">
+            <p className="mt-4 text-xs font-medium text-foreground/90">
+              Start free (3 checks/day). Paid from $0.05/check via PayPal USD or 5-chain USDC.
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">
               Circle Alliance Partner · 1,195+ npm downloads · OpenSSF 7.4/10 · CSA STAR L1 · 5 EVM Chains
             </p>
             <div className="mt-3 flex flex-wrap gap-4 text-xs">
