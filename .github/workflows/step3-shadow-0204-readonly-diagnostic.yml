@@ -40,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: {persist-credentials: false}
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with: {node-version: '24'}
       - run: node --test scripts/tests/step3-shadow-0204-readonly-diagnostic.test.mjs scripts/tests/d1-step3-index-parity.test.mjs scripts/tests/d1-step3-supported-integrity.test.mjs scripts/tests/d1-step3-next-migration-inventory.test.mjs scripts/tests/d1-step3-0212-partial-index-integrity.test.mjs scripts/tests/d1-step3-0204-index-lineage.test.mjs
   physical-shadow-readonly:
@@ -67,7 +67,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with: {node-version: '24'}
       - name: Require immutable main, Shadow identity and canary HOLD
         shell: bash
