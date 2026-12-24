@@ -2,8 +2,8 @@ import {mergeSignalTelemetryIntoFacts,readUnifiedSignalTelemetry} from "./signal
 import {buildDomainAnalystOutput} from "./domain-risk-analysts.mjs";
 import {generateProgressiveRiskGateDecision,readProgressiveFacts,
  signProgressiveDecision} from "./progressive-risk-gate.mjs";
-import {parseRequest} from "./predge-risk-gate-d1.mjs";
-import {verifyHotGRO} from "./predge-risk-gate-d1.mjs";
+import {parseRequest} from "./risk-gate-core.mjs";
+import {verifyHotGRO} from "./risk-gate-core.mjs";
 import {customerPaidKeyDigest} from "./customer-paid-ledger.mjs";
 import {sevenDayRollupIsReady} from "./progressive-risk-gate.mjs";
 

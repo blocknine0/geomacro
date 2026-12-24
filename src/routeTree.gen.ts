@@ -113,7 +113,6 @@ import { Route as ApiV1WatchlistsEvaluateRouteImport } from './routes/api.v1.wat
 import { Route as ApiX402CircleIntelligenceRouteImport } from './routes/api.x402.circle_.intelligence'
 import { Route as ApiX402NeverminedIntelligenceRouteImport } from './routes/api.x402.nevermined_.intelligence'
 import { Route as ApiX402RiskAvailabilityRouteImport } from './routes/api.x402.risk_.availability'
-import { Route as V2PartnerPredgePaidRiskGateRouteImport } from './routes/v2.partner.predge.paid-risk-gate'
 import { Route as ApiV1PaymentsCryptoQuoteRouteImport } from './routes/api.v1.payments.crypto.quote'
 import { Route as ApiV1PaymentsCryptoVerifyRouteImport } from './routes/api.v1.payments.crypto.verify'
 import { Route as ApiV1PaymentsPaypalCaptureOrderRouteImport } from './routes/api.v1.payments.paypal_.capture-order'
@@ -656,12 +655,6 @@ const ApiX402RiskAvailabilityRoute = ApiX402RiskAvailabilityRouteImport.update({
   path: '/api/x402/risk/availability',
   getParentRoute: () => rootRouteImport,
 } as any)
-const V2PartnerPredgePaidRiskGateRoute =
-  V2PartnerPredgePaidRiskGateRouteImport.update({
-    id: '/v2/partner/predge/paid-risk-gate',
-    path: '/v2/partner/predge/paid-risk-gate',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ApiV1PaymentsCryptoQuoteRoute =
   ApiV1PaymentsCryptoQuoteRouteImport.update({
     id: '/api/v1/payments/crypto/quote',
@@ -792,7 +785,6 @@ export interface FileRoutesByFullPath {
   '/api/x402/circle/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk/availability': typeof ApiX402RiskAvailabilityRoute
-  '/v2/partner/predge/paid-risk-gate': typeof V2PartnerPredgePaidRiskGateRoute
   '/api/v1/payments/crypto/quote': typeof ApiV1PaymentsCryptoQuoteRoute
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
   '/api/v1/payments/paypal/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
@@ -903,7 +895,6 @@ export interface FileRoutesByTo {
   '/api/x402/circle/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk/availability': typeof ApiX402RiskAvailabilityRoute
-  '/v2/partner/predge/paid-risk-gate': typeof V2PartnerPredgePaidRiskGateRoute
   '/api/v1/payments/crypto/quote': typeof ApiV1PaymentsCryptoQuoteRoute
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
   '/api/v1/payments/paypal/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
@@ -1015,7 +1006,6 @@ export interface FileRoutesById {
   '/api/x402/circle_/intelligence': typeof ApiX402CircleIntelligenceRoute
   '/api/x402/nevermined_/intelligence': typeof ApiX402NeverminedIntelligenceRoute
   '/api/x402/risk_/availability': typeof ApiX402RiskAvailabilityRoute
-  '/v2/partner/predge/paid-risk-gate': typeof V2PartnerPredgePaidRiskGateRoute
   '/api/v1/payments/crypto/quote': typeof ApiV1PaymentsCryptoQuoteRoute
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
   '/api/v1/payments/paypal_/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
@@ -1128,7 +1118,6 @@ export interface FileRouteTypes {
     | '/api/x402/circle/intelligence'
     | '/api/x402/nevermined/intelligence'
     | '/api/x402/risk/availability'
-    | '/v2/partner/predge/paid-risk-gate'
     | '/api/v1/payments/crypto/quote'
     | '/api/v1/payments/crypto/verify'
     | '/api/v1/payments/paypal/capture-order'
@@ -1239,7 +1228,6 @@ export interface FileRouteTypes {
     | '/api/x402/circle/intelligence'
     | '/api/x402/nevermined/intelligence'
     | '/api/x402/risk/availability'
-    | '/v2/partner/predge/paid-risk-gate'
     | '/api/v1/payments/crypto/quote'
     | '/api/v1/payments/crypto/verify'
     | '/api/v1/payments/paypal/capture-order'
@@ -1350,7 +1338,6 @@ export interface FileRouteTypes {
     | '/api/x402/circle_/intelligence'
     | '/api/x402/nevermined_/intelligence'
     | '/api/x402/risk_/availability'
-    | '/v2/partner/predge/paid-risk-gate'
     | '/api/v1/payments/crypto/quote'
     | '/api/v1/payments/crypto/verify'
     | '/api/v1/payments/paypal_/capture-order'
@@ -1462,7 +1449,6 @@ export interface RootRouteChildren {
   ApiX402CircleIntelligenceRoute: typeof ApiX402CircleIntelligenceRoute
   ApiX402NeverminedIntelligenceRoute: typeof ApiX402NeverminedIntelligenceRoute
   ApiX402RiskAvailabilityRoute: typeof ApiX402RiskAvailabilityRoute
-  V2PartnerPredgePaidRiskGateRoute: typeof V2PartnerPredgePaidRiskGateRoute
   ApiV1PaymentsCryptoQuoteRoute: typeof ApiV1PaymentsCryptoQuoteRoute
   ApiV1PaymentsCryptoVerifyRoute: typeof ApiV1PaymentsCryptoVerifyRoute
   ApiV1PaymentsPaypalCaptureOrderRoute: typeof ApiV1PaymentsPaypalCaptureOrderRoute
@@ -2199,13 +2185,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiX402RiskAvailabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/v2/partner/predge/paid-risk-gate': {
-      id: '/v2/partner/predge/paid-risk-gate'
-      path: '/v2/partner/predge/paid-risk-gate'
-      fullPath: '/v2/partner/predge/paid-risk-gate'
-      preLoaderRoute: typeof V2PartnerPredgePaidRiskGateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/v1/payments/crypto/quote': {
       id: '/api/v1/payments/crypto/quote'
       path: '/api/v1/payments/crypto/quote'
@@ -2345,7 +2324,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiX402CircleIntelligenceRoute: ApiX402CircleIntelligenceRoute,
   ApiX402NeverminedIntelligenceRoute: ApiX402NeverminedIntelligenceRoute,
   ApiX402RiskAvailabilityRoute: ApiX402RiskAvailabilityRoute,
-  V2PartnerPredgePaidRiskGateRoute: V2PartnerPredgePaidRiskGateRoute,
   ApiV1PaymentsCryptoQuoteRoute: ApiV1PaymentsCryptoQuoteRoute,
   ApiV1PaymentsCryptoVerifyRoute: ApiV1PaymentsCryptoVerifyRoute,
   ApiV1PaymentsPaypalCaptureOrderRoute: ApiV1PaymentsPaypalCaptureOrderRoute,

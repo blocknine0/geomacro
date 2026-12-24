@@ -3,7 +3,7 @@
  * CORE ($.50), SIGNAL ($.02), POLICY (subscription/credits).
  * No Predge price, token, signed verdict, research or x402 mutation.
  */
-import {verifyHotGRO} from "./predge-risk-gate-d1.mjs";
+import {verifyHotGRO} from "./risk-gate-core.mjs";
 import {persistRiskGateAuditReceipt} from "./risk-gate-audit-receipt.mjs";
 import {readIntradayFlashOverride} from "./risk-gate-flash-override.mjs";
 import {phase2hHeadlineCountryCandidate,phase2hCountry} from "../../../scripts/lib/phase2h-country-originals-195.mjs";

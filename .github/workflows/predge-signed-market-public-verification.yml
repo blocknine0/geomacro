@@ -18,9 +18,9 @@ on:
       - "scripts/ops/verify-predge-key-rotation.test.mjs"
       - ".github/workflows/predge-signed-market-public-verification.yml"
   workflow_dispatch: {}
-  schedule:
+  # Disabled 2026-12-24 (cancelled Predge): schedule:
     # Recheck when Predge eventually re-signs the known public market.
-    - cron: "37 3,9,15,21 * * *"
+    # Disabled 2026-12-24: - cron: "37 3,9,15,21 * * *"
 permissions:
   contents: read
 concurrency:

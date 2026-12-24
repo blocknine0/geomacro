@@ -2,7 +2,7 @@ import {buildDomainAnalystOutput} from "./domain-risk-analysts.mjs";
 import {mergeSignalTelemetryIntoFacts,readUnifiedSignalTelemetry} from "./signal-only-risk-gate.mjs";
 import {generateProgressiveRiskGateDecision,readProgressiveFacts,
  signProgressiveDecision,sevenDayRollupIsReady} from "./progressive-risk-gate.mjs";
-import {parseRequest,verifyHotGRO} from "./predge-risk-gate-d1.mjs";
+import {parseRequest,verifyHotGRO} from "./risk-gate-core.mjs";
 const STORE_RISK_GATE_PRICE_CENTS=Object.freeze({basic_focused:5,standard:15,complex_full:25});
 import {resignExpiredRiskStreamGro} from "./risk-stream-gro-resigner.mjs";
 import {verifyHot50SignedGroReadbacks} from "./risk-stream-autonomous-hot50.mjs";
