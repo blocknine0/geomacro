@@ -432,10 +432,6 @@
     "/v1/risk-stream/commercial-public-key": {
       "classification": "PRODUCTION",
       "status": "LIVE"
-    },
-    "/v2/partner/predge/paid-risk-gate": {
-      "classification": "PRODUCTION",
-      "status": "PRIVATE_PILOT"
     }
   }
 }

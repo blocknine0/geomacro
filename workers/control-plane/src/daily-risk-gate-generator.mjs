@@ -4,7 +4,7 @@
  * This scheduled lane never charges a customer or signs assertions of event truth.
  */
 import {dedupeObservedPublications} from "./risk-gate-controlled-bypass.mjs";
-import {verifyHotGRO} from "./predge-risk-gate-d1.mjs";
+import {verifyHotGRO} from "./risk-gate-core.mjs";
 export const DAILY_RG_SCHEMA="geomacro.daily-tiered-risk-gates.v1";
 export const DAILY_RG_CORRIDORS=Object.freeze([
  {id:"bab-el-mandeb",native:"bab_el_mandeb",keywords:'("Bab el Mandeb" OR "Red Sea") (ship OR missile OR attack OR Houthi)'},

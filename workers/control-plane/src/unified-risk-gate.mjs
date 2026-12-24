@@ -5,7 +5,7 @@
 import {PHASE2H_COUNTRIES_195,phase2hCountry,phase2hHeadlineCountryCandidate}
  from "../../../scripts/lib/phase2h-country-originals-195.mjs";
 import {DAILY_RG_CORRIDORS,parseGoogleRiskRss} from "./daily-risk-gate-generator.mjs";
-import {verifyHotGRO} from "./predge-risk-gate-d1.mjs";
+import {verifyHotGRO} from "./risk-gate-core.mjs";
 import {persistRiskGateAuditReceipt} from "./risk-gate-audit-receipt.mjs";
 import {readIntradayFlashOverride} from "./risk-gate-flash-override.mjs";
 import {materializeRiskGateAssessments} from "./risk-gate-assessment-buffer.mjs";

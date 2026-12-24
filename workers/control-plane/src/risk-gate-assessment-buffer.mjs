@@ -1,7 +1,7 @@
 /** Supplementary seven-day hashes only; current pinned GRO verification is
  * repeated before evaluating products. This cache never authorizes delivery,
  * money or execution and is not a replacement for the durable audit ledger. */
-import {verifyHotGRO} from './predge-risk-gate-d1.mjs';
+import {verifyHotGRO} from './risk-gate-core.mjs';
 import {composeRiskGateThreeTierResponse,RISK_GATE_PRODUCT_TIERS} from './risk-gate-three-tier-product.mjs';
 const SHA=/^[a-f0-9]{64}$/;
 const iso=n=>new Date(n).toISOString();

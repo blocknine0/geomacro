@@ -756,9 +756,9 @@
     ]
   },
   "predgeBlobSha1": {
-    "predge-research-continuity.yml": "45747e61dc3190c16cc4934d5739b5ea6926f4d1",
+    "predge-research-continuity.yml": "58c109e922a55de4b88ed0f514bc015eef3f7b84",
     "predge-shared-d1-news-live-acceptance.yml": "37bedbb34c42dd754492867b32b8fe266393ed46",
-    "predge-signed-market-public-verification.yml": "e6a5eeca5500354aa876919fc816eff1769d376b",
+    "predge-signed-market-public-verification.yml": "5695c5baa467953c362a9f09f17e735ad98d0c96",
     "predge-token-only-sealed-handoff.yml": "ee73e828e164857e94b9a0e2f676ceae108a122e"
   },
   "archivedWorkflowFiles": [
