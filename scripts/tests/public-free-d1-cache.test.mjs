@@ -217,7 +217,7 @@ test("cache never covers paid, protected or Predge machine routes after offload"
   const source=readFileSync(new URL("../../workers/control-plane/src/index.mjs",import.meta.url),"utf8");
   assert.ok(source.includes('await publicSharedDerivedNewsFeed(env,url.searchParams,Date.now(),'));
   assert.ok(source.includes('await readDerivedStories(env,Date.now(),Number(q.get("offset")),legacyDelay,'));
-  assert.ok(source.includes("return predgeResearchDerivedNewsFeed(request,env);"));
+  assert.ok(!source.includes("return predgeResearchDerivedNewsFeed(request,env);"));
   assert.ok(source.includes("if (!auth.ok) return json("));
 });
 
@@ -410,8 +410,8 @@ test("only public cache-eligible category queries use base-bundle reuse",()=>{
   assert.ok(worker.includes("if(domain!==null&&eligiblePublicFreeD1CacheRequest(request))"));
   assert.ok(worker.includes("baseUrl.search=\"\";"));
   assert.ok(worker.includes("projectPublicMachineDomainResponse(source,domain)"));
-  assert.ok(worker.includes('return predgeResearchDerivedNewsFeed(request,env);'),
-    "PREDGE still uses its existing private authenticated endpoint unchanged");
+  assert.ok(!worker.includes('return predgeResearchDerivedNewsFeed(request,env);'),
+    "removed Predge private endpoint stays absent");
   const root="https://geomacro-control-plane.example/v1/public/derived-structural-72h?domain=macro";
   assert.equal(eligiblePublicFreeD1CacheRequest(request(root)),true);
   for(const headers of [
