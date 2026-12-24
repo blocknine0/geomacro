@@ -16,9 +16,9 @@ import { SiteShell } from "../components/site-shell";
 import { CustomerCare } from "../components/customer-care";
 import { WalletProvider } from "../hooks/WalletProvider";
 
-const DEFAULT_TITLE = "Geopolitical, Macro & Critical Minerals Risk Intelligence | Geomacro";
+const DEFAULT_TITLE = "GeoMacro | Stop One Headline From Wrecking Your Trade or Payout";
 const DEFAULT_DESCRIPTION =
-  "Geomacro turns geopolitical, macroeconomic and critical-mineral developments into explainable risk intelligence with evidence, confidence, change attribution and machine-readable decision context.";
+  "One bad headline can wreck a live trade or payout. GeoMacro gives humans and AI agents a signed CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE verdict with evidence, confidence, and machine-readable decision context from $0.05/call.";
 const DEFAULT_OG_IMAGE = "https://geomacro.live/og-image-v2.png";
 
 function NotFoundComponent() {
@@ -120,7 +120,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "en_US" },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
       { property: "og:image:secure_url", content: DEFAULT_OG_IMAGE },
-      { property: "og:image:alt", content: "Geomacro geopolitical, macroeconomic and critical-minerals risk intelligence" },
+      { property: "og:image:alt", content: "GeoMacro: Stop one headline from wrecking your trade or payout." },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@GeomacroLive" },
     ],

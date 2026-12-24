@@ -1,6 +1,6 @@
 # Geomacro
 
-> Explainable geopolitical, macroeconomic and critical-mineral risk intelligence for human and machine decisions.
+> Stop one headline from wrecking your trade or payout. Explainable geopolitical, macroeconomic, and critical-mineral risk gate verdicts (CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, PAUSE) for human and machine decisions from $0.05/call.
 
 Geomacro turns real-world geopolitical, macroeconomic and strategic-resource developments into structured, explainable risk intelligence. The commercial product is the intelligence layer: live Risk Intelligence, grounded Ask Geomacro, machine-readable Risk Objects, Risk Gate decision context and governed paid machine delivery.
 
