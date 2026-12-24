@@ -212,7 +212,7 @@ test("composed verified-original -> dual attesters -> signed GRO -> reviewer -> 
    RISK_GATE_OBSERVATION_HMAC_KEY:"h".repeat(64)};
   const pullCheck=await readPredgePullLicense(paidEnv,{subject:{type:"country",id:"USA"},tier:"basic_focused",category:"geopolitics"},issuerNow);
   assert.ok(pullCheck,"reviewed pull license failed its live endpoint verifier");
-  const paidRequest=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
+  const paidRequest=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-paid-request.json","utf8"));
   let accepted=0;
   for(const group of CATEGORIES)for(const tier of ["basic_focused","standard","complex_full"]){
    const request={...paidRequest,request_id:`e2e-${group.category.toLowerCase()}-${tier}`,

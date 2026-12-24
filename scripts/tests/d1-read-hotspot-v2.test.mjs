@@ -90,7 +90,7 @@ test("production routing uses explicit opt-in, and existing private/paid gates r
  assert.match(worker,/refreshHot50MaterializedNews/);
  assert.match(bundle,/readHot50MaterializedNews/);
  assert.match(source,/idx_private_osint_country_category_clock_v2/);
- assert.match(worker,/return predgeResearchDerivedNewsFeed\(request,env\);/);
+ assert.doesNotMatch(worker,/return predgeResearchDerivedNewsFeed\(request,env\);/);
  assert.match(worker,/return handlePrivateOsint15m\(request,env\)/);
 });
 

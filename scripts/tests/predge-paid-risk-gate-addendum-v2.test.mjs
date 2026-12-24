@@ -69,8 +69,8 @@ test("paid trial mode is time bounded and falls into cross-checked paid mode",()
 });
 
 test("Predge request parser requires an explicit pre-processing tier",()=>{
- const request=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
- const paidRequest=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
+ const request=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-paid-request.json","utf8"));
+ const paidRequest=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-paid-request.json","utf8"));
  assert.equal(parseRequest(request)?.tier,"basic_focused");
  assert.equal(parseRequest(paidRequest)?.tier,"basic_focused");
  assert.equal(paidRequest.policy.policy_id,"predge-paid-traffic-addendum-v2");
@@ -79,7 +79,7 @@ test("Predge request parser requires an explicit pre-processing tier",()=>{
 });
 
 test("optional Hot50 category selection normalizes the three supported cells",()=>{
- const request=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
+ const request=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-paid-request.json","utf8"));
  for(const [input,expected] of [["geopolitics","geopolitics"],["macro","macro"],
   ["critical_minerals","critical_minerals"],["rare_earth","critical_minerals"]])
   assert.equal(parseRequest({...request,category:input})?.category,expected);
@@ -137,7 +137,7 @@ test("paid D1 ledger rejects all free-pilot rows",()=>{
 });
 
 test("paid and legacy free routes are distinct and free traffic cannot touch paid D1",async()=>{
- const token="a".repeat(64),paidToken="b".repeat(64),requestBody=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
+ const token="a".repeat(64),paidToken="b".repeat(64),requestBody=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-paid-request.json","utf8"));
  requestBody.request_id="endpoint-isolation-fixture";
  let d1Calls=0;
  const env={PREDGE_RISK_GATE_TOKEN:token,PREDGE_PAID_RISK_GATE_TOKEN:paidToken,
@@ -294,7 +294,7 @@ function paidRiskGateFixtureDb(initialQuota=0,standardReady=false){
 }
 
 test("v1 keeps its cap and paid v2 recognizes every Addendum v2 tier before requiring a signed license",async()=>{
- const paid=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
+ const paid=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-paid-request.json","utf8"));
  paid.request_id="uncapped-paid-volume-request-001";
  const {publicKey,privateKey}=generateKeyPairSync("ed25519");
  const token="b".repeat(64),db=paidRiskGateFixtureDb(100);
@@ -314,7 +314,7 @@ test("v1 keeps its cap and paid v2 recognizes every Addendum v2 tier before requ
   assert.equal((await paidResponse.json()).error,"PREDGE_REVIEWED_LICENSE_UNAVAILABLE");
  }
  assert.equal(db.testLedger.size,0);
- const pilot=JSON.parse(readFileSync("docs/partners/predge/risk-gate-request.json","utf8"));
+ const pilot=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-request.json","utf8"));
  pilot.request_id="v1-pilot-cap-request-001";
  pilot.tier="basic_focused";
  const pilotResponse=await predgeRiskGateD1(make(pilot,"/v1/partner/predge/risk-gate",env.PREDGE_RISK_GATE_TOKEN),
@@ -324,7 +324,7 @@ test("v1 keeps its cap and paid v2 recognizes every Addendum v2 tier before requ
 });
 
 test("Standard paid Risk Gate refuses delivery without a reviewer-issued D1 license",async()=>{
- const fixture=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
+ const fixture=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-paid-request.json","utf8"));
  fixture.tier="standard";
  const env={PREDGE_RISK_GATE_TOKEN:"a".repeat(64),PREDGE_PAID_RISK_GATE_TOKEN:"b".repeat(64),
   PREDGE_PAID_TRAFFIC_ENABLED:"YES",PREDGE_PAID_GO_LIVE_CROSSCHECK:"PASS",
@@ -342,7 +342,7 @@ test("Standard paid Risk Gate refuses delivery without a reviewer-issued D1 lice
 });
 
 test("mutual trial remains held until a Standard reviewer-approved license exists",async()=>{
- const fixture=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
+ const fixture=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-paid-request.json","utf8"));
  fixture.request_id="paid-mutual-trial-integration-001";
  fixture.tier="standard";
  const db=paidRiskGateFixtureDb();
@@ -390,7 +390,7 @@ test("0132 preserves prior Predge rows and admits only zero-fee trial ledger ent
 });
 
 test("paid endpoint rejects missing and multi-buyer IDs before touching D1",async()=>{
- const token="b".repeat(64),fixture=JSON.parse(readFileSync("docs/partners/predge/risk-gate-paid-request.json","utf8"));
+ const token="b".repeat(64),fixture=JSON.parse(readFileSync("scripts/tests/fixtures/risk-gate-paid-request.json","utf8"));
  const env={PREDGE_PAID_RISK_GATE_TOKEN:token,PREDGE_PAID_TRAFFIC_ENABLED:"YES",
   PREDGE_PAID_GO_LIVE_CROSSCHECK:"PASS",DB:{prepare(){throw Error("validation must precede D1");}}};
  const make=body=>new Request("https://worker.example/v2/partner/predge/paid-risk-gate",{
