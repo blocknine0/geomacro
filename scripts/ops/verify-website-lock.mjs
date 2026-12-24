@@ -245,6 +245,7 @@ const approvedPricing = [
   config.approved_institutional_batch1_shell_20261223,
     config.approved_remove_dodo_prepare_paypal_20261223,
     config.approved_paypal_live_checkout_20261223,
+    config.approved_llms_paypal_20261224,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
