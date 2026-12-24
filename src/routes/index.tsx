@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CommercialHome } from "@/components/home/commercial-home";
 
-const TITLE = "GeoMacro | Check Global Risk Before You Move Money";
+const TITLE = "GeoMacro | Stop One Headline From Wrecking Your Trade or Payout";
 const DESCRIPTION =
-  "Real-time risk check API for AI agents, trading bots, and payment apps. Get CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE with signed proof before moving money. From $0.05/call via x402 USDC or PayPal USD.";
+  "Sanctions, war shocks, and sudden FX moves break automated trades and payouts. GeoMacro gives AI agents and payment apps CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE in 35 ms with signed proof. From $0.05/call.";
 const URL = "https://geomacro.live/";
 const IMAGE = "https://geomacro.live/og-image-v2.png";
 

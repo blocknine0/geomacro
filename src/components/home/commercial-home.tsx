@@ -33,12 +33,12 @@ export function CommercialHome() {
             <p className="gm-eyebrow">Global risk intelligence · For people & AI agents</p>
             <DailyPulsePill />
             <h1 className="mt-6 text-[clamp(2.5rem,4.5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
-              Check global risk.
+              Don't let one headline
               <br />
-              <span className="text-primary">Before you move money.</span>
+              <span className="text-primary">wreck your trade or payout.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-              <strong className="font-medium text-foreground">GeoMacro gives AI agents, trading bots, and payment apps a clear answer before they act.</strong>{" "}
+              <strong className="font-medium text-foreground">Sanctions, war shocks, and sudden FX moves break automated trades and payouts before dashboards update.</strong>{" "}
               Call one API or MCP endpoint and get <code className="font-mono text-sm">CONTINUE</code>, <code className="font-mono text-sm">REDUCE_LIMIT</code>, <code className="font-mono text-sm">REQUIRE_APPROVAL</code>, or <code className="font-mono text-sm">PAUSE</code> across 110+ countries in 35 ms, backed by live geopolitical, macro, and supply-chain signals plus a signed receipt.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

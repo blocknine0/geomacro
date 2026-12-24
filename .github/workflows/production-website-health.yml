@@ -636,7 +636,7 @@ jobs:
         run: |
           set -euo pipefail
           routes="$(cat <<'EOF'
-          /|x402 &amp; MCP Geopolitical &amp; Macro Risk API
+          /|Stop One Headline From Wrecking Your Trade or Payout
           /intelligence|Risk Intelligence
           /global-risk|Geomacro Global Risk
           /risk-indices|Geomacro Risk Indices
@@ -862,8 +862,8 @@ jobs:
           // free Finds route look offline. Keep every HTTP/API truth gate.
           for(const [label,html,marker] of [
             ['home-finds',home,'Geomacro Finds'],
-            ['home-heading',home,'Understand global risk.'],
-            ['home-message',home,'Know what matters.'],
+            ['home-heading',home,'Don\'t let one headline'],
+            ['home-message',home,'wreck your trade or payout.'],
             ['ask-heading',ask,'Ask Geomacro'],
           ]){
             if(!html.includes(marker))throw Error('PUBLIC_FREE_HTML_MISSING:'+label);
