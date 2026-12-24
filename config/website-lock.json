@@ -2194,5 +2194,17 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_headline_meta_llms_sync_20261224": {
+    "approval": "Founder approved syncing the PR #4651 pain-point headline across fallback OG metadata in src/routes/__root.tsx, public/llms.txt, and public/llms-full.txt (2026-12-24).",
+    "approved_source_commit": "49f91863dd7d5ba5b3326657ff0f323fccfa3dbf",
+    "approved_paths": [
+      "public/llms-full.txt",
+      "public/llms.txt",
+      "src/routes/__root.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
