@@ -16,9 +16,6 @@
     "apply-hot50-daily-news-0219.yml",
     "apply-hot50-unsigned-gro-0221.yml",
     "apply-multi-source-registry-production.yml",
-    "apply-predge-addendum-v2-migration-0131.yml",
-    "apply-predge-mutual-trial-migration-0132.yml",
-    "apply-predge-pull-license-0220.yml",
     "apply-production-migrations.yml",
     "apply-risk-gate-production-migrations.yml",
     "apply-risk-stream-migration-0214.yml",
@@ -309,7 +306,6 @@
     "predge-pilot-v2-live-acceptance.yml",
     "predge-research-continuity.yml",
     "predge-shared-d1-news-live-acceptance.yml",
-    "predge-signed-market-public-verification.yml",
     "predge-token-only-sealed-handoff.yml",
     "predge-worker-deployment-no-funds.yml",
     "private-global-osint-15m.yml",
@@ -457,9 +453,6 @@
   ],
   "criticalWorkflowFiles": [
     "apply-hot50-daily-news-0219.yml",
-    "apply-predge-addendum-v2-migration-0131.yml",
-    "apply-predge-mutual-trial-migration-0132.yml",
-    "apply-predge-pull-license-0220.yml",
     "apply-risk-stream-migration-0214.yml",
     "auto-ingest-news.yml",
     "b2-raw-storage-maintenance.yml",
@@ -499,7 +492,6 @@
     "phase2h-private-r2-b2-quota-backup.yml",
     "predge-research-continuity.yml",
     "predge-shared-d1-news-live-acceptance.yml",
-    "predge-signed-market-public-verification.yml",
     "predge-token-only-sealed-handoff.yml",
     "private-global-osint-15m.yml",
     "product-ci.yml",
@@ -529,7 +521,6 @@
     "owner-issue-dispatch-gateway.yml": "GeoMacro Owner Issue Dispatch Gateway (No Funds)",
     "product-ci.yml": "Product CI",
     "codeql-security.yml": "CodeQL Security Scan",
-    "apply-predge-pull-license-0220.yml": "Protected Predge Paid Pull License Migration 0220",
     "deploy-d1-control-plane.yml": "Deploy D1 Control Plane",
     "deploy-intelligence-edge.yml": "Deploy Intelligence Edge",
     "website-derived-news-continuity.yml": "Website Derived News Continuity",
@@ -559,7 +550,6 @@
     "step3-protected-binding-readiness.yml": "Step3 Protected Binding Inventory — Read Only No Funds",
     "step3-d1-native-backend-readonly.yml": "Step3 Native D1 Backend Read-Only Diagnosis (NO FUNDS)",
     "phase2h-private-r2-b2-quota-backup.yml": "Phase2H Minimum Risk Gate Facts Brotli11 Private R2 (No Funds)",
-    "apply-predge-addendum-v2-migration-0131.yml": "Apply Predge Addendum v2 D1 migration 0131 (single file)",
     "country-source-gap-audit.yml": "Country Source Gap Audit",
     "deploy-web-production-staging.yml": "Deploy Production-Capable Website to Cloudflare Staging",
     "deploy-web-production.yml": "Deploy GeoMacro Web Production"
@@ -703,13 +693,6 @@
       "phase2h-r2-b2-quota-backup.mjs",
       "GEOMACRO_D1_RECOVERY_AES256_KEY_B64"
     ],
-    "apply-predge-addendum-v2-migration-0131.yml": [
-      "workflow_dispatch:",
-      "options: [preflight, apply]",
-      "environment: production",
-      "0131_predge_paid_risk_gate_addendum_v2.sql",
-      "d1 execute"
-    ],
     "apply-risk-stream-migration-0214.yml": [
       "workflow_dispatch:",
       "options: [preflight, apply, verify]",
@@ -724,15 +707,6 @@
       "options: [preflight, apply]",
       "environment: production",
       "0219_hot50_daily_news_signed_gro.sql",
-      "d1 execute",
-      "test -f config/d1-hotspot-v2-canary.hold",
-      "/time_travel/bookmark"
-    ],
-    "apply-predge-pull-license-0220.yml": [
-      "workflow_dispatch:",
-      "options: [preflight, apply]",
-      "environment: production",
-      "0220_predge_paid_pull_licenses.sql",
       "d1 execute",
       "test -f config/d1-hotspot-v2-canary.hold",
       "/time_travel/bookmark"
@@ -758,7 +732,6 @@
   "predgeBlobSha1": {
     "predge-research-continuity.yml": "58c109e922a55de4b88ed0f514bc015eef3f7b84",
     "predge-shared-d1-news-live-acceptance.yml": "37bedbb34c42dd754492867b32b8fe266393ed46",
-    "predge-signed-market-public-verification.yml": "5695c5baa467953c362a9f09f17e735ad98d0c96",
     "predge-token-only-sealed-handoff.yml": "ee73e828e164857e94b9a0e2f676ceae108a122e"
   },
   "archivedWorkflowFiles": [
