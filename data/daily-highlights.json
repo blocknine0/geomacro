@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-24T12:17:22.318Z",
+  "generated_at": "2026-12-24T15:45:25.873Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,40 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-1cdb84e1",
+      "category": "geopolitics",
+      "title": "Geomacro finds War-torn Sudan: launched polio vaccine drive in 12 states · Sudan",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "War-torn Sudan launched polio vaccine drive in 12 states. Country or region mentioned: Sudan.",
+      "geography": "Sudan",
+      "development_type": "security",
+      "topic": "geopolitical security",
+      "published_at": "2026-12-24T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-8fd86853",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Nations: urged ratification of cybercrime treaty as threat grows",
+      "why_it_matters": "Risk mechanism: policy can shift jurisdictional or diplomatic assumptions. Downstream effect: monitor formal implementation and exposed cross-border activity. Price impact: no market direction is inferred without observed FX, commodity or corridor evidence.",
+      "what_changed": "United Nations urged ratification of cybercrime treaty as threat grows.",
+      "geography": null,
+      "development_type": "agreement",
+      "topic": "foreign policy",
+      "published_at": "2026-12-24T12:00:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-8619737f",
       "category": "geopolitics",
@@ -257,25 +291,6 @@
       "severity": null
     },
     {
-      "id": "geopolitics-b0ed9aa1",
-      "category": "geopolitics",
-      "title": "Geomacro finds United Kingdom issued a statement concerning Syria has made substantial progress towards eliminating the Assad regime's chemical weapons programme · United Kingdom",
-      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
-      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning Syria has made substantial progress towards eliminating the Assad regime's chemical weapons programme. Country or region mentioned: United Kingdom.",
-      "geography": "United Kingdom",
-      "development_type": "security",
-      "topic": "security and diplomacy",
-      "published_at": "2026-12-15T15:50:05.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Contains public sector information licensed under the Open Government Licence v3.0."
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
       "id": "rare_earth-379048c1",
       "category": "rare_earth",
       "title": "Geomacro finds Canada: invested in clean energy, innovation and Indigenous-led initiative in Newfoundland and Labrador · Canada",
@@ -308,25 +323,6 @@
       "observed_release_count": 1,
       "sources_credited": [
         "Natural Resources Canada"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-c87957d7",
-      "category": "geopolitics",
-      "title": "Geomacro finds United Kingdom issued a statement concerning We urge Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations · United Kingdom",
-      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
-      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning We urge Russia to demonstrate genuine commitment to peace by accepting a full ceasefire and engaging meaningfully in negotiations. Country or region mentioned: United Kingdom.",
-      "geography": "United Kingdom",
-      "development_type": "security",
-      "topic": "security and diplomacy",
-      "published_at": "2026-12-14T16:33:57.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Contains public sector information licensed under the Open Government Licence v3.0."
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
