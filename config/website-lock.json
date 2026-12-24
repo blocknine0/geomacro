@@ -2227,5 +2227,15 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_ga4_direct_gtag_20261224": {
+    "approval": "Founder approved wiring direct GA4 gtag.js (G-8FPWBBWYC1, send_page_view: false) in src/routes/__root.tsx so CTA conversion events reach GA4 directly without duplicating GTM pageviews (2026-12-24).",
+    "approved_source_commit": "a45edb4818f0407fdefc0e653bf45c6c2ec312fc",
+    "approved_paths": [
+      "src/routes/__root.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
