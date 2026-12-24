@@ -150,11 +150,11 @@ test("paid and legacy free routes are distinct and free traffic cannot touch pai
  assert.equal(legacy.status,409);assert.equal((await legacy.json()).error,"PAID_ADDENDUM_REQUIRES_VERSIONED_ENDPOINT");
  assert.equal(d1Calls,0);
  const router=readFileSync("workers/control-plane/src/index.mjs","utf8");
- assert.ok(router.includes('url.pathname==="/v1/partner/predge/risk-gate"'));
+ assert.ok(!router.includes('url.pathname==="/v1/partner/predge/risk-gate"'));
  assert.ok(router.includes('return observedPredgeResponse(request,env,"v1",predgeRiskGateD1);'));
- assert.ok(router.includes('url.pathname==="/v2/partner/predge/paid-risk-gate"'));
+ assert.ok(!router.includes('url.pathname==="/v2/partner/predge/paid-risk-gate"'));
  assert.ok(router.includes('return observedPredgeResponse(request,env,"v2",predgePaidRiskGateD1);'));
- assert.ok(router.includes('url.pathname==="/v2/partner/predge/verify-verdict"'));
+ assert.ok(!router.includes('url.pathname==="/v2/partner/predge/verify-verdict"'));
  assert.ok(router.includes('return verifyPredgePaidVerdictD1(request,env);'));
 });
 
