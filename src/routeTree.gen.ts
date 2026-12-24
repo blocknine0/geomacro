@@ -116,7 +116,6 @@ import { Route as ApiX402RiskAvailabilityRouteImport } from './routes/api.x402.r
 import { Route as V2PartnerPredgePaidRiskGateRouteImport } from './routes/v2.partner.predge.paid-risk-gate'
 import { Route as ApiV1PaymentsCryptoQuoteRouteImport } from './routes/api.v1.payments.crypto.quote'
 import { Route as ApiV1PaymentsCryptoVerifyRouteImport } from './routes/api.v1.payments.crypto.verify'
-import { Route as ApiV1PaymentsDodoWebhookRouteImport } from './routes/api.v1.payments.dodo.webhook'
 import { Route as ApiV1PaymentsPaypalCaptureOrderRouteImport } from './routes/api.v1.payments.paypal_.capture-order'
 import { Route as ApiV1PaymentsPaypalCreateOrderRouteImport } from './routes/api.v1.payments.paypal_.create-order'
 
@@ -675,12 +674,6 @@ const ApiV1PaymentsCryptoVerifyRoute =
     path: '/api/v1/payments/crypto/verify',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiV1PaymentsDodoWebhookRoute =
-  ApiV1PaymentsDodoWebhookRouteImport.update({
-    id: '/api/v1/payments/dodo/webhook',
-    path: '/api/v1/payments/dodo/webhook',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ApiV1PaymentsPaypalCaptureOrderRoute =
   ApiV1PaymentsPaypalCaptureOrderRouteImport.update({
     id: '/api/v1/payments/paypal_/capture-order',
@@ -802,7 +795,6 @@ export interface FileRoutesByFullPath {
   '/v2/partner/predge/paid-risk-gate': typeof V2PartnerPredgePaidRiskGateRoute
   '/api/v1/payments/crypto/quote': typeof ApiV1PaymentsCryptoQuoteRoute
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
-  '/api/v1/payments/dodo/webhook': typeof ApiV1PaymentsDodoWebhookRoute
   '/api/v1/payments/paypal/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
   '/api/v1/payments/paypal/create-order': typeof ApiV1PaymentsPaypalCreateOrderRoute
 }
@@ -914,7 +906,6 @@ export interface FileRoutesByTo {
   '/v2/partner/predge/paid-risk-gate': typeof V2PartnerPredgePaidRiskGateRoute
   '/api/v1/payments/crypto/quote': typeof ApiV1PaymentsCryptoQuoteRoute
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
-  '/api/v1/payments/dodo/webhook': typeof ApiV1PaymentsDodoWebhookRoute
   '/api/v1/payments/paypal/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
   '/api/v1/payments/paypal/create-order': typeof ApiV1PaymentsPaypalCreateOrderRoute
 }
@@ -1027,7 +1018,6 @@ export interface FileRoutesById {
   '/v2/partner/predge/paid-risk-gate': typeof V2PartnerPredgePaidRiskGateRoute
   '/api/v1/payments/crypto/quote': typeof ApiV1PaymentsCryptoQuoteRoute
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
-  '/api/v1/payments/dodo/webhook': typeof ApiV1PaymentsDodoWebhookRoute
   '/api/v1/payments/paypal_/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
   '/api/v1/payments/paypal_/create-order': typeof ApiV1PaymentsPaypalCreateOrderRoute
 }
@@ -1141,7 +1131,6 @@ export interface FileRouteTypes {
     | '/v2/partner/predge/paid-risk-gate'
     | '/api/v1/payments/crypto/quote'
     | '/api/v1/payments/crypto/verify'
-    | '/api/v1/payments/dodo/webhook'
     | '/api/v1/payments/paypal/capture-order'
     | '/api/v1/payments/paypal/create-order'
   fileRoutesByTo: FileRoutesByTo
@@ -1253,7 +1242,6 @@ export interface FileRouteTypes {
     | '/v2/partner/predge/paid-risk-gate'
     | '/api/v1/payments/crypto/quote'
     | '/api/v1/payments/crypto/verify'
-    | '/api/v1/payments/dodo/webhook'
     | '/api/v1/payments/paypal/capture-order'
     | '/api/v1/payments/paypal/create-order'
   id:
@@ -1365,7 +1353,6 @@ export interface FileRouteTypes {
     | '/v2/partner/predge/paid-risk-gate'
     | '/api/v1/payments/crypto/quote'
     | '/api/v1/payments/crypto/verify'
-    | '/api/v1/payments/dodo/webhook'
     | '/api/v1/payments/paypal_/capture-order'
     | '/api/v1/payments/paypal_/create-order'
   fileRoutesById: FileRoutesById
@@ -1478,7 +1465,6 @@ export interface RootRouteChildren {
   V2PartnerPredgePaidRiskGateRoute: typeof V2PartnerPredgePaidRiskGateRoute
   ApiV1PaymentsCryptoQuoteRoute: typeof ApiV1PaymentsCryptoQuoteRoute
   ApiV1PaymentsCryptoVerifyRoute: typeof ApiV1PaymentsCryptoVerifyRoute
-  ApiV1PaymentsDodoWebhookRoute: typeof ApiV1PaymentsDodoWebhookRoute
   ApiV1PaymentsPaypalCaptureOrderRoute: typeof ApiV1PaymentsPaypalCaptureOrderRoute
   ApiV1PaymentsPaypalCreateOrderRoute: typeof ApiV1PaymentsPaypalCreateOrderRoute
 }
@@ -2234,13 +2220,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PaymentsCryptoVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/v1/payments/dodo/webhook': {
-      id: '/api/v1/payments/dodo/webhook'
-      path: '/api/v1/payments/dodo/webhook'
-      fullPath: '/api/v1/payments/dodo/webhook'
-      preLoaderRoute: typeof ApiV1PaymentsDodoWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/v1/payments/paypal_/capture-order': {
       id: '/api/v1/payments/paypal_/capture-order'
       path: '/api/v1/payments/paypal/capture-order'
@@ -2369,7 +2348,6 @@ const rootRouteChildren: RootRouteChildren = {
   V2PartnerPredgePaidRiskGateRoute: V2PartnerPredgePaidRiskGateRoute,
   ApiV1PaymentsCryptoQuoteRoute: ApiV1PaymentsCryptoQuoteRoute,
   ApiV1PaymentsCryptoVerifyRoute: ApiV1PaymentsCryptoVerifyRoute,
-  ApiV1PaymentsDodoWebhookRoute: ApiV1PaymentsDodoWebhookRoute,
   ApiV1PaymentsPaypalCaptureOrderRoute: ApiV1PaymentsPaypalCaptureOrderRoute,
   ApiV1PaymentsPaypalCreateOrderRoute: ApiV1PaymentsPaypalCreateOrderRoute,
 }

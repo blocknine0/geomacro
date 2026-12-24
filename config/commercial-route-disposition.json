@@ -185,10 +185,6 @@
       "classification": "PRODUCTION",
       "status": "NO_FUNDS_PRELAUNCH_LOCKED"
     },
-    "/api/v1/payments/dodo/webhook": {
-      "classification": "PRODUCTION",
-      "status": "LIVE"
-    },
     "/api/v1/payments/networks": {
       "classification": "PRODUCTION",
       "status": "LIVE_NO_FUNDS_DISCOVERY"
