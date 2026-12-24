@@ -1,6 +1,6 @@
 # Geomacro (Full Machine & AI Agent Reference)
 
-> Real-time geopolitical, macroeconomic/FX, and critical-minerals risk intelligence with Ed25519-signed Risk Objects, MCP server, and x402 USDC pay-per-call Risk Gate.
+> Stop one headline from wrecking your trade or payout. Real-time geopolitical, macroeconomic/FX, and critical-minerals risk intelligence with Ed25519-signed Risk Objects, MCP server, and x402 USDC pay-per-call Risk Gate from $0.05/call.
 
 ## Canonical Endpoints
 - Website: https://geomacro.live/
