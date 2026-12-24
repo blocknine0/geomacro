@@ -151,7 +151,7 @@ describe("one grant for all qualifying Predge research news, still no resale",()
   const index=readFileSync("workers/control-plane/src/index.mjs","utf8");
   const workflow=readFileSync(".github/workflows/deploy-d1-control-plane.yml","utf8");
   expect(index).toContain('"/v1/partner/predge/derived-structural-72h"');
-  expect(index).toContain("predgeResearchDerivedNewsFeed(request,env)");
+  expect(index).not.toContain("predgeResearchDerivedNewsFeed(request,env)");
   expect(workflow).toContain("geomacro-predge-72h-research-only-v1");
   expect(workflow).toContain("secrets.PREDGE_RESEARCH_NEWS_TOKEN_OVERRIDE");
   expect(workflow).toContain("PREDGE_RESEARCH_OVERRIDE_INVALID_FORMAT");

@@ -1,7 +1,7 @@
 import {describe,it,expect} from "vitest";
 import {readFileSync} from "node:fs";
 const from=(p:string)=>JSON.parse(readFileSync(p,"utf8"));
-const base="docs/partners/predge/";
+const base="scripts/tests/fixtures/";
 const schema=from("schemas/gro-1.1.schema.json");
 const c=from(base+"gro-country-example.json"),cor=from(base+"gro-corridor-example.json");
 const request=from(base+"risk-gate-request.json"),response=from(base+"risk-gate-response.json");

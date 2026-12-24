@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { parseExternalRiskGateBody } from "../lib/risk-gate-api.server";
 
 const load = (p: string) => JSON.parse(readFileSync(p, "utf8"));
-const root = "docs/partners/predge/";
+const root = "scripts/tests/fixtures/";
 const country = load(root + "risk-gate-request.json");
 const corridor = load(root + "risk-gate-corridor-request.json");
 const response = load(root + "risk-gate-response.json");
