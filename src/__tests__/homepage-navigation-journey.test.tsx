@@ -20,7 +20,7 @@ describe("homepage reader and buyer journeys", () => {
   it("explains the product with safe live original-dated homepage news and reader/buyer links", async () => {
     const html = await page();
     expect((html.match(/<h1\b/g) ?? []).length).toBe(1);
-    expect(html).toContain("Geomacro is a global intelligence platform.");
+    expect(html).toContain("Sanctions, war shocks, and sudden FX moves break automated trades and payouts");
     expect(html).not.toContain("Geomacro Finds");
     expect(html).not.toContain("What GeoMacro is finding now.");
     expect(html).not.toContain("No highlights to show right now.");

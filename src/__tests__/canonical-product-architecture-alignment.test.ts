@@ -53,7 +53,7 @@ describe("canonical product architecture alignment", () => {
     expect(root).not.toContain("fetchDailyOfficialFinds");
     expect(root).not.toContain("Route.useLoaderData()");
     expect(root).not.toContain("HeroSection");
-    expect(root).toContain("x402 & MCP Geopolitical & Macro Risk API");
+    expect(root).toContain("Stop One Headline From Wrecking Your Trade or Payout");
   });
 
   it("labels Data & API as governed commercial access", () => {

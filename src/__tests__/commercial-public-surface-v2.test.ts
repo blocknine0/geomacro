@@ -51,8 +51,8 @@ describe("commercial public surface v2", () => {
     const shell = read("src/components/site-shell.tsx");
 
     expect(home).toContain("Global risk intelligence · For people & AI agents");
-    expect(home).toContain("Understand global risk.");
-    expect(home).toContain("Know what matters.");
+    expect(home).toContain("Don't let one headline");
+    expect(home).toContain("wreck your trade or payout.");
     expect(home).toContain("Follow the risks that affect your work.");
     expect(home).toContain("Follow the risks that affect your work.");
     expect(home).toContain("Your next step");
