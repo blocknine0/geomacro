@@ -177,6 +177,41 @@ function validateSignedDecision(value: Record<string, unknown>, keySpki: string,
   }
 }
 
+function slimAcceptForV2Header(entry: Record<string, unknown>) {
+  const {
+    outputSchema: _o,
+    maxAmountRequired: _m,
+    resource: _r,
+    description: _d,
+    mimeType: _mt,
+    ...rest
+  } = entry;
+  return rest;
+}
+
+function isFacilitatorInsufficientBalance(reason: string): boolean {
+  return reason.toLowerCase().includes("invalid_exact_evm_facilitator_insufficient_balance");
+}
+
+function facilitatorErrorResponse(reason: string): Response {
+  if (isFacilitatorInsufficientBalance(reason)) {
+    return Response.json(
+      {
+        ok: false,
+        error: "invalid_exact_evm_facilitator_insufficient_balance",
+        retryable: true,
+        retry_action: "retry_later_or_switch_facilitator",
+        message: "Facilitator gas balance is temporarily insufficient. Retry later or switch facilitator; do not re-sign the payment.",
+        execution_authorized: false,
+        chargeable: false,
+        decision_support_notice: DECISION_SUPPORT_NOTICE,
+      },
+      { status: 503, headers: { ...HEADERS, "Retry-After": "30" } },
+    );
+  }
+  return bad(reason, 402);
+}
+
 export async function handleUsdcPayPerCall(
   request: Request,
   fetcher: typeof fetchWithoutRedirect = fetchWithoutRedirect,
@@ -326,7 +361,7 @@ export async function handleUsdcPayPerCall(
         headers: {
           ...HEADERS,
           "PAYMENT-REQUIRED": Buffer.from(
-            JSON.stringify({ x402Version: 2, resource: getResource, accepts: getAccepts, ...(getChain.id === "base" ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}) }),
+            JSON.stringify({ x402Version: 2, resource: getResource, accepts: getAccepts.map((entry) => slimAcceptForV2Header(entry as Record<string, unknown>)), ...(getChain.id === "base" ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}) }),
             "utf8",
           ).toString("base64"),
         },
@@ -611,7 +646,7 @@ export async function handleUsdcPayPerCall(
       status: 402,
       headers: {
         ...HEADERS,
-        "PAYMENT-REQUIRED": Buffer.from(JSON.stringify({ x402Version: 2, resource: x402Body.resource, accepts: accepts.map(({ outputSchema: _o, ...rest }) => rest), ...(chain.id === "base" ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}) }), "utf8").toString("base64"),
+        "PAYMENT-REQUIRED": Buffer.from(JSON.stringify({ x402Version: 2, resource: x402Body.resource, accepts: accepts.map(slimAcceptForV2Header), ...(chain.id === "base" ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}) }), "utf8").toString("base64"),
       },
     });
   }
@@ -723,12 +758,12 @@ export async function handleUsdcPayPerCall(
         };
         const v = await callOkx("/verify", 8000);
         if (!v.res.ok || v.json.code !== "0" || v.json.data?.isValid !== true) {
-          return bad(String(v.json.data?.invalidReason || v.json.msg || "OKX_X402_VERIFY_FAILED"), 402);
+          return facilitatorErrorResponse(String(v.json.data?.invalidReason || v.json.msg || "OKX_X402_VERIFY_FAILED"));
         }
         const s = await callOkx("/settle", 12000);
         const txHashOut = String(s.json.data?.transaction || s.json.data?.txHash || "");
         if (!s.res.ok || s.json.code !== "0" || (!s.json.data?.success && !txHashOut)) {
-          return bad(String(s.json.data?.errorReason || s.json.msg || "OKX_X402_SETTLE_FAILED"), 402);
+          return facilitatorErrorResponse(String(s.json.data?.errorReason || s.json.msg || "OKX_X402_SETTLE_FAILED"));
         }
         settlementHeader = Buffer.from(JSON.stringify(s.json.data ?? s.json), "utf8").toString("base64");
         proof = {
@@ -746,7 +781,7 @@ export async function handleUsdcPayPerCall(
         };
         const cdpOut = await settleRiskGateWithCoinbaseCdp(paymentPayload as Record<string, unknown>, cdpReq);
         if (!cdpOut.ok) {
-          return bad(cdpOut.error, 402);
+          return facilitatorErrorResponse(cdpOut.error);
         }
         const { extensionResponses: _ext, ...buyerSettle } = cdpOut.settle;
         settlementHeader = Buffer.from(JSON.stringify(buyerSettle), "utf8").toString("base64");
@@ -768,7 +803,7 @@ export async function handleUsdcPayPerCall(
         });
         const verifyJson = (await verifyRes.json()) as { isValid?: boolean; invalidReason?: string; payer?: string };
         if (!verifyRes.ok || !verifyJson.isValid) {
-          return bad(verifyJson.invalidReason || "X402_VERIFY_FAILED", 402);
+          return facilitatorErrorResponse(verifyJson.invalidReason || "X402_VERIFY_FAILED");
         }
         const settleRes = await fetcher(chain.freeFacilitator + "/settle", {
           method: "POST",
@@ -779,7 +814,7 @@ export async function handleUsdcPayPerCall(
         });
         const settleJson = (await settleRes.json()) as { success?: boolean; transaction?: string; payer?: string; errorReason?: string };
         if (!settleRes.ok || !settleJson.success || !settleJson.transaction) {
-          return bad(settleJson.errorReason || "X402_SETTLE_FAILED", 402);
+          return facilitatorErrorResponse(settleJson.errorReason || "X402_SETTLE_FAILED");
         }
         settlementHeader = Buffer.from(JSON.stringify(settleJson), "utf8").toString("base64");
         proof = {
