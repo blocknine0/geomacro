@@ -247,6 +247,7 @@ const approvedPricing = [
     config.approved_paypal_live_checkout_20261223,
     config.approved_llms_paypal_20261224,
     config.approved_headline_meta_llms_sync_20261224,
+    config.approved_og_social_cards_20261224,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,

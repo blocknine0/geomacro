@@ -2206,5 +2206,16 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_og_social_cards_20261224": {
+    "approval": "Founder approved replacing Oct 22 static OG cards (public/og-image-v2.png and public/og-signal-card-v2.png) with watermark-free 1200x630 PNGs matching the live homepage headline (2026-12-24).",
+    "approved_source_commit": "abf1422e3d6affdca0865e62627798dbd9ee19d0",
+    "approved_paths": [
+      "public/og-image-v2.png",
+      "public/og-signal-card-v2.png"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
