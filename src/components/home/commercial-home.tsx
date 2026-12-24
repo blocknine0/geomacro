@@ -33,13 +33,13 @@ export function CommercialHome() {
             <p className="gm-eyebrow">Global risk intelligence · For people & AI agents</p>
             <DailyPulsePill />
             <h1 className="mt-6 text-[clamp(2.5rem,4.5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
-              Understand global risk.
+              Check global risk.
               <br />
-              <span className="text-primary">Know what matters.</span>
+              <span className="text-primary">Before you move money.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-              <strong className="font-medium text-foreground">Geomacro is a global intelligence platform.</strong> Pre-execution risk gating for payments, treasury, and supply chains.{" "}
-              One API or MCP call scores Geopolitics, Macro / FX, and Critical Minerals across 110+ countries in 35 ms, returning CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE with an Ed25519 receipt.
+              <strong className="font-medium text-foreground">GeoMacro gives AI agents, trading bots, and payment apps a clear answer before they act.</strong>{" "}
+              Call one API or MCP endpoint and get <code className="font-mono text-sm">CONTINUE</code>, <code className="font-mono text-sm">REDUCE_LIMIT</code>, <code className="font-mono text-sm">REQUIRE_APPROVAL</code>, or <code className="font-mono text-sm">PAUSE</code> across 110+ countries in 35 ms, backed by live geopolitical, macro, and supply-chain signals plus a signed receipt.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
@@ -84,6 +84,30 @@ export function CommercialHome() {
               </div>
             </div>
           </aside>
+        </div>
+      </section>
+      <section className="gm-container border-b border-border py-10 sm:py-12" aria-label="Why use GeoMacro">
+        <div className="mb-6">
+          <p className="gm-eyebrow">Why teams &amp; builders use GeoMacro</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">What you get, in plain terms.</h2>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-border bg-card/50 p-5">
+            <h3 className="text-base font-semibold">Avoid costly mistakes</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">Stop bots and payouts from executing straight into sanctions, war shocks, or currency stress.</p>
+          </div>
+          <div className="rounded-xl border border-border bg-card/50 p-5">
+            <h3 className="text-base font-semibold">One answer, no news overload</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">Skip parsing 100 articles. Get a single decision your app can act on in 35 ms.</p>
+          </div>
+          <div className="rounded-xl border border-border bg-card/50 p-5">
+            <h3 className="text-base font-semibold">Proof for every decision</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">Every response carries a signed Ed25519 receipt so you can audit why a payment moved or paused.</p>
+          </div>
+          <div className="rounded-xl border border-border bg-card/50 p-5">
+            <h3 className="text-base font-semibold">Pay only when you check</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">From $0.05 per call via USDC (5 chains) or PayPal USD. No monthly lock-in. 3 free checks a day.</p>
+          </div>
         </div>
       </section>
       <section className="gm-container py-12 sm:py-16">

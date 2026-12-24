@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CommercialHome } from "@/components/home/commercial-home";
 
-const TITLE = "GeoMacro | x402 & MCP Geopolitical & Macro Risk API";
+const TITLE = "GeoMacro | Check Global Risk Before You Move Money";
 const DESCRIPTION =
-  "Fail-closed geopolitical, macro/FX, and critical minerals risk-gate API for cross-border payments and AI agents. Pay via MCP or x402 USDC from $0.05/call.";
+  "Real-time risk check API for AI agents, trading bots, and payment apps. Get CONTINUE, REDUCE_LIMIT, REQUIRE_APPROVAL, or PAUSE with signed proof before moving money. From $0.05/call via x402 USDC or PayPal USD.";
 const URL = "https://geomacro.live/";
 const IMAGE = "https://geomacro.live/og-image-v2.png";
 
