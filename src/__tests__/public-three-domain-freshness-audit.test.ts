@@ -85,10 +85,10 @@ describe("#1827 low-cost website 3-category current evidence truth", () => {
     expect(p.scored_domains.rare_earth.verified_scored_count).toBe(0);
     expect(p.three_domain_current_scored_ready).toBe(false);
   });
-  it("keeps permanently scheduled probe source-only, fixed-host and no quota-heavy writers", () => {
+  it("keeps on-demand probe source-only, fixed-host and no quota-heavy writers", () => {
     const workflow = readFileSync(".github/workflows/public-three-domain-freshness-audit.yml","utf8");
     const script = readFileSync("scripts/ops/audit-live-public-intelligence-three-domains.mjs","utf8");
-    expect(workflow).toContain('cron: "17 */6 * * *"');
+    expect(workflow).toContain("workflow_dispatch: {}");
     expect(workflow).not.toContain("secrets.");
     expect(workflow).not.toContain("SUPABASE_");
     expect(script).toContain("/v1/public/intelligence-overlay");
