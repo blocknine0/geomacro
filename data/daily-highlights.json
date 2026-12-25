@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-25T07:34:14.584Z",
+  "generated_at": "2026-12-25T08:37:44.992Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
