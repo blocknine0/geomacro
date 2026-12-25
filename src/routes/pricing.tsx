@@ -68,7 +68,7 @@ function PricingPage() {
               <span className="block text-primary">One balance. Three categories.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-              Start at $0.05 per eligible call ($0 on insufficient evidence) or fund a one-time Risk Gate Pack (credits never expire). Each credit is worth $0.01 USD.
+              Start at $0.05 per eligible call ($0 on insufficient evidence) or fund a one-time Risk Gate Pack (unused credits never expire). Each credit is worth $0.01 USD.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#plans" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
