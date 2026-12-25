@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.website-derived-news-feed.v1",
-  "checked_at": "2026-12-25T15:24:40.088Z",
+  "checked_at": "2026-12-25T15:48:27.220Z",
   "original_release_delay_minutes": 0,
   "retention_days": 3,
   "retention_hours": 72,
