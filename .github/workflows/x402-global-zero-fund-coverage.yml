@@ -17,9 +17,6 @@ on:
       - "src/lib/agent-query-deliverability.server.ts"
       - "src/routes/api.x402.risk_.availability.ts"
   workflow_dispatch: {}
-  schedule:
-    - cron: "17 */6 * * *"
-
 permissions:
   contents: read
 

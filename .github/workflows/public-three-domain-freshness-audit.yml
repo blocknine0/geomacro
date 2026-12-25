@@ -3,8 +3,6 @@ name: Public Three Domain Freshness Audit
 # Three unauthenticated public GETs only, never B2 direct/DB/Groq/payment.
 # A degraded or stale source makes this workflow RED, not fake current scores.
 on:
-  schedule:
-    - cron: "17 */6 * * *"
   workflow_dispatch: {}
   push:
     branches: [main]
