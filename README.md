@@ -8,6 +8,12 @@ GeoMacro gives autonomous agents, algo-trading bots, and cross-border payment pi
 
 ---
 
+## Live Product Walkthrough (72s)
+
+https://github.com/user-attachments/assets/22329b44-f9bf-4cbc-be6a-f3cd32d464e4
+
+Real live capture of GeoMacro homepage, Risk Gate verdict (`DELIVERED`, `Ed25519` signed), [Pre-Action Guard](https://guard.geomacro.live) health proof, `HTTP 402` x402 payment header, and checkout rails (PayPal, crypto/x402, prepaid packs where unused credits never expire).
+
 ## High-Level Architecture
 
 ```mermaid
