@@ -70,6 +70,34 @@ class NewsPageParserTests(unittest.TestCase):
         self.assertEqual(entries[0]["title"], "Critical minerals update")
         self.assertEqual(entries[0]["published"], "2026-12-26")
 
+    def test_bis_media_release_heading_carries_native_day_and_cleans_title(self):
+        html = b"""
+        <div class="media-release">
+          <h3><a href="/media-releases/20261218-bis-statement">
+          Media release 18 Dec 2026 Statement from Fabio Panetta on ECB appointment</a></h3>
+        </div>
+        """
+        entries = NewsPageParser("/media-releases/", "https://www.bis.org/").feed(html)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["published"], "2026-12-18")
+        self.assertEqual(entries[0]["title"], "Statement from Fabio Panetta on ECB appointment")
+
+    def test_mining_heading_only_discards_non_heading_article_links(self):
+        html = b"""
+        <article>
+          <h2><a href="/critical-minerals/rare-earth-update/">Rare earth supply update</a></h2>
+          <a href="/author/staff/">Staff Writer</a>
+          <time class="entry-date published" datetime="2026-12-26T09:00:00+00:00"></time>
+        </article>
+        """
+        entries = NewsPageParser(
+            "/", "https://www.mining.com/",
+            container_only=True, heading_only=True,
+        ).feed(html)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["title"], "Rare earth supply update")
+        self.assertEqual(entries[0]["published"], "2026-12-26")
+
     def test_page_list_without_issuer_date_stays_undated(self):
         html = b'<ul><li><a href="/story/1">Undated original</a></li></ul>'
         entries = NewsPageParser("/story/", "https://www.example.gov/").feed(html)
