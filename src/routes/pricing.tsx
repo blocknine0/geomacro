@@ -111,7 +111,7 @@ function PricingPage() {
               ))}
             </div>
             <p className="mt-6 rounded-lg bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">
-              Pay with native USDC/USDT/USDt0 on Base, Polygon, Arc, X Layer, or BNB Smart Chain. International USD checkout via PayPal Business is live (cross-border only; India domestic payments are not supported by PayPal).
+              Pay with native USDC/USDT/USDt0 on Base, Polygon, Arc, X Layer, or BNB Smart Chain. International USD checkout via PayPal Business is pending merchant approval and live checkout verification (cross-border only; not yet capturing funds, and India domestic payments are not supported).
             </p>
           </div>
         </div>

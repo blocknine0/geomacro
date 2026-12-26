@@ -37,7 +37,7 @@ function TermsPage() {
         },
         {
           title: "2. Pricing, Credits & Checkout",
-          text: "Pay-per-call x402 v2 rates are $0.05 (FOCUSED), $0.15 (STANDARD), and $0.25 (COMPLEX), with $0 charged on INSUFFICIENT_EVIDENCE. Monthly Credit Packs ($15 for 1,800 credits, $30 for 4,000 credits, $60 for 9,000 credits) are billed at 1 credit = $0.01 USD. Card and fiat checkouts may be processed by our authorized Merchant of Record (Paddle) or direct USDC settlement.",
+          text: "Pay-per-call x402 v2 rates are $0.05 (FOCUSED), $0.15 (STANDARD), and $0.25 (COMPLEX), with $0 charged on INSUFFICIENT_EVIDENCE. Monthly Credit Packs ($15 for 1,800 credits, $30 for 4,000 credits, $60 for 9,000 credits) are billed at 1 credit = $0.01 USD. Direct x402 v2 settlement uses native USDC, USDT, or USDt0 on supported mainnets. Fiat checkout via PayPal Business (international USD only) is pending merchant approval and live checkout verification before accepting captures.",
         },
         {
           title: "3. Intellectual Property & Restrictions",
