@@ -121,6 +121,8 @@ def native_list_publication_date(raw: str) -> str | None:
         r"\b(20\d{2})-(\d{2})-(\d{2})(?:\s+\d{2}:\d{2}:\d{2})?\b",
         r"\bPosted\s+on\s*:\s*(\d{1,2})\s+"
         r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(20\d{2})\b",
+        r"\bMedia\s+release\s+(\d{1,2})\s+"
+        r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(20\d{2})\b",
     )
     for index, pattern in enumerate(patterns):
         match = re.search(pattern, text, flags=re.IGNORECASE)
@@ -222,6 +224,17 @@ class NewsPageParser:
                     "link": absolute,
                     "title": title[:1200],
                 }
+                native_day = native_list_publication_date(title)
+                if native_day:
+                    entry["published"] = native_day
+                    title = re.sub(
+                        r"^Media\s+release\s+\d{1,2}\s+"
+                        r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+20\d{2}\s+",
+                        "",
+                        title,
+                        flags=re.IGNORECASE,
+                    ).strip()
+                    entry["title"] = title[:1200]
                 if self.container_tag:
                     self.container_entries.append(entry)
                 elif not self.outer.container_only:
@@ -1914,7 +1927,7 @@ def same_publisher_host(original_host: str | None, alternate_host: str | None) -
 
 def rss_error_code(error: Exception) -> str:
     """Return a bounded source failure code; never expose publisher response bodies."""
-    match = re.search(r"(?:Feed|Web page) HTTP (\d{3})", str(error))
+    match = re.search(r"(?:Feed|Web page|Official fallback page) HTTP (\d{3})", str(error))
     if match:
         status = int(match.group(1))
         if status == 403:
