@@ -42,14 +42,16 @@ export async function fetchStocksHiddenLayer({ fetchImpl = fetch, ticker = "NVDA
   };
 
   const secUrl = `https://efts.sec.gov/LATEST/search-index?q=${encodeURIComponent(out.ticker)}&forms=8-K,4`;
+  const fredSince = new Date(Date.now() - 90 * 86400_000).toISOString().slice(0, 10);
+  const fredHeaders = { "User-Agent": "GeoMacroResearch/1.0 (contact@geomacro.live)", "Accept": "text/csv" };
   const [secRes, vixRes, dgsRes, t10Res] = await Promise.allSettled([
     fetchImpl(secUrl, {
       headers: { "User-Agent": "GeoMacroResearch/1.0 (contact@geomacro.live)", "Accept": "application/json" },
       signal: AbortSignal.timeout(10000)
     }),
-    fetchImpl("https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS", { signal: AbortSignal.timeout(10000) }),
-    fetchImpl("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10", { signal: AbortSignal.timeout(10000) }),
-    fetchImpl("https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y", { signal: AbortSignal.timeout(10000) })
+    fetchImpl(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=${fredSince}`, { headers: fredHeaders, signal: AbortSignal.timeout(10000) }),
+    fetchImpl(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=${fredSince}`, { headers: fredHeaders, signal: AbortSignal.timeout(10000) }),
+    fetchImpl(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y&cosd=${fredSince}`, { headers: fredHeaders, signal: AbortSignal.timeout(10000) })
   ]);
 
   if (secRes.status === "fulfilled" && secRes.value.ok) {
