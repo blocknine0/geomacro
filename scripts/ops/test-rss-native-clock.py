@@ -205,11 +205,19 @@ class GovernedSourceRegistryTests(unittest.TestCase):
         self.assertEqual(pib["fallback_url"], "https://www.pib.gov.in/AllRelease.aspx?lang=1&reg=1")
         self.assertEqual(pib["fallback_link_prefix"], "PressRelease")
         self.assertTrue(pib["fallback_container_only"])
+        self.assertFalse(pib["enabled"])
+        self.assertEqual(pib["disabled_reason"], "HTTP_403_ACCESS_DENIED_REQUIRES_PUBLISHER_ALLOWLIST")
         mining = self.sources["mining_com_critical_minerals_rss"]
         self.assertEqual(mining["alternate_feed_url"], "https://mining.com/feed/")
         self.assertEqual(mining["fallback_url"], "https://www.mining.com/")
         self.assertTrue(mining["fallback_container_only"])
         self.assertTrue(mining["fallback_heading_only"])
+        self.assertFalse(mining["enabled"])
+        self.assertEqual(mining["disabled_reason"], "HTTP_403_ACCESS_DENIED_REQUIRES_PUBLISHER_ALLOWLIST")
+        usgs = self.sources["usgs_minerals_news_rss"]
+        self.assertEqual(usgs["fallback_url"], "https://www.usgs.gov/news/news-releases/state-news-releases?page=0")
+        self.assertTrue(usgs["fallback_container_only"])
+        self.assertIn("mineral", usgs["required_title_keywords"])
         xinhua = self.sources["xinhua_english_china_rss"]
         self.assertTrue(xinhua["fallback_container_only"])
 
