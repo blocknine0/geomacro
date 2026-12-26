@@ -251,6 +251,7 @@ const approvedPricing = [
     config.approved_hero_tracking_and_pricing_proof_20261224,
     config.approved_ga4_direct_gtag_20261224,
     config.approved_public_consistency_audit_20261226,
+    config.approved_blog_live_finds_20261226,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
