@@ -27,7 +27,7 @@ describe("unified Store & API: one authoritative low-barrier pricing catalog", (
     expect(store).toContain('id: "risk-gate-best", name: "Best", priceUsd: 60, credits: 9_000, basic: 1_800, standard: 600, complex: 360');
     expect(store).toContain("Unused credits never expire; your balance rolls over month to month.");
     expect(store).toContain("direct mainnet USDC pay-per-call");
-    expect(store).toContain("on Arc, Base, or Polygon");
+    expect(store).toContain("on Base, Polygon, Arc, X Layer, or BNB Smart Chain");
     expect(store).toContain("Insufficient evidence costs $0");
     expect(store).not.toContain("GEOMACRO_SUBSCRIPTIONS.map");
     expect(store).not.toContain("GEOMACRO_ONE_TIME_PACKS.map");
