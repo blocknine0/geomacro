@@ -11,11 +11,13 @@ import { spawn } from "node:child_process";
 
 const DB_URL = String(process.env.SUPABASE_DB_URL ?? "").trim();
 const DB_MODE = String(process.env.GRI_DB_MODE ?? "").trim().toLowerCase();
-const D1_PRIVATE = String(process.env.RSS_LIVE_CYCLE_TRANSPORT ?? "").toLowerCase() === "d1_private";
+const TRANSPORT = String(process.env.RSS_LIVE_CYCLE_TRANSPORT ?? "").toLowerCase();
+const D1_PRIVATE = TRANSPORT === "d1_private";
+const READ_ONLY_PROBE = TRANSPORT === "read_only_probe";
 const SUMMARY_OUT = String(process.env.RSS_LIVE_CYCLE_SUMMARY_OUT ?? "").trim();
 const SKIP_CORROBORATION = String(process.env.RSS_LIVE_SKIP_CORROBORATION ?? "").trim().toLowerCase() === "true";
 
-if (!D1_PRIVATE && (!DB_URL || DB_MODE !== "direct_postgres")) {
+if (!D1_PRIVATE && !READ_ONLY_PROBE && (!DB_URL || DB_MODE !== "direct_postgres")) {
   throw new Error("RSS_LIVE_CYCLE_REQUIRES_DIRECT_POSTGRES");
 }
 
@@ -75,7 +77,7 @@ function parseLastJson(stdout, label) {
   throw new Error(`${label}_JSON_OUTPUT_MISSING`);
 }
 
-function verifyWorkerSources(stdout, allowPartial = false) {
+function verifyWorkerSources(stdout, allowPartial = false, allowAllMissing = false) {
   let ready = null;
   const lastState = new Map();
   const hadError = new Set();
@@ -121,7 +123,9 @@ function verifyWorkerSources(stdout, allowPartial = false) {
 
   const expected = [...new Set(ready.feeds.map(String).filter(Boolean))];
   const missing = expected.filter((id) => lastState.get(id) !== "success");
-  if (missing.length && (!allowPartial || expected.length === missing.length)) throw new Error("RSS_SOURCES_INCOMPLETE");
+  if (missing.length && (!allowPartial || (expected.length === missing.length && !allowAllMissing))) {
+    throw new Error("RSS_SOURCES_INCOMPLETE");
+  }
 
   return {
     configured_source_count: expected.length,
@@ -180,7 +184,11 @@ async function createLocalSpoolServer(spoolDir) {
         countries: /^[A-Z]{3}$/.test(country) ? [country] : [],
         scoring_eligible: false,
         persisted: false,
-        transport: D1_PRIVATE ? "local_spool_pending_private_d1" : "local_spool_pending_canonical_direct_postgres",
+        transport: D1_PRIVATE
+          ? "local_spool_pending_private_d1"
+          : READ_ONLY_PROBE
+            ? "local_spool_read_only_probe"
+            : "local_spool_pending_canonical_direct_postgres",
       }));
     } catch {
       response.writeHead(400, { "content-type": "application/json", "cache-control": "no-store" });
@@ -231,20 +239,24 @@ async function main() {
         BREAKING_RSS_ENABLED: "true",
         BREAKING_RSS_RUN_ONCE: "true",
       },
-      forward: !D1_PRIVATE,
+      forward: !D1_PRIVATE && !READ_ONLY_PROBE,
     });
     await closeServer(server);
     server = null;
 
-    if (worker.code !== 0 && !D1_PRIVATE) {
+    if (worker.code !== 0 && !D1_PRIVATE && !READ_ONLY_PROBE) {
       throw new Error("RSS_WORKER_FAILED");
     }
-    const sourceSummary = verifyWorkerSources(worker.stdout, D1_PRIVATE);
+    const sourceSummary = verifyWorkerSources(
+      worker.stdout,
+      D1_PRIVATE || READ_ONLY_PROBE,
+      READ_ONLY_PROBE,
+    );
     // Legacy Postgres and its strict local corroboration stay unchanged.
     // D1 private intake only persists genuine dated publisher metadata with
     // the repository's existing immutable SHA, dedup and D1 exact readback.
     let ingestSummary;
-    if (D1_PRIVATE) {
+    if (D1_PRIVATE || READ_ONLY_PROBE) {
       const names = await readdir(spoolDir);
       const payloads = [];
       for (const name of names) {
@@ -252,6 +264,22 @@ async function main() {
         payloads.push(JSON.parse(await readFile(path.join(spoolDir,name),"utf8")));
       }
       const {candidates,diagnostics} = rssSpoolPrivateCandidates(payloads);
+      if (READ_ONLY_PROBE) {
+        // PR live probes fetch real first-party sources but never authorize a
+        // D1/Postgres/B2 write, source-rights grant, score or payment.
+        ingestSummary = {
+          ok: true,
+          attempted: diagnostics.seen,
+          accepted: diagnostics.accepted,
+          execution_mode: "read_only_ephemeral_probe",
+          source_diagnostics: diagnostics,
+          private_d1_receipt: null,
+          persisted: false,
+          paid_eligible: false,
+          commercial_rights_verified: false,
+          no_database_write: true,
+        };
+      } else {
       // A green fetch is not a green ingest: publish non-sensitive aggregate
       // diagnostics when all fetched originals lack admissible native metadata.
       // Never substitute retrieval time or invent scores to hide this failure.
@@ -290,6 +318,7 @@ async function main() {
       ingestSummary = {ok:true,attempted:diagnostics.seen,accepted:saved.persisted+saved.unchanged,
         execution_mode:"private_canonical_d1",source_diagnostics:diagnostics,
         private_d1_receipt:saved};
+      }
     } else {
       const ingest = await runCommand(
         "bun",
@@ -304,9 +333,11 @@ async function main() {
     }
 
     let corroborationSummary;
-    if (D1_PRIVATE) {
+    if (D1_PRIVATE || READ_ONLY_PROBE) {
       corroborationSummary = {
-        ok:true,skipped:true,reason:"private_d1_unscored_original_metadata_only",
+        ok:true,skipped:true,reason: READ_ONLY_PROBE
+          ? "read_only_first_party_source_probe_no_durable_storage"
+          : "private_d1_unscored_original_metadata_only",
         processed:0,verified:0,corroborating:0,unverified:0,
         execution_mode:"not_claimed_by_private_discovery",threshold_weakening:false,
       };
@@ -338,13 +369,18 @@ async function main() {
     const summary = {
       ok: true,
       schema: "geomacro.rss-live-cycle.v2",
-      transport: D1_PRIVATE ? "private_canonical_d1" : "canonical_direct_postgres",
+      transport: READ_ONLY_PROBE
+        ? "read_only_source_probe"
+        : D1_PRIVATE ? "private_canonical_d1" : "canonical_direct_postgres",
       edge_function_dependency: false,
       source_summary: sourceSummary,
       spool: {
         payloads: local.spooledCount(),
-        durable_authority: D1_PRIVATE ? "phase2h_private_raw_news" : "canonical_live_flash_tables",
+        durable_authority: READ_ONLY_PROBE
+          ? "ephemeral_local_spool"
+          : D1_PRIVATE ? "phase2h_private_raw_news" : "canonical_live_flash_tables",
         prepromotion: false,
+        persisted: !READ_ONLY_PROBE,
       },
       ingestion: {
         attempted: Number(ingestSummary.attempted ?? 0),
@@ -352,7 +388,21 @@ async function main() {
         execution_mode: ingestSummary.execution_mode,
         ...(D1_PRIVATE ? {private_d1_receipt:ingestSummary.private_d1_receipt,
           source_diagnostics:ingestSummary.source_diagnostics} : {}),
+        ...(READ_ONLY_PROBE ? {
+          source_diagnostics: ingestSummary.source_diagnostics,
+          database_write_performed: false,
+          paid_eligible: false,
+          commercial_rights_verified: false,
+        } : {}),
       },
+      ...(READ_ONLY_PROBE ? {
+        persistence: {
+          database_writes: 0,
+          d1_exact_readback_performed: false,
+          private_records_persisted: 0,
+          source_body_stored: false,
+        },
+      } : {}),
       corroboration: {
         ok: true,
         skipped: corroborationSummary.skipped === true,
