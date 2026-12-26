@@ -162,7 +162,7 @@ function DocsIndexPage() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
-                Monthly packs
+                One-time credit packs
               </p>
               <h2 id="docs-packs-title" className="mt-2 text-2xl font-semibold tracking-tight">
                 Recharge when it suits your team
@@ -171,7 +171,7 @@ function DocsIndexPage() {
             <p className="text-sm text-muted-foreground">{DOCS_CURRENT_OVERVIEW.creditValue}</p>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            {DOCS_CURRENT_OVERVIEW.monthlyPacks.map((pack) => (
+            {DOCS_CURRENT_OVERVIEW.oneTimePacks.map((pack) => (
               <div key={pack.name} className="rounded-xl border border-border bg-card/40 p-5">
                 <p className="text-sm font-semibold">{pack.name}</p>
                 <p className="mt-2 text-2xl font-semibold">{pack.price}</p>
@@ -225,7 +225,7 @@ function DocsIndexPage() {
               <p className="font-mono text-xs text-primary">03</p>
               <p className="mt-2 font-semibold">Choose your access</p>
               <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                Compare per-call pricing and monthly credit packs before you start.
+                Compare per-call pricing and one-time credit packs before you start.
               </p>
               <Link
                 to="/pricing"

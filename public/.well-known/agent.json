@@ -1,6 +1,6 @@
 {
   "name": "Geomacro Agent",
-  "description": "24/7 geopolitical, macroeconomic and critical-mineral risk intelligence for AI agents. Supports keyless x402 v2 pay-per-call ($0.05-$0.25 USDC/USDT/USDt0 on Base, Polygon, Arc, X Layer, and BNB Smart Chain) with zero account required, plus authenticated A2A.",
+  "description": "24/7 geopolitical, macroeconomic and critical-mineral risk intelligence for AI agents. Supports keyless x402 v2 pay-per-call network requirements ($0.05-$0.25 USDC/USDT/USDt0 on Base, Polygon, Arc, X Layer, and BNB Smart Chain) with zero account required, plus authenticated A2A. Production real-money settlement remains gated pending coordinated authorization.",
   "supportedInterfaces": [
     {
       "url": "https://geomacro.live/api/a2a",
@@ -222,26 +222,30 @@
       "eip155:8453",
       "eip155:137",
       "eip155:5042",
-      "eip155:196"
+      "eip155:196",
+      "eip155:56"
     ]
   },
-  "monthly_packs": {
+  "one_time_packs": {
     "starter": {
       "price_usd": 15,
       "credit_usd": 18,
-      "bonus_pct": 20
+      "bonus_pct": 20,
+      "unused_credits_never_expire": true
     },
     "growth": {
       "price_usd": 30,
       "credit_usd": 40,
       "bonus_pct": 33,
-      "renew_rollover_pct": 25
+      "unused_credits_never_expire": true
+
     },
     "scale": {
       "price_usd": 60,
       "credit_usd": 90,
       "bonus_pct": 50,
-      "renew_rollover_pct": 25
+      "unused_credits_never_expire": true
+
     }
   },
   "origin": "geomacro.live",

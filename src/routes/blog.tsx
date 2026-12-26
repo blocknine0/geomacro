@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Code2, ShieldCheck } from "lucide-react";
 
-const TITLE = "Daily Risk Gate Proof & Research Blog · GeoMacro Live";
+const TITLE = "Risk Gate Proof Snapshot & Research Blog · GeoMacro Live";
 const DESCRIPTION =
-  "Timestamped daily proof across Geopolitics, Macro/FX, and Critical Minerals showing GeoMacro Live Risk Gate observations before execution, zero-hallucination guarantees, and buyer comparisons.";
+  "Timestamped Risk Gate proof snapshots across Geopolitics, Macro/FX, and Critical Minerals. Live feed results are shown when available; missing categories may use clearly labeled archived seed observations from December 7, 2026.";
 const URL = "https://geomacro.live/blog";
 
 type FindCard = {
@@ -12,6 +12,7 @@ type FindCard = {
   domain: string;
   published_at: string;
   date_precision?: string;
+  archived_seed?: boolean;
   headline: string;
   what_changed: string;
   why_it_matters?: string;
@@ -23,6 +24,7 @@ const VERIFIED_SEED_CARDS: FindCard[] = [
     domain: "macro",
     published_at: "2026-12-07T04:37:14.000Z",
     date_precision: "exact",
+    archived_seed: true,
     headline: "GeoMacro Macro/FX Brief · Inflation And Prices - China (CHN)",
     what_changed:
       "WHAT CHANGED: GeoMacro's dated observation records a reported increase by national statistical and fiscal authorities, affecting inflation and prices in China; direction is easing (easing or restoration pressure).",
@@ -32,6 +34,7 @@ const VERIFIED_SEED_CARDS: FindCard[] = [
     domain: "rare_earth",
     published_at: "2026-12-07T04:31:15.000Z",
     date_precision: "exact",
+    archived_seed: true,
     headline: "GeoMacro Critical Minerals Brief · Rare-Earth Supply - Pakistan (PAK)",
     what_changed:
       "WHAT CHANGED: GeoMacro's dated observation records a reported update by mineral regulators and supply-chain operators, affecting rare-earth supply in Pakistan.",
@@ -41,6 +44,7 @@ const VERIFIED_SEED_CARDS: FindCard[] = [
     domain: "geopolitics",
     published_at: "2026-12-07T03:49:17.000Z",
     date_precision: "exact",
+    archived_seed: true,
     headline: "GeoMacro Geopolitics Brief · Geopolitical Security - Japan (JPN)",
     what_changed:
       "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Japan.",
@@ -83,16 +87,16 @@ function shareOnXUrl(card: FindCard): string {
   const text =
     `[${domainLabel} Signal] ${title}\n\n` +
     `${summary}.\n\n` +
-    `Skip $20k/yr terminals. Signed Risk Gate verdicts: $0.05/call or $15/mo (110+ countries).\n` +
+    `Skip $20k/yr terminals. Signed Risk Gate verdicts: $0.05/call or $15 one-time pack (110+ countries).\n` +
     `Proof (${card.id}):`;
   return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(URL)}`;
 }
 
 function shareDailySummaryOnXUrl(): string {
   const text =
-    `Live GeoMacro Risk Gate Proof (${new Date().toISOString().slice(0, 10)})\n\n` +
-    `Real-time Geopolitics, Macro/FX & Critical Minerals verdicts across 110+ countries.\n\n` +
-    `Skip $20k/yr terminals: $0.05/call (x402) or $15/mo (1,800 credits):`;
+    `GeoMacro Risk Gate proof snapshot (live feed plus archived fallback)\n\n` +
+    `Archived fallback observations retain their original December 7, 2026 timestamps. For current intelligence, visit /intelligence.\n\n` +
+    `Explore eligible per-call pricing and one-time credit packs:`;
   return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(URL)}`;
 }
 
@@ -101,7 +105,7 @@ const COMPARISON = [
   { feature: "Source Provenance", llm: "Opaque web scrape, copyright risk", legacy: "Paywalled narrative PDFs", geomacro: "2 independent open-license official wires, zero raw text" },
   { feature: "Auditability", llm: "No signature or replay proof", legacy: "No machine-verifiable receipt", geomacro: "Ed25519 cryptographic receipt + execution_authorized: false" },
   { feature: "Workflow Integration", llm: "Unstructured prose", legacy: "Human reading required", geomacro: "35ms edge / structured JSON, 13-tool MCP, 5-chain x402 & API" },
-  { feature: "Pricing for Lean Teams", llm: "Token burn + wrong decisions", legacy: "$15,000-$50,000/yr enterprise seats", geomacro: "$15/mo (1,800 credits) or $0.05/call pay-per-use" },
+  { feature: "Pricing for Lean Teams", llm: "Token burn + wrong decisions", legacy: "$15,000-$50,000/yr enterprise seats", geomacro: "$15 one-time pack (1,800 credits) or $0.05/call pay-per-use" },
 ];
 
 export const Route = createFileRoute("/blog")({
@@ -188,19 +192,19 @@ function BlogPage() {
       />
 
       <header className="max-w-3xl">
-        <p className="gm-eyebrow">Daily Risk Gate Proof &amp; Research</p>
+        <p className="gm-eyebrow">Risk Gate Proof Snapshot &amp; Research</p>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
-          Timestamped proof before you execute.
+          Inspect timestamped evidence before you execute.
         </h1>
         <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
-          Verified daily observations across Geopolitics, Macro/FX, and Critical Minerals. Built for lean businesses, trading desks, and AI agents priced out of $20,000/yr legacy terminals.
+          This page loads verified category observations from the existing findings feed. When a category has no feed result, it falls back to an archived seed snapshot dated December 7, 2026; those fallback cards are not daily updates. Visit /intelligence for current available intelligence.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
           <Link
             to="/pricing"
             className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground hover:opacity-90"
           >
-            Start for $15/mo (Card or USDC) <ArrowRight className="h-4 w-4" aria-hidden />
+            Explore one-time packs &amp; API pricing <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
           <Link
             to="/risk-gate"
@@ -222,7 +226,7 @@ function BlogPage() {
       <section className="mt-12" aria-labelledby="daily-proof-heading">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 id="daily-proof-heading" className="text-xl font-semibold tracking-tight sm:text-2xl">
-            Live Verified Observations (1 Category Per Day Cycle)
+            Verified Observations (Live Feed + Archived Fallback)
           </h2>
           <span className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground">
             execution_authorized: false
@@ -235,7 +239,7 @@ function BlogPage() {
               <div>
                 <div className="flex items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
                   <span className="uppercase text-primary">{card.domain}</span>
-                  <span>{card.published_at}</span>
+                  <span>{card.archived_seed ? "Archived seed snapshot · " : "Findings feed · "}{card.published_at}</span>
                 </div>
                 <h3 className="mt-3 text-base font-semibold leading-snug text-foreground">{card.headline}</h3>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">{card.what_changed}</p>
@@ -273,7 +277,7 @@ function BlogPage() {
               Built for small teams that cannot justify $20,000/yr terminal fees
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Get automated geopolitical, macro/FX, and critical-minerals verdicts across 110+ countries. Start with a $15/mo pack (1,800 credits, fiat or USDC) or pay $0.05 per call via x402.
+              Get automated geopolitical, macro/FX, and critical-minerals verdicts across 110+ countries. Start with a $15 one-time pack pack (1,800 credits, fiat or USDC) or pay $0.05 per call via x402.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -281,7 +285,7 @@ function BlogPage() {
               to="/pricing"
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Get 1,800 Credits ($15/mo) <ArrowRight className="h-4 w-4" aria-hidden />
+              Get 1,800 Credits ($15 one-time pack) <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link
               to="/data-api"

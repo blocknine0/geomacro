@@ -3,7 +3,7 @@ import { EditorialPage } from "@/components/editorial-page";
 
 const TITLE = "Refund Policy | Geomacro";
 const DESCRIPTION =
-  "Refund and cancellation policy for GeoMacro Monthly Credit Packs and Risk Gate API calls.";
+  "Refund and cancellation policy for GeoMacro one-time credit packs and Risk Gate API calls.";
 const URL = "https://geomacro.live/refund";
 
 export const Route = createFileRoute("/refund")({
@@ -28,12 +28,12 @@ function RefundPage() {
       eyebrow={"Legal · Refund Policy"}
       title={"Refund Policy"}
       intro={
-        "Transparent refund terms for Monthly Credit Packs and pay-per-call Risk Gate deliveries, operated by Pallab Das (contact@geomacro.live)."
+        "Transparent refund terms for one-time credit packs and pay-per-call Risk Gate deliveries, operated by Pallab Das (contact@geomacro.live)."
       }
       items={[
         {
-          title: "1. Monthly Credit Packs (14-Day Refund Window)",
-          text: "If you purchase a Monthly Credit Pack ($15, $30, or $60) and have not consumed any credits, you may request a full refund within 14 calendar days of purchase. Duplicate charges or verified billing errors are always refunded in full.",
+          title: "1. One-Time Credit Packs (14-Day Refund Window)",
+          text: "If you purchase a one-time Credit Pack ($15, $30, or $60) and have not consumed any credits, you may request a full refund within 14 calendar days of purchase. Duplicate charges or verified billing errors are always refunded in full.",
         },
         {
           title: "2. Pay-Per-Call (x402 USDC / USDt0)",
@@ -46,7 +46,7 @@ function RefundPage() {
           label: "Request a refund",
         },
       ]}
-      note={"Last updated: December 5, 2026. Operator: Pallab Das (Geomacro)."}
+      note={"Last updated: December 26, 2026. Operator: Pallab Das (Geomacro)."}
     />
   );
 }

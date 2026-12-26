@@ -258,6 +258,7 @@ const approvedPricing = [
   config.approved_readme_5chain_sync_20261220,
   config.approved_llms_5chain_mcp_sync_20261220,
   config.approved_sitemap_lastmod_20261220,
+  config.approved_public_consistency_audit_20261226,
 ];
 // Each explicit founder approval is limited to EXACT committed blob content,
 // not a wildcard route or a mutable baseline. Future UI changes require a

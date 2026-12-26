@@ -9,16 +9,16 @@ export type CheckoutSelection = {
   name: string;
   amountUsd: number;
   credits: number;
-  kind: "monthly_plan" | "one_time_pack";
+  kind: "one_time_pack" | "one_time_pack";
 };
 
 type Eip1193Provider = { request(args:{method:string;params?:unknown[]|object}):Promise<unknown> };
 type WalletProvider = { name:string; rdns:string; provider:Eip1193Provider };
 
 const QUICK_PACKS: CheckoutSelection[] = [
-  { id: "risk-gate-small", name: "Small Risk Gate Pack", amountUsd: 15, credits: 1_800, kind: "monthly_plan" },
-  { id: "risk-gate-standard", name: "Standard Risk Gate Pack", amountUsd: 30, credits: 4_000, kind: "monthly_plan" },
-  { id: "risk-gate-best", name: "Best Risk Gate Pack", amountUsd: 60, credits: 9_000, kind: "monthly_plan" },
+  { id: "risk-gate-small", name: "Small Risk Gate Pack", amountUsd: 15, credits: 1_800, kind: "one_time_pack" },
+  { id: "risk-gate-standard", name: "Standard Risk Gate Pack", amountUsd: 30, credits: 4_000, kind: "one_time_pack" },
+  { id: "risk-gate-best", name: "Best Risk Gate Pack", amountUsd: 60, credits: 9_000, kind: "one_time_pack" },
 ];
 const RAILS={
   base:{...GEOMACRO_USDC_NATIVE_RAILS.base,chainName:"Base Mainnet",rpc:"https://mainnet.base.org",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18}},
@@ -191,9 +191,9 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
       className="scroll-mt-40 rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:p-7">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3"><div>
         <p className="gm-eyebrow">Mainnet USDC & International USD</p>
-        <h2 id="gm-checkout-heading" className="mt-2 text-2xl font-semibold tracking-tight">Complete your pack checkout</h2>
+        <h2 id="gm-checkout-heading" className="mt-2 text-2xl font-semibold tracking-tight">Review your pack and payment options</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Pay instantly with native USDC on Base, Polygon PoS, or Arc. International buyers can also pay in USD with PayPal Business (cross-border only).
+          Pack USDC network support is Base, Polygon PoS, or Arc; pack-funding activation remains gated. PayPal Business cross-border USD checkout is not yet enabled. India domestic payments are not supported by PayPal.
         </p>
       </div></div>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
@@ -215,9 +215,9 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           <div className="mt-5 border-t border-border pt-4">
             {user ? (
               <>
-                <button type="button" disabled={busy} onClick={()=>void safely(startPayPalCheckout)}
+                <button type="button" disabled={true} onClick={()=>void safely(startPayPalCheckout)}
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#0070ba] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#005ea6] disabled:opacity-50">
-                  Pay {"$"}{activeSelection.amountUsd} USD with PayPal
+                  PayPal checkout not yet enabled
                 </button>
                 <p className="mt-2 text-xs leading-5 text-muted-foreground">
                   Cross-border international USD buyers only (India domestic payments are not supported by PayPal).
@@ -225,7 +225,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
               </>
             ) : (
               <p className="rounded-lg border border-dashed border-border bg-muted/30 p-3 text-xs leading-5 text-muted-foreground">
-                Step 1: Sign in with your email to unlock PayPal USD (international) and Mainnet USDC pack checkout.
+                Pack-funding activation is currently gated. PayPal Business remains unavailable until merchant onboarding and settlement verification are complete.
               </p>
             )}
           </div>
@@ -249,10 +249,10 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
             <div className="rounded-lg border border-border p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-semibold">PayPal Business (International USD)</h3>
-                {user && <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-500">Ready</span>}
+                <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">Not yet enabled</span>
               </div>
               <p className="text-xs leading-5 text-muted-foreground">
-                One-time USD pack checkout via PayPal Business for cross-border international buyers. India domestic payments are not supported by PayPal.
+                Planned cross-border USD checkout via PayPal Business only. It is not yet enabled; India domestic payments are not supported by PayPal.
               </p>
               {!user ? (
                 <div className="space-y-3">
@@ -271,9 +271,9 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
               ) : (
                 <div className="space-y-3">
                   <p className="text-sm font-medium text-emerald-500">Signed in as {user}</p>
-                  <button type="button" disabled={busy} onClick={()=>void safely(startPayPalCheckout)}
+                  <button type="button" disabled={true} onClick={()=>void safely(startPayPalCheckout)}
                     className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#0070ba] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#005ea6] disabled:opacity-50">
-                    Pay {"$"}{activeSelection.amountUsd} USD with PayPal
+                    PayPal checkout not yet enabled
                   </button>
                 </div>
               )}
@@ -285,7 +285,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
                 <h3 className="font-semibold">Step 1 · Sign in with your email</h3>
                 {user && <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-500">Verified</span>}
               </div>
-              <p className="text-xs text-muted-foreground">Link your email to receive your API key and credit balance across USDC and PayPal USD payments.</p>
+              <p className="text-xs text-muted-foreground">Link your email to manage API-key access and credit balance. Pack funding and PayPal checkout are currently gated.</p>
               {!user && <label className="block text-sm">Email ID<input type="email" autoComplete="email" placeholder="you@company.com" value={email} onChange={e=>setEmail(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-input bg-background px-3 py-2"/></label>}
               {!user?<div className="flex flex-wrap gap-2"><button type="button" disabled={busy} onClick={()=>void safely(startEmailVerification)}

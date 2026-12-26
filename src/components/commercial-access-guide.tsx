@@ -24,17 +24,17 @@ const ACCESS = [
     key: "packs",
     title: "Prepaid API access",
     subtitle: "USDC credit packs",
-    features: ["$15, $30, or $60 Risk Gate Packs", "Arc, Base, and Polygon mainnet checkout"],
+    features: ["$15, $30, or $60 one-time Risk Gate packs", "Pack USDC network support: Base, Polygon, and Arc (activation gated)"],
   },
 ] as const;
 
 export function CommercialAccessGuide() {
   const commerce = useAgentCommerceStatus();
   const x402Status = commerce.mode === "production"
-    ? "Mainnet payment service live"
+    ? "Provider configured; payment availability is request-specific"
     : commerce.mode === "checking"
       ? "Checking mainnet payment service"
-      : "Mainnet USDC access";
+      : "Production real-money settlement gated";
 
   return (
     <section aria-label="Choose how to access Geomacro" className="border-t border-border/60 bg-card/15">
@@ -87,7 +87,7 @@ export function CommercialAccessGuide() {
           ))}
         </div>
         <p className="mt-4 text-xs text-muted-foreground">
-          Direct pay-per-call needs no account: POST /api/v1/payments/usdc-risk-gate on Base (8453), Polygon PoS (137), or Arc (5042). Eligible deliveries cost $0.05 FOCUSED, $0.15 STANDARD, or $0.25 COMPLEX; insufficient evidence costs $0. Risk Gate is decision support only, with execution_authorized: false.
+          Direct x402 v2 payment-network support for POST /api/v1/payments/usdc-risk-gate is configured on Base (8453), Polygon PoS (137), Arc (5042), X Layer (196), and BNB Smart Chain (56). Production real-money activation remains gated. Eligible delivery prices are $0.05 FOCUSED, $0.15 STANDARD, or $0.25 COMPLEX; insufficient evidence costs $0. Risk Gate is decision support only, with execution_authorized: false.
           {" "}<Link to="/pricing" className="text-primary hover:underline">Compare packs and agent access</Link>.
         </p>
       </div>

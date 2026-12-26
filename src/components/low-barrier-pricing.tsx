@@ -22,7 +22,7 @@ export function LowBarrierPricing({
     name: `${initialPack.name} Risk Gate Pack`,
     amountUsd: initialPack.priceUsd,
     credits: initialPack.credits,
-    kind: "monthly_plan",
+    kind: "one_time_pack",
   });
   const selectProduct = (product: CheckoutSelection) => {
     setSelection(product);
@@ -31,14 +31,14 @@ export function LowBarrierPricing({
   };
 
   return (
-    <section aria-label="Monthly Risk Gate packs" data-pricing-version={GEOMACRO_LOW_BARRIER_VERSION} className="space-y-9">
+    <section aria-label="One-time Risk Gate packs" data-pricing-version={GEOMACRO_LOW_BARRIER_VERSION} className="space-y-9">
       <div className={activeView === "payment" ? "hidden" : ""}>
-        <p className="gm-eyebrow">Monthly Risk Gate Packs</p>
+        <p className="gm-eyebrow">One-Time Risk Gate Packs</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight">Choose a balance for your Risk Gate workload.</h2>
         <p className="mt-3 text-sm text-muted-foreground">
-          Each pack is a monthly purchase amount, not an expiring subscription. 1 credit = $0.01 USD;
+          Each pack is a one-time purchase, not a recurring subscription. Unused credits never expire. 1 credit = $0.01 USD;
           eligible Risk Gate deliveries cost 5 FOCUSED, 15 STANDARD, or 25 COMPLEX credits across all three categories.
-          Select a pack to pay with PayPal (international USD) or mainnet USDC.
+          Select a one-time pack to review the payment options. Pack funding and PayPal checkout are not yet enabled; see the payment-status notice before proceeding.
         </p>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {RISK_GATE_PACKS.map(pack => (
@@ -49,18 +49,18 @@ export function LowBarrierPricing({
               </div>
               <p className="mt-4">
                 <span className="text-3xl font-semibold">{"$"}{pack.priceUsd}</span>
-                <span className="text-sm text-muted-foreground"> USD / month</span>
+                <span className="text-sm text-muted-foreground"> USD one-time pack</span>
               </p>
               <p className="mt-2 font-medium">{pack.credits.toLocaleString("en-US")} credits</p>
               <p className="mt-2 text-xs text-muted-foreground">Up to {pack.basic} FOCUSED · {pack.standard} STANDARD · {pack.complex} COMPLEX calls</p>
               <ul className="mt-4 flex-1 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
-                <li>Unused credits never expire; your balance rolls over month to month.</li>
+                <li>Unused credits never expire.</li>
                 <li>Same Risk Gate access for GEOPOLITICS, MACRO_FX, and CRITICAL_MINERALS.</li>
               </ul>
               <button type="button"
                 onClick={() => selectProduct({
                   id:pack.id,name:`${pack.name} Risk Gate Pack`,amountUsd:pack.priceUsd,
-                  credits:pack.credits,kind:"monthly_plan",
+                  credits:pack.credits,kind:"one_time_pack",
                 })}
                 className={`mt-5 inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition ${"popular" in pack && pack.popular ? "bg-primary text-primary-foreground hover:bg-primary/90" : "border border-primary text-primary hover:bg-primary/5"}`}>
                 {selection.id === pack.id ? "Selected · View payment methods" : "Select pack & payment methods"}
@@ -72,7 +72,7 @@ export function LowBarrierPricing({
         <aside className="mt-9 rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:p-6" aria-label="Risk Gate recharge and agent fallback">
           <h3 className="text-base font-semibold">Keep your Risk Gate workflow ready</h3>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Agent integrations can use direct mainnet USDC pay-per-call for eligible $0.05 / $0.15 / $0.25 deliveries on Arc, Base, or Polygon.
+            Direct x402 v2 payment code supports Base (8453), Polygon (137), Arc (5042), X Layer (196), and BNB Smart Chain (56). Production real-money activation remains gated.
             Insufficient evidence costs $0. Risk Gate provides decision support only and never authorizes or submits customer transactions.
           </p>
         </aside>

@@ -59,13 +59,13 @@ export function CommercialHome() {
               </Button>
             </div>
             <p className="mt-4 text-xs font-medium text-foreground/90">
-              Start free (3 checks/day). Paid from $0.05/check via PayPal USD or 5-chain USDC.
+              Start free (3 checks/day). Five-chain x402 v2 network support is configured; production real-money settlement remains gated. PayPal Business USD checkout is not yet enabled.
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
-              Circle Alliance Partner · 1,195+ npm downloads · OpenSSF 7.4/10 · CSA STAR L1 · 5 EVM Chains
+              Circle Alliance Partner · 1,195+ npm downloads · OpenSSF 7.4/10 · Self-Assessed Cloud Trust (CAIQ v4.1.0) · 5 x402 v2 networks configured
             </p>
             <div className="mt-3 flex flex-wrap gap-4 text-xs">
-              <Link to="/blog" className="font-medium text-primary hover:underline">Daily Real Proof &amp; Comparison →</Link>
+              <Link to="/blog" className="font-medium text-primary hover:underline">Risk Gate Proof Snapshot &amp; Comparison →</Link>
               <Link to="/ecosystem" className="font-medium text-primary hover:underline">Verified Ecosystem →</Link>
             </div>
           </div>
@@ -110,7 +110,7 @@ export function CommercialHome() {
           </div>
           <div className="rounded-xl border border-border bg-card/50 p-5">
             <h3 className="text-base font-semibold">Pay only when you check</h3>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">From $0.05 per call via USDC (5 chains) or PayPal USD. No monthly lock-in. 3 free checks a day.</p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">Published per-call pricing starts at $0.05. Five x402 v2 payment networks are configured, but production real-money activation remains gated. 3 free checks a day.</p>
           </div>
         </div>
       </section>
@@ -217,7 +217,7 @@ export function CommercialHome() {
             <Link to="/pricing" className="gm-heading-link">The same intelligence. Structured for your workflow.</Link>
           </h2>
           <p className="mt-3 text-sm text-muted-foreground">
-            Prepaid Risk Gate packs and direct pay-per-call USDC access on Arc, Base, and Polygon are available on our pricing page. X Layer and BNB Smart Chain (USDT/USDC) are also live.
+            One-time pack payment support is configured for native USDC on Base, Polygon, and Arc. Direct x402 v2 network support also includes X Layer and BNB Smart Chain. Pack funding and production real-money x402 settlement remain gated.
           </p>
         </div>
         <Link to="/pricing" className="gm-text-link">

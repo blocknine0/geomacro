@@ -29,11 +29,11 @@ const FAQS = [
   },
   {
     q: "How do AI agents and companies pay?",
-    a: "Two ways: one-time credit packs (which never expire) via API keys, or automatic per-call USDC/USDT settlement using x402 v2 across 5 EVM chains (Base, Polygon, Arc, X Layer, and BNB Smart Chain).",
+    a: "The catalog offers one-time credit packs with unused credits that never expire. x402 v2 payment-network support is configured for Base, Polygon, Arc, X Layer, and BNB Smart Chain, but production real-money settlement remains gated. PayPal Business cross-border USD checkout is not yet enabled.",
   },
   {
     q: "Is GeoMacro verified and live today?",
-    a: "Yes. GeoMacro is a Circle Alliance Partner, listed on the Circle Agent Marketplace, has 880+ week-one npm installs on geomacro-risk-gate-mcp, and holds OpenSSF Scorecard 7.4/10 and CSA STAR Level 1.",
+    a: "Yes. GeoMacro has Circle Alliance and Circle Agent Marketplace listings, 880+ week-one npm installs on geomacro-risk-gate-mcp, and an OpenSSF Scorecard of 7.4/10. Its CSA STAR Level 1 record is a CAIQ v4.1.0 self-assessment listing, not an independent certification.",
   },
   {
     q: "Who runs GeoMacro, and are you open to partnerships or acquisition?",

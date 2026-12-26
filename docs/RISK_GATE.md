@@ -2,7 +2,7 @@
 
 ## Status
 
-Risk Gate is **live in production** at `https://geomacro.live` with 5-chain x402 v2 machine payments, metered API credit packs (`gmk_live`), and a 13-tool MCP server (`geomacro-risk-gate-mcp`).
+Risk Gate API and MCP endpoints are deployed at `https://geomacro.live` for approved workflows, including the public free explorer and controlled integrations. Five-chain x402 v2 payment-network support is implemented in code and discovery; production real-money settlement and prepaid-pack funding remain gated pending coordinated launch authorization.
 
 The current repository implements the commercial backend foundation for country and directional corridor pre-flight risk evaluation, including:
 
@@ -16,7 +16,7 @@ The current repository implements the commercial backend foundation for country 
 - immutable decision audit records;
 - caller-owned execution after an explicit customer-controlled decision.
 
-These capabilities run in live production for API and MCP consumers. They **must not** be represented as custody of user funds, autonomous transaction authorization, forced wallet-level blocking without partner integration, full physical-route logistics modelling, or independently audited financial/legal advice.
+The public API and MCP endpoints are deployed and live for approved and controlled workflows. This does not imply generally available paid production access, authorized real-money settlement, a general production SLA, custody of user funds, autonomous transaction authorization, forced wallet-level blocking without partner integration, full physical-route logistics modelling, or independently audited financial/legal advice.
 
 `execution_authorized` remains `false` at the Geomacro boundary. Geomacro supplies risk context and a bounded recommendation; the customer retains identity, permissions, policy, funds and control of any downstream execution.
 
@@ -275,7 +275,7 @@ Key controls include:
 
 Legacy country request compatibility is retained while subject-aware requests provide the forward interface.
 
-The API is **live** for production API and MCP integrations. Authentication, rate limiting, and signed responses remain subject to the published commercial terms and do not imply an unnegotiated custom enterprise SLA.
+The API and MCP endpoints are deployed for approved integrations. Production entitlements and real-money settlement remain subject to the coordinated launch gates; authentication, rate limiting, and signed responses do not imply general availability or an unnegotiated custom enterprise SLA.
 
 ## Audit trail
 
@@ -342,11 +342,11 @@ Customer identity + permissions + policy
 Customer-controlled action
 ```
 
-x402 v2 machine payments are live as a commercial rail alongside metered API credit packs (`gmk_live`), while remaining cleanly decoupled from the core risk methodology:
+The x402 v2 payment contract and network support are implemented as an optional commercial rail, decoupled from the core risk methodology. Configured network support does not authorize real-money payment; production settlement remains disabled until coordinated launch gates and explicit owner authorization are satisfied:
 
-- **Per-request x402 v2 (USDC):** `$0.05` `FOCUSED` / `$0.15` `STANDARD` / `$0.25` `COMPLEX` across Base, Polygon, Arc, X Layer, and BNB Smart Chain (`$0` charge on `insufficient_evidence`).
-- **Metered API Credit Packs:** `5` / `15` / `25` credits per tier via `$15` / `$30` / `$60` packs (`$30` pack = `4,000` credits).
-- **Recommended B2B Payer Model (zero end-user checkout friction):**
+- **Per-request x402 v2 network support (USDC):** Base (`eip155:8453`), Polygon (`eip155:137`), Arc (`eip155:5042`), X Layer (`eip155:196`), and BNB Smart Chain (`eip155:56`). Published conditional pilot prices are `$0.05` `FOCUSED` / `$0.15` `STANDARD` / `$0.25` `COMPLEX`; `insufficient_evidence` is non-chargeable.
+- **One-time API Credit Packs:** `$15` / `$30` / `$60` catalog options. Unused credits never expire. Pack USDC network support is Base, Polygon, and Arc; real-money pack funding remains gated pending launch authorization.
+- **Recommended B2B Integration Patterns (subject to payment activation):**
   1. **DApps / Payment Apps / Payroll Platforms:** Backend calls GeoMacro using a prepaid `gmk_live` credit pack or server-side x402 v2 auto-pay; end users see the risk insight without a per-transaction payment popup.
   2. **DAO / Treasury Teams (e.g., Safe Apps):** Organization connects one prepaid `gmk_live` key once; proposal checks draw from the shared credit balance.
   3. **AI Agent Wallets:** Agents pay per request programmatically via x402 v2 over HTTP or MCP (`geomacro-risk-gate-mcp`).
@@ -437,10 +437,10 @@ Source rights must be evaluated **before** paid delivery. Payment or access mech
 
 ## Production security posture & ongoing expansion gates
 
-Independent public verification currently in place:
+Public security and trust records currently in place:
 
 - **OpenSSF Scorecard:** `7.4/10` (`10/10` Vulnerabilities, SAST, Fuzzing, Dangerous-Workflow)
-- **CSA STAR Level 1:** CAIQ v4.1.0 **Listed** (`2026-12-14`)
+- **Self-Assessed Cloud Trust (CAIQ v4.1.0):** CSA STAR Level 1 self-assessment **Listed** (`2026-12-14`); this is not an independent certification.
 - **NVIDIA SkillSpector v2.14.0:** `risk_score: 0` / `max_risk_score: 0` across 3 Official MCP Registry entries
 - **Non-custodial boundary:** `execution_authorized` remains `false`; Geomacro never holds private keys or signing authority.
 

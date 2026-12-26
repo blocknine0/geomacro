@@ -3,7 +3,7 @@ import { EditorialPage } from "@/components/editorial-page";
 
 const TITLE = "Terms & Conditions | Geomacro";
 const DESCRIPTION =
-  "Terms and Conditions for GeoMacro Global Risk Gate API, MCP, and Monthly Credit Packs, operated by Pallab Das.";
+  "Terms and Conditions for GeoMacro Global Risk Gate API, MCP, and one-time credit packs, operated by Pallab Das.";
 const URL = "https://geomacro.live/terms";
 
 export const Route = createFileRoute("/terms")({
@@ -37,7 +37,7 @@ function TermsPage() {
         },
         {
           title: "2. Pricing, Credits & Checkout",
-          text: "Pay-per-call x402 v2 rates are $0.05 (FOCUSED), $0.15 (STANDARD), and $0.25 (COMPLEX), with $0 charged on INSUFFICIENT_EVIDENCE. Monthly Credit Packs ($15 for 1,800 credits, $30 for 4,000 credits, $60 for 9,000 credits) are billed at 1 credit = $0.01 USD. Card and fiat checkouts may be processed by our authorized Merchant of Record (Paddle) or direct USDC settlement.",
+          text: "Published x402 v2 pilot rates are $0.05 (FOCUSED), $0.15 (STANDARD), and $0.25 (COMPLEX), with INSUFFICIENT_EVIDENCE non-chargeable. The one-time credit-pack catalog is $15 for 1,800 credits, $30 for 4,000 credits, and $60 for 9,000 credits at 1 credit = $0.01 USD; unused credits never expire. Payment methods are subject to the activation status displayed on /pricing. Production real-money checkout remains gated until explicitly authorized.",
         },
         {
           title: "3. Intellectual Property & Restrictions",
@@ -50,7 +50,7 @@ function TermsPage() {
           label: "Contact operator (contact@geomacro.live)",
         },
       ]}
-      note={"Last updated: December 5, 2026. Operator: Pallab Das (Geomacro)."}
+      note={"Last updated: December 26, 2026. Operator: Pallab Das (Geomacro)."}
     />
   );
 }
