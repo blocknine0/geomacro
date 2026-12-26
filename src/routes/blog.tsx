@@ -140,7 +140,6 @@ function BlogPage() {
           }
           if (picked.length >= 6) break;
         }
-        }
         if (picked.length > 0) setCards(picked);
       })
       .catch(() => {});
