@@ -2237,5 +2237,39 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_public_consistency_audit_20261226": {
+    "approval": "Founder explicitly authorized the public payment, pricing, trust, and proof-snapshot consistency corrections on 2026-12-26.",
+    "purpose": "Approve only the exact public presentation blobs changed for this consistency audit. Keep the website lock active, preserve the frozen Global Risk presentation, and do not authorize payment acceptance or claim a live deployment.",
+    "approved_source_commit": "2d03204c1f6f885b8716dcb047336d84118c72df",
+    "approved_paths": [
+      "src/routes/ecosystem.tsx",
+      "src/routes/pricing.tsx",
+      "src/components/low-barrier-pricing.tsx",
+      "src/components/api-keys-notice.tsx",
+      "src/components/commercial-access-guide.tsx",
+      "src/components/dual-rail-checkout.tsx",
+      "public/.well-known/agent.json",
+      "src/routes/blog.tsx",
+      "src/components/home/commercial-home.tsx",
+      "src/routes/faq.tsx",
+      "src/routes/about.tsx",
+      "src/routes/security.tsx",
+      "src/components/sections/roadmap-section.tsx",
+      "src/routes/docs.tsx",
+      "src/routes/risk-gate.tsx",
+      "src/components/category-api-pricing.tsx",
+      "public/llms.txt",
+      "public/llms-full.txt",
+      "src/routes/terms.tsx",
+      "src/routes/refund.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true,
+    "funds_authorized": false,
+    "payment_authorized": false,
+    "published_deployment_claimed": false,
+    "pending_exact_sha_live_deployment_acceptance": true
   }
 }
