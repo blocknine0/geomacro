@@ -32,12 +32,16 @@ test("RSS PR probe covers the eight requested source repairs across all three ca
 });
 
 test("PR live probes use no secrets, no durable D1 writer, and no payment route", () => {
-  assert.ok(workflow.includes("RSS_LIVE_CYCLE_TRANSPORT: read_only_probe"));
-  assert.ok(workflow.includes("contents: read"));
-  assert.ok(!workflow.includes("GEOMACRO_COMMERCE_LEDGER_TOKEN:"));
-  assert.ok(workflow.includes("database_writes == 0"));
-  assert.ok(workflow.includes("d1_exact_readback_performed == false"));
-  assert.ok(workflow.includes("payment_performed == false"));
+  const start = workflow.indexOf("  read-only-live-source-probe:");
+  const end = workflow.indexOf("  ingest:", start);
+  assert.ok(start >= 0 && end > start);
+  const probe = workflow.slice(start, end);
+  assert.ok(probe.includes("RSS_LIVE_CYCLE_TRANSPORT: read_only_probe"));
+  assert.ok(probe.includes("contents: read"));
+  assert.ok(!probe.includes("GEOMACRO_COMMERCE_LEDGER_TOKEN:"));
+  assert.ok(probe.includes("database_writes == 0"));
+  assert.ok(probe.includes("d1_exact_readback_performed == false"));
+  assert.ok(probe.includes("payment_performed == false"));
 });
 
 test("protected D1 ingest remains main-only and uses the existing canonical credential", () => {
