@@ -104,13 +104,24 @@ function verifyWorkerSources(stdout, allowPartial = false, allowAllMissing = fal
           const transport = ["rss", "official_page_fallback"].includes(event.transport) ? event.transport : "unknown";
           const parserMode = ["rss", "rss_lenient", "official_page_fallback"].includes(event.parser_mode)
             ? event.parser_mode : "unknown";
-          sourcePoll.set(sourceId, {
+          const candidate = {
             entries_seen: bounded(event.entries_seen),
             new_items: bounded(event.new_items),
             native_publication_enriched: bounded(event.native_publication_enriched_count),
             parser_mode: parserMode,
             transport,
-          });
+            up_to_date: event.up_to_date === true,
+          };
+          const previous = sourcePoll.get(sourceId);
+          // A later retry may receive 304 after an earlier successful fetch.
+          // Retain the actual fetch/parser counts instead of the empty 304.
+          if (
+            !previous ||
+            (previous.parser_mode === "unknown" && candidate.parser_mode !== "unknown") ||
+            ((candidate.entries_seen ?? 0) > (previous.entries_seen ?? 0))
+          ) {
+            sourcePoll.set(sourceId, candidate);
+          }
           sourceErrors.delete(sourceId);
         }
       }
