@@ -192,11 +192,28 @@ class GovernedSourceRegistryTests(unittest.TestCase):
         self.assertEqual(source["fallback_url"], "https://www.bis.org/media/news")
         self.assertEqual(source["fallback_link_prefix"], "/media-releases/")
 
-    def test_eu_official_rss_fallback_does_not_fabricate_date(self):
+    def test_eu_official_rss_uses_article_date_enrichment_and_not_last_review(self):
         source = self.sources["eu_council_press_rss"]
         self.assertEqual(source["retry_attempts"], 3)
-        self.assertIn("consilium.europa.eu", source["fallback_url"])
+        self.assertIn("consilium.europa.eu", source["url"])
+        self.assertIn("/en/press/press-releases/", source["fallback_url"])
         self.assertEqual(source["fallback_link_prefix"], "/en/press/press-releases/")
+
+    def test_pib_and_mining_recovery_paths_are_same_publisher(self):
+        pib = self.sources["india_pib_licensed_minerals_rss"]
+        self.assertEqual(pib["alternate_feed_url"], "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1")
+        self.assertEqual(pib["fallback_url"], "https://www.pib.gov.in/AllRelease.aspx?lang=1&reg=1")
+        self.assertEqual(pib["fallback_link_prefix"], "PressRelease")
+        mining = self.sources["mining_com_critical_minerals_rss"]
+        self.assertEqual(mining["alternate_feed_url"], "https://mining.com/feed/")
+        self.assertEqual(mining["fallback_url"], "https://www.mining.com/")
+        self.assertTrue(mining["fallback_container_only"])
+
+    def test_xinhua_retires_frozen_2017_feed_in_favour_of_official_dated_current_list(self):
+        source = self.sources["xinhua_english_china_rss"]
+        self.assertEqual(source["max_entry_age_hours"], 24)
+        self.assertEqual(source["fallback_url"], "https://www.xinhuanet.com/english/list/china-chinaworld.htm")
+        self.assertEqual(source["fallback_link_prefix"], "/english/")
 
 
 if __name__ == "__main__":
