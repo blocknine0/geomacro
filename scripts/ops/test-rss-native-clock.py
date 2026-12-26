@@ -204,10 +204,14 @@ class GovernedSourceRegistryTests(unittest.TestCase):
         self.assertEqual(pib["alternate_feed_url"], "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1")
         self.assertEqual(pib["fallback_url"], "https://www.pib.gov.in/AllRelease.aspx?lang=1&reg=1")
         self.assertEqual(pib["fallback_link_prefix"], "PressRelease")
+        self.assertTrue(pib["fallback_container_only"])
         mining = self.sources["mining_com_critical_minerals_rss"]
         self.assertEqual(mining["alternate_feed_url"], "https://mining.com/feed/")
         self.assertEqual(mining["fallback_url"], "https://www.mining.com/")
         self.assertTrue(mining["fallback_container_only"])
+        self.assertTrue(mining["fallback_heading_only"])
+        xinhua = self.sources["xinhua_english_china_rss"]
+        self.assertTrue(xinhua["fallback_container_only"])
 
     def test_xinhua_retires_frozen_2017_feed_in_favour_of_official_dated_current_list(self):
         source = self.sources["xinhua_english_china_rss"]
