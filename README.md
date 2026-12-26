@@ -51,7 +51,7 @@ Compatible with **Claude, Cursor, VS Code, and Cline**:
 The payment code and discovery manifests configure five networks: **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, **Arc (`eip155:5042`)**, **X Layer (`eip155:196`)**, and **BNB Smart Chain (`eip155:56`)**. Production real-money settlement remains gated pending coordinated authorization. Published pilot prices are `$0.05` FOCUSED / `$0.15` STANDARD / `$0.25` COMPLEX:
 
 ```bash
-curl -sS "https://geomacro.live/api/v1/payments/networks"
+curl -sS "https://geomacro.live/openapi-x402.json"
 ```
 
 ### 3. Verify Ed25519 Signed Receipts
