@@ -549,6 +549,10 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         # articles are NOT commercially licensed by RSS availability.
         "source_id": "mining_com_critical_minerals_rss",
         "name": "MINING.com industry RSS (minerals-filtered)",
+        # Repeated 403 from feed, same-publisher alias and official homepage on
+        # hosted runners. Pause polling until the publisher allows runner egress.
+        "enabled": False,
+        "disabled_reason": "HTTP_403_ACCESS_DENIED_REQUIRES_PUBLISHER_ALLOWLIST",
         "url": "https://www.mining.com/feed/",
         "event_type": "CRITICAL_MINERALS_INDUSTRY_REPORT",
         "source_reliability": 65.0,
@@ -655,6 +659,10 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         # attribution and third-party exceptions. This is NOT Telegram data.
         "source_id": "india_pib_licensed_minerals_rss",
         "name": "India PIB Official Critical Minerals Releases (free-reuse)",
+        # Repeated 403 from official RSS, www alias and All Releases page on
+        # hosted runners. Pause polling until PIB permits runner egress.
+        "enabled": False,
+        "disabled_reason": "HTTP_403_ACCESS_DENIED_REQUIRES_PUBLISHER_ALLOWLIST",
         "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
         "event_type": "CRITICAL_MINERALS_INDIA_OFFICIAL_RELEASE",
         "country_iso3": "IND",
@@ -888,6 +896,12 @@ def parse_rss_feeds() -> list[dict[str, Any]]:
                 min(100.0, float(item.get("source_reliability", 50.0))),
             ),
         }
+        if item.get("enabled") is False:
+            feed["enabled"] = False
+            reason = str(item.get("disabled_reason", "SOURCE_DISABLED")).strip()
+            feed["disabled_reason"] = (
+                reason if re.fullmatch(r"[A-Z0-9_]{3,80}", reason) else "SOURCE_DISABLED"
+            )
 
         timeout_seconds = item.get("timeout_seconds")
         priority_keywords = item.get("priority_keywords")
@@ -2321,6 +2335,21 @@ async def run_rss() -> None:
 
     async def process_one_feed(feed: dict[str, Any]) -> str | None:
         source_id = str(feed["source_id"])
+        if feed.get("enabled") is False:
+            reason = str(feed.get("disabled_reason", "SOURCE_DISABLED"))
+            if not re.fullmatch(r"[A-Z0-9_]{3,80}", reason):
+                reason = "SOURCE_DISABLED"
+            print(
+                json.dumps({
+                    "kind": "rss_source_quarantined",
+                    "source_id": source_id,
+                    "ok": True,
+                    "quarantined": True,
+                    "error_code": reason,
+                }),
+                flush=True,
+            )
+            return None
         try:
             await process_feed(feed, state)
             failure_count[source_id] = 0
