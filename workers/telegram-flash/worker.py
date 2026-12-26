@@ -118,7 +118,7 @@ def native_list_publication_date(raw: str) -> str | None:
         return None
     text = " ".join(raw.split())
     patterns = (
-        r"\b(20\d{2})-(\d{2})-(\d{2})(?:\s+\d{2}:\d{2}:\d{2})?\b",
+        r"\b(20\d{2})-(\d{2})-(\d{2})(?:(?:T|\s+)\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?\b",
         r"\bPosted\s+on\s*:\s*(\d{1,2})\s+"
         r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(20\d{2})\b",
         r"\bMedia\s+release\s+(\d{1,2})\s+"
