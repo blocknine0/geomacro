@@ -121,6 +121,8 @@ def native_list_publication_date(raw: str) -> str | None:
         r"\b(20\d{2})-(\d{2})-(\d{2})(?:(?:T|\s+)\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?\b",
         r"\bPosted\s+on\s*:\s*(\d{1,2})\s+"
         r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(20\d{2})\b",
+        r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+"
+        r"(\d{1,2}),?\s+(20\d{2})\b",
         r"\bMedia\s+release\s+(\d{1,2})\s+"
         r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(20\d{2})\b",
     )
@@ -131,13 +133,21 @@ def native_list_publication_date(raw: str) -> str | None:
         try:
             if index == 0:
                 year, month, day = map(int, match.groups())
-            else:
+            elif index == 1:
                 day = int(match.group(1))
                 month = {
                     "jan": 1, "feb": 2, "mar": 3, "apr": 4,
                     "may": 5, "jun": 6, "jul": 7, "aug": 8,
                     "sep": 9, "oct": 10, "nov": 11, "dec": 12,
                 }[match.group(2).lower()]
+                year = int(match.group(3))
+            else:
+                month = {
+                    "january": 1, "february": 2, "march": 3, "april": 4,
+                    "may": 5, "june": 6, "july": 7, "august": 8,
+                    "september": 9, "october": 10, "november": 11, "december": 12,
+                }[match.group(1).lower()]
+                day = int(match.group(2))
                 year = int(match.group(3))
             return datetime(year, month, day).date().isoformat()
         except (TypeError, ValueError, OverflowError):
@@ -575,11 +585,19 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         "url": "https://www.usgs.gov/news/minerals/feed",
         "event_type": "CRITICAL_MINERALS_BREAKING",
         "source_reliability": 90.0,
+        "max_entry_age_hours": 72,
         "timeout_seconds": 25,
         "retry_attempts": 3,
         "retry_backoff_seconds": 2,
-        "fallback_url": "https://www.usgs.gov/programs/mineral-resources-program/news",
-        "fallback_link_prefix": "/programs/mineral-resources-program/news/",
+        # Official USGS State News Releases listing; fallback articles stay in
+        # the critical-minerals lane only when their titles pass this filter.
+        "fallback_url": "https://www.usgs.gov/news/news-releases/state-news-releases?page=0",
+        "fallback_link_prefix": "/news/state-news-release/",
+        "fallback_container_only": True,
+        "required_title_keywords": [
+            "mineral", "minerals", "rare earth", "lithium", "cobalt",
+            "graphite", "critical mineral", "mineral deposits",
+        ],
     },
     {
         # UK Crown-copyright official releases, normally reusable under OGL v3
