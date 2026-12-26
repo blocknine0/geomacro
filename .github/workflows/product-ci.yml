@@ -30,6 +30,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Verify RSS source recovery, native clocks, and first-party fallbacks (offline)
+        run: |
+          python3 -m py_compile workers/telegram-flash/worker.py
+          python3 scripts/ops/test-newspage-parser.py
+          python3 scripts/ops/test-govuk-atom-native-published.py
+          python3 scripts/ops/test-eu-council-native-published.py
+          python3 scripts/ops/test-rss-native-clock.py
+
       - name: Verify permanent workflow inventory and frozen Predge definitions
         run: node scripts/ops/verify-github-workflow-inventory.mjs
 
