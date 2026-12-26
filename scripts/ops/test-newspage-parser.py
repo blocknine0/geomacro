@@ -1,14 +1,22 @@
 import ast
+import re
 import unittest
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
 
 WORKER_PATH = Path(__file__).resolve().parents[2] / "workers" / "telegram-flash" / "worker.py"
 tree = ast.parse(WORKER_PATH.read_text(encoding="utf-8"), filename=str(WORKER_PATH))
-node = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "NewsPageParser")
-ns: dict[str, Any] = {"Any": Any, "urljoin": urljoin}
-exec(compile(ast.Module(body=[node], type_ignores=[]), str(WORKER_PATH), "exec"), ns)
+nodes = [
+    n for n in tree.body
+    if (isinstance(n, ast.ClassDef) and n.name == "NewsPageParser")
+    or (isinstance(n, ast.FunctionDef) and n.name == "native_list_publication_date")
+]
+if len(nodes) != 2:
+    raise AssertionError("DATED_NEWS_PAGE_PARSER_CONTRACT_MISSING")
+ns: dict[str, Any] = {"Any": Any, "urljoin": urljoin, "re": re, "datetime": datetime}
+exec(compile(ast.Module(body=nodes, type_ignores=[]), str(WORKER_PATH), "exec"), ns)
 NewsPageParser = ns["NewsPageParser"]
 
 
@@ -24,6 +32,49 @@ class NewsPageParserTests(unittest.TestCase):
         self.assertEqual(len(entries), 1)
         self.assertEqual(entries[0]["link"], "https://www.bis.org/press/r261224a.htm")
         self.assertEqual(entries[0]["title"], "BIS report <Q4> & liquidity review")
+
+    def test_pib_all_releases_extracts_issuer_posted_day(self):
+        html = b"""
+        <ul>
+          <li><a href="/PressReleasePage.aspx?PRID=2353789">Expanding Domestic Processing of Critical Minerals</a>
+          Posted On: 26 DEC 2026 11:30AM</li>
+        </ul>
+        """
+        entries = NewsPageParser("PressReleasePage.aspx", "https://www.pib.gov.in/").feed(html)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["published"], "2026-12-26")
+        self.assertNotIn("published_parsed", entries[0])
+
+    def test_xinhua_current_china_list_extracts_native_day_without_fake_timezone(self):
+        html = b"""
+        <ul>
+          <li><a href="/english/20261226/e7d654e3865a4bfea4a1c02cd87ebd45/c.html">
+          China recovers remaining volume of ancient silk manuscripts from U.S.</a>2026-12-26 14:32:30</li>
+        </ul>
+        """
+        entries = NewsPageParser("/english/", "https://www.xinhuanet.com/").feed(html)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["published"], "2026-12-26")
+        self.assertNotIn("published_parsed", entries[0])
+
+    def test_container_only_fallback_ignores_navigation_and_requires_article_card(self):
+        html = b"""
+        <nav><a href="/latest">Latest navigation</a></nav>
+        <article>
+          <a href="/story/critical-minerals">Critical minerals update</a>
+          <time class="entry-date published" datetime="2026-12-26T09:00:00+00:00"></time>
+        </article>
+        """
+        entries = NewsPageParser("/", "https://www.mining.com/", container_only=True).feed(html)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["title"], "Critical minerals update")
+        self.assertEqual(entries[0]["published"], "2026-12-26")
+
+    def test_page_list_without_issuer_date_stays_undated(self):
+        html = b'<ul><li><a href="/story/1">Undated original</a></li></ul>'
+        entries = NewsPageParser("/story/", "https://www.example.gov/").feed(html)
+        self.assertEqual(len(entries), 1)
+        self.assertNotIn("published", entries[0])
 
 
 if __name__ == "__main__":
