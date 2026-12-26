@@ -111,7 +111,7 @@ function PricingPage() {
               ))}
             </div>
             <p className="mt-6 rounded-lg bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">
-              Pay with native USDC/USDT/USDt0 on Base, Polygon, Arc, X Layer, or BNB Smart Chain. International USD checkout via PayPal Business is being activated.
+              Pack checkout is configured for native USDC on Base (8453), Polygon PoS (137), and Arc (5042). Direct x402 v2 payment code supports Base (8453), Polygon PoS (137), Arc (5042), X Layer (196), and BNB Smart Chain (56); production real-money activation remains gated. PayPal Business cross-border USD checkout is not yet enabled; India domestic payments are not supported by PayPal.
             </p>
           </div>
         </div>

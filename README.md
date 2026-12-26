@@ -12,7 +12,7 @@ GeoMacro gives autonomous agents, algo-trading bots, and cross-border payment pi
 
 https://github.com/user-attachments/assets/22329b44-f9bf-4cbc-be6a-f3cd32d464e4
 
-Real live capture of GeoMacro homepage, Risk Gate verdict (`DELIVERED`, `Ed25519` signed), [Pre-Action Guard](https://guard.geomacro.live) health proof, `HTTP 402` x402 payment header, and checkout rails (PayPal, crypto/x402, prepaid packs where unused credits never expire).
+Real live capture of the GeoMacro homepage, an Ed25519-signed Risk Gate verdict, and [Pre-Action Guard](https://guard.geomacro.live) health proof. UI checkout and x402 payment-network examples are demonstrations of configured paths; production real-money settlement and pack funding remain gated pending explicit authorization.
 
 ## High-Level Architecture
 
@@ -20,7 +20,7 @@ Real live capture of GeoMacro homepage, Risk Gate verdict (`DELIVERED`, `Ed25519
 flowchart LR
   A[AI Agents, Traders & Treasury Systems] -->|MCP / OpenAPI / llms.txt| B[GeoMacro Discovery Layer]
   B -->|Free Interactive Check| C[Risk Gate Explorer]
-  B -->|x402 v2 USDC: Base / Polygon / Arc / X Layer / BSC| D[GeoMacro Risk Gate API]
+  B -->|x402 v2 configured networks: Base / Polygon / Arc / X Layer / BSC| D[GeoMacro Risk Gate API]
   D -->|Ed25519-Signed Verdict| E[CONTINUE / REDUCE_LIMIT / REQUIRE_APPROVAL / PAUSE]
   E -->|execution_authorized = false| F[Customer Policy & Execution]
 ```
@@ -47,11 +47,11 @@ Compatible with **Claude, Cursor, VS Code, and Cline**:
 }
 ```
 
-### 2. Call the x402 v2 USDC Risk Gate
-Pay per call in USDC (`$0.05` FOCUSED / `$0.15` STANDARD / `$0.25` COMPLEX) across **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, **Arc (`eip155:5042`)**, **X Layer (`eip155:196`)**, and **BNB Smart Chain (`eip155:56`)**:
+### 2. Inspect x402 v2 payment-network support (settlement gated)
+The payment code and discovery manifests configure five networks: **Base (`eip155:8453`)**, **Polygon (`eip155:137`)**, **Arc (`eip155:5042`)**, **X Layer (`eip155:196`)**, and **BNB Smart Chain (`eip155:56`)**. Production real-money settlement remains gated pending coordinated authorization. Published pilot prices are `$0.05` FOCUSED / `$0.15` STANDARD / `$0.25` COMPLEX:
 
 ```bash
-curl -sS "https://geomacro.live/api/v1/payments/usdc-risk-gate?country=IND&category=GEOPOLITICS&tier=FOCUSED&network=base"
+curl -sS "https://geomacro.live/api/v1/payments/networks"
 ```
 
 ### 3. Verify Ed25519 Signed Receipts
@@ -68,11 +68,11 @@ curl -sS "https://geomacro.live/v1/risk-stream/commercial-public-key"
 
 ---
 
-## Pricing & Custom Enterprise Monthly Packs
+## Pricing & One-Time Credit Packs
 
 * **Free Public Explorer:** Test live country and corridor checks at [geomacro.live/risk-gate](https://geomacro.live/risk-gate).
-* **Pay-Per-Call (x402 v2 USDC):** `$0.05` FOCUSED · `$0.15` STANDARD · `$0.25` COMPLEX (`$0` on insufficient evidence).
-* **Prepaid Team Packs:** `$15` / `$30` / `$60` at [geomacro.live/pricing](https://geomacro.live/pricing).
+* **x402 v2:** Five payment networks are configured; production real-money settlement remains gated. Published pilot prices are `$0.05` FOCUSED · `$0.15` STANDARD · `$0.25` COMPLEX (`$0` on insufficient evidence).
+* **One-Time Team Packs:** `$15` / `$30` / `$60`; unused credits never expire. Pack funding remains gated. See [geomacro.live/pricing](https://geomacro.live/pricing).
 * **Custom Monthly Packs:** Need specific target countries, domains, or custom update cadence? Email **contact@geomacro.live** to design a monthly pack tailored to your workflow.
 
 ---

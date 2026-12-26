@@ -60,7 +60,7 @@ describe("Geomacro Finds commercial homepage presentation", () => {
     expect(home).toContain("Explore Risk Gate");
     expect(home).toContain("Follow the risks that affect your work.");
     expect(home).not.toContain("Not another raw-data feed.");
-    expect(home).toContain("Prepaid Risk Gate packs and direct pay-per-call USDC access on Arc, Base, and Polygon are available on our pricing page.");
+    expect(home).toContain("One-time pack payment support is configured for native USDC on Base, Polygon, and Arc. Direct x402 v2 network support also includes X Layer and BNB Smart Chain. Pack funding and production real-money x402 settlement remain gated.");
     expect(home).not.toContain("Monthly plans from $9");
   });
 

@@ -4,23 +4,23 @@
 
 ## Canonical Endpoints
 - Website: https://geomacro.live/
-- Paid Risk Gate (x402 v2 USDC): POST https://geomacro.live/api/v1/payments/usdc-risk-gate
+- x402 v2 Risk Gate endpoint: POST https://geomacro.live/api/v1/payments/usdc-risk-gate (five-chain network support is configured; production real-money settlement remains gated)
 - MCP Server (Remote HTTP): https://geomacro.live/api/mcp
 - MCP Package (npm / Glama): geomacro-risk-gate-mcp
 - Risk Gate Explorer: https://geomacro.live/risk-gate
 - Pre-Action Guard: https://geomacro.live/pre-action-guard (POST https://guard.geomacro.live/api/v1/pre-action-guard; 25/25 live signals; Ed25519 signed; $0.05/$0.15/$0.25 unified credit parity)
 - Store & API Pricing: https://geomacro.live/pricing
-- Daily Verifiable Proof Blog: https://geomacro.live/blog
+- Risk Gate Proof Snapshot: https://geomacro.live/blog
 - Public Agent Card: https://geomacro.live/.well-known/agent.json
 
-## Paid Risk Gate Tiers (x402 v2 USDC)
+## Published x402 v2 Pilot Tiers (USDC; Settlement Gated)
 Single endpoint supporting all 3 categories: GEOPOLITICS, MACRO_FX, CRITICAL_MINERALS.
 - FOCUSED (alias BASIC) : $0.05 USDC (50000 atomic): action_posture, risk_score_0_100, confidence, primary_driver, freshness_minutes, why, ed25519_signature, execution_authorized=false.
 - STANDARD : $0.15 USDC (150000 atomic): All FOCUSED fields + risk_score_breakdown, 2-4 key_drivers, affected_fx_or_corridor, recommended_exposure_multiplier, news_risk_surcharge_bps, change_since_last, playbook.
 - COMPLEX : $0.25 USDC (250000 atomic): All STANDARD fields + corridor_matrix, evidence_summary, escalation_thresholds, executive_playbook, counterfactual, domain_compliance, transit/lead-time delay days, change_attribution.
 - Insufficient evidence policy: $0 charged when evidence is insufficient.
 
-## Accepted Networks (USDC)
+## Configured x402 v2 Networks (USDC; Production Settlement Gated)
 - Base Mainnet (eip155:8453)
 - Polygon Mainnet (eip155:137)
 - Arc Mainnet (eip155:5042)
@@ -28,8 +28,11 @@ Single endpoint supporting all 3 categories: GEOPOLITICS, MACRO_FX, CRITICAL_MIN
 - BNB Smart Chain (eip155:56)
 - Pay-to Recipient: 0x95ba71d21c41bda8bba9533f96d25f793e4137b5
 
-## Monthly Prepaid Credit Packs (Human Prepaid)
+## One-Time Credit Packs (Funding Activation Gated)
 - Starter: $15 (1,800 credits, +20%)
-- Growth: $30 (4,000 credits, +33%, 25% renew rollover)
-- Scale: $60 (9,000 credits, +50%, 25% renew rollover)
+- Growth: $30 (4,000 credits, +33%)
+- Scale: $60 (9,000 credits, +50%)
+- Unused credits never expire.
+- Pack USDC network support: Base (eip155:8453), Polygon (eip155:137), and Arc (eip155:5042); pack funding remains gated.
+- PayPal Business cross-border USD checkout is not yet enabled; India domestic payments are not supported by PayPal.
 - Purchase: https://geomacro.live/pricing

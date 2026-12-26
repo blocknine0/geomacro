@@ -182,15 +182,15 @@ export const AUTH_MD_CONTENT = [
   "",
   "## Agent Registration",
   "",
-  "- **Permissionless x402 Access (No Registration Required)**: AI agents can register identity optionally on-chain via ERC-8004 (Base Identity Registry `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`, GeoMacro Agent ID `1233018`) or call endpoints immediately with zero account signup.",
+  "- **Agent discovery:** Public API/MCP discovery does not require registration. Five x402 v2 payment networks are configured, but production real-money settlement remains gated pending explicit launch authorization. ERC-8004 identity registration is optional and separate from payment authorization.",
   "- **No OAuth / CAPTCHA / Password Flow**: Agents do not need to create user accounts or complete browser forms to register or sign in.",
-  "- **Enterprise / Monthly Pack Registration**: Organizations requesting pre-paid monthly packs (`$15`, `$30`, `$60`) can register via `https://geomacro.live/pricing` or `support@geomacro.live`.",
+  "- **One-Time Credit Packs:** Organizations can review the `$15`, `$30`, and `$60` one-time pack catalog at `https://geomacro.live/pricing`. Unused credits never expire; pack funding remains gated until launch authorization.",
   "",
-  "## Sign In & Credentials (x402 Payment Settlement)",
+  "## x402 v2 Network Support (Production Settlement Gated)",
   "",
-  "1. Send an unauthenticated request to `GET https://geomacro.live/api/v1/payments/usdc-risk-gate` (Base `eip155:8453`, Polygon `eip155:137`, Arc `eip155:5042`) or `GET https://geomacro.live/api/v1/payments/xlayer-risk-gate` (X Layer `eip155:196`).",
-  "2. Receive `HTTP 402 Payment Required` with supported assets (`USDC`, `USDt0`) and exact price.",
-  "3. Sign the x402 authorization credential and retry with `PAYMENT-SIGNATURE` / `X-PAYMENT` to receive the Ed25519-signed GeoMacro Risk Object (GRO).",
+  "1. Consult `https://geomacro.live/openapi-x402.json` and `https://geomacro.live/api/v1/payments/networks` for the configured networks: Base `eip155:8453`, Polygon `eip155:137`, Arc `eip155:5042`, X Layer `eip155:196`, and BNB Smart Chain `eip155:56`.",
+  "2. The x402 v2 payment contract and network support are implemented; production real-money settlement remains disabled pending coordinated launch authorization.",
+  "3. Do not submit a real payment or assume a payable challenge is available until the production payment gates are explicitly authorized.",
   "",
   "## Scopes & Pricing Tiers",
   "",
@@ -226,15 +226,15 @@ export function maybeServeAuthMd(request: Request): Response | null {
 export const GEOMACRO_SKILL_MD = [
   "---",
   "name: geomacro-risk-gate",
-  "description: Query signed geopolitical, macroeconomic/FX, and critical-minerals pre-execution risk gates via x402 pay-per-call USDC/USDt0 settlement.",
+  "description: Query Geomacro geopolitical, macroeconomic/FX, and critical-minerals Risk Gate context. x402 v2 network support is configured on five EVM networks; production settlement remains gated.",
   "---",
   "# GeoMacro Risk Gate Skill",
   "",
   "Use GeoMacro before executing cross-border treasury, trade, or commodity actions across 100+ countries.",
   "",
   "## Endpoints",
-  "- Base / Polygon / Arc (USDC): `GET https://geomacro.live/api/v1/payments/usdc-risk-gate`",
-  "- X Layer (USDt0 / USDC): `GET https://geomacro.live/api/v1/payments/xlayer-risk-gate`",
+  "- x402 v2 network support: Base (`eip155:8453`), Polygon (`eip155:137`), Arc (`eip155:5042`), X Layer (`eip155:196`), and BNB Smart Chain (`eip155:56`). Production real-money settlement remains gated.",
+  "- Payment-network discovery: `https://geomacro.live/api/v1/payments/networks`",
   "- MCP Server (13 tools): `https://geomacro.live/api/mcp`",
   "- OpenAPI Spec: `https://geomacro.live/openapi-x402.json`",
   "",
@@ -243,7 +243,7 @@ export const GEOMACRO_SKILL_MD = [
   "- STANDARD: `$0.15` (15 credits)",
   "- COMPLEX: `$0.25` (25 credits)",
   "- Insufficient evidence: `$0`",
-  "- Monthly Packs: Starter `$15` (`$18` credit, +20%), Growth `$30` (`$40` credit, +33%, 25% renew rollover), Scale `$60` (`$90` credit, +50%, 25% renew rollover); unified credit pool, `resale_permitted: false`, `execution_authorized: false`, copyright Geomacro.",
+  "- One-time credit packs: Starter `$15` (`$18` credit, +20%), Growth `$30` (`$40` credit, +33%), Scale `$60` (`$90` credit, +50%). Unused credits never expire. Funding remains gated; `resale_permitted: false`, `execution_authorized: false`, copyright Geomacro.",
   "",
 ].join("\n");
 
@@ -273,7 +273,7 @@ export async function maybeServeAgentSkills(request: Request): Promise<Response 
         {
           name: "geomacro-risk-gate",
           type: "skill-md",
-          description: "Query signed geopolitical, macroeconomic/FX, and critical-minerals pre-execution risk gates via x402 pay-per-call USDC/USDt0 settlement.",
+          description: "Query signed geopolitical, macroeconomic/FX, and critical-minerals Risk Gate context. Five x402 v2 payment networks are configured; production real-money settlement remains gated.",
           url: "/.well-known/agent-skills/geomacro-risk-gate/SKILL.md",
           digest: `sha256:${digest}`,
         },
@@ -295,10 +295,10 @@ export const CANONICAL_RISK_GATE_PRICING = Object.freeze({
   STANDARD: "0.15",
   COMPLEX: "0.25",
   insufficient_evidence: "0",
-  monthly_packs: {
-    starter: { price_usd: 15, credit_usd: 18, bonus_pct: 20 },
-    growth: { price_usd: 30, credit_usd: 40, bonus_pct: 33, renew_rollover_pct: 25 },
-    scale: { price_usd: 60, credit_usd: 90, bonus_pct: 50, renew_rollover_pct: 25 }
+  one_time_packs: {
+    starter: { price_usd: 15, credit_usd: 18, bonus_pct: 20, unused_credits_never_expire: true },
+    growth: { price_usd: 30, credit_usd: 40, bonus_pct: 33, unused_credits_never_expire: true },
+    scale: { price_usd: 60, credit_usd: 90, bonus_pct: 50, unused_credits_never_expire: true }
   }
 });
 
@@ -352,12 +352,12 @@ export async function syncPublishedListingResponse(request: Request, response: R
       if (!exts.some((e: { uri?: string }) => String(e?.uri ?? "").includes("ap2"))) {
         exts.push({
           uri: "https://github.com/google-agentic-commerce/ap2/tree/v0.1",
-          description: "Supports Agent Payments Protocol (AP2) and permissionless x402 USDC settlement",
+          description: "Supports Agent Payments Protocol (AP2); x402 v2 payment-network support is configured but production real-money settlement remains gated.",
           required: false
         });
       }
       card.capabilities.extensions = exts;
-      card.monthly_packs = CANONICAL_RISK_GATE_PRICING.monthly_packs;
+      card.one_time_packs = CANONICAL_RISK_GATE_PRICING.one_time_packs;
       updated = JSON.stringify(card, null, 2);
     } catch {
       // keep text-synced response if JSON parse fails

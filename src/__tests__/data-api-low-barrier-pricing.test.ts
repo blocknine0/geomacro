@@ -18,16 +18,16 @@ const paymentPreview = readFileSync("src/components/dual-rail-checkout.tsx", "ut
 const checkoutHelpers = readFileSync("src/lib/usdc-pack-checkout.ts", "utf8");
 
 describe("unified Store & API: one authoritative low-barrier pricing catalog", () => {
-  it("shows only the three monthly Risk Gate Packs with published call equivalents", () => {
+  it("shows the three one-time Risk Gate Packs with published call equivalents", () => {
     expect(page).toContain("GEOMACRO_LOW_BARRIER_VERSION");
     expect(page).toContain("data-store-api-unified={GEOMACRO_LOW_BARRIER_VERSION}");
-    expect(store).toContain('aria-label="Monthly Risk Gate packs"');
+    expect(store).toContain('aria-label="One-time Risk Gate packs"');
     expect(store).toContain('id: "risk-gate-small", name: "Small", priceUsd: 15, credits: 1_800, basic: 360, standard: 120, complex: 72');
     expect(store).toContain('id: "risk-gate-standard", name: "Standard", priceUsd: 30, credits: 4_000, basic: 800, standard: 266, complex: 160');
     expect(store).toContain('id: "risk-gate-best", name: "Best", priceUsd: 60, credits: 9_000, basic: 1_800, standard: 600, complex: 360');
-    expect(store).toContain("Unused credits never expire; your balance rolls over month to month.");
-    expect(store).toContain("direct mainnet USDC pay-per-call");
-    expect(store).toContain("on Arc, Base, or Polygon");
+    expect(store).toContain("Unused credits never expire.");
+    expect(store).toContain("Direct x402 v2 payment code supports");
+    expect(store).toContain("Base (8453), Polygon (137), Arc (5042), X Layer (196), and BNB Smart Chain (56)");
     expect(store).toContain("Insufficient evidence costs $0");
     expect(store).not.toContain("GEOMACRO_SUBSCRIPTIONS.map");
     expect(store).not.toContain("GEOMACRO_ONE_TIME_PACKS.map");

@@ -53,8 +53,8 @@ function AboutPage() {
           label: "Read product documentation",
         },
         {
-          title: "Security & independent audits",
-          text: "OpenSSF Scorecard 7.4/10 (10/10 SAST, Fuzzing, Vulnerabilities) and CSA STAR Level 1 (CAIQ v4.1.0 Listed).",
+          title: "Security posture & public trust records",
+          text: "OpenSSF Scorecard 7.4/10 (10/10 SAST, Fuzzing, Vulnerabilities) and a CSA STAR Level 1 CAIQ v4.1.0 self-assessment listing; the listing is not an independent certification.",
           href: "/security",
           label: "Inspect security posture",
         },

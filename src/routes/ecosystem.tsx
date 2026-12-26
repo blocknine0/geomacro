@@ -9,8 +9,8 @@ const URL = "https://geomacro.live/ecosystem";
 
 const TRUST_METRICS = [
   { label: "OpenSSF Scorecard", value: "7.4 / 10", sub: "10/10 SAST, Fuzzing & Vulnerabilities" },
-  { label: "Cloud Trust", value: "CSA STAR L1", sub: "CAIQ v4.1.0 Listed · Dec 14, 2026" },
-  { label: "Payment Rails", value: "5 EVM Chains", sub: "Base, Polygon, Arc, X Layer & BSC" },
+  { label: "Self-Assessed Cloud Trust", value: "CAIQ v4.1.0", sub: "CSA STAR Level 1 self-assessment listed · Dec 14, 2026" },
+  { label: "Direct x402 v2 Networks", value: "5 Configured", sub: "Base, Polygon, Arc, X Layer & BNB Smart Chain · settlement gated" },
 ];
 
 const FEATURED_SIGNALS = [
@@ -33,9 +33,9 @@ const FEATURED_SIGNALS = [
     href: "https://partners.circle.com/partner/geomacro",
   },
   {
-    name: "CSA STAR Level 1 Registry",
+    name: "Self-Assessed Cloud Trust (CAIQ v4.1.0)",
     tag: "Listed",
-    role: "CAIQ v4.1.0 self-assessment listed on the Cloud Security Alliance Registry.",
+    role: "CSA STAR Level 1 CAIQ v4.1.0 self-assessment listing; this is not an independent certification.",
     href: "https://cloudsecurityalliance.org/star/registry",
   },
 ];
@@ -46,7 +46,7 @@ const LIVE_LISTINGS = [
   { name: "APIs.io OpenAPI Index", role: "Machine-Readable APIs.json & OpenAPI", href: "https://apis.io/providers/geomacro-live/" },
   { name: "Circle Agent Marketplace", role: "Live x402 Agent Marketplace · Free Finds + $0.05 USDC Risk Gate", href: "https://agents.circle.com/services/geomacro" },
   { name: "Circle Alliance Partner Directory", role: "Circle Alliance Member Directory Listing", href: "https://partners.circle.com/partner/geomacro" },
-  { name: "CSA STAR Level 1 Registry", role: "CAIQ v4.1.0 Listed · Dec 14, 2026", href: "https://cloudsecurityalliance.org/star/registry" },
+  { name: "Self-Assessed Cloud Trust (CAIQ v4.1.0)", role: "CSA STAR Level 1 self-assessment listed · Dec 14, 2026 · not an independent certification", href: "https://cloudsecurityalliance.org/star/registry" },
   { name: "DoraHacks BUIDL", role: "Verified Build #49179", href: "https://dorahacks.io/buidl/49179" },
   { name: "GitHub CodeQL & CI Audits", role: "Automated Security Scans & Open Audit Trail", href: "https://github.com/blocknine0/geomacro/actions" },
   { name: "GitHub Open Source", role: "Public Engine, Schemas & Audit Logs", href: "https://github.com/blocknine0/geomacro" },
@@ -100,8 +100,8 @@ function EcosystemPage() {
       title="Where GeoMacro is verified."
       intro="Public registries, security posture, and live distribution across institutional and agent marketplaces for GeoMacro Live Risk Gate."
       items={[
-        { title: "Store & API", text: "Compare FOCUSED ($0.05), STANDARD ($0.15), COMPLEX ($0.25), and monthly packs.", href: "/pricing", label: "Open Store & API" },
-        { title: "Daily Proof & Blog", text: "Inspect timestamped Risk Gate snapshots against real daily market reactions.", href: "/blog", label: "View Daily Proof" },
+        { title: "Store & API", text: "Compare FOCUSED ($0.05), STANDARD ($0.15), COMPLEX ($0.25), and one-time credit packs.", href: "/pricing", label: "Open Store & API" },
+        { title: "Risk Gate Proof Snapshot & Blog", text: "Inspect live findings-feed observations and clearly labeled archived fallback snapshots.", href: "/blog", label: "View Proof Snapshot" },
         { title: "Documentation", text: "Read MCP tool contracts, x402 headers, and Ed25519 verification rules.", href: "/docs", label: "Read Docs" },
         { title: "Partnerships", text: "Discuss custom corridors, SLAs, or institutional distribution.", href: "/contact", label: "Contact Pallab Das" },
       ]}
@@ -235,6 +235,20 @@ function EcosystemPage() {
           </div>
         </section>
 
+        <section aria-labelledby="payment-availability-heading">
+          <div className="mb-3 flex items-baseline justify-between gap-4">
+            <h2 id="payment-availability-heading" className="text-lg font-semibold tracking-tight text-foreground">Payment availability</h2>
+            <span className="font-mono text-xs text-muted-foreground">Cross-border USD · prelaunch</span>
+          </div>
+          <a href="/pricing" className="group flex flex-col justify-between gap-2 rounded-2xl border border-border bg-card/95 p-5 transition-colors hover:border-primary/50">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-sm font-semibold text-foreground group-hover:text-primary">PayPal Business (Cross-Border International USD)</span>
+              <span className="shrink-0 rounded-full border border-border px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">Not yet enabled</span>
+            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">Cross-border USD only. India domestic payments are not supported by PayPal. Checkout remains unavailable until merchant onboarding and settlement controls are verified.</p>
+            <span className="font-mono text-[11px] text-primary underline underline-offset-2">Review payment status on /pricing</span>
+          </a>
+        </section>
         <div className="grid gap-8 lg:grid-cols-2">
           <section>
             <div className="mb-3 flex items-baseline justify-between gap-4">

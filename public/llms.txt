@@ -15,7 +15,7 @@ Geomacro turns real-world geopolitical, macroeconomic and strategic-resource dev
 - Risk API: LIVE (Structured intelligence and signed Risk Objects)
 - Risk Gate: LIVE (Free explorer at https://geomacro.live/risk-gate; MCP at https://geomacro.live/api/mcp; npm package: geomacro-risk-gate-mcp)
 - Signed country and directional-corridor Risk Objects: LIVE (Ed25519 signed; execution_authorized=false)
-- Paid agent / x402 access: LIVE ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX USDC on Base, Polygon, Arc, X Layer, and BNB Smart Chain via https://geomacro.live/api/v1/payments/usdc-risk-gate)
+- x402 v2 payment-network support: CONFIGURED for Base (eip155:8453), Polygon (eip155:137), Arc (eip155:5042), X Layer (eip155:196), and BNB Smart Chain (eip155:56). Published pilot prices are $0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX; production real-money settlement remains gated.
 
 The public Risk Indices page has been retired. Historical GRI proofs are internal audit references, not a live customer-facing product.
 
@@ -28,8 +28,8 @@ The public Risk Indices page has been retired. Historical GRI proofs are interna
 - [Ask Geomacro](https://geomacro.live/ask-geomacro)
 - [Data & API](https://geomacro.live/data-api)
 - [Pricing](https://geomacro.live/pricing)
-- [Daily Proof Blog](https://geomacro.live/blog)
-- [Daily Proof JSON](https://geomacro.live/api/v1/finds)
+- [Risk Gate Proof Snapshot](https://geomacro.live/blog)
+- [Findings Feed JSON](https://geomacro.live/api/v1/finds)
 - [For Institutions](https://geomacro.live/institutional)
 - [Research](https://geomacro.live/research)
 - [Documentation](https://geomacro.live/docs)
@@ -99,7 +99,7 @@ A commercial entitlement defines the permitted capability, subject scope, histor
 - successful payment unlocks only the bounded requested product;
 - raw/private warehouse data is not a default customer entitlement;
 - payment success does not authorize a downstream financial action;
-- mainnet x402 v2 pay-per-call is live on Base (eip155:8453), Polygon (eip155:137), Arc (eip155:5042), X Layer (eip155:196), and BNB Smart Chain (eip155:56) via POST https://geomacro.live/api/v1/payments/usdc-risk-gate and POST https://geomacro.live/api/v1/payments/crypto-macro-gate ($0.05 BASIC, $0.15 STANDARD, $0.25 COMPLEX).
+- x402 v2 payment-network support is configured for Base (eip155:8453), Polygon (eip155:137), Arc (eip155:5042), X Layer (eip155:196), and BNB Smart Chain (eip155:56) via POST https://geomacro.live/api/v1/payments/usdc-risk-gate. This code-level network support is not production payment authorization; real-money activation remains gated.
 
 ## Product and claim boundaries
 
@@ -140,9 +140,9 @@ GeoMacro is a live **Pre-Execution Risk Gate** and explainable global risk intel
   - Official MCP Registry ID: `io.github.blocknine0/geomacro`
   - [Glama Connector](https://glama.ai/mcp/connectors/io.github.blocknine0/geomacro)
   - Key MCP Tools: `geopolitics_query`, `macro_fx_query`, `critical_minerals_query`, `country_risk`, `corridor_risk`, `risk_gate_decision_context`, `verify_risk_object`
-- **Live Pay-Per-Call USDC Risk Gate (No Account Needed)**:
+- **x402 v2 USDC Risk Gate network support (no account required by protocol; settlement remains gated)**:
   - Endpoint: `POST https://geomacro.live/api/v1/payments/usdc-risk-gate`
-  - Supported Networks: Base (`eip155:8453`), Polygon PoS (`eip155:137`), Arc (`eip155:5042`)
+  - Configured Networks: Base (`eip155:8453`), Polygon PoS (`eip155:137`), Arc (`eip155:5042`), X Layer (`eip155:196`), BNB Smart Chain (`eip155:56`)
   - Tiers: `$0.05` FOCUSED, `$0.15` STANDARD, `$0.25` COMPLEX per eligible delivery (`$0` on insufficient evidence)
   - Ed25519 Decision Key Discovery: `GET https://geomacro.live/v1/risk-stream/commercial-public-key`
-  - Human Prepaid Credit Packs (PayPal USD international checkout or USDC): `$15` (1,800 credits, +20%), `$30` (4,000 credits, +33%), `$60` (9,000 credits, +50%) at https://geomacro.live/pricing
+  - One-time Credit Packs: `$15` (1,800 credits), `$30` (4,000 credits), `$60` (9,000 credits). Unused credits never expire. Pack USDC network support is Base, Polygon, and Arc; funding remains gated. PayPal Business cross-border USD checkout is not yet enabled; India domestic payments are not supported by PayPal. See https://geomacro.live/pricing
