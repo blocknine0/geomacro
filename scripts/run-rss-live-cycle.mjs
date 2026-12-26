@@ -88,9 +88,26 @@ function verifyWorkerSources(stdout, allowPartial = false, allowAllMissing = fal
     try {
       const event = JSON.parse(raw);
       if (event?.rss === "ready") ready = event;
-      if ((event?.kind === "rss_source_complete" || event?.kind === "rss_error") && event?.source_id) {
+      if ((
+        event?.kind === "rss_source_complete" ||
+        event?.kind === "rss_source_quarantined" ||
+        event?.kind === "rss_error"
+      ) && event?.source_id) {
         const sourceId = String(event.source_id);
-        if (event.kind === "rss_error") {
+        if (event.kind === "rss_source_quarantined" && event.quarantined === true && event.ok === true) {
+          lastState.set(sourceId, "quarantined");
+          const code = typeof event.error_code === "string" && /^[A-Z0-9_]{3,80}$/.test(event.error_code)
+            ? event.error_code : "SOURCE_DISABLED";
+          sourceErrors.set(sourceId, code);
+          sourcePoll.set(sourceId, {
+            entries_seen: 0,
+            new_items: 0,
+            native_publication_enriched: 0,
+            parser_mode: "quarantined",
+            transport: "quarantined",
+            error_code: code,
+          });
+        } else if (event.kind === "rss_error") {
           hadError.add(sourceId);
           lastState.set(sourceId, "error");
           const code = typeof event.error_code === "string" && /^[A-Z0-9_]{3,48}$/.test(event.error_code)
@@ -133,7 +150,8 @@ function verifyWorkerSources(stdout, allowPartial = false, allowAllMissing = fal
   }
 
   const expected = [...new Set(ready.feeds.map(String).filter(Boolean))];
-  const missing = expected.filter((id) => lastState.get(id) !== "success");
+  const quarantined = expected.filter((id) => lastState.get(id) === "quarantined");
+  const missing = expected.filter((id) => lastState.get(id) !== "success" && lastState.get(id) !== "quarantined");
   if (missing.length && (!allowPartial || (expected.length === missing.length && !allowAllMissing))) {
     throw new Error("RSS_SOURCES_INCOMPLETE");
   }
@@ -142,6 +160,8 @@ function verifyWorkerSources(stdout, allowPartial = false, allowAllMissing = fal
     configured_source_count: expected.length,
     completed_source_count: expected.filter((id) => lastState.get(id) === "success").length,
     recovered_source_count: expected.filter((id) => lastState.get(id) === "success" && hadError.has(id)).length,
+    quarantined_source_count: quarantined.length,
+    quarantined_sources: quarantined.sort(),
     missing_source_count: missing.length,
     incomplete_sources: missing.sort(),
     source_error_codes: Object.fromEntries([...sourceErrors.entries()].sort(([a], [b]) => a.localeCompare(b))),
