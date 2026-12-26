@@ -1043,6 +1043,73 @@ def fetch_feed_sync(
     ) from last_error
 
 
+
+
+def _fetch_govuk_content_json_sync(api_url: str, timeout_seconds: int = 8) -> dict[str, Any]:
+    req = urllib.request.Request(
+        api_url,
+        headers={
+            "User-Agent": "GeoMacroResearch/1.0 (+https://geomacro.live)",
+            "Accept": "application/json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
+        return json.loads(resp.read().decode("utf-8", "replace"))
+
+
+def enrich_govuk_atom_first_published_at(
+    entries: list[dict[str, Any]],
+    feed_url: str,
+    fetcher: Any = _fetch_govuk_content_json_sync,
+    max_lookups: int = 10,
+) -> int:
+    """Populate genuine native first_published_at on GOV.UK OGL Atom entries.
+
+    GOV.UK Atom feeds emit <updated> without <published>. Never substitute
+    public_updated_at or <updated>; only accept the official Content API's
+    first_published_at field, and fail closed on any error.
+    """
+    parsed_feed = urlparse(str(feed_url or "").strip())
+    if (
+        parsed_feed.scheme != "https"
+        or parsed_feed.hostname != "www.gov.uk"
+        or not parsed_feed.path.endswith(".atom")
+    ):
+        return 0
+
+    enriched = 0
+    lookups = 0
+    for entry in entries:
+        if lookups >= max_lookups:
+            break
+        if any(
+            isinstance(entry.get(k), str) and entry.get(k).strip()
+            for k in ("published", "pubDate", "pubdate", "dc:date")
+        ):
+            continue
+        link = str(entry.get("link") or "").strip()
+        parsed_link = urlparse(link)
+        if (
+            parsed_link.scheme != "https"
+            or parsed_link.hostname != "www.gov.uk"
+            or not parsed_link.path.startswith("/government/")
+        ):
+            continue
+        lookups += 1
+        api_url = f"https://www.gov.uk/api/content{parsed_link.path}"
+        try:
+            payload = fetcher(api_url)
+        except Exception:
+            continue
+        if not isinstance(payload, dict):
+            continue
+        first_pub = payload.get("first_published_at")
+        if isinstance(first_pub, str) and first_pub.strip():
+            entry["published"] = first_pub.strip()
+            enriched += 1
+    return enriched
+
+
 class LenientFeedParser:
     """Recover basic RSS/Atom entries when the XML is malformed but readable."""
 
@@ -1647,6 +1714,8 @@ async def process_feed(
     if transport == "rss":
         try:
             all_entries, _parse_mode = parse_rss_entries(raw, url)
+            if all_entries and urlparse(str(url or "")).hostname == "www.gov.uk":
+                await asyncio.to_thread(enrich_govuk_atom_first_published_at, all_entries, url)
         except Exception:
             # A reachable feed URL can still serve malformed XML or an
             # anti-bot HTML response. When an official page fallback is
