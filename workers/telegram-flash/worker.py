@@ -144,7 +144,13 @@ def native_list_publication_date(raw: str) -> str | None:
 
 
 class NewsPageParser:
-    def __init__(self, link_prefix: str, base_url: str, container_only: bool = False):
+    def __init__(
+        self,
+        link_prefix: str,
+        base_url: str,
+        container_only: bool = False,
+        heading_only: bool = False,
+    ):
         from html.parser import HTMLParser
 
         class _Parser(HTMLParser):
@@ -159,10 +165,13 @@ class NewsPageParser:
                 self.container_text: list[str] = []
                 self.container_entries: list[dict[str, Any]] = []
                 self.container_native_day: str | None = None
+                self.heading_depth = 0
 
             def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
                 tag = tag.lower()
                 attributes = dict(attrs)
+                if tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+                    self.heading_depth += 1
                 if self.container_tag is None and tag in {"li", "article"}:
                     self.container_tag = tag
                     self.container_depth = 1
@@ -186,6 +195,8 @@ class NewsPageParser:
                 if not isinstance(href, str) or not href:
                     return
                 if self.outer.link_prefix not in href:
+                    return
+                if self.outer.heading_only and self.container_tag and self.heading_depth <= 0:
                     return
                 self.in_link = True
                 self.href = href
@@ -221,6 +232,9 @@ class NewsPageParser:
                 if tag == "a" and self.in_link:
                     self._finish_link()
 
+                if tag in {"h1", "h2", "h3", "h4", "h5", "h6"} and self.heading_depth > 0:
+                    self.heading_depth -= 1
+
                 if self.container_tag != tag:
                     return
                 self.container_depth -= 1
@@ -245,6 +259,7 @@ class NewsPageParser:
         self.link_prefix = link_prefix
         self.base_url = base_url
         self.container_only = container_only
+        self.heading_only = heading_only
         self.entries: list[dict[str, Any]] = []
         self._parser = _Parser(self)
 
@@ -408,6 +423,7 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         # current China list carries dated article links; retain day precision.
         "fallback_url": "https://www.xinhuanet.com/english/list/china-chinaworld.htm",
         "fallback_link_prefix": "/english/",
+        "fallback_container_only": True,
     },
     {
         "source_id": "scmp_china_rss",
@@ -531,6 +547,7 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         "fallback_url": "https://www.mining.com/",
         "fallback_link_prefix": "/",
         "fallback_container_only": True,
+        "fallback_heading_only": True,
         "timeout_seconds": 8,
         "retry_attempts": 3,
         "retry_backoff_seconds": 2,
@@ -639,6 +656,7 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         "alternate_feed_url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
         "fallback_url": "https://www.pib.gov.in/AllRelease.aspx?lang=1&reg=1",
         "fallback_link_prefix": "PressRelease",
+        "fallback_container_only": True,
         "required_title_keywords": [
             "critical mineral", "critical minerals", "strategic minerals",
             "rare earth", "rare earths", "lithium", "cobalt", "nickel",
@@ -891,6 +909,9 @@ def parse_rss_feeds() -> list[dict[str, Any]]:
 
         if item.get("fallback_container_only") is True:
             feed["fallback_container_only"] = True
+
+        if item.get("fallback_heading_only") is True:
+            feed["fallback_heading_only"] = True
 
         fallback_link_prefix = item.get("fallback_link_prefix")
         if isinstance(fallback_link_prefix, str) and fallback_link_prefix.strip():
@@ -2040,6 +2061,7 @@ async def process_feed(
             parser = NewsPageParser(
                 fallback_link_prefix, fallback_url,
                 container_only=feed.get("fallback_container_only") is True,
+                heading_only=feed.get("fallback_heading_only") is True,
             )
             all_entries = parser.feed(fallback_raw)
             parser_mode = "official_page_fallback"
@@ -2081,6 +2103,7 @@ async def process_feed(
                 parser = NewsPageParser(
                     fallback_link_prefix, fallback_url,
                     container_only=feed.get("fallback_container_only") is True,
+                    heading_only=feed.get("fallback_heading_only") is True,
                 )
                 fallback_entries = parser.feed(fallback_raw)
                 if not fallback_entries:
@@ -2095,6 +2118,7 @@ async def process_feed(
             str(feed.get("fallback_link_prefix", "")),
             str(feed.get("fallback_url", "")),
             container_only=feed.get("fallback_container_only") is True,
+            heading_only=feed.get("fallback_heading_only") is True,
         )
         all_entries = parser.feed(raw)
         if not all_entries:
