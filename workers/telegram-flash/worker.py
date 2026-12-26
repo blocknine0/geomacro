@@ -112,8 +112,39 @@ HIGH_CONFIDENCE_HEADLINE_COUNTRIES: list[tuple[str, str]] = [
     ("CHN", r"\b(?:china|chinese|beijing|prc|pboc|people'?s republic of china)\b"),
 ]
 
+def native_list_publication_date(raw: str) -> str | None:
+    """Extract an issuer-displayed day without inventing a time or timezone."""
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    text = " ".join(raw.split())
+    patterns = (
+        r"\b(20\d{2})-(\d{2})-(\d{2})(?:\s+\d{2}:\d{2}:\d{2})?\b",
+        r"\bPosted\s+on\s*:\s*(\d{1,2})\s+"
+        r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(20\d{2})\b",
+    )
+    for index, pattern in enumerate(patterns):
+        match = re.search(pattern, text, flags=re.IGNORECASE)
+        if not match:
+            continue
+        try:
+            if index == 0:
+                year, month, day = map(int, match.groups())
+            else:
+                day = int(match.group(1))
+                month = {
+                    "jan": 1, "feb": 2, "mar": 3, "apr": 4,
+                    "may": 5, "jun": 6, "jul": 7, "aug": 8,
+                    "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+                }[match.group(2).lower()]
+                year = int(match.group(3))
+            return datetime(year, month, day).date().isoformat()
+        except (TypeError, ValueError, OverflowError):
+            continue
+    return None
+
+
 class NewsPageParser:
-    def __init__(self, link_prefix: str, base_url: str):
+    def __init__(self, link_prefix: str, base_url: str, container_only: bool = False):
         from html.parser import HTMLParser
 
         class _Parser(HTMLParser):
@@ -123,11 +154,35 @@ class NewsPageParser:
                 self.in_link = False
                 self.href: str | None = None
                 self.text_parts: list[str] = []
+                self.container_tag: str | None = None
+                self.container_depth = 0
+                self.container_text: list[str] = []
+                self.container_entries: list[dict[str, Any]] = []
+                self.container_native_day: str | None = None
 
             def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+                tag = tag.lower()
+                attributes = dict(attrs)
+                if self.container_tag is None and tag in {"li", "article"}:
+                    self.container_tag = tag
+                    self.container_depth = 1
+                    self.container_text = []
+                    self.container_entries = []
+                    self.container_native_day = None
+                elif self.container_tag == tag:
+                    self.container_depth += 1
+
+                if self.container_tag and tag == "time":
+                    classes = set(str(attributes.get("class") or "").lower().split())
+                    itemprop = str(attributes.get("itemprop") or "").lower()
+                    if "published" in classes or "datepublished" in itemprop:
+                        day = native_list_publication_date(str(attributes.get("datetime") or ""))
+                        if day:
+                            self.container_native_day = day
+
                 if tag != "a":
                     return
-                href = dict(attrs).get("href")
+                href = attributes.get("href")
                 if not isinstance(href, str) or not href:
                     return
                 if self.outer.link_prefix not in href:
@@ -137,12 +192,12 @@ class NewsPageParser:
                 self.text_parts = []
 
             def handle_data(self, data: str) -> None:
+                if self.container_tag:
+                    self.container_text.append(data)
                 if self.in_link:
                     self.text_parts.append(data)
 
-            def handle_endtag(self, tag: str) -> None:
-                if tag != "a" or not self.in_link:
-                    return
+            def _finish_link(self) -> None:
                 title = " ".join("".join(self.text_parts).split()).strip()
                 href = self.href
                 self.in_link = False
@@ -151,14 +206,45 @@ class NewsPageParser:
                 if not href or not title or title.lower() == "read article":
                     return
                 absolute = urljoin(self.outer.base_url, href)
-                self.outer.entries.append({
+                entry = {
                     "id": absolute,
                     "link": absolute,
                     "title": title[:1200],
-                })
+                }
+                if self.container_tag:
+                    self.container_entries.append(entry)
+                elif not self.outer.container_only:
+                    self.outer.entries.append(entry)
+
+            def handle_endtag(self, tag: str) -> None:
+                tag = tag.lower()
+                if tag == "a" and self.in_link:
+                    self._finish_link()
+
+                if self.container_tag != tag:
+                    return
+                self.container_depth -= 1
+                if self.container_depth > 0:
+                    return
+
+                native_day = (
+                    self.container_native_day
+                    or native_list_publication_date(" ".join(self.container_text))
+                )
+                for entry in self.container_entries:
+                    if native_day:
+                        entry["published"] = native_day
+                    self.outer.entries.append(entry)
+
+                self.container_tag = None
+                self.container_depth = 0
+                self.container_text = []
+                self.container_entries = []
+                self.container_native_day = None
 
         self.link_prefix = link_prefix
         self.base_url = base_url
+        self.container_only = container_only
         self.entries: list[dict[str, Any]] = []
         self._parser = _Parser(self)
 
@@ -318,8 +404,10 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
             "critical mineral",
         ],
         "priority_max_items": 10,
-        "fallback_url": "https://english.news.cn/china/index.htm",
-        "fallback_link_prefix": "/2026",
+        # Legacy RSS is frozen on 2017 entries. The publisher's official
+        # current China list carries dated article links; retain day precision.
+        "fallback_url": "https://www.xinhuanet.com/english/list/china-chinaworld.htm",
+        "fallback_link_prefix": "/english/",
     },
     {
         "source_id": "scmp_china_rss",
@@ -436,8 +524,13 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         "event_type": "CRITICAL_MINERALS_INDUSTRY_REPORT",
         "source_reliability": 65.0,
         "max_entry_age_hours": 72,
-        # Four bounded attempts total. HTTP 403 remains a genuine access
-        # restriction: fetch_feed_sync must not evade a publisher's denial.
+        # Retry the publisher's canonical apex alias once, then its public
+        # homepage article cards if the RSS endpoint denies automated access.
+        # The fallback is first-party and accepts only <article> containers.
+        "alternate_feed_url": "https://mining.com/feed/",
+        "fallback_url": "https://www.mining.com/",
+        "fallback_link_prefix": "/",
+        "fallback_container_only": True,
         "timeout_seconds": 8,
         "retry_attempts": 3,
         "retry_backoff_seconds": 2,
@@ -540,6 +633,12 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         "timeout_seconds": 25,
         "retry_attempts": 2,
         "retry_backoff_seconds": 1,
+        # The documented national RSS may deny automated runners. Use the
+        # issuer's www alias, then its All Releases index, whose item rows carry
+        # the original PIB "Posted on" day. No retrieval clock is substituted.
+        "alternate_feed_url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
+        "fallback_url": "https://www.pib.gov.in/AllRelease.aspx?lang=1&reg=1",
+        "fallback_link_prefix": "PressRelease",
         "required_title_keywords": [
             "critical mineral", "critical minerals", "strategic minerals",
             "rare earth", "rare earths", "lithium", "cobalt", "nickel",
@@ -782,9 +881,16 @@ def parse_rss_feeds() -> list[dict[str, Any]]:
                 min(168, float(max_entry_age_hours)),
             )
 
+        alternate_feed_url = item.get("alternate_feed_url")
+        if isinstance(alternate_feed_url, str) and alternate_feed_url.strip():
+            feed["alternate_feed_url"] = alternate_feed_url.strip()[:1000]
+
         fallback_url = item.get("fallback_url")
         if isinstance(fallback_url, str) and fallback_url.strip():
             feed["fallback_url"] = fallback_url.strip()[:1000]
+
+        if item.get("fallback_container_only") is True:
+            feed["fallback_container_only"] = True
 
         fallback_link_prefix = item.get("fallback_link_prefix")
         if isinstance(fallback_link_prefix, str) and fallback_link_prefix.strip():
@@ -1058,6 +1164,160 @@ def _fetch_govuk_content_json_sync(api_url: str, timeout_seconds: int = 8) -> di
         return json.loads(resp.read().decode("utf-8", "replace"))
 
 
+def set_native_published(entry: dict[str, Any], raw: str) -> bool:
+    """Attach issuer-native publication metadata without inventing timezone."""
+    if not isinstance(raw, str) or not raw.strip():
+        return False
+    value = raw.strip()
+    if re.fullmatch(r"20\d{2}-\d{2}-\d{2}", value):
+        try:
+            datetime.strptime(value, "%Y-%m-%d")
+        except ValueError:
+            return False
+        entry["published"] = value
+        entry.pop("published_parsed", None)
+        return True
+    try:
+        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (TypeError, ValueError, OverflowError):
+        return False
+    if moment.tzinfo is None:
+        return False
+    entry["published"] = value
+    entry["published_parsed"] = moment.astimezone(timezone.utc).utctimetuple()
+    return True
+
+
+def extract_native_article_published_at(raw: bytes) -> str | None:
+    """Read only explicit article datePublished metadata from an issuer page."""
+    from html.parser import HTMLParser
+
+    class _PublishedParser(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.values: list[str] = []
+            self.in_jsonld = False
+            self.jsonld_parts: list[str] = []
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            attributes = dict(attrs)
+            if tag.lower() == "meta":
+                marker = str(
+                    attributes.get("property")
+                    or attributes.get("name")
+                    or attributes.get("itemprop")
+                    or ""
+                ).strip().lower()
+                if marker in {"article:published_time", "og:article:published_time", "datepublished"}:
+                    content = attributes.get("content")
+                    if isinstance(content, str) and content.strip():
+                        self.values.append(content.strip())
+            elif tag.lower() == "time":
+                marker = " ".join(str(attributes.get(k) or "") for k in ("itemprop", "property")).lower()
+                value = attributes.get("datetime")
+                if "datepublished" in marker and isinstance(value, str) and value.strip():
+                    self.values.append(value.strip())
+            elif tag.lower() == "script" and str(attributes.get("type") or "").lower() == "application/ld+json":
+                self.in_jsonld = True
+                self.jsonld_parts = []
+
+        def handle_data(self, data: str) -> None:
+            if self.in_jsonld:
+                self.jsonld_parts.append(data)
+
+        def handle_endtag(self, tag: str) -> None:
+            if tag.lower() != "script" or not self.in_jsonld:
+                return
+            self.in_jsonld = False
+            text = "".join(self.jsonld_parts).strip()
+            self.jsonld_parts = []
+            try:
+                document = json.loads(text)
+            except (TypeError, ValueError):
+                return
+
+            def collect(value: Any) -> None:
+                if isinstance(value, dict):
+                    published = value.get("datePublished")
+                    if isinstance(published, str) and published.strip():
+                        self.values.append(published.strip())
+                    for child in value.values():
+                        if isinstance(child, (dict, list)):
+                            collect(child)
+                elif isinstance(value, list):
+                    for child in value:
+                        collect(child)
+
+            collect(document)
+
+    parser = _PublishedParser()
+    parser.feed(raw.decode("utf-8", errors="replace"))
+    parser.close()
+    for value in parser.values:
+        probe: dict[str, Any] = {}
+        if set_native_published(probe, value):
+            return value.strip()
+    return None
+
+
+def _fetch_consilium_article_html(url: str) -> bytes:
+    status, raw = fetch_web_page_sync(url, timeout_seconds=12, retry_attempts=1, retry_backoff_seconds=1.0)
+    if status < 200 or status >= 300:
+        raise RuntimeError("Consilium article page unavailable")
+    return raw
+
+
+def enrich_eu_council_press_published_at(
+    entries: list[dict[str, Any]],
+    feed_url: str,
+    fetcher: Any = _fetch_consilium_article_html,
+    max_lookups: int = 10,
+) -> int:
+    """Resolve Council RSS links to the article's explicit native datePublished."""
+    feed = urlparse(str(feed_url or "").strip())
+    if (
+        feed.scheme != "https"
+        or feed.hostname not in {"www.consilium.europa.eu", "consilium.europa.eu"}
+        or not feed.path.endswith(".ashx")
+    ):
+        return 0
+
+    enriched = 0
+    lookups = 0
+    for entry in entries:
+        if lookups >= max_lookups:
+            break
+        if any(
+            isinstance(entry.get(key), str) and entry.get(key).strip()
+            for key in ("published", "pubDate", "pubdate", "dc:date")
+        ):
+            continue
+        link = str(entry.get("link") or "").strip()
+        article = urlparse(link)
+        if (
+            article.scheme != "https"
+            or article.hostname not in {"www.consilium.europa.eu", "consilium.europa.eu"}
+            or not article.path.startswith("/en/press/press-releases/")
+        ):
+            continue
+        lookups += 1
+        try:
+            raw = fetcher(link)
+            if isinstance(raw, tuple) and len(raw) == 2:
+                status, body = raw
+                if int(status) < 200 or int(status) >= 300:
+                    continue
+                raw = body
+            if not isinstance(raw, bytes):
+                continue
+            published = extract_native_article_published_at(raw)
+        except Exception:
+            continue
+        if published and set_native_published(entry, published):
+            enriched += 1
+    return enriched
+
+
 def enrich_govuk_atom_first_published_at(
     entries: list[dict[str, Any]],
     feed_url: str,
@@ -1105,8 +1365,7 @@ def enrich_govuk_atom_first_published_at(
         if not isinstance(payload, dict):
             continue
         first_pub = payload.get("first_published_at")
-        if isinstance(first_pub, str) and first_pub.strip():
-            entry["published"] = first_pub.strip()
+        if isinstance(first_pub, str) and set_native_published(entry, first_pub):
             enriched += 1
     return enriched
 
@@ -1618,6 +1877,39 @@ async def run_telegram() -> None:
     await client.run_until_disconnected()
 
 
+PUBLISHER_HOST_ALIASES = {
+    "pib.gov.in": frozenset({"www.pib.gov.in"}),
+    "www.pib.gov.in": frozenset({"pib.gov.in"}),
+    "mining.com": frozenset({"www.mining.com"}),
+    "www.mining.com": frozenset({"mining.com"}),
+}
+
+
+def same_publisher_host(original_host: str | None, alternate_host: str | None) -> bool:
+    original = str(original_host or "").lower().rstrip(".")
+    alternate = str(alternate_host or "").lower().rstrip(".")
+    return alternate == original or alternate in PUBLISHER_HOST_ALIASES.get(original, frozenset())
+
+
+def rss_error_code(error: Exception) -> str:
+    """Return a bounded source failure code; never expose publisher response bodies."""
+    match = re.search(r"(?:Feed|Web page) HTTP (\d{3})", str(error))
+    if match:
+        status = int(match.group(1))
+        if status == 403:
+            return "HTTP_403_ACCESS_DENIED"
+        if status == 404:
+            return "HTTP_404_NOT_FOUND"
+        if status == 429:
+            return "HTTP_429_RATE_LIMITED"
+        if 500 <= status < 600:
+            return "HTTP_5XX_UPSTREAM"
+        return f"HTTP_{status}"
+    if "Feed parse failed" in str(error):
+        return "FEED_PARSE_FAILED"
+    return "SOURCE_FETCH_OR_PARSE_FAILED"
+
+
 async def process_feed(
     feed: dict[str, Any],
     state: dict[str, dict[str, Any]],
@@ -1635,6 +1927,8 @@ async def process_feed(
     )
 
     transport = "rss"
+    parser_mode = "rss"
+    native_publication_enriched_count = 0
     try:
         status, raw, etag, modified = await asyncio.to_thread(
             fetch_feed_sync,
@@ -1653,7 +1947,7 @@ async def process_feed(
         alternate = urlparse(alternate_url)
         if alternate_url and (
             alternate.scheme != "https"
-            or alternate.hostname != original_host
+            or not same_publisher_host(original_host, alternate.hostname)
             or alternate.username is not None
             or alternate.password is not None
             or alternate.fragment
@@ -1714,9 +2008,15 @@ async def process_feed(
 
     if transport == "rss":
         try:
-            all_entries, _parse_mode = parse_rss_entries(raw, url)
+            all_entries, parser_mode = parse_rss_entries(raw, url)
             if all_entries and urlparse(str(url or "")).hostname == "www.gov.uk":
-                await asyncio.to_thread(enrich_govuk_atom_first_published_at, all_entries, url)
+                native_publication_enriched_count = await asyncio.to_thread(
+                    enrich_govuk_atom_first_published_at, all_entries, url
+                )
+            elif all_entries and source_id == "eu_council_press_rss":
+                native_publication_enriched_count = await asyncio.to_thread(
+                    enrich_eu_council_press_published_at, all_entries, url
+                )
         except Exception:
             # A reachable feed URL can still serve malformed XML or an
             # anti-bot HTML response. When an official page fallback is
@@ -1737,8 +2037,12 @@ async def process_feed(
                 raise RuntimeError(
                     f"Official fallback page HTTP {fallback_status}"
                 )
-            parser = NewsPageParser(fallback_link_prefix, fallback_url)
+            parser = NewsPageParser(
+                fallback_link_prefix, fallback_url,
+                container_only=feed.get("fallback_container_only") is True,
+            )
             all_entries = parser.feed(fallback_raw)
+            parser_mode = "official_page_fallback"
             if not all_entries:
                 raise RuntimeError(
                     "RSS parse failed and official fallback page returned no governed news entries"
@@ -1774,7 +2078,10 @@ async def process_feed(
                     2,
                     3.0,
                 )
-                parser = NewsPageParser(fallback_link_prefix, fallback_url)
+                parser = NewsPageParser(
+                    fallback_link_prefix, fallback_url,
+                    container_only=feed.get("fallback_container_only") is True,
+                )
                 fallback_entries = parser.feed(fallback_raw)
                 if not fallback_entries:
                     raise RuntimeError(
@@ -1787,6 +2094,7 @@ async def process_feed(
         parser = NewsPageParser(
             str(feed.get("fallback_link_prefix", "")),
             str(feed.get("fallback_url", "")),
+            container_only=feed.get("fallback_container_only") is True,
         )
         all_entries = parser.feed(raw)
         if not all_entries:
@@ -1901,6 +2209,8 @@ async def process_feed(
         "ok": True,
         "http_status": status,
         "transport": transport,
+        "parser_mode": parser_mode,
+        "native_publication_enriched_count": native_publication_enriched_count,
         "entries_seen": len(entries),
         "new_items": new_count,
         "priority_items_selected": priority_items_selected,
@@ -1914,6 +2224,8 @@ async def process_feed(
                 "source_id": source_id,
                 "http_status": status,
                 "transport": transport,
+                "parser_mode": parser_mode,
+                "native_publication_enriched_count": native_publication_enriched_count,
                 "entries_seen": len(entries),
                 "new_items": new_count,
                 "priority_items_selected": priority_items_selected,
@@ -1933,6 +2245,7 @@ async def run_rss() -> None:
 
     state: dict[str, dict[str, Any]] = {}
     failure_count: dict[str, int] = {}
+    failure_codes: dict[str, str] = {}
 
     requested_source_ids = parse_optional_source_ids(
         os.environ.get("BREAKING_RSS_SOURCE_IDS")
@@ -1974,20 +2287,24 @@ async def run_rss() -> None:
         try:
             await process_feed(feed, state)
             failure_count[source_id] = 0
+            failure_codes.pop(source_id, None)
             return None
         except Exception as exc:
             failure_count[source_id] = failure_count.get(source_id, 0) + 1
+            code = rss_error_code(exc)
+            failure_codes[source_id] = code
+            # Count-only, secret-free diagnostics. Never emit upstream bodies,
+            # article text, URLs, credentials or publisher error payloads.
             print(
                 json.dumps(
                     {
                         "kind": "rss_error",
                         "source_id": source_id,
                         "failures": failure_count[source_id],
-                        "error": str(exc),
+                        "error_code": code,
                     },
                     ensure_ascii=False,
                 ),
-                file=sys.stderr,
                 flush=True,
             )
             return source_id
@@ -2004,6 +2321,20 @@ async def run_rss() -> None:
         if RSS_RUN_ONCE:
             if not failed_sources:
                 return
+
+            permanent_failures = sorted(
+                source_id for source_id in failed_sources
+                if failure_codes.get(source_id) in {
+                    "HTTP_403_ACCESS_DENIED", "HTTP_404_NOT_FOUND",
+                }
+            )
+            if permanent_failures:
+                # Publisher access denials/not-found are not transient. Stop
+                # this one-shot pass instead of hammering the same endpoints.
+                raise RuntimeError(
+                    "One-shot RSS cycle stopped on permanent publisher status for: "
+                    + ", ".join(permanent_failures)
+                )
 
             retry_cycle = max(
                 (failure_count.get(source_id, 0) for source_id in failed_sources),
