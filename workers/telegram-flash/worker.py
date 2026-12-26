@@ -133,7 +133,7 @@ def native_list_publication_date(raw: str) -> str | None:
         try:
             if index == 0:
                 year, month, day = map(int, match.groups())
-            elif index == 1:
+            elif index in {1, 3}:
                 day = int(match.group(1))
                 month = {
                     "jan": 1, "feb": 2, "mar": 3, "apr": 4,
