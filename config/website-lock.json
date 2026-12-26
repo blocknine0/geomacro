@@ -2241,7 +2241,7 @@
   "approved_public_consistency_audit_20261226": {
     "approval": "Founder explicitly authorized the public payment, pricing, trust, and proof-snapshot consistency corrections on 2026-12-26.",
     "purpose": "Approve only the exact public presentation blobs changed for this consistency audit. Keep the website lock active, preserve the frozen Global Risk presentation, and do not authorize payment acceptance or claim a live deployment.",
-    "approved_source_commit": "2d03204c1f6f885b8716dcb047336d84118c72df",
+    "approved_source_commit": "6dead38b2f335f1e747b058a031a839dfd5595af",
     "approved_paths": [
       "src/routes/ecosystem.tsx",
       "src/routes/pricing.tsx",
