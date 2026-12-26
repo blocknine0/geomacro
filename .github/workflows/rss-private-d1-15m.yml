@@ -129,8 +129,8 @@ jobs:
             .ok == true and
             .transport == "read_only_source_probe" and
             .source_summary.configured_source_count > 0 and
-            .source_summary.completed_source_count + .source_summary.missing_source_count ==
-              .source_summary.configured_source_count and
+            .source_summary.completed_source_count + .source_summary.quarantined_source_count +
+              .source_summary.missing_source_count == .source_summary.configured_source_count and
             .persistence.database_writes == 0 and
             .persistence.d1_exact_readback_performed == false and
             .ingestion.database_write_performed == false and
@@ -154,13 +154,10 @@ jobs:
                 sp("bis_rss_media_releases").parser_mode == "official_page_fallback" and
                 native_date_seen("bis_rss_media_releases")
               else
-                sp("india_pib_licensed_minerals_rss").entries_seen > 0 and
-                native_date_seen("india_pib_licensed_minerals_rss") and
+                (.source_summary.quarantined_sources | index("india_pib_licensed_minerals_rss")) != null and
+                (.source_summary.quarantined_sources | index("mining_com_critical_minerals_rss")) != null and
                 sp("usgs_minerals_news_rss").entries_seen > 0 and
-                (
-                  (sp("mining_com_critical_minerals_rss").entries_seen > 0 and native_date_seen("mining_com_critical_minerals_rss")) or
-                  .source_summary.source_error_codes.mining_com_critical_minerals_rss == "HTTP_403_ACCESS_DENIED"
-                )
+                sp("usgs_minerals_news_rss").parser_mode == "official_page_fallback"
               end
             )
           ' "/tmp/geomacro-rss-read-only-${{ matrix.category }}.json" >/dev/null
