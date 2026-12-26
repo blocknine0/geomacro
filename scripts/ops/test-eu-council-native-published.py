@@ -15,6 +15,7 @@ NAMES = {
     "set_native_published",
     "extract_native_article_published_at",
     "enrich_eu_council_press_published_at",
+    "_fetch_consilium_article_html",
 }
 nodes = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in NAMES]
 if {n.name for n in nodes} != NAMES:
@@ -22,6 +23,7 @@ if {n.name for n in nodes} != NAMES:
 ns: dict[str, Any] = {
     "Any": Any, "json": json, "re": re, "datetime": datetime,
     "timezone": timezone, "urlparse": urlparse,
+    "fetch_web_page_sync": lambda *args, **kwargs: (200, b""),
 }
 exec(compile(ast.Module(body=nodes, type_ignores=[]), "<eu-council-native-published>", "exec"), ns)
 set_native_published = ns["set_native_published"]
@@ -53,6 +55,20 @@ class EUCouncilNativePublicationTests(unittest.TestCase):
           {"@type":"NewsArticle","datePublished":"2026-12-23T12:58:00+01:00",
            "dateModified":"2026-12-24T09:00:00+01:00"}
         </script>
+        """
+        self.assertEqual(
+            extract_native_article_published_at(html),
+            "2026-12-23T12:58:00+01:00",
+        )
+
+    def test_accepts_visible_pre_title_publisher_time_but_not_last_review(self):
+        html = b"""
+        <div class="article-header">
+          <span>Statements and remarks</span>
+          <time datetime="2026-12-23T12:58:00+01:00">23 December 2026 12:58</time>
+          <h1>Official Council statement</h1>
+        </div>
+        <div class="footer"><time datetime="2026-12-24T09:00:00+01:00">Last review</time></div>
         """
         self.assertEqual(
             extract_native_article_published_at(html),
