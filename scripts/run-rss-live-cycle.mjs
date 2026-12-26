@@ -80,6 +80,7 @@ function verifyWorkerSources(stdout, allowPartial = false) {
   const lastState = new Map();
   const hadError = new Set();
   const sourcePoll = new Map();
+  const sourceErrors = new Map();
 
   for (const raw of stdout.split(/\r?\n/)) {
     try {
@@ -90,17 +91,25 @@ function verifyWorkerSources(stdout, allowPartial = false) {
         if (event.kind === "rss_error") {
           hadError.add(sourceId);
           lastState.set(sourceId, "error");
+          const code = typeof event.error_code === "string" && /^[A-Z0-9_]{3,48}$/.test(event.error_code)
+            ? event.error_code : "SOURCE_FETCH_OR_PARSE_FAILED";
+          sourceErrors.set(sourceId, code);
         } else if (event.ok === true) {
           lastState.set(sourceId, "success");
-          // Public source identifiers and count-only stats; never titles, URLs,
-          // response bodies, errors or publisher secrets.
+          // Public source identifiers and bounded counts/statuses only.
+          // Never titles, URLs, response bodies or publisher secrets.
           const bounded = (value) => Number.isInteger(value) && value >= 0 && value <= 100000 ? value : null;
           const transport = ["rss", "official_page_fallback"].includes(event.transport) ? event.transport : "unknown";
+          const parserMode = ["rss", "rss_lenient", "official_page_fallback"].includes(event.parser_mode)
+            ? event.parser_mode : "unknown";
           sourcePoll.set(sourceId, {
             entries_seen: bounded(event.entries_seen),
             new_items: bounded(event.new_items),
+            native_publication_enriched: bounded(event.native_publication_enriched_count),
+            parser_mode: parserMode,
             transport,
           });
+          sourceErrors.delete(sourceId);
         }
       }
     } catch {}
@@ -118,12 +127,17 @@ function verifyWorkerSources(stdout, allowPartial = false) {
     configured_source_count: expected.length,
     completed_source_count: expected.filter((id) => lastState.get(id) === "success").length,
     recovered_source_count: expected.filter((id) => lastState.get(id) === "success" && hadError.has(id)).length,
-    missing_source_count:missing.length,
-    incomplete_sources:missing.sort(),
-    partial_success:missing.length>0,
+    missing_source_count: missing.length,
+    incomplete_sources: missing.sort(),
+    source_error_codes: Object.fromEntries([...sourceErrors.entries()].sort(([a], [b]) => a.localeCompare(b))),
+    partial_success: missing.length > 0,
     sources: expected.sort(),
     source_poll_counts: Object.fromEntries(expected.sort().map((id) => [
-      id, sourcePoll.get(id) ?? {entries_seen: null, new_items: null, transport: "unknown"},
+      id, sourcePoll.get(id) ?? {
+        entries_seen: null, new_items: null, native_publication_enriched: null,
+        parser_mode: "unknown", transport: "unknown",
+        ...(sourceErrors.has(id) ? {error_code: sourceErrors.get(id)} : {}),
+      },
     ])),
   };
 }
