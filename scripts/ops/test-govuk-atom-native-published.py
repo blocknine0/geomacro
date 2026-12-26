@@ -1,21 +1,29 @@
 import ast
+import re
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
 WORKER_PATH = Path(__file__).resolve().parents[2] / "workers" / "telegram-flash" / "worker.py"
 tree = ast.parse(WORKER_PATH.read_text(encoding="utf-8"), filename=str(WORKER_PATH))
-node = next(
+nodes = [
     n for n in tree.body
-    if isinstance(n, ast.FunctionDef) and n.name == "enrich_govuk_atom_first_published_at"
-)
+    if isinstance(n, ast.FunctionDef)
+    and n.name in {"set_native_published", "enrich_govuk_atom_first_published_at"}
+]
+if len(nodes) != 2:
+    raise AssertionError("GOVUK_NATIVE_PUBLISHED_HELPERS_MISSING")
 mod_ns: dict[str, Any] = {
     "Any": Any,
     "urlparse": urlparse,
+    "datetime": datetime,
+    "timezone": timezone,
+    "re": re,
     "_fetch_govuk_content_json_sync": lambda _url, timeout_seconds=8: {},
 }
-exec(compile(ast.Module(body=[node], type_ignores=[]), str(WORKER_PATH), "exec"), mod_ns)
+exec(compile(ast.Module(body=nodes, type_ignores=[]), str(WORKER_PATH), "exec"), mod_ns)
 enrich_govuk_atom_first_published_at = mod_ns["enrich_govuk_atom_first_published_at"]
 
 FEED = "https://www.gov.uk/government/organisations/foreign-commonwealth-development-office.atom"
@@ -45,6 +53,7 @@ class GovukAtomNativePublishedTests(unittest.TestCase):
         count = enrich_govuk_atom_first_published_at(entries, FEED, fetcher=fake_fetch)
         self.assertEqual(count, 1)
         self.assertEqual(entries[0]["published"], "2026-12-25T16:41:00+00:00")
+        self.assertEqual(entries[0]["published_parsed"][:6], (2026, 12, 25, 16, 41, 0))
         self.assertNotIn("published", entries[1])
 
     def test_never_overwrites_existing_native_published_or_non_govuk(self):
@@ -82,6 +91,14 @@ class GovukAtomNativePublishedTests(unittest.TestCase):
             ),
             0,
         )
+
+    def test_rejects_timezone_naive_first_published_at(self):
+        entries = [{"link": "https://www.gov.uk/government/news/naive"}]
+        count = enrich_govuk_atom_first_published_at(
+            entries, FEED, fetcher=lambda _url: {"first_published_at": "2026-12-25T16:41:00"}
+        )
+        self.assertEqual(count, 0)
+        self.assertNotIn("published", entries[0])
 
     def test_respects_max_lookups(self):
         entries = [
