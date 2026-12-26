@@ -4,7 +4,7 @@ import {deriveControlPlaneRootToken} from "../ops/derive-control-plane-root-toke
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  nativeSourceClock,privateTitleTopicHint,rssSourceCategory,
+  nativeSourceClock,parseNativeSourceClock,privateTitleTopicHint,rssSourceCategory,
   rssSpoolPrivateCandidates,reliefwebPrivateCandidates,
   persistUnscoredSourceCandidatesD1,
 } from "./private-unscored-source-d1.mjs";
@@ -196,4 +196,134 @@ test("ReliefWeb D1 writer uses existing HMAC-derived Control Plane token",async(
   assert.equal(observed,true);
   assert.equal(reply.d1_records_written,1);
   assert.equal(reply.d1_exact_readback_verified,true);
+});
+
+
+test("regression: valid RSS RFC 2822 pubDate, compact ISO offset, and Atom published timestamps", () => {
+  assert.equal(
+    nativeSourceClock("Tue, 03 Nov 2026 11:00:00 GMT", now),
+    "2026-11-03T11:00:00.000Z"
+  );
+  assert.equal(
+    nativeSourceClock("Tue, 03 Nov 2026 16:30:00 +0530", now),
+    "2026-11-03T11:00:00.000Z"
+  );
+  assert.equal(
+    nativeSourceClock("2026-11-03T11:00:00.123456+0000", now),
+    "2026-11-03T11:00:00.123Z"
+  );
+  // Rejects calendar rollover dates like Feb 30
+  assert.deepEqual(parseNativeSourceClock("2026-02-30", now), {
+    value: null,
+    reason: "invalid",
+    precision: null,
+  });
+  assert.deepEqual(parseNativeSourceClock("2026-02-30T10:00:00Z", now), {
+    value: null,
+    reason: "invalid",
+    precision: null,
+  });
+  assert.equal(parseNativeSourceClock("2026-10-30T11:59:59Z", now).reason, "stale");
+  assert.equal(parseNativeSourceClock("2026-11-03T12:00:01Z", now).reason, "future");
+  assert.equal(parseNativeSourceClock("not-a-timestamp", now).reason, "invalid");
+  assert.equal(parseNativeSourceClock("   ", now).reason, "missing");
+});
+
+test("regression: rejects updated-only, stale, future, malformed, duplicate identity, and missing source ID with source diagnostics", () => {
+  const rows = [
+    // Valid RSS pubDate
+    rss(
+      "india_pib_licensed_minerals_rss",
+      "CRITICAL_MINERALS_OFFICIAL_RELEASE",
+      "Critical minerals processing expansion update",
+      "https://pib.gov.in/PressReleasePage.aspx?PRID=900001",
+      "Tue, 03 Nov 2026 11:00:00 GMT"
+    ),
+    // Duplicate source identity in same batch
+    rss(
+      "india_pib_licensed_minerals_rss",
+      "CRITICAL_MINERALS_OFFICIAL_RELEASE",
+      "Critical minerals processing expansion update",
+      "https://pib.gov.in/PressReleasePage.aspx?PRID=900001",
+      "Tue, 03 Nov 2026 11:00:00 GMT"
+    ),
+    // Missing native published_at but has updated_at (must NOT substitute)
+    {
+      ...rss(
+        "india_pib_licensed_minerals_rss",
+        "CRITICAL_MINERALS_OFFICIAL_RELEASE",
+        "Lithium exploration release",
+        "https://pib.gov.in/PressReleasePage.aspx?PRID=900002",
+        null
+      ),
+      updated_at: "2026-11-03T11:30:00Z",
+    },
+    // Stale > 72h
+    rss(
+      "mining_com_critical_minerals_rss",
+      "CRITICAL_MINERALS_INDUSTRY_REPORT",
+      "Lithium supply agreement signed",
+      "https://www.mining.com/lithium-supply-2026/",
+      "2026-10-30T11:00:00Z"
+    ),
+    // Future timestamp
+    rss(
+      "mining_com_critical_minerals_rss",
+      "CRITICAL_MINERALS_INDUSTRY_REPORT",
+      "Copper mine output climbs",
+      "https://www.mining.com/copper-mine-2026/",
+      "2026-11-03T12:05:00Z"
+    ),
+    // Malformed timestamp
+    rss(
+      "mining_com_critical_minerals_rss",
+      "CRITICAL_MINERALS_INDUSTRY_REPORT",
+      "Nickel refinery expansion",
+      "https://www.mining.com/nickel-refinery-2026/",
+      "31 Feb 2026 10:00:00 GMT"
+    ),
+    // Missing configured source ID
+    rss(
+      "",
+      "MACRO_OFFICIAL_RELEASE",
+      "Federal Reserve inflation update",
+      "https://www.federalreserve.gov/newsevents/pressreleases/no-source.htm",
+      "2026-11-03T11:00:00Z"
+    ),
+  ];
+
+  const out = rssSpoolPrivateCandidates(rows, now);
+  assert.equal(out.diagnostics.seen, 7);
+  assert.equal(out.diagnostics.accepted, 1);
+  assert.equal(out.diagnostics.invalid, 6);
+  assert.equal(out.diagnostics.duplicate_source_identity, 1);
+  assert.equal(out.diagnostics.missing_native_publication, 1);
+  assert.equal(out.diagnostics.updated_or_modified_only, 1);
+  assert.equal(out.diagnostics.stale_publication_72h, 1);
+  assert.equal(out.diagnostics.future_publication_timestamp, 1);
+  assert.equal(out.diagnostics.invalid_publication_timestamp, 1);
+  assert.equal(out.diagnostics.invalid_source_id, 1);
+  assert.equal(out.diagnostics.by_source.india_pib_licensed_minerals_rss.accepted, 1);
+  assert.equal(out.diagnostics.by_source.india_pib_licensed_minerals_rss.duplicate_source_identity, 1);
+  assert.equal(out.diagnostics.by_source.india_pib_licensed_minerals_rss.updated_or_modified_only, 1);
+  assert.equal(out.diagnostics.by_source.mining_com_critical_minerals_rss.stale_publication_72h, 1);
+  assert.equal(out.diagnostics.by_source.mining_com_critical_minerals_rss.future_publication_timestamp, 1);
+  assert.equal(out.diagnostics.by_source.mining_com_critical_minerals_rss.invalid_publication_timestamp, 1);
+  assert.equal(out.diagnostics.by_source.invalid_source_id.invalid_source_id, 1);
+});
+
+test("regression: ReliefWeb diagnostics separate missing, stale, future, and invalid native dates", () => {
+  const out = reliefwebPrivateCandidates([
+    { id: 1, fields: { title: "UN displacement report", url: "https://reliefweb.int/report/1", date: { original: "2026-11-03T10:00:00Z" } } },
+    { id: 2, fields: { title: "UN displacement report", url: "https://reliefweb.int/report/2", date: { created: "2026-11-03T10:00:00Z" } } },
+    { id: 3, fields: { title: "UN displacement report", url: "https://reliefweb.int/report/3", date: { original: "2026-10-20T10:00:00Z" } } },
+    { id: 4, fields: { title: "UN displacement report", url: "https://reliefweb.int/report/4", date: { original: "2026-11-03T14:00:00Z" } } },
+    { id: 5, fields: { title: "UN displacement report", url: "https://reliefweb.int/report/5", date: { original: "2026-02-30" } } },
+  ], now);
+  assert.equal(out.diagnostics.accepted, 1);
+  assert.equal(out.diagnostics.invalid, 4);
+  assert.equal(out.diagnostics.missing_native_publication, 1);
+  assert.equal(out.diagnostics.stale_publication_72h, 1);
+  assert.equal(out.diagnostics.future_publication_timestamp, 1);
+  assert.equal(out.diagnostics.invalid_publication_timestamp, 1);
 });
