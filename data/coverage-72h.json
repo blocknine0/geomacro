@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.free-derived-archive-eligibility.v1",
-  "checked_at": "2026-12-26T19:21:00.269Z",
+  "checked_at": "2026-12-26T19:32:59.267Z",
   "retention_hours": 72,
   "eligibility_policy": "CONCRETE_ORIGINAL_RELEASE_UNSCORED_ONLY",
   "original_release_eligible_total": 2,
@@ -15,22 +15,22 @@
     "macro": 0,
     "rare_earth": 0
   },
-  "pending_osint_total": 836,
+  "pending_osint_total": 831,
   "pending_osint_by_category": {
-    "geopolitics": 575,
+    "geopolitics": 572,
     "macro": 193,
-    "rare_earth": 68
+    "rare_earth": 66
   },
-  "unique_current_findings": 838,
-  "free_displayable_findings_total": 838,
+  "unique_current_findings": 833,
+  "free_displayable_findings_total": 833,
   "free_displayable_by_category": {
-    "geopolitics": 577,
+    "geopolitics": 574,
     "macro": 193,
-    "rare_earth": 68
+    "rare_earth": 66
   },
-  "free_displayable_outside_latest_preview": 363,
+  "free_displayable_outside_latest_preview": 358,
   "free_displayable_status": "MIXED_OFFICIAL_AND_EXPLICITLY_UNVERIFIED",
-  "duplicate_or_template_excluded": 72,
+  "duplicate_or_template_excluded": 70,
   "latest_preview_rows": 475,
   "latest_preview_official_rows": 0,
   "eligible_outside_latest_preview": 2,
