@@ -2252,7 +2252,7 @@
   },
   "approved_blog_live_finds_20261226": {
     "approval": "Founder approved removing forced stale 2026-12-07 seed merge in src/routes/blog.tsx so /blog displays live /api/v1/finds cards cleanly (2026-12-26).",
-    "approved_source_commit": "906aad20c8b989293df603ff3cc16140f4bb064b",
+    "approved_source_commit": "dc8a1bc88977189cd341b2fd02522c53947cb0b9",
     "approved_paths": [
       "src/routes/blog.tsx"
     ],
