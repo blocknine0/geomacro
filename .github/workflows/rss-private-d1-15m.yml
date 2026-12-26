@@ -122,6 +122,10 @@ jobs:
         run: |
           set -euo pipefail
           jq -e '
+            def sp($id): .source_summary.source_poll_counts[$id] // {};
+            def dg($id): .ingestion.source_diagnostics.by_source[$id] // {};
+            def native_date_seen($id):
+              (dg($id).accepted // 0) + (dg($id).stale_publication_72h // 0) > 0;
             .ok == true and
             .transport == "read_only_source_probe" and
             .source_summary.configured_source_count > 0 and
@@ -131,7 +135,34 @@ jobs:
             .persistence.d1_exact_readback_performed == false and
             .ingestion.database_write_performed == false and
             .payment_performed == false and
-            .execution_authorized == false
+            .execution_authorized == false and
+            (
+              if ${{ matrix.category == 'GEOPOLITICS' }} then
+                sp("uk_fcdo_ogl_official_atom").entries_seen > 0 and
+                (sp("uk_fcdo_ogl_official_atom").native_publication_enriched > 0 or native_date_seen("uk_fcdo_ogl_official_atom")) and
+                sp("uk_mod_ogl_security_atom").entries_seen > 0 and
+                (sp("uk_mod_ogl_security_atom").native_publication_enriched > 0 or native_date_seen("uk_mod_ogl_security_atom")) and
+                sp("eu_council_press_rss").entries_seen > 0 and
+                (sp("eu_council_press_rss").native_publication_enriched > 0 or native_date_seen("eu_council_press_rss")) and
+                sp("xinhua_english_china_rss").entries_seen > 0 and
+                sp("xinhua_english_china_rss").parser_mode == "official_page_fallback" and
+                native_date_seen("xinhua_english_china_rss")
+              elif ${{ matrix.category == 'MACRO' }} then
+                sp("uk_obr_ogl_macro_atom").entries_seen > 0 and
+                (sp("uk_obr_ogl_macro_atom").native_publication_enriched > 0 or native_date_seen("uk_obr_ogl_macro_atom")) and
+                sp("bis_rss_media_releases").entries_seen > 0 and
+                sp("bis_rss_media_releases").parser_mode == "official_page_fallback" and
+                native_date_seen("bis_rss_media_releases")
+              else
+                sp("india_pib_licensed_minerals_rss").entries_seen > 0 and
+                native_date_seen("india_pib_licensed_minerals_rss") and
+                sp("usgs_minerals_news_rss").entries_seen > 0 and
+                (
+                  (sp("mining_com_critical_minerals_rss").entries_seen > 0 and native_date_seen("mining_com_critical_minerals_rss")) or
+                  .source_summary.source_error_codes.mining_com_critical_minerals_rss == "HTTP_403_ACCESS_DENIED"
+                )
+              end
+            )
           ' "/tmp/geomacro-rss-read-only-${{ matrix.category }}.json" >/dev/null
           echo "PASS: ${{ matrix.category }} completed its no-secret, no-write probe."
       - name: Upload counts-only source probe report
