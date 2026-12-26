@@ -37,6 +37,7 @@ jobs:
           python3 scripts/ops/test-govuk-atom-native-published.py
           python3 scripts/ops/test-eu-council-native-published.py
           python3 scripts/ops/test-rss-native-clock.py
+          python3 scripts/ops/test-rss-source-access-policy.py
 
       - name: Verify RSS read-only live-probe and protected D1 separation contracts
         run: node --test scripts/ops/test-rss-read-only-probe.mjs
