@@ -123,7 +123,7 @@ export const Route = createFileRoute("/blog")({
 });
 
 function BlogPage() {
-  const [cards, setCards] = useState<FindCard[]>(VERIFIED_SEED_CARDS);
+  const [cards, setCards] = useState<FindCard[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -139,12 +139,6 @@ function BlogPage() {
             picked.push(c);
           }
           if (picked.length >= 6) break;
-        }
-        for (const seed of VERIFIED_SEED_CARDS) {
-          if (!seen.has(seed.domain)) {
-            seen.add(seed.domain);
-            picked.push(seed);
-          }
         }
         if (picked.length > 0) setCards(picked);
       })

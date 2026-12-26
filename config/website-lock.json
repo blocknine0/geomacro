@@ -1390,7 +1390,7 @@
     "paid_and_checkout_acceptance_gates_remain_required": true
   },
   "approved_intelligence_risk_gate_conversion_20261116": {
-    "approval": "Owner explicitly requested the institutional /intelligence hero, source-neutral Risk \u2192 Effect \u2192 Price Impact preview, tier conversion strip and resolution of the named intelligence freshness/browser health failures on 2026-11-16.",
+    "approval": "Owner explicitly requested the institutional /intelligence hero, source-neutral Risk → Effect → Price Impact preview, tier conversion strip and resolution of the named intelligence freshness/browser health failures on 2026-11-16.",
     "purpose": "Improve only the Intelligence route and desk presentation. Preserve unscored public evidence semantics, source attribution, no copyrighted-source republishing, disabled paid execution, and the independent Global Risk presentation lock.",
     "approved_source_commit": "21f7253d9b46ec51f4ec5521d6db8ca9bb3738c9",
     "approved_paths": [
@@ -2245,6 +2245,16 @@
       "public/.well-known/agent.json",
       "src/components/low-barrier-pricing.tsx",
       "src/routes/pricing.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
+  },
+  "approved_blog_live_finds_20261226": {
+    "approval": "Founder approved removing forced stale 2026-12-07 seed merge in src/routes/blog.tsx so /blog displays live /api/v1/finds cards cleanly (2026-12-26).",
+    "approved_source_commit": "dc8a1bc88977189cd341b2fd02522c53947cb0b9",
+    "approved_paths": [
+      "src/routes/blog.tsx"
     ],
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
