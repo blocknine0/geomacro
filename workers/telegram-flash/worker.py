@@ -163,10 +163,11 @@ class NewsPageParser:
         self._parser = _Parser(self)
 
     def feed(self, raw: bytes) -> list[dict[str, Any]]:
-        from html import unescape
-
         text = raw.decode("utf-8", errors="replace")
-        self._parser.feed(unescape(text))
+        # HTMLParser(convert_charrefs=True) already decodes HTML entities;
+        # calling html.unescape() beforehand corrupts markup and leaks raw < / >
+        # into extracted headlines.
+        self._parser.feed(text)
         self._parser.close()
 
         unique: dict[str, dict[str, Any]] = {}
