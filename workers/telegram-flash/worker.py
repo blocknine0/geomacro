@@ -1246,10 +1246,14 @@ def extract_native_article_published_at(raw: bytes) -> str | None:
             self.values: list[str] = []
             self.in_jsonld = False
             self.jsonld_parts: list[str] = []
+            self.article_heading_seen = False
 
         def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
             attributes = dict(attrs)
-            if tag.lower() == "meta":
+            tag_name = tag.lower()
+            if tag_name == "h1":
+                self.article_heading_seen = True
+            if tag_name == "meta":
                 marker = str(
                     attributes.get("property")
                     or attributes.get("name")
@@ -1260,10 +1264,23 @@ def extract_native_article_published_at(raw: bytes) -> str | None:
                     content = attributes.get("content")
                     if isinstance(content, str) and content.strip():
                         self.values.append(content.strip())
-            elif tag.lower() == "time":
-                marker = " ".join(str(attributes.get(k) or "") for k in ("itemprop", "property")).lower()
+            elif tag_name == "time":
+                marker = " ".join(
+                    str(attributes.get(k) or "")
+                    for k in ("itemprop", "property", "class")
+                ).lower()
                 value = attributes.get("datetime")
-                if "datepublished" in marker and isinstance(value, str) and value.strip():
+                # Consilium's visible original date sits between the category
+                # breadcrumb and the article H1. Accept that pre-title clock,
+                # but do not mistake the later "Last review" clock for publish.
+                published_marker = any(
+                    token in marker for token in ("datepublished", "published", "publication")
+                )
+                if (
+                    (published_marker or not self.article_heading_seen)
+                    and isinstance(value, str)
+                    and value.strip()
+                ):
                     self.values.append(value.strip())
             elif tag.lower() == "script" and str(attributes.get("type") or "").lower() == "application/ld+json":
                 self.in_jsonld = True
@@ -2148,6 +2165,7 @@ async def process_feed(
             heading_only=feed.get("fallback_heading_only") is True,
         )
         all_entries = parser.feed(raw)
+        parser_mode = "official_page_fallback"
         if not all_entries:
             raise RuntimeError(
                 "Official fallback page returned no governed news entries"
