@@ -12,6 +12,8 @@ test("RSS read-only probe does not require DB credentials or persist records", (
   assert.match(script, /database_write_performed: false/);
   assert.match(script, /d1_exact_readback_performed: false/);
   assert.match(script, /persisted: false/);
+  assert.match(script, /rss_source_quarantined/);
+  assert.match(script, /quarantined_source_count/);
   assert.match(script, /if \(D1_PRIVATE \|\| READ_ONLY_PROBE\)/);
 });
 
