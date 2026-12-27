@@ -91,17 +91,15 @@ function project(lon: number, lat: number): [number, number] {
 
 function ringToPath(ring: number[][]): string {
   if (ring.length === 0) return "";
+  // Skip tiny/wrap polygons that cross the antimeridian to prevent diagonal canvas streaks
+  for (let i = 1; i < ring.length; i++) {
+    if (Math.abs(ring[i][0] - ring[i - 1][0]) > 180) {
+      return "";
+    }
+  }
   const parts: string[] = [];
   for (let i = 0; i < ring.length; i++) {
-    const lon = ring[i][0];
-    const lat = ring[i][1];
-    // Split segments across the antimeridian so lines do not streak across the globe
-    if (i > 0 && Math.abs(lon - ring[i - 1][0]) > 180) {
-      const [px, py] = project(lon, lat);
-      parts.push(`M${px.toFixed(1)},${py.toFixed(1)}`);
-      continue;
-    }
-    const [px, py] = project(lon, lat);
+    const [px, py] = project(ring[i][0], ring[i][1]);
     parts.push(`${i === 0 ? "M" : "L"}${px.toFixed(1)},${py.toFixed(1)}`);
   }
   parts.push("Z");
@@ -462,10 +460,11 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
                 />
               ))}
 
-              {/* Real Natural Earth 110m country boundaries */}
+              {/* Real Natural Earth 110m country boundaries - restrained institutional dark slate */}
               <g
-                className="fill-slate-200/85 stroke-slate-400/60 dark:fill-slate-800/80 dark:stroke-slate-600/60"
-                strokeWidth={0.55 * invScale}
+                fill="#141c2b"
+                stroke="#2b3a50"
+                strokeWidth={0.6 * invScale}
                 strokeLinejoin="round"
               >
                 {COUNTRY_PATHS.map((c, i) => (
@@ -514,7 +513,11 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
                       y={-10 * invScale}
                       textAnchor="middle"
                       fontSize={8.5 * invScale}
-                      className="fill-foreground/85 font-mono font-semibold"
+                      fill="#e2e8f0"
+                      stroke="#0a0f18"
+                      strokeWidth={2.4 * invScale}
+                      style={{ paintOrder: "stroke" }}
+                      className="font-mono font-semibold"
                     >
                       {sig.iso3}
                     </text>
@@ -526,13 +529,14 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
             {/* Hover / Active Signal Tooltip */}
             {activeSignal && (() => {
               const meta = postureMeta(activeSignal.posture);
-              const leftPct = Math.min(72, Math.max(3, tipX - 8));
-              const topPct = tipY > 56 ? undefined : `${Math.max(4, tipY + 5)}%`;
-              const bottomPct = tipY > 56 ? `${Math.max(10, 100 - tipY + 5)}%` : undefined;
+              const openLeft = tipX > 52;
+              const leftPct = openLeft ? Math.max(3, tipX - 27) : Math.min(73, tipX + 3);
+              const topPct = tipY > 45 ? undefined : `${Math.max(4, tipY - 2)}%`;
+              const bottomPct = tipY > 45 ? `${Math.max(10, 100 - tipY + 4)}%` : undefined;
               return (
                 <div
                   style={{ left: `${leftPct}%`, top: topPct, bottom: bottomPct }}
-                  className="pointer-events-auto absolute z-20 w-[260px] rounded-xl border border-border bg-background/95 p-3 shadow-lg backdrop-blur-md"
+                  className="pointer-events-auto absolute z-20 w-[230px] rounded-xl border border-border/90 bg-background/95 p-2.5 shadow-xl backdrop-blur-md"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-xs font-semibold tabular-nums text-foreground">
