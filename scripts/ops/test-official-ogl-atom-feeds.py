@@ -42,8 +42,8 @@ class OpenLicensedOfficialFeedTests(unittest.TestCase):
         cls.match=staticmethod(gate)
         cls.by_id={x["source_id"]:x for x in cls.feeds}
         cls.policy=json.loads(EVIDENCE.read_text(encoding="utf-8"))
-    def test_31_feeds_and_no_registry_duplicate(self):
-        self.assertEqual(len(self.feeds),31)
+    def test_34_feeds_and_no_registry_duplicate(self):
+        self.assertEqual(len(self.feeds),34)
         self.assertEqual(len(self.by_id),len(self.feeds))
         self.assertEqual(set(EXPECTED)-set(self.by_id),set())
     def test_exact_license_provenance_and_no_telegram_impersonation(self):
@@ -79,11 +79,48 @@ class OpenLicensedOfficialFeedTests(unittest.TestCase):
             self.assertFalse(self.match({"title":"Tariff-free whisky exports"},words))
             self.assertFalse(self.match({"title":"Generic press release",
                                          "summary":"Lithium mining"},words))
+    def test_india_gsi_official_feed_metadata_only_rights_boundary(self):
+        rights=json.loads((ROOT/"config/india-official-mineral-source-alternatives.v1.json").read_text(encoding="utf-8"))
+        source=self.by_id["india_gsi_official_minerals_youtube_atom"]
+        self.assertEqual(rights["schema"],"geomacro.india-official-mineral-metadata-only.v1")
+        self.assertEqual(rights["feed_url"],source["url"])
+        self.assertEqual(rights["publisher"],"Geological Survey of India")
+        self.assertEqual(rights["rights_status"],"NOT_VERIFIED")
+        self.assertTrue(rights["private_metadata_only"])
+        self.assertFalse(rights["video_download"])
+        self.assertFalse(rights["transcript_storage"])
+        self.assertFalse(rights["description_body_storage"])
+        self.assertFalse(rights["commercial_reuse_authorized"])
+        self.assertFalse(rights["paid_eligible"])
+
+    def test_independent_global_mining_metadata_only_sources(self):
+        rights=json.loads((ROOT/"config/global-mining-media-rss-rights.v1.json").read_text(encoding="utf-8"))
+        self.assertEqual(rights["schema"],"geomacro.global-mining-media-private-metadata.v1")
+        self.assertEqual(len(rights["sources"]),2)
+        for row in rights["sources"]:
+            source=self.by_id[row["source_id"]]
+            self.assertEqual(source["url"],row["feed_url"])
+            self.assertEqual(source["event_type"],"CRITICAL_MINERALS_INDUSTRY_REPORT")
+            self.assertEqual(row["rights_status"],"NOT_VERIFIED")
+            self.assertTrue(row["private_metadata_only"])
+            self.assertFalse(row["article_body_storage"])
+            self.assertFalse(row["commercial_reuse_authorized"])
+            self.assertFalse(row["paid_eligible"])
+
     def test_india_pib_official_free_reuse_mineral_source_and_native_provenance(self):
         rights=json.loads((ROOT/"config/india-pib-official-reuse-rights.json").read_text(encoding="utf-8"))
         source=self.by_id["india_pib_licensed_minerals_rss"]
         self.assertEqual(rights["schema"],"geomacro.official-india-pib-free-reuse-source.v1")
         self.assertEqual(rights["feed_url"],source["url"])
+        self.assertEqual(rights["alternate_feed_url"], source["alternate_feed_url"])
+        self.assertEqual(rights["alternate_feed_url"], "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3")
+        self.assertFalse(rights["ingest_enabled"])
+        self.assertEqual(rights["access_status"], "PUBLISHER_HTTP_403")
+        self.assertTrue(rights["publisher_allowlist_required"])
+        self.assertFalse(source["ingest_enabled"])
+        self.assertEqual(rights["fallback_url"], source["fallback_url"])
+        self.assertEqual(rights["fallback_transport"], "FIRST_PARTY_HTML_LISTING")
+        self.assertEqual(rights["fallback_publication_field"], "Posted on")
         self.assertEqual(source["event_type"],"CRITICAL_MINERALS_INDIA_OFFICIAL_RELEASE")
         self.assertEqual(source["country_iso3"],"IND")
         self.assertFalse(rights["telegram_content_authorization"])
