@@ -118,7 +118,7 @@
     "vaul": "^1.1.2",
     "vite-tsconfig-paths": "^6.0.2",
     "world-atlas": "^2.0.2",
-    "zod": "4.6.6"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
@@ -155,7 +155,7 @@
     "shell-quote": "1.12.0",
     "toml": "4.2.0",
     "launch-editor": "2.14.2",
-    "zod": "4.6.6",
+    "zod": "4.6.7",
     "undici": "6.29.1",
     "seroval": "1.6.12",
     "minimatch": "^11.0.8",
@@ -169,7 +169,7 @@
     "stream-json": "3.6.0",
     "shell-quote": "1.12.0",
     "toml": "4.2.0",
-    "zod": "4.6.6",
+    "zod": "4.6.7",
     "undici": "6.29.1",
     "seroval": "1.6.12",
     "minimatch": "^11.0.8",
