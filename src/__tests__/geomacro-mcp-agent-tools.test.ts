@@ -44,6 +44,8 @@ function modernRequest(method: string, params: Record<string, unknown> = {}) {
 describe("Geomacro MCP + thin agent contract", () => {
   it("publishes three category question tools alongside the seven existing bounded tools", async () => {
     expect(GEOMACRO_AGENT_TOOL_NAMES).toEqual([
+      "catalog_discovery",
+      "check_query_availability",
       "store_product_query",
       "paid_structured_answer",
       "answer_question",
@@ -292,7 +294,7 @@ describe("Geomacro MCP + thin agent contract", () => {
     expect(listRes.status).toBe(200);
     const listBody = await listRes.json() as any;
     expect(Array.isArray(listBody.result.tools)).toBe(true);
-    expect(listBody.result.tools.length).toBe(13);
+    expect(listBody.result.tools.length).toBe(15);
 
     const badOriginRes = await geomacroMcpHandlers.POST({
       request: new Request("https://geomacro.live/api/mcp", {
