@@ -20,14 +20,14 @@ describe("homepage reader and buyer journeys", () => {
   it("explains the product with safe live original-dated homepage news and reader/buyer links", async () => {
     const html = await page();
     expect((html.match(/<h1\b/g) ?? []).length).toBe(1);
-    expect(html).toContain("Sanctions, war shocks, and sudden FX moves break automated trades and payouts");
+    expect(html).toContain("Call one API or MCP endpoint before executing. Get a single Ed25519-signed advisory verdict");
     expect(html).not.toContain("Geomacro Finds");
     expect(html).not.toContain("What GeoMacro is finding now.");
     expect(html).not.toContain("No highlights to show right now.");
-    for (const target of ["/intelligence", "/ask-geomacro", "/data-api", "/pricing", "/institutional"]) {
+    for (const target of ["/intelligence", "/ask-geomacro", "/risk-gate", "/pre-action-guard", "/pricing", "/institutional"]) {
       expect(html).toContain(`href="${target}"`);
     }
-    expect(html).toContain("Prepaid Risk Gate packs and direct pay-per-call USDC access on Arc, Base, and Polygon are available on our pricing page.");
+    expect(html).toContain("1,800 to 9,000 credits that never expire. Pay with PayPal USD or USDC across Base, Polygon, Arc, X Layer, and BSC.");
     expect(html).not.toMatch(/API keys.*coming soon/iu);
     expect(html).not.toContain('href="/risk-indices"');
     expect(html).not.toMatch(/Generate structured JSON|Paste news text|Source license|payment-signature/);
@@ -48,8 +48,10 @@ describe("homepage reader and buyer journeys", () => {
 
   it("preserves valid category deep links and points every navigation path at a registered UI route", async () => {
     const html = await page();
+    for (const target of ["/corridors", "/pre-action-guard", "/minerals/rare-earths"]) {
+      expect(html).toContain(`href="${target}"`);
+    }
     for (const category of ["geopolitics", "macro", "rare_earth"]) {
-      expect(html).toContain(`href="/intelligence?category=${category}"`);
       expect(intelligenceCategorySearch({ category })).toEqual({ category });
     }
     const generated = readFileSync("src/routeTree.gen.ts", "utf8");
