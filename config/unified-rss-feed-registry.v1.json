@@ -1,6 +1,6 @@
 {
   "schema": "geomacro.unified-rss-feed-registry.v1",
-  "feed_count": 373,
+  "feed_count": 376,
   "sources": [
     {
       "name": "un_all_documents_rss",
@@ -35,7 +35,11 @@
       "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
       "source_type": "official",
       "credibility_score": 0.955,
-      "risk_category": "conflict"
+      "risk_category": "conflict",
+      "alternate_url": "https://www.consilium.europa.eu/en/about-site/rss/rss-press-releases/",
+      "alternate_source": "OFFICIAL_COUNCIL_RSS_DIRECTORY",
+      "max_entry_age_hours": 96,
+      "publication_precision": "DAY_ONLY_FROM_OFFICIAL_PERMALINK"
     },
     {
       "name": "ecb_press_rss",
@@ -74,10 +78,14 @@
     },
     {
       "name": "xinhua_english_china_rss",
-      "url": "https://www.xinhuanet.com/english/rss/chinarss.xml",
+      "url": "https://english.news.cn/china/index.htm",
       "source_type": "verified_media",
       "credibility_score": 0.91,
-      "risk_category": "conflict"
+      "risk_category": "conflict",
+      "superseded_url": "https://www.xinhuanet.com/english/rss/chinarss.xml",
+      "transport": "OFFICIAL_HTML_INDEX_DAY_PRECISION",
+      "max_entry_age_hours": 96,
+      "publication_precision": "DAY_ONLY"
     },
     {
       "name": "scmp_china_rss",
@@ -133,7 +141,13 @@
       "url": "https://www.mining.com/feed/",
       "source_type": "verified_media",
       "credibility_score": 0.685,
-      "risk_category": "commodities"
+      "risk_category": "commodities",
+      "alternate_url": "https://www.mining.com/region/usa/feed/",
+      "alternate_country_iso3": "USA",
+      "alternate_scope": "USA_REGIONAL_ONLY",
+      "ingest_enabled": false,
+      "access_status": "PUBLISHER_HTTP_403",
+      "access_reason": "Global and same-publisher USA RSS both returned HTTP 403 from the production CI runner; publisher allowlisting is required."
     },
     {
       "name": "usgs_minerals_news_rss",
@@ -183,7 +197,12 @@
       "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
       "source_type": "verified_media",
       "credibility_score": 0.955,
-      "risk_category": "commodities"
+      "risk_category": "commodities",
+      "alternate_url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3",
+      "alternate_scope": "PIB_OFFICIAL_REGION_3",
+      "ingest_enabled": false,
+      "access_status": "PUBLISHER_HTTP_403",
+      "access_reason": "PIB primary RSS, official regional RSS and official All Releases fallback all returned HTTP 403 from the production CI runner; publisher allowlisting is required."
     },
     {
       "name": "uk_mod_ogl_security_atom",
@@ -3312,6 +3331,36 @@
       "risk_category": "minerals",
       "risk_stream_item_licensed": true,
       "risk_stream_standard_item_license_candidate": true
+    },
+    {
+      "name": "mining_technology_critical_minerals_rss",
+      "url": "https://www.mining-technology.com/news/feed/",
+      "source_type": "verified_media",
+      "credibility_score": 0.68,
+      "risk_category": "commodities",
+      "scope": "GLOBAL_INDUSTRY_METADATA_ONLY",
+      "rights_status": "NOT_VERIFIED",
+      "commercial_reuse_authorized": false
+    },
+    {
+      "name": "mining_journal_critical_minerals_rss",
+      "url": "https://www.mining-journal.com/feeds/rss/most-popular",
+      "source_type": "verified_media",
+      "credibility_score": 0.7,
+      "risk_category": "commodities",
+      "scope": "GLOBAL_INDUSTRY_METADATA_ONLY",
+      "rights_status": "NOT_VERIFIED",
+      "commercial_reuse_authorized": false
+    },
+    {
+      "name": "india_gsi_official_minerals_youtube_atom",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoFiGeQoYPP-mJzRPgAwsfw",
+      "source_type": "verified_media",
+      "credibility_score": 0.88,
+      "risk_category": "commodities",
+      "scope": "INDIA_GSI_OFFICIAL_VIDEO_METADATA_ONLY",
+      "rights_status": "NOT_VERIFIED",
+      "commercial_reuse_authorized": false
     }
   ]
 }
