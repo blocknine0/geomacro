@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Bot, BookOpen, Globe2, Landmark, Layers3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DailyPulsePill } from "@/components/home/daily-pulse-pill";
+import { LiveGlobalPulseMap } from "@/components/home/live-global-pulse-map";
 import { trackEvent } from "@/lib/analytics";
 
 const DOMAINS = [
@@ -90,6 +91,7 @@ export function CommercialHome() {
           </aside>
         </div>
       </section>
+      <LiveGlobalPulseMap variant="compact" />
       <section className="gm-container border-b border-border py-10 sm:py-12" aria-label="Why use GeoMacro">
         <div className="mb-6">
           <p className="gm-eyebrow">Why teams &amp; builders use GeoMacro</p>

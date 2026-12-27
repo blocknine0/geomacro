@@ -51,14 +51,14 @@ const LIVE_LISTINGS = [
   { name: "GitHub CodeQL & CI Audits", role: "Automated Security Scans & Open Audit Trail", href: "https://github.com/blocknine0/geomacro/actions" },
   { name: "GitHub Open Source", role: "Public Engine, Schemas & Audit Logs", href: "https://github.com/blocknine0/geomacro" },
   { name: "Glama MCP Directory", role: "Ownership Verified · 100% Uptime Probe", href: "https://glama.ai" },
-  { name: "MCPCost Live Probe", role: "HTTP 200 · 13 Tools Verified", href: "https://geomacro.live/api/mcp" },
+  { name: "MCPCost Live Probe", role: "HTTP 200 · 15 Tools Verified", href: "https://geomacro.live/api/mcp" },
   { name: "MCPRush, Apify, RapidAPI & Open-402", role: "Live MCP, Actor, REST & x402 v2 Distribution", href: "https://geomacro.live/pricing" },
   { name: "MCPServers.org", role: "13-Tool MCP Server Listing", href: "https://mcpservers.org/servers/geomacro-live-risk-gate" },
   { name: "Moltbook Agent Network", role: "Verified Agent @geomacroriskgate", href: "https://www.moltbook.com/u/geomacroriskgate" },
   { name: "npm (geomacro-risk-gate-mcp@1.2.0)", role: "880+ Week-1 Installs · 3-Call Free Demo Fallback", href: "https://www.npmjs.com/package/geomacro-risk-gate-mcp" },
   { name: "OKX.AI A2MCP Marketplace (#16453)", role: "Live AI Agent Listing · X Layer $0.05 USDC", href: "https://www.okx.ai/agents" },
   { name: "OpenSSF Scorecard (7.4/10)", role: "10/10 SAST, Fuzzing, Vulnerabilities & Dangerous-Workflow", href: "https://scorecard.dev/viewer/?uri=github.com/blocknine0/geomacro" },
-  { name: "Stork.AI MCP Directory", role: "Verified Liveness · 13 Tools · streamable-http", href: "https://geomacro.live/api/mcp" },
+  { name: "Stork.AI MCP Directory", role: "Verified Liveness · 15 Tools · streamable-http", href: "https://geomacro.live/api/mcp" },
 ];
 
 const IN_REVIEW = [
