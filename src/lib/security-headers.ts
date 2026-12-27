@@ -46,8 +46,13 @@ export function applyGlobalSecurityHeaders(
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Permissions-Policy", PERMISSIONS_POLICY);
+  headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
 
   const url = new URL(requestUrl);
+  const corp = url.pathname.startsWith("/api/") || url.pathname.startsWith("/.well-known/")
+    ? "cross-origin"
+    : "same-origin";
+  headers.set("Cross-Origin-Resource-Policy", corp);
   if (url.protocol === "https:") {
     // Do not add includeSubDomains/preload until every current/future
     // subdomain is explicitly reviewed for HTTPS-only compatibility.
