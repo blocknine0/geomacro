@@ -1296,6 +1296,77 @@ def parse_official_canada_json_feed(raw: bytes) -> list[dict[str, Any]]:
     return normalized
 
 
+
+def enrich_rdf_dc_date_published(raw: bytes, entries: list[Any]) -> int:
+    """Populate published/published_parsed strictly from explicit RDF <dc:date>.
+
+    feedparser maps RSS 1.0 / RDF <dc:date> into entry['updated'] instead of
+    entry['published']. This helper reads <dc:date> directly from the XML <item>
+    elements only (never <atom:updated>, <updated>, or <dcterms:modified>) and
+    fails closed on missing, naive, malformed, or unmatched entries.
+    """
+    if not entries or b"dc:date" not in raw:
+        return 0
+    import xml.etree.ElementTree as ET
+
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        return 0
+
+    dc_date_tag = "{http://purl.org/dc/elements/1.1/}date"
+    rdf_about_attr = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about"
+    by_id: dict[str, str] = {}
+
+    for elem in root.iter():
+        if not elem.tag.endswith("}item") and elem.tag != "item":
+            continue
+        raw_dc_date = ""
+        link_text = ""
+        for child in elem:
+            if child.tag == dc_date_tag and child.text and child.text.strip():
+                raw_dc_date = child.text.strip()
+            elif (child.tag.endswith("}link") or child.tag == "link") and child.text and child.text.strip():
+                link_text = child.text.strip()
+        if not raw_dc_date:
+            continue
+        about_val = str(elem.attrib.get(rdf_about_attr, "")).strip()
+        if link_text:
+            by_id[link_text] = raw_dc_date
+        if about_val:
+            by_id[about_val] = raw_dc_date
+
+    if not by_id:
+        return 0
+
+    enriched = 0
+    for entry in entries:
+        if entry.get("published_parsed"):
+            continue
+        if isinstance(entry.get("published"), str) and entry.get("published", "").strip():
+            continue
+        matched_date = None
+        for key in ("link", "id"):
+            val = str(entry.get(key, "")).strip()
+            if val and val in by_id:
+                matched_date = by_id[val]
+                break
+        if not matched_date:
+            continue
+        try:
+            parsed_dt = datetime.fromisoformat(matched_date.replace("Z", "+00:00"))
+            if parsed_dt.tzinfo is None:
+                continue
+            utc_dt = parsed_dt.astimezone(timezone.utc)
+        except ValueError:
+            continue
+        entry["dc:date"] = matched_date
+        entry["published"] = utc_dt.isoformat()
+        entry["published_parsed"] = utc_dt.utctimetuple()
+        enriched += 1
+    return enriched
+
+
 def parse_rss_entries(raw: bytes, base_url: str) -> tuple[list[dict[str, Any]], str]:
     # The Canada API's Atom view exposes <updated>, not <published>. Use its
     # explicit JSON publishedDate field instead of treating mutable updates as
@@ -1306,7 +1377,9 @@ def parse_rss_entries(raw: bytes, base_url: str) -> tuple[list[dict[str, Any]], 
 
     parsed = feedparser.parse(raw)
     if parsed.entries:
-        return list(parsed.entries), "rss"
+        entries = list(parsed.entries)
+        enrich_rdf_dc_date_published(raw, entries)
+        return entries, "rss"
 
     # Keep the parser's malformed-feed signal explicit for diagnostics/tests,
     # while still attempting recovery even when the flag is not set reliably.
@@ -1789,8 +1862,9 @@ async def process_feed(
                     raise RuntimeError(
                         "RSS feed was stale and official fallback page returned no governed news entries"
                     )
-                all_entries = fallback_entries
-                transport = "official_page_fallback"
+                if any(feed_entry_timestamp(item) for item in fallback_entries):
+                    all_entries = fallback_entries
+                    transport = "official_page_fallback"
 
     else:
         parser = NewsPageParser(
