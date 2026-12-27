@@ -194,6 +194,8 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
   const [activeId, setActiveId] = useState<string | null>(null);
   const [domainFilter, setDomainFilter] = useState<string>("all");
   const [loading, setLoading] = useState(true);
+  const [lastSyncUtc, setLastSyncUtc] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState(false);
 
   // Interactive pan & zoom state
   const [zoom, setZoom] = useState(1);
@@ -208,36 +210,67 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 8000);
+    let active = true;
+    let currentController: AbortController | null = null;
 
-    Promise.all([
-      fetch("/api/v1/finds", { signal: controller.signal, headers: { Accept: "application/json" } }).then((r) =>
-        r.ok ? r.json() : null
-      ),
-      fetch("/api/v1/pulse", { signal: controller.signal, headers: { Accept: "application/json" } }).then((r) =>
-        r.ok ? r.json() : null
-      ),
-    ])
-      .then(([findsJson, pulseJson]) => {
-        if (findsJson && Array.isArray((findsJson as { cards?: FindCard[] }).cards)) {
-          setCards((findsJson as { cards: FindCard[] }).cards);
-        }
-        if (pulseJson && typeof (pulseJson as PulseData).status === "string") {
-          setPulse(pulseJson as PulseData);
-        }
-      })
-      .catch(() => {
-        // Keep clean honest empty state if live fetch fails
-      })
-      .finally(() => {
-        window.clearTimeout(timer);
-        setLoading(false);
-      });
+    function fetchLive() {
+      currentController?.abort();
+      const controller = new AbortController();
+      currentController = controller;
+      const timer = window.setTimeout(() => controller.abort(), 8000);
+
+      Promise.all([
+        fetch("/api/v1/finds", {
+          cache: "no-store",
+          signal: controller.signal,
+          headers: { Accept: "application/json" },
+        }).then((r) => (r.ok ? r.json() : null)),
+        fetch("/api/v1/pulse", {
+          cache: "no-store",
+          signal: controller.signal,
+          headers: { Accept: "application/json" },
+        }).then((r) => (r.ok ? r.json() : null)),
+      ])
+        .then(([findsJson, pulseJson]) => {
+          if (!active) return;
+          const hasFinds = Boolean(findsJson && Array.isArray((findsJson as { cards?: FindCard[] }).cards));
+          const hasPulse = Boolean(pulseJson && typeof (pulseJson as PulseData).status === "string");
+          if (hasFinds) {
+            setCards((findsJson as { cards: FindCard[] }).cards);
+          }
+          if (hasPulse) {
+            setPulse(pulseJson as PulseData);
+          }
+          if (hasFinds || hasPulse) {
+            setLastSyncUtc(new Date().toISOString().slice(11, 16) + " UTC");
+            setSyncError(false);
+          } else {
+            setSyncError(true);
+          }
+        })
+        .catch(() => {
+          if (active && !controller.signal.aborted) {
+            setSyncError(true);
+          }
+        })
+        .finally(() => {
+          window.clearTimeout(timer);
+          if (active) setLoading(false);
+        });
+    }
+
+    fetchLive();
+    const interval = window.setInterval(fetchLive, 60000);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") fetchLive();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      window.clearTimeout(timer);
-      controller.abort();
+      active = false;
+      currentController?.abort();
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
@@ -410,20 +443,7 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-rose-600" /> Hold / Approval
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-500" /> Reduce Limit
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-teal-600" /> Continue
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-blue-600" /> Observed
-              </span>
-            </div>
+
           </div>
         </div>
 
@@ -570,6 +590,27 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
                 </div>
               );
             })()}
+
+            {/* Top-right compact color key inside the map frame */}
+            <div className="absolute right-3 top-3 z-10 rounded-lg border border-border/80 bg-background/85 px-2.5 py-2 shadow-md backdrop-blur-md sm:right-4 sm:top-4">
+              <div className="flex flex-col gap-1 font-mono text-[10px] leading-none text-foreground/85">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-rose-600" /> Hold / Approval
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-amber-500" /> Reduce Limit
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-teal-600" /> Continue
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-blue-600" /> Observed
+                </span>
+              </div>
+              <div className="mt-1.5 border-t border-border/70 pt-1.5 font-mono text-[9px] tabular-nums text-muted-foreground">
+                {syncError ? "Retrying live feed..." : lastSyncUtc ? `Live · ${lastSyncUtc}` : "Syncing..."}
+              </div>
+            </div>
 
             {/* Bottom-right Zoom / Reset Controls (GA Realtime inspired) */}
             <div
