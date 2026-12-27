@@ -360,9 +360,9 @@ def probe_india_mines_press_release_page() -> dict:
                     except (TypeError, ValueError, OverflowError):
                         pass
             gsi_terms = re.compile(
-                r"\\b(critical minerals?|rare[- ]earths?|lithium|cobalt|nickel|"
+                r"\b(critical minerals?|rare[- ]earths?|lithium|cobalt|nickel|"
                 r"graphite|tungsten|mineral exploration|mineral resource|"
-                r"mineral discovery|geological survey|mineral potential)\\b",
+                r"mineral discovery|geological survey|mineral potential)\b",
                 re.IGNORECASE,
             )
             relevant = sum(
