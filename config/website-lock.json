@@ -2329,7 +2329,7 @@
   },
   "approved_institutional_page_rewrite_20261227": {
     "approval": "Founder approved institutional-grade /institutional page rewrite with workflows, structured 3-domain outputs, procurement tiers, trust controls, and BSC mainnet parity (2026-12-27).",
-    "approved_source_commit": "b565f1ebb5204e4b72616d3baae182661e1f99d3",
+    "approved_source_commit": "9233202dc31adb2b9358924f89a89e92b207e8eb",
     "approved_paths": [
       "src/routes/institutional.tsx"
     ],
