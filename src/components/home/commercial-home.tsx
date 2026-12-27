@@ -209,7 +209,9 @@ export function CommercialHome() {
           <div>
             <p className="gm-eyebrow">How you get it</p>
             <h2 id="how-you-get-it-title" className="mt-2 text-2xl font-semibold tracking-tight">
-              Start free. Pay only when you check.
+              <Link to="/pricing" className="gm-heading-link">
+                Start free. Pay only when you check. <ArrowRight className="h-4 w-4 text-primary" aria-hidden />
+              </Link>
             </h2>
           </div>
           <Link to="/pricing" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
@@ -237,10 +239,19 @@ export function CommercialHome() {
       </section>
 
       <section className="gm-container py-10 sm:py-12" aria-labelledby="explore-pages-title">
-        <p className="gm-eyebrow">Verify &amp; integrate</p>
-        <h2 id="explore-pages-title" className="mt-2 text-xl font-semibold tracking-tight">
-          Every page built for a specific decision
-        </h2>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="gm-eyebrow">Verify &amp; integrate</p>
+            <h2 id="explore-pages-title" className="mt-2 text-xl font-semibold tracking-tight">
+              Every page built for a specific decision
+            </h2>
+          </div>
+          <h3 className="text-sm font-semibold">
+            <Link to="/ask-geomacro" className="gm-heading-link">
+              Ask GeoMacro in plain language <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden />
+            </Link>
+          </h3>
+        </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SITE_PAGES.map((item) => (
             <Link
