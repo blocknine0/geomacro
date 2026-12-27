@@ -289,8 +289,8 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
     },
     {
         "source_id": "xinhua_english_china_rss",
-        "name": "Xinhua English China RSS",
-        "url": "https://www.xinhuanet.com/english/rss/chinarss.xml",
+        "name": "Xinhua English China Index",
+        "url": "https://english.news.cn/china/index.htm",
         "fallback_url": "https://english.news.cn/china/index.htm",
         "fallback_link_prefix": "/",
         "event_type": "GEOPOLITICS_BREAKING",
@@ -1432,6 +1432,12 @@ def enrich_rdf_dc_date_published(raw: bytes, entries: list[Any]) -> int:
 
 
 def parse_rss_entries(raw: bytes, base_url: str) -> tuple[list[dict[str, Any]], str]:
+    if base_url == "https://english.news.cn/china/index.htm":
+        xh_entries = parse_xinhua_china_index_entries(raw, base_url)
+        if xh_entries:
+            return xh_entries, "official_html_day_only"
+        raise RuntimeError("Xinhua English China index returned no dated entries")
+
     # The Canada API's Atom view exposes <updated>, not <published>. Use its
     # explicit JSON publishedDate field instead of treating mutable updates as
     # original publication times.
