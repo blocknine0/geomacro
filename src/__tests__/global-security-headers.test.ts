@@ -25,6 +25,8 @@ describe("global server security headers", () => {
     expect(headers.get("permissions-policy")).toBe(
       "camera=(), microphone=(), geolocation=()",
     );
+    expect(headers.get("cross-origin-opener-policy")).toBe("same-origin-allow-popups");
+    expect(headers.get("cross-origin-resource-policy")).toBe("same-origin");
   });
 
   it("adds HSTS only for HTTPS requests", () => {
@@ -60,6 +62,7 @@ describe("global server security headers", () => {
     expect(secured.status).toBe(200);
     expect(secured.headers.get("cache-control")).toBe("no-store");
     expect(secured.headers.get("content-type")).toContain("application/json");
+    expect(secured.headers.get("cross-origin-resource-policy")).toBe("cross-origin");
     expect(secured.headers.has("x-powered-by")).toBe(false);
     expect(secured.headers.has("server")).toBe(false);
     await expect(secured.json()).resolves.toEqual({ ok: true });
