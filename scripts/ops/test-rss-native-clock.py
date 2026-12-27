@@ -177,13 +177,47 @@ class GovernedSourceRegistryTests(unittest.TestCase):
         mining = self.sources["mining_com_critical_minerals_rss"]
         self.assertEqual(doe["url"], "https://www.energy.gov/rss/energygov/2193718")
         self.assertEqual(mining["url"], "https://www.mining.com/feed/")
+        self.assertEqual(mining["alternate_feed_url"], "https://www.mining.com/region/usa/feed/")
+        self.assertEqual(mining["alternate_country_iso3"], "USA")
+        self.assertFalse(mining["ingest_enabled"])
+        self.assertEqual(mining["access_status"], "PUBLISHER_HTTP_403")
         self.assertEqual(mining["timeout_seconds"], 8)
         self.assertEqual(mining["retry_attempts"], 3)
         self.assertEqual(doe["event_type"], "CRITICAL_MINERALS_GOVERNMENT_RELEASE")
         self.assertEqual(mining["event_type"], "CRITICAL_MINERALS_INDUSTRY_REPORT")
         self.assertNotEqual(doe["source_id"], "usgs_minerals_news_rss")
-        self.assertEqual(len(self.sources), 31)
+        self.assertEqual(len(self.sources), 34)
 
+    def test_independent_mining_media_replacements_are_active_and_native_dated(self):
+        technology = self.sources["mining_technology_critical_minerals_rss"]
+        journal = self.sources["mining_journal_critical_minerals_rss"]
+        self.assertEqual(technology["url"], "https://www.mining-technology.com/feed/")
+        self.assertEqual(journal["url"], "https://www.mining-journal.com/feeds/rss/most-popular")
+        for source in (technology, journal):
+            self.assertEqual(source["event_type"], "CRITICAL_MINERALS_INDUSTRY_REPORT")
+            self.assertEqual(source["max_entry_age_hours"], 72)
+            self.assertTrue(source["required_title_keywords"])
+            self.assertFalse(source.get("ingest_enabled") is False)
+        self.assertIn("rare earth", technology["required_title_keywords"])
+        self.assertIn("lithium", journal["required_title_keywords"])
+
+    def test_india_gsi_official_metadata_feed_replaces_no_pib_access(self):
+        gsi = self.sources["india_gsi_official_minerals_youtube_atom"]
+        self.assertEqual(gsi["url"], "https://www.youtube.com/feeds/videos.xml?channel_id=UCoFiGeQoYPP-mJzRPgAwsfw")
+        self.assertEqual(gsi["country_iso3"], "IND")
+        self.assertEqual(gsi["event_type"], "CRITICAL_MINERALS_INDIA_OFFICIAL_RELEASE")
+        self.assertEqual(gsi["max_entry_age_hours"], 168)
+        self.assertIn("critical minerals", gsi["required_title_keywords"])
+        self.assertIn("mineral exploration", gsi["required_title_keywords"])
+
+    def test_access_denied_sources_are_quarantined_and_visible_in_receipts(self):
+        worker = Path("workers/telegram-flash/worker.py").read_text(encoding="utf-8")
+        runner = Path("scripts/run-rss-live-cycle.mjs").read_text(encoding="utf-8")
+        self.assertIn('"kind": "rss_source_disabled"', worker)
+        self.assertIn('feed.get("ingest_enabled") is False', worker)
+        self.assertIn("disabled_source_count", runner)
+        self.assertIn("disabled_sources", runner)
+    
     def test_bis_media_original_issuer_rss_alternate_is_same_publisher(self):
         source = self.sources["bis_rss_media_releases"]
         self.assertEqual(source["retry_attempts"], 2)
