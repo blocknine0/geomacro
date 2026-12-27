@@ -80,11 +80,18 @@ function verifyWorkerSources(stdout, allowPartial = false) {
   const lastState = new Map();
   const hadError = new Set();
   const sourcePoll = new Map();
+  const disabledSources = new Map();
 
   for (const raw of stdout.split(/\r?\n/)) {
     try {
       const event = JSON.parse(raw);
       if (event?.rss === "ready") ready = event;
+      if (event?.kind === "rss_source_disabled" && event?.source_id) {
+        disabledSources.set(String(event.source_id), {
+          status: String(event.status || "DISABLED"),
+          reason: String(event.reason || "ingestion_disabled_by_source_policy"),
+        });
+      }
       if ((event?.kind === "rss_source_complete" || event?.kind === "rss_error") && event?.source_id) {
         const sourceId = String(event.source_id);
         if (event.kind === "rss_error") {
@@ -95,7 +102,7 @@ function verifyWorkerSources(stdout, allowPartial = false) {
           // Public source identifiers and count-only stats; never titles, URLs,
           // response bodies, errors or publisher secrets.
           const bounded = (value) => Number.isInteger(value) && value >= 0 && value <= 100000 ? value : null;
-          const transport = ["rss", "official_page_fallback"].includes(event.transport) ? event.transport : "unknown";
+          const transport = ["rss", "rss_alternate", "official_page_fallback"].includes(event.transport) ? event.transport : "unknown";
           sourcePoll.set(sourceId, {
             entries_seen: bounded(event.entries_seen),
             new_items: bounded(event.new_items),
@@ -111,20 +118,28 @@ function verifyWorkerSources(stdout, allowPartial = false) {
   }
 
   const expected = [...new Set(ready.feeds.map(String).filter(Boolean))];
+  const disabled = [...disabledSources.entries()].sort(([a],[b]) => a.localeCompare(b));
   const missing = expected.filter((id) => lastState.get(id) !== "success");
   if (missing.length && (!allowPartial || expected.length === missing.length)) throw new Error("RSS_SOURCES_INCOMPLETE");
 
+  const sourceIds = [...new Set([...expected, ...disabled.map(([id]) => id)])].sort();
+  const sourcePollCounts = Object.fromEntries(sourceIds.map((id) => {
+    const disabledState = disabledSources.get(id);
+    return [id, disabledState
+      ? {entries_seen: 0, new_items: 0, transport: "disabled", state: disabledState.status}
+      : (sourcePoll.get(id) ?? {entries_seen: null, new_items: null, transport: "unknown"})];
+  }));
   return {
-    configured_source_count: expected.length,
+    configured_source_count: sourceIds.length,
     completed_source_count: expected.filter((id) => lastState.get(id) === "success").length,
+    disabled_source_count: disabled.length,
+    disabled_sources: disabled.map(([source_id, value]) => ({source_id, ...value})),
     recovered_source_count: expected.filter((id) => lastState.get(id) === "success" && hadError.has(id)).length,
-    missing_source_count:missing.length,
-    incomplete_sources:missing.sort(),
-    partial_success:missing.length>0,
-    sources: expected.sort(),
-    source_poll_counts: Object.fromEntries(expected.sort().map((id) => [
-      id, sourcePoll.get(id) ?? {entries_seen: null, new_items: null, transport: "unknown"},
-    ])),
+    missing_source_count: missing.length,
+    incomplete_sources: missing.sort(),
+    partial_success: missing.length>0,
+    sources: sourceIds,
+    source_poll_counts: sourcePollCounts,
   };
 }
 

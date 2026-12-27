@@ -176,6 +176,109 @@ class NewsPageParser:
         return list(unique.values())
 
 
+
+
+def parse_pib_all_releases_entries(raw: bytes, base_url: str) -> list[dict[str, Any]]:
+    """Extract dated Ministry of Mines releases from PIB's official All Releases page."""
+    parsed_base = urlparse(str(base_url or "").strip())
+    if (
+        parsed_base.scheme != "https"
+        or parsed_base.hostname not in {"pib.gov.in", "www.pib.gov.in"}
+        or parsed_base.path.lower() != "/allrelease.aspx"
+    ):
+        return []
+
+    from html.parser import HTMLParser
+
+    class _PIBAllReleasesParser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__(convert_charrefs=True)
+            self.in_heading = False
+            self.heading_parts: list[str] = []
+            self.active_mines_section = False
+            self.in_anchor = False
+            self.pending: dict[str, Any] | None = None
+            self.items: list[dict[str, Any]] = []
+
+        def _finish_pending(self) -> None:
+            if not self.pending:
+                return
+            title = " ".join("".join(self.pending["title"]).split()).strip()
+            tail = " ".join("".join(self.pending["tail"]).split()).strip()
+            date_match = re.search(
+                r"\bPosted\s+on\s*:\s*(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})\b",
+                tail,
+                flags=re.IGNORECASE,
+            )
+            if title and date_match:
+                raw_day = date_match.group(1).strip()
+                parsed_day = None
+                for date_format in ("%d %b %Y", "%d %B %Y"):
+                    try:
+                        parsed_day = datetime.strptime(raw_day, date_format).date()
+                        break
+                    except ValueError:
+                        continue
+                link = str(self.pending.get("link") or "")
+                if parsed_day and link and not any(item["link"] == link for item in self.items):
+                    self.items.append({
+                        "id": link,
+                        "link": link,
+                        "title": title[:1200],
+                        "published": parsed_day.isoformat(),
+                    })
+            self.pending = None
+            self.in_anchor = False
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            lower = tag.lower()
+            if lower in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+                self._finish_pending()
+                self.in_heading = True
+                self.heading_parts = []
+                return
+            if lower != "a" or not self.active_mines_section:
+                return
+            self._finish_pending()
+            href = dict(attrs).get("href")
+            if not isinstance(href, str) or not href.strip():
+                return
+            link = urljoin(base_url, href.strip())
+            parsed_link = urlparse(link)
+            if (
+                parsed_link.scheme != "https"
+                or parsed_link.hostname not in {"pib.gov.in", "www.pib.gov.in"}
+                or "pressrel" not in parsed_link.path.lower()
+                or re.search(r"(?:^|&)PRID=\d+(?:&|$)", parsed_link.query, re.IGNORECASE) is None
+            ):
+                return
+            self.pending = {"link": link, "title": [], "tail": []}
+            self.in_anchor = True
+
+        def handle_data(self, data: str) -> None:
+            if self.in_heading:
+                self.heading_parts.append(data)
+            elif self.pending:
+                target = "title" if self.in_anchor else "tail"
+                self.pending[target].append(data)
+
+        def handle_endtag(self, tag: str) -> None:
+            lower = tag.lower()
+            if lower == "a":
+                self.in_anchor = False
+            elif lower in {"h1", "h2", "h3", "h4", "h5", "h6"} and self.in_heading:
+                heading = " ".join("".join(self.heading_parts).split()).strip().casefold()
+                self.active_mines_section = heading == "ministry of mines"
+                self.in_heading = False
+                self.heading_parts = []
+
+    parser = _PIBAllReleasesParser()
+    parser.feed(raw.decode("utf-8", errors="replace"))
+    parser.close()
+    parser._finish_pending()
+    return parser.items
+
+
 DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
     {
         "source_id": "un_all_documents_rss",
@@ -221,10 +324,14 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
         "event_type": "GEOPOLITICS_EU_OFFICIAL_RELEASE",
         "source_reliability": 95.0,
-        "max_entry_age_hours": 72,
+        # RSS permalink dates are native day-only values; D1 separately
+        # enforces its stricter 72-hour admission window.
+        "max_entry_age_hours": 96,
         "timeout_seconds": 35,
         "retry_attempts": 3,
         "retry_backoff_seconds": 2,
+        # Official Council RSS directory exposes this canonical alternate feed.
+        "alternate_feed_url": "https://www.consilium.europa.eu/en/about-site/rss/rss-press-releases/",
         # Only first-party page discovery; HTML fallback never invents
         # publisher-native publication timestamps.
         "fallback_url": "https://www.consilium.europa.eu/en/press/press-releases/",
@@ -296,7 +403,9 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         "event_type": "GEOPOLITICS_BREAKING",
         "source_reliability": 90.0,
         "country_iso3": "CHN",
-        "max_entry_age_hours": 24,
+        # Index supplies native day-only dates; this 96h collection window
+        # accounts for day precision. D1 still applies its stricter 72h gate.
+        "max_entry_age_hours": 96,
         "priority_keywords": [
             "china",
             "chinese",
@@ -443,6 +552,62 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         "timeout_seconds": 8,
         "retry_attempts": 3,
         "retry_backoff_seconds": 2,
+        # Same-publisher USA feed is a bounded, explicitly regional recovery path.
+        "alternate_feed_url": "https://www.mining.com/region/usa/feed/",
+        "alternate_country_iso3": "USA",
+        "ingest_enabled": False,
+        "access_status": "PUBLISHER_HTTP_403",
+        "access_reason": "Global and same-publisher USA RSS both returned HTTP 403 from the production CI runner; publisher allowlisting is required.",
+    },
+    {
+        # Independent specialist mining publisher. Private metadata discovery
+        # only; its RSS availability does not establish commercial reuse rights.
+        "source_id": "mining_technology_critical_minerals_rss",
+        "name": "Mining Technology Global Mining News",
+        "url": "https://www.mining-technology.com/feed/",
+        "event_type": "CRITICAL_MINERALS_INDUSTRY_REPORT",
+        "source_reliability": 68.0,
+        "max_entry_age_hours": 72,
+        "timeout_seconds": 20,
+        "retry_attempts": 2,
+        "retry_backoff_seconds": 2,
+        "required_title_keywords": [
+            "critical mineral", "critical minerals", "critical material",
+            "strategic mineral", "rare earth", "lithium", "cobalt", "nickel",
+            "graphite", "copper", "tungsten", "gallium", "germanium",
+            "tin", "tantalum", "mineral processing", "mineral exploration",
+            "battery metal", "mine development", "mining",
+        ],
+        "priority_keywords": [
+            "critical mineral", "rare earth", "lithium", "cobalt", "nickel",
+            "graphite", "copper", "tungsten", "gallium", "germanium",
+        ],
+        "priority_max_items": 10,
+    },
+    {
+        # Independent global mining publisher. Native RSS pubDate is required;
+        # publication-country is not inferred from publisher geography.
+        "source_id": "mining_journal_critical_minerals_rss",
+        "name": "Mining Journal Global News",
+        "url": "https://www.mining-journal.com/feeds/rss/most-popular",
+        "event_type": "CRITICAL_MINERALS_INDUSTRY_REPORT",
+        "source_reliability": 70.0,
+        "max_entry_age_hours": 72,
+        "timeout_seconds": 20,
+        "retry_attempts": 2,
+        "retry_backoff_seconds": 2,
+        "required_title_keywords": [
+            "critical mineral", "critical minerals", "critical material",
+            "strategic mineral", "rare earth", "lithium", "cobalt", "nickel",
+            "graphite", "copper", "tungsten", "gallium", "germanium",
+            "tin", "tantalum", "mineral processing", "mineral exploration",
+            "battery metal", "mine development", "mining",
+        ],
+        "priority_keywords": [
+            "critical mineral", "rare earth", "lithium", "cobalt", "nickel",
+            "graphite", "copper", "tungsten", "gallium", "germanium",
+        ],
+        "priority_max_items": 10,
     },
     {
         "source_id": "usgs_minerals_news_rss",
@@ -529,6 +694,31 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         ],
     },
     {
+        # Official Geological Survey of India attached-office channel.
+        # Public video metadata only: no video, transcript or description bodies.
+        "source_id": "india_gsi_official_minerals_youtube_atom",
+        "name": "India Geological Survey Official Updates (metadata only)",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoFiGeQoYPP-mJzRPgAwsfw",
+        "event_type": "CRITICAL_MINERALS_INDIA_OFFICIAL_RELEASE",
+        "country_iso3": "IND",
+        "source_reliability": 88.0,
+        "max_entry_age_hours": 168,
+        "timeout_seconds": 20,
+        "retry_attempts": 2,
+        "retry_backoff_seconds": 2,
+        "required_title_keywords": [
+            "critical mineral", "critical minerals", "rare earth", "rare-earth",
+            "lithium", "cobalt", "nickel", "graphite", "tungsten",
+            "mineral exploration", "mineral resource", "mineral discovery",
+            "geological survey", "mineral potential",
+        ],
+        "priority_keywords": [
+            "critical mineral", "rare earth", "lithium", "cobalt", "nickel",
+            "graphite", "tungsten", "mineral exploration",
+        ],
+        "priority_max_items": 10,
+    },
+    {
         # India PIB original government press releases. Its published
         # copyright policy permits reproduction without prior approval, with
         # attribution and third-party exceptions. This is NOT Telegram data.
@@ -554,6 +744,12 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
             "lithium", "cobalt", "nickel", "graphite", "gallium",
         ],
         "priority_max_items": 10,
+        "alternate_feed_url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3",
+        "ingest_enabled": False,
+        "access_status": "PUBLISHER_HTTP_403",
+        "access_reason": "PIB primary RSS, official regional RSS and official All Releases fallback all returned HTTP 403 from the production CI runner; publisher allowlisting is required.",
+        "fallback_url": "https://www.pib.gov.in/AllRelease.aspx?lang=1&reg=1",
+        "fallback_link_prefix": "/PressReleseDetailm.aspx",
     },
     {
         "source_id": "uk_mod_ogl_security_atom",
@@ -1563,6 +1759,28 @@ def feed_entry_timestamp(entry: Any) -> str | None:
         return native_publication_day(entry)
     return structured_time_to_iso(entry.get("published_parsed"))
 
+def feed_entry_publication_epoch(entry: Any) -> float | None:
+    """Return a comparison bound from publisher-native publication metadata only.
+
+    For day-only dates, midnight UTC is used only as a conservative freshness
+    lower bound. The original value remains YYYY-MM-DD and is never promoted
+    to an invented publication instant.
+    """
+    parsed = entry.get("published_parsed")
+    if parsed:
+        try:
+            return float(timegm(parsed))
+        except (TypeError, ValueError, OverflowError):
+            pass
+    day = native_publication_day(entry)
+    if not day:
+        return None
+    try:
+        return datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()
+    except ValueError:
+        return None
+
+
 
 def feed_entry_matches_required_title(
     entry: Any,
@@ -1626,6 +1844,23 @@ def clean_link(entry: Any) -> str | None:
     if isinstance(link, str) and link.strip():
         return link.strip()[:2000]
     return None
+
+
+def parse_official_page_fallback(feed: dict[str, Any], raw: bytes, page_url: str) -> list[dict[str, Any]]:
+    """Use source-specific first-party HTML parsing for governed RSS fallbacks."""
+    source_id = str(feed.get("source_id") or "")
+    if source_id == "india_pib_licensed_minerals_rss":
+        entries = parse_pib_all_releases_entries(raw, page_url)
+    elif source_id == "xinhua_english_china_rss" and page_url == "https://english.news.cn/china/index.htm":
+        entries = parse_xinhua_china_index_entries(raw, page_url)
+    else:
+        parser = NewsPageParser(str(feed.get("fallback_link_prefix", "")), page_url)
+        entries = parser.feed(raw)
+
+    page_host = urlparse(page_url).hostname or ""
+    if page_host in {"consilium.europa.eu", "www.consilium.europa.eu"}:
+        enrich_eu_council_url_day(entries)
+    return entries
 
 
 async def submit_telegram_message(message: Any) -> None:
@@ -1789,6 +2024,7 @@ async def process_feed(
     )
 
     transport = "rss"
+    alternate_country_iso3: str | None = None
     try:
         status, raw, etag, modified = await asyncio.to_thread(
             fetch_feed_sync,
@@ -1825,6 +2061,8 @@ async def process_feed(
                     float(feed.get("retry_backoff_seconds", 1.0)),
                 )
                 url = alternate_url
+                transport = "rss_alternate"
+                alternate_country_iso3 = str(feed.get("alternate_country_iso3") or "").strip().upper() or None
                 # An ETag from the alternate RSS must not cause a future
                 # primary endpoint request to produce an unrelated 304.
                 etag, modified = None, None
@@ -1866,39 +2104,84 @@ async def process_feed(
     current["etag"] = etag
     current["modified"] = modified
 
-    if transport == "rss":
+    if transport in {"rss", "rss_alternate"}:
         try:
             all_entries, _parse_mode = parse_rss_entries(raw, url)
+            if source_id == "india_pib_licensed_minerals_rss" and not any(
+                feed_entry_timestamp(entry) for entry in all_entries
+            ):
+                raise RuntimeError("PIB primary RSS has no native publication dates")
+            if source_id == "mining_com_critical_minerals_rss" and not any(
+                feed_entry_timestamp(entry) for entry in all_entries
+            ):
+                raise RuntimeError("Mining.com primary feed contains no native publication dates")
+            if source_id == "eu_council_press_rss" and not any(
+                feed_entry_timestamp(entry) for entry in all_entries
+            ):
+                raise RuntimeError("EU Council RSS entries have no publisher-native publication date")
             if all_entries and urlparse(str(url or "")).hostname == "www.gov.uk":
                 await asyncio.to_thread(enrich_govuk_atom_first_published_at, all_entries, url)
         except Exception:
-            # A reachable feed URL can still serve malformed XML or an
-            # anti-bot HTML response. When an official page fallback is
-            # configured, recover from that page instead of failing the
-            # entire one-shot collection cycle.
-            fallback_url = str(feed.get("fallback_url", "")).strip()
-            fallback_link_prefix = str(feed.get("fallback_link_prefix", "")).strip()
-            if not fallback_url or not fallback_link_prefix:
-                raise
-            fallback_status, fallback_raw = await asyncio.to_thread(
-                fetch_web_page_sync,
-                fallback_url,
-                35,
-                2,
-                3.0,
-            )
-            if fallback_status < 200 or fallback_status >= 400:
-                raise RuntimeError(
-                    f"Official fallback page HTTP {fallback_status}"
+            # A publisher may return HTTP 200 with an HTML denial or malformed
+            # body. Try only the configured same-publisher alternate feed
+            # before the source's official HTML fallback.
+            alternate_url = str(feed.get("alternate_feed_url", "")).strip()
+            used_alternate = False
+            if transport == "rss" and url == str(feed.get("url", "")) and alternate_url:
+                original_host = urlparse(url).hostname
+                alternate = urlparse(alternate_url)
+                if (
+                    alternate.scheme != "https"
+                    or alternate.hostname != original_host
+                    or alternate.username is not None
+                    or alternate.password is not None
+                    or alternate.fragment
+                ):
+                    raise RuntimeError("Official RSS alternate publisher domain invalid")
+                try:
+                    alternate_status, alternate_raw, _, _ = await asyncio.to_thread(
+                        fetch_feed_sync,
+                        alternate_url,
+                        None,
+                        None,
+                        int(feed.get("timeout_seconds", 20)),
+                        max(2, int(feed.get("retry_attempts", 2))),
+                        float(feed.get("retry_backoff_seconds", 1.0)),
+                    )
+                    alternate_entries, _alternate_mode = parse_rss_entries(alternate_raw, alternate_url)
+                    if not alternate_entries:
+                        raise RuntimeError("Official RSS alternate returned no entries")
+                    all_entries = alternate_entries
+                    status = alternate_status
+                    url = alternate_url
+                    transport = "rss_alternate"
+                    alternate_country_iso3 = str(feed.get("alternate_country_iso3") or "").strip().upper() or None
+                    current["etag"], current["modified"] = None, None
+                    used_alternate = True
+                except Exception:
+                    used_alternate = False
+
+            if not used_alternate:
+                fallback_url = str(feed.get("fallback_url", "")).strip()
+                fallback_link_prefix = str(feed.get("fallback_link_prefix", "")).strip()
+                if not fallback_url or not fallback_link_prefix:
+                    raise
+                fallback_status, fallback_raw = await asyncio.to_thread(
+                    fetch_web_page_sync,
+                    fallback_url,
+                    35,
+                    2,
+                    3.0,
                 )
-            parser = NewsPageParser(fallback_link_prefix, fallback_url)
-            all_entries = parser.feed(fallback_raw)
-            if not all_entries:
-                raise RuntimeError(
-                    "RSS parse failed and official fallback page returned no governed news entries"
-                )
-            status = fallback_status
-            transport = "official_page_fallback"
+                if fallback_status < 200 or fallback_status >= 400:
+                    raise RuntimeError(f"Official fallback page HTTP {fallback_status}")
+                all_entries = parse_official_page_fallback(feed, fallback_raw, fallback_url)
+                if not all_entries:
+                    raise RuntimeError(
+                        "RSS parse failed and official fallback page returned no governed news entries"
+                    )
+                status = fallback_status
+                transport = "official_page_fallback"
 
         # Treat HTTP 200 as transport success, not freshness success. Some
         # publishers retain legacy RSS URLs that serve archival entries.
@@ -1907,18 +2190,10 @@ async def process_feed(
         fallback_link_prefix = str(feed.get("fallback_link_prefix", "")).strip()
         if max_entry_age_hours is not None and fallback_url and fallback_link_prefix:
             published_times = [
-                timegm(parsed_time) if parsed_time else float("nan")
-                for parsed_time in (
-                    entry.get("published_parsed")
-                    or entry.get("updated_parsed")
-                    or entry.get("created_parsed")
-                    for entry in all_entries
-                )
+                value for entry in all_entries
+                if (value := feed_entry_publication_epoch(entry)) is not None
             ]
-            latest_published = max(
-                (value for value in published_times if math.isfinite(value)),
-                default=float("nan"),
-            )
+            latest_published = max(published_times, default=float("nan"))
             stale_cutoff = time.time() - float(max_entry_age_hours) * 60 * 60
             if not math.isfinite(latest_published) or latest_published < stale_cutoff:
                 fallback_status, fallback_raw = await asyncio.to_thread(
@@ -1928,25 +2203,31 @@ async def process_feed(
                     2,
                     3.0,
                 )
-                if fallback_url == "https://english.news.cn/china/index.htm":
-                    fallback_entries = parse_xinhua_china_index_entries(fallback_raw, fallback_url)
+                if fallback_status < 200 or fallback_status >= 400:
+                    raise RuntimeError(f"Official freshness fallback HTTP {fallback_status}")
+                fallback_entries = parse_official_page_fallback(feed, fallback_raw, fallback_url)
+                fallback_times = [
+                    value for entry in fallback_entries
+                    if (value := feed_entry_publication_epoch(entry)) is not None
+                ]
+                latest_fallback = max(fallback_times, default=float("nan"))
+                if not math.isfinite(latest_fallback) or latest_fallback < stale_cutoff:
+                    # No fresh publisher-native item exists; complete this source
+                    # cycle with zero candidates rather than replaying old posts.
+                    all_entries = []
+                    print(json.dumps({
+                        "kind": "rss_source_stale",
+                        "source_id": source_id,
+                        "http_status": fallback_status,
+                        "entries_seen": len(fallback_entries),
+                        "max_entry_age_hours": int(max_entry_age_hours),
+                    }), flush=True)
                 else:
-                    parser = NewsPageParser(fallback_link_prefix, fallback_url)
-                    fallback_entries = parser.feed(fallback_raw)
-                if not fallback_entries:
-                    raise RuntimeError(
-                        "RSS feed was stale and official fallback page returned no governed news entries"
-                    )
-                if any(feed_entry_timestamp(item) for item in fallback_entries):
                     all_entries = fallback_entries
                     transport = "official_page_fallback"
 
     else:
-        parser = NewsPageParser(
-            str(feed.get("fallback_link_prefix", "")),
-            str(feed.get("fallback_url", "")),
-        )
-        all_entries = parser.feed(raw)
+        all_entries = parse_official_page_fallback(feed, raw, str(feed.get("fallback_url", "")))
         if not all_entries:
             raise RuntimeError(
                 "Official fallback page returned no governed news entries"
@@ -2014,7 +2295,7 @@ async def process_feed(
             },
         }
 
-        country_iso3 = feed.get("country_iso3")
+        country_iso3 = feed.get("country_iso3") or alternate_country_iso3
         if isinstance(country_iso3, str) and len(country_iso3) == 3:
             payload["country_iso3"] = country_iso3
         else:
@@ -2114,11 +2395,29 @@ async def run_rss() -> None:
                 "BREAKING_RSS_SOURCE_IDS selected no configured RSS feeds"
             )
 
+    disabled_feeds = [feed for feed in feeds if feed.get("ingest_enabled") is False]
+    feeds = [feed for feed in feeds if feed.get("ingest_enabled") is not False]
+    disabled_sources = [
+        {
+            "source_id": str(feed.get("source_id") or ""),
+            "status": str(feed.get("access_status") or "DISABLED"),
+            "reason": str(feed.get("access_reason") or "ingestion_disabled_by_source_policy"),
+        }
+        for feed in disabled_feeds
+    ]
+    for disabled in disabled_sources:
+        print(json.dumps({
+            "kind": "rss_source_disabled",
+            **disabled,
+        }), flush=True)
+    if not feeds:
+        raise RuntimeError("RSS_PRIVATE_LANE_HAS_NO_ENABLED_SOURCES")
     print(
         json.dumps(
             {
                 "rss": "ready",
                 "feeds": [feed["source_id"] for feed in feeds],
+                "disabled_sources": disabled_sources,
                 "poll_seconds": RSS_POLL_SECONDS,
                 "run_once": RSS_RUN_ONCE,
                 "source_filter": requested_source_ids,

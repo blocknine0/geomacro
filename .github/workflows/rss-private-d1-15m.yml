@@ -10,11 +10,16 @@ on:
       - "scripts/ops/test-rss-category-lanes.py"
       - "workers/telegram-flash/worker.py"
       - "scripts/ops/test-rss-native-clock.py"
+      - "scripts/ops/test-eu-xinhua-day-precision.py"
+      - "scripts/ops/probe-rss-upstreams.py"
+      - "config/unified-rss-feed-registry.v1.json"
       - "scripts/ops/test-official-ogl-atom-feeds.py"
       - "config/official-ogl-atom-sources.json"
       - "config/global-first-party-rss-rights.v1.json"
       - "scripts/ops/report-global-195-rss-source-readiness.py"
       - "config/india-pib-official-reuse-rights.json"
+      - "config/global-mining-media-rss-rights.v1.json"
+      - "config/india-official-mineral-source-alternatives.v1.json"
   push:
     branches: [main]
     paths:
@@ -23,6 +28,9 @@ on:
       - "scripts/lib/private-unscored-source-d1.mjs"
       - "workers/telegram-flash/worker.py"
       - "scripts/ops/test-rss-native-clock.py"
+      - "scripts/ops/test-eu-xinhua-day-precision.py"
+      - "scripts/ops/probe-rss-upstreams.py"
+      - "config/unified-rss-feed-registry.v1.json"
       - "scripts/ops/plan-rss-category-lanes.py"
       - "scripts/ops/test-rss-category-lanes.py"
       - "scripts/ops/test-official-ogl-atom-feeds.py"
@@ -30,6 +38,8 @@ on:
       - "config/global-first-party-rss-rights.v1.json"
       - "scripts/ops/report-global-195-rss-source-readiness.py"
       - "config/india-pib-official-reuse-rights.json"
+      - "config/global-mining-media-rss-rights.v1.json"
+      - "config/india-official-mineral-source-alternatives.v1.json"
   schedule:
     - cron: "11,26,41,56 * * * *"
 
@@ -59,10 +69,32 @@ jobs:
         run: python scripts/ops/test-rss-category-lanes.py -v
       - name: Verify publisher-native publication precision without invented clock
         run: python scripts/ops/test-rss-native-clock.py
+      - name: Verify source-specific fallback and registry consistency
+        run: python scripts/ops/test-eu-xinhua-day-precision.py
       - name: Verify OGL publisher provenance, three-domain relevance and no Telegram collection
         run: python scripts/ops/test-official-ogl-atom-feeds.py
       - name: Audit 195-country source configuration without false live claims
         run: python scripts/ops/report-global-195-rss-source-readiness.py
+
+  upstream-probe:
+    needs: contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      BREAKING_FEED_USER_AGENT: "GeoMacro-Research-Bot/1.0 (+https://geomacro.live)"
+    steps:
+      - name: Checkout exact source without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Install official feed parser dependencies
+        run: python -m pip install --disable-pip-version-check -r workers/telegram-flash/requirements.txt
+      - name: Probe publisher-owned upstreams and native publication provenance
+        run: python scripts/ops/probe-rss-upstreams.py
 
   ingest:
     needs: contract

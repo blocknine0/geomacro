@@ -57,6 +57,19 @@ test("independent minerals publishers remain private, with strict industry headl
     event_type:"CRITICAL_MINERALS_INDUSTRY_REPORT",
     headline:"Copper mine adds downstream processing capacity",
   }),{category:"rare_earth",basis:"publisher_source_event_type"});
+  for(const source_id of [
+    "mining_technology_critical_minerals_rss",
+    "mining_journal_critical_minerals_rss",
+  ]){
+    assert.equal(rssSourceCategory({
+      source_id,event_type:"CRITICAL_MINERALS_INDUSTRY_REPORT",
+      headline:"Gold miner reports production record",
+    }),null);
+    assert.deepEqual(rssSourceCategory({
+      source_id,event_type:"CRITICAL_MINERALS_INDUSTRY_REPORT",
+      headline:"Critical minerals and rare earth processing supply agreement",
+    }),{category:"rare_earth",basis:"publisher_source_event_type"});
+  }
 });
 
 test("RSS private observation admission rejects unsafe and undated inputs",()=>{

@@ -1,0 +1,40 @@
+{
+  "schema": "geomacro.global-mining-media-private-metadata.v1",
+  "purpose": "PRIVATE_UNSCORED_SOURCE_DISCOVERY_ONLY",
+  "publication_mode": "INTERNAL_METADATA_ONLY",
+  "rights_status": "NOT_VERIFIED",
+  "article_body_storage": false,
+  "article_body_delivery": false,
+  "public_headline_republication": false,
+  "commercial_reuse_authorized": false,
+  "paid_eligible": false,
+  "source_attribution_required": true,
+  "native_publisher_publication_time_required": true,
+  "max_admission_age_hours": 72,
+  "sources": [
+    {
+      "source_id": "mining_technology_critical_minerals_rss",
+      "publisher": "Mining Technology",
+      "feed_url": "https://www.mining-technology.com/feed/",
+      "category": "CRITICAL_MINERALS",
+      "scope": "GLOBAL_INDUSTRY_NEWS",
+      "rights_status": "NOT_VERIFIED",
+      "private_metadata_only": true,
+      "article_body_storage": false,
+      "commercial_reuse_authorized": false,
+      "paid_eligible": false
+    },
+    {
+      "source_id": "mining_journal_critical_minerals_rss",
+      "publisher": "Mining Journal",
+      "feed_url": "https://www.mining-journal.com/feeds/rss/most-popular",
+      "category": "CRITICAL_MINERALS",
+      "scope": "GLOBAL_INDUSTRY_NEWS",
+      "rights_status": "NOT_VERIFIED",
+      "private_metadata_only": true,
+      "article_body_storage": false,
+      "commercial_reuse_authorized": false,
+      "paid_eligible": false
+    }
+  ]
+}
