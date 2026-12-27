@@ -329,7 +329,7 @@ function InstitutionalPage() {
                     {cta} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                   </a>
                 ) : (
-                  <Link to={href} className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+                  <Link to="/pricing" className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
                     {cta} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                   </Link>
                 )}
