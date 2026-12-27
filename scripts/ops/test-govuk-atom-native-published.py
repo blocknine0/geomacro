@@ -2,6 +2,7 @@ import ast
 import unittest
 from pathlib import Path
 from typing import Any
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 
 WORKER_PATH = Path(__file__).resolve().parents[2] / "workers" / "telegram-flash" / "worker.py"
@@ -12,6 +13,8 @@ node = next(
 )
 mod_ns: dict[str, Any] = {
     "Any": Any,
+    "datetime": datetime,
+    "timezone": timezone,
     "urlparse": urlparse,
     "_fetch_govuk_content_json_sync": lambda _url, timeout_seconds=8: {},
 }
@@ -45,6 +48,7 @@ class GovukAtomNativePublishedTests(unittest.TestCase):
         count = enrich_govuk_atom_first_published_at(entries, FEED, fetcher=fake_fetch)
         self.assertEqual(count, 1)
         self.assertEqual(entries[0]["published"], "2026-12-25T16:41:00+00:00")
+        self.assertEqual(entries[0]["published_parsed"][:6], (2026, 12, 25, 16, 41, 0))
         self.assertNotIn("published", entries[1])
 
     def test_never_overwrites_existing_native_published_or_non_govuk(self):
@@ -67,6 +71,15 @@ class GovukAtomNativePublishedTests(unittest.TestCase):
         self.assertEqual(count, 0)
         self.assertEqual(called, [])
         self.assertEqual(entries[0]["published"], "2026-12-25T09:00:00Z")
+
+    def test_rejects_timezone_naive_first_published_at(self):
+        entries = [{"link": "https://www.gov.uk/government/news/naive-item"}]
+        count = enrich_govuk_atom_first_published_at(
+            entries, FEED, fetcher=lambda _: {"first_published_at": "2026-12-25T16:41:00"}
+        )
+        self.assertEqual(count, 0)
+        self.assertNotIn("published", entries[0])
+        self.assertNotIn("published_parsed", entries[0])
 
     def test_fails_closed_on_api_error_and_ignores_non_govuk_feed(self):
         entries = [{"link": "https://www.gov.uk/government/news/error-item"}]

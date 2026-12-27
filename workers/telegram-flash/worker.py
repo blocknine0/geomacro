@@ -1106,7 +1106,16 @@ def enrich_govuk_atom_first_published_at(
             continue
         first_pub = payload.get("first_published_at")
         if isinstance(first_pub, str) and first_pub.strip():
-            entry["published"] = first_pub.strip()
+            raw_ts = first_pub.strip()
+            try:
+                parsed_dt = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
+                if parsed_dt.tzinfo is None:
+                    continue
+                utc_dt = parsed_dt.astimezone(timezone.utc)
+            except ValueError:
+                continue
+            entry["published"] = utc_dt.isoformat()
+            entry["published_parsed"] = utc_dt.utctimetuple()
             enriched += 1
     return enriched
 
