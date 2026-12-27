@@ -4,8 +4,9 @@
 
 ## Canonical Endpoints
 - Website: https://geomacro.live/
-- Paid Risk Gate (x402 v2 USDC): POST https://geomacro.live/api/v1/payments/usdc-risk-gate
-- MCP Server (Remote HTTP): https://geomacro.live/api/mcp
+- Paid Risk Gate (x402 v2 USDC): POST https://geomacro.live/api/v1/payments/usdc-risk-gate (Base, Polygon PoS, Arc, BNB Smart Chain)
+- Paid Risk Gate (X Layer dedicated): POST https://geomacro.live/api/v1/payments/xlayer-risk-gate (eip155:196)
+- MCP Server (Remote HTTP, 15 tools): https://geomacro.live/api/mcp (free preflight: `catalog_discovery`, `check_query_availability`, `verify_risk_object`)
 - MCP Package (npm / Glama): geomacro-risk-gate-mcp
 - Risk Gate Explorer: https://geomacro.live/risk-gate
 - Pre-Action Guard: https://geomacro.live/pre-action-guard (POST https://guard.geomacro.live/api/v1/pre-action-guard; 25/25 live signals; Ed25519 signed; $0.05/$0.15/$0.25 unified credit parity)
