@@ -24,5 +24,13 @@ describe("Geomacro MCP buyer selection contract", () => {
     expect(catalog.advertised_payable_now).toBe(false);
     expect(catalog.x402.static_catalog_never_authorizes_settlement).toBe(true);
     expect(catalog.guardrails.current_production_eligible_claimed).toBe(false);
+    expect(catalog.x402.live_risk_gate_networks).toEqual([
+      "eip155:8453",
+      "eip155:137",
+      "eip155:5042",
+      "eip155:196",
+      "eip155:56",
+    ]);
+    expect(catalog.routes.live_risk_gate.url).toBe("https://geomacro.live/api/v1/payments/usdc-risk-gate");
   });
 });

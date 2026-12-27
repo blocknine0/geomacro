@@ -16,6 +16,7 @@ export function geomacroKeylessX402BuyerCatalog(){
    keyless_wallet_buyer_supported_by_protocol:true,
    managed_api_keys:"COMING_SOON",
    planned_network:"eip155:8453",
+   live_risk_gate_networks:["eip155:8453","eip155:137","eip155:5042","eip155:196","eip155:56"],
    currency:"USDC",
    scheme:"exact",
    static_catalog_never_authorizes_settlement:true,
@@ -32,7 +33,16 @@ export function geomacroKeylessX402BuyerCatalog(){
   routes:{
    no_charge_availability:{method:"POST",url:"https://geomacro.live/api/x402/risk/availability"},
    paid_candidate:{method:"POST",url:"https://geomacro.live/api/v1/intelligence/query",
-    current_payability_unverified:true}
+    current_payability_unverified:true},
+   live_risk_gate:{
+    method:"POST",
+    url:"https://geomacro.live/api/v1/payments/usdc-risk-gate",
+    pricing_tiers_usd:{FOCUSED:"0.05",STANDARD:"0.15",COMPLEX:"0.25"},
+    networks:["eip155:8453","eip155:137","eip155:5042","eip155:196","eip155:56"],
+    prepaid_packs_url:"https://geomacro.live/pricing",
+    zero_charge_on_insufficient_evidence:true,
+    note:"Static discovery pointer only. Current PAYMENT-REQUIRED header from the live endpoint is the sole payment authority."
+   }
   },
   pricing_version:GEOMACRO_CAPABILITY_PRICING_VERSION,
   capabilities:publicCapabilityPricingCatalog().map(row=>({
