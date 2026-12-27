@@ -181,5 +181,6 @@ export async function verifyMainnetUsdcTransferReceipt(input: {
     amount_atomic: BigInt(log.data!).toString(),
     tx_hash: input.txHash.toLowerCase(),
     payer,
+    settled_via: "direct_onchain_receipt" as const,
   };
 }
