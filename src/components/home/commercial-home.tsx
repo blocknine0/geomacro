@@ -1,5 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Bot, BookOpen, Globe2, Landmark, Layers3 } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Globe2,
+  KeyRound,
+  Landmark,
+  Layers3,
+  ShieldCheck,
+  Terminal,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DailyPulsePill } from "@/components/home/daily-pulse-pill";
 import { LiveGlobalPulseMap } from "@/components/home/live-global-pulse-map";
@@ -7,224 +17,256 @@ import { trackEvent } from "@/lib/analytics";
 
 const DOMAINS = [
   {
-    category: "geopolitics",
     title: "Geopolitics",
-    text: "Conflict, sanctions and policy shifts.",
+    summary: "OFAC/BIS sanctions, conflict advisories, and maritime chokepoint delays.",
+    to: "/corridors",
+    cta: "Inspect corridors",
     icon: Globe2,
   },
   {
-    category: "macro",
     title: "Macro / FX",
-    text: "Rates, inflation and currency pressure.",
+    summary: "IMF sovereign debt, central bank shifts, FX stress, and stablecoin peg bps.",
+    to: "/pre-action-guard",
+    cta: "Open Pre-Action Guard",
     icon: Landmark,
   },
   {
-    category: "rare_earth",
     title: "Critical Minerals",
-    text: "Supply, export controls and rare earths.",
+    summary: "Lithium, cobalt, copper, and rare-earth supply controls, HS codes, and FEOC flags.",
+    to: "/minerals/rare-earths",
+    cta: "View mineral risk",
     icon: Layers3,
   },
+] as const;
+
+const ACCESS_PATHS = [
+  {
+    step: "01",
+    title: "Free Web Check",
+    price: "$0",
+    detail: "3 live checks per day across 110+ countries. No card or wallet required.",
+    cta: "Try Risk Gate",
+    to: "/risk-gate",
+    icon: ShieldCheck,
+  },
+  {
+    step: "02",
+    title: "Pay-Per-Call API & MCP",
+    price: "$0.05 to $0.25",
+    detail: "FOCUSED $0.05, STANDARD $0.15, COMPLEX $0.25. $0 charged on insufficient evidence. 5-chain USDC/USDT + 15 MCP tools.",
+    cta: "View API details",
+    to: "/pricing",
+    icon: Terminal,
+  },
+  {
+    step: "03",
+    title: "Prepaid Team Packs",
+    price: "$15 / $30 / $60",
+    detail: "1,800 to 9,000 credits that never expire. Pay with PayPal USD or USDC across Base, Polygon, Arc, X Layer, and BSC.",
+    cta: "Buy a pack",
+    to: "/pricing",
+    icon: KeyRound,
+  },
+] as const;
+
+const SITE_PAGES = [
+  { label: "Daily Proof", to: "/blog", note: "Timestamped outputs" },
+  { label: "Ecosystem", to: "/ecosystem", note: "15 MCP tools verified" },
+  { label: "Security", to: "/security", note: "Ed25519 & clean IP" },
+  { label: "Status", to: "/status", note: "Live endpoint probes" },
+  { label: "Docs", to: "/docs", note: "10-second quickstart" },
+  { label: "Institutional", to: "/institutional", note: "Team workflows" },
+  { label: "Ask GeoMacro", to: "/ask-geomacro", note: "Plain-language Q&A" },
+  { label: "Contact", to: "/contact", note: "Custom monthly packs" },
 ] as const;
 
 export function CommercialHome() {
   return (
     <>
       <section className="gm-hero border-b border-border">
-        <div className="gm-container grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <p className="gm-eyebrow">Global risk intelligence · For people & AI agents</p>
+        <div className="gm-container grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <p className="gm-eyebrow">Global Risk Intelligence · People & AI Agents</p>
             <DailyPulsePill />
-            <h1 className="mt-6 text-[clamp(2.5rem,4.5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
+            <h1 className="mt-5 text-[clamp(2.25rem,4.3vw,3.75rem)] font-semibold leading-[1.03] tracking-[-0.045em]">
               Don't let one headline
               <br />
               <span className="text-primary">wreck your trade or payout.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-              <strong className="font-medium text-foreground">Sanctions, war shocks, and sudden FX moves break automated trades and payouts before dashboards update.</strong>{" "}
-              Call one API or MCP endpoint and get <code className="font-mono text-sm">CONTINUE</code>, <code className="font-mono text-sm">REDUCE_LIMIT</code>, <code className="font-mono text-sm">REQUIRE_APPROVAL</code>, or <code className="font-mono text-sm">PAUSE</code> across 110+ countries in 35 ms, backed by live geopolitical, macro, and supply-chain signals plus a signed receipt.
+            <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+              Call one API or MCP endpoint before executing. Get a single Ed25519-signed advisory verdict (<code className="font-mono text-sm text-foreground">CONTINUE</code>, <code className="font-mono text-sm text-foreground">REDUCE_LIMIT</code>, <code className="font-mono text-sm text-foreground">REQUIRE_APPROVAL</code>, or <code className="font-mono text-sm text-foreground">PAUSE</code>) across 110+ countries.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link to="/risk-gate" onClick={() => trackEvent("cta_risk_gate_click", { location: "hero" })}>
-                  Try Free Risk Gate (3/day) <ArrowRight className="ml-2 h-4 w-4" />
+                  Try Free Risk Gate (3/day) <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link to="/intelligence" onClick={() => trackEvent("cta_intelligence_click", { location: "hero" })}>Explore intelligence</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link to="/pricing" onClick={() => trackEvent("cta_pricing_click", { location: "hero" })}>View products &amp; prices</Link>
-              </Button>
-              <Button asChild size="lg" variant="ghost">
-                <Link to="/faq">Q&amp;A</Link>
+                <Link to="/pricing" onClick={() => trackEvent("cta_pricing_click", { location: "hero" })}>
+                  View Pricing &amp; API
+                </Link>
               </Button>
             </div>
-            <p className="mt-4 text-xs font-medium text-foreground/90">
-              Start free (3 checks/day). Paid from $0.05/check via PayPal USD or 5-chain USDC.
-            </p>
-            <p className="mt-2 text-xs text-muted-foreground">
-              Circle Alliance Partner · 1,195+ npm downloads · OpenSSF 7.4/10 · CSA STAR L1 · 5 EVM Chains
-            </p>
-            <div className="mt-3 flex flex-wrap gap-4 text-xs">
-              <Link to="/blog" className="font-medium text-primary hover:underline">Daily Real Proof &amp; Comparison →</Link>
-              <Link to="/ecosystem" className="font-medium text-primary hover:underline">Verified Ecosystem →</Link>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium">
+              <Link
+                to="/intelligence"
+                onClick={() => trackEvent("cta_intelligence_click", { location: "hero" })}
+                className="text-foreground/85 hover:text-primary hover:underline"
+              >
+                Live Intelligence Feed
+              </Link>
+              <Link to="/blog" className="text-primary hover:underline">
+                Daily Proof
+              </Link>
+              <Link to="/ecosystem" className="text-foreground/85 hover:text-primary hover:underline">
+                Verified Ecosystem
+              </Link>
+              <Link to="/docs" className="text-foreground/85 hover:text-primary hover:underline">
+                Docs
+              </Link>
             </div>
+            <p className="mt-5 font-mono text-[11px] text-muted-foreground tabular-nums">
+              Circle Alliance Partner · OpenSSF 7.4/10 · CSA STAR L1 · 15 MCP Tools · 5 EVM Chains
+            </p>
           </div>
-          <aside aria-labelledby="home-use-title" className="min-w-0 rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
-            <p className="gm-eyebrow">Find your starting point</p>
-            <h2 id="home-use-title" className="mt-3 text-2xl font-semibold tracking-tight">One platform. Two ways to use it.</h2>
-            <div className="mt-6 space-y-4">
-              <div className="rounded-xl border border-border bg-background/60 p-5">
-                <BookOpen className="h-5 w-5 text-primary" aria-hidden />
-                <h3 className="mt-3 text-lg font-semibold"><Link to="/ask-geomacro" className="gm-heading-link">For people <ArrowRight className="h-4 w-4 text-primary" aria-hidden /></Link></h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">Read clear findings, explore country risks and ask questions in plain language.</p>
-                <Link to="/ask-geomacro" className="gm-text-link mt-3">Ask Geomacro <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-              </div>
-              <div className="rounded-xl border border-border bg-background/60 p-5">
-                <Bot className="h-5 w-5 text-primary" aria-hidden />
-                <h3 className="mt-3 text-lg font-semibold"><Link to="/pricing" className="gm-heading-link">For applications &amp; agents <ArrowRight className="h-4 w-4 text-primary" aria-hidden /></Link></h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">Country and corridor digests, profiles and answers delivered as structured JSON.</p>
-                <Link to="/data-api" className="gm-text-link mt-3">See products and prices <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-                <p className="mt-2 text-xs text-muted-foreground">Explore signed Risk Gates and structured AI-agent JSON in Store &amp; API.</p>
-              </div>
+
+          <aside
+            aria-label="Sample signed Risk Gate response"
+            className="min-w-0 rounded-2xl border border-border bg-card/80 p-5 shadow-sm sm:p-6 lg:col-span-5"
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-3">
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                Exact API Response
+              </span>
+              <span className="rounded border border-rose-500/35 bg-rose-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-rose-700 dark:text-rose-300">
+                ED25519 SIGNED
+              </span>
+            </div>
+            <pre className="mt-3 overflow-x-auto rounded-lg border border-border/70 bg-background/90 p-3.5 font-mono text-[11px] leading-relaxed text-foreground/90 tabular-nums">
+{`POST /api/v1/payments/usdc-risk-gate
+{
+  "country_iso3": "UKR",
+  "category": "GEOPOLITICS",
+  "verdict": "REQUIRE_APPROVAL",
+  "execution_authorized": false,
+  "charge_on_insufficient_evidence": "$0",
+  "receipt": "ed25519:verified"
+}`}
+            </pre>
+            <ul className="mt-4 space-y-2 text-xs text-muted-foreground">
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
+                Advisory only: your app or team keeps execution control.
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
+                PayPal USD packs or keyless x402 USDC on 5 chains.
+              </li>
+            </ul>
+            <div className="mt-4 flex items-center justify-between border-t border-border/70 pt-3 font-mono text-[11px]">
+              <span className="text-muted-foreground">MCP: geomacro.live/api/mcp</span>
+              <Link to="/risk-gate" className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
+                Run live <ArrowUpRight className="h-3 w-3" aria-hidden />
+              </Link>
             </div>
           </aside>
         </div>
       </section>
+
       <LiveGlobalPulseMap variant="compact" />
-      <section className="gm-container border-b border-border py-10 sm:py-12" aria-label="Why use GeoMacro">
-        <div className="mb-6">
-          <p className="gm-eyebrow">Why teams &amp; builders use GeoMacro</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">What you get, in plain terms.</h2>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-border bg-card/50 p-5">
-            <h3 className="text-base font-semibold">Avoid costly mistakes</h3>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">Stop bots and payouts from executing straight into sanctions, war shocks, or currency stress.</p>
-          </div>
-          <div className="rounded-xl border border-border bg-card/50 p-5">
-            <h3 className="text-base font-semibold">One answer, no news overload</h3>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">Skip parsing 100 articles. Get a single decision your app can act on in 35 ms.</p>
-          </div>
-          <div className="rounded-xl border border-border bg-card/50 p-5">
-            <h3 className="text-base font-semibold">Proof for every decision</h3>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">Every response carries a signed Ed25519 receipt so you can audit why a payment moved or paused.</p>
-          </div>
-          <div className="rounded-xl border border-border bg-card/50 p-5">
-            <h3 className="text-base font-semibold">Pay only when you check</h3>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">From $0.05 per call via USDC (5 chains) or PayPal USD. No monthly lock-in. 3 free checks a day.</p>
-          </div>
-        </div>
-      </section>
-      <section className="gm-container py-12 sm:py-16">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+
+      <section className="gm-container border-b border-border py-10 sm:py-12" aria-labelledby="what-you-get-title">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="gm-eyebrow">Follow what matters to you</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-              Follow the risks that affect your work.
+            <p className="gm-eyebrow">What you get</p>
+            <h2 id="what-you-get-title" className="mt-2 text-2xl font-semibold tracking-tight">
+              Three risk domains. One schema.
             </h2>
           </div>
+          <Link to="/intelligence" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+            Browse live feed <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
-        <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
-          {DOMAINS.map(({ category, title, text, icon: Icon }, i) => (
-            <Link
-              key={category}
-              to="/intelligence"
-              search={{ category }}
-              className="group min-w-0 bg-background p-7 transition hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary sm:p-8"
-            >
-              <div className="flex items-center justify-between">
-                <Icon className="h-6 w-6 text-primary" />
-                <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {DOMAINS.map(({ title, summary, to, cta, icon: Icon }) => (
+            <div key={title} className="flex flex-col justify-between rounded-xl border border-border bg-card/50 p-5">
+              <div>
+                <Icon className="h-5 w-5 text-primary" aria-hidden />
+                <h3 className="mt-3 text-base font-semibold">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{summary}</p>
               </div>
-              <h3 className="mt-8 text-xl font-semibold">{title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{text}</p>
-              <span className="mt-6 inline-flex items-center gap-2 text-sm text-primary">
-                Browse findings{" "}
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-              </span>
-            </Link>
+              <a href={to} className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+                {cta} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </a>
+            </div>
           ))}
         </div>
       </section>
-      <section className="gm-container py-12 sm:py-16" aria-label="Risk Gate features catalogue">
+
+      <section className="gm-container border-b border-border py-10 sm:py-12" aria-labelledby="how-you-get-it-title">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="gm-eyebrow">Risk Gate Catalogue · 110+ Countries</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight">What you get in every Risk Gate category.</h2>
+            <p className="gm-eyebrow">How you get it</p>
+            <h2 id="how-you-get-it-title" className="mt-2 text-2xl font-semibold tracking-tight">
+              <Link to="/pricing" className="gm-heading-link">
+                Start free. Pay only when you check. <ArrowRight className="h-4 w-4 text-primary" aria-hidden />
+              </Link>
+            </h2>
           </div>
-          <Link to="/pricing" hash="payment-checkout" className="gm-text-link">
-            View $0.05–$0.25 tiers &amp; packs <ArrowRight className="h-4 w-4" />
+          <Link to="/pricing" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+            Full pricing &amp; checkout <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
-        <div className="mt-8 grid gap-5 lg:grid-cols-3">
-          <article className="rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/40">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">01 · Geopolitics</p>
-            <h3 className="mt-2 text-lg font-semibold">Sanctions, Chokepoints &amp; Security</h3>
-            <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
-              <li>OFAC Sanctions &amp; BIS Export-Control tiers plus live US Federal Register notices</li>
-              <li>FATF AML status &amp; US State Dept 195-country Security Advisories (Level 1-4)</li>
-              <li>Maritime chokepoints (Red Sea, Hormuz, Malacca, Panama, Black Sea), transit delay days &amp; war-risk bps</li>
-              <li>Continental RSS news catalyst velocity &amp; live-adjusted risk surcharge bps</li>
-            </ul>
-          </article>
-          <article className="rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/40">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">02 · Macro Economics &amp; FX</p>
-            <h3 className="mt-2 text-lg font-semibold">Liquidity, Reserves &amp; Crypto Peg</h3>
-            <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
-              <li>Live World Bank WDI (CPI inflation %, GDP growth %, Import Cover months)</li>
-              <li>Live IMF WEO (Govt Debt &amp; Current Account % GDP 2025/2026) &amp; US Treasury yields</li>
-              <li>ECB daily FX rates, Central Bank authorities &amp; FX repatriation delay windows</li>
-              <li>Live BTC/ETH/SOL volatility, USDC/USDT peg bps &amp; 25/25 <Link to="/pre-action-guard" className="underline underline-offset-2 hover:text-foreground">Pre-Action Guard</Link> (<code className="font-mono">guard.geomacro.live</code>)</li>
-            </ul>
-          </article>
-          <article className="rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-primary/40">
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">03 · Critical Minerals</p>
-            <h3 className="mt-2 text-lg font-semibold">Supply Roles, HS Codes &amp; FEOC</h3>
-            <ul className="mt-4 list-disc space-y-2 pl-4 text-sm text-muted-foreground">
-              <li>Upstream producer vs. refiner role mapping across Lithium, Cobalt, Nickel, Copper &amp; Rare Earths</li>
-              <li>Machine-readable HS codes (2846, 2836, 2603, 7501) &amp; export quota/control flags</li>
-              <li>US IRA FEOC compliance classification &amp; supply lead-time delay bands</li>
-              <li>Supply cost pressure bps, BIS export notices &amp; procurement checklists</li>
-            </ul>
-          </article>
-        </div>
-        <div className="mt-5 rounded-xl border border-border/80 bg-muted/30 px-5 py-4 text-xs leading-6 text-muted-foreground">
-          <strong className="text-foreground">Included across all 3 categories:</strong> Bilateral Corridor Mode (<code className="font-mono">destination_country_iso3</code>), 26 continental &amp; maritime RSS wires, tier-specific playbooks (<code className="font-mono">$0.05 FOCUSED</code> · <code className="font-mono">$0.15 STANDARD</code> · <code className="font-mono">$0.25 COMPLEX</code>), counterfactual escalation thresholds, and Ed25519 cryptographic signatures (decision support only).
-        </div>
-      </section>
-      <section className="border-y border-border bg-card/30">
-        <div className="gm-container py-12 sm:py-16">
-          <p className="gm-eyebrow">Your next step</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight">Choose what you need.</h2>
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
-            {[
-              { to: "/intelligence", title: "Understand a development", text: "Read what happened, why it matters and the original publication date.", action: "Read findings" },
-              { to: "/risk-gate", title: "Explore decision context", text: "Learn how evidence-backed Risk Gate decisions remain advisory.", action: "Explore Risk Gate" },
-              { to: "/institutional", title: "Plan a team workflow", text: "Discuss research, treasury and supply-chain intelligence needs.", action: "For teams" },
-            ].map(({ to, title, text, action }) => (
-              <Link key={to} to={to} className="group rounded-xl border border-border bg-background p-6 transition hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <h3 className="font-semibold">{title}</h3>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{text}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary">{action}<ArrowRight className="h-4 w-4" aria-hidden /></span>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {ACCESS_PATHS.map(({ step, title, price, detail, cta, to, icon: Icon }) => (
+            <div key={step} className="flex flex-col justify-between rounded-xl border border-border bg-card/50 p-5">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs text-muted-foreground">{step}</span>
+                  <Icon className="h-4 w-4 text-primary" aria-hidden />
+                </div>
+                <h3 className="mt-3 text-base font-semibold">{title}</h3>
+                <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-foreground">{price}</p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{detail}</p>
+              </div>
+              <Link to={to} className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+                {cta} <ArrowRight className="h-3.5 w-3.5" aria-hidden />
               </Link>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </section>
-      <section className="gm-container flex flex-wrap items-center justify-between gap-6 py-12">
-        <div>
-          <p className="gm-eyebrow">For applications & agents</p>
-          <h2 className="mt-3 text-2xl font-semibold">
-            <Link to="/pricing" className="gm-heading-link">The same intelligence. Structured for your workflow.</Link>
-          </h2>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Prepaid Risk Gate packs and direct pay-per-call USDC access on Arc, Base, and Polygon are available on our pricing page. X Layer and BNB Smart Chain (USDT/USDC) are also live.
-          </p>
+
+      <section className="gm-container py-10 sm:py-12" aria-labelledby="explore-pages-title">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="gm-eyebrow">Verify &amp; integrate</p>
+            <h2 id="explore-pages-title" className="mt-2 text-xl font-semibold tracking-tight">
+              Every page built for a specific decision
+            </h2>
+          </div>
+          <h3 className="text-sm font-semibold">
+            <Link to="/ask-geomacro" className="gm-heading-link">
+              Ask GeoMacro in plain language <ArrowRight className="h-3.5 w-3.5 text-primary" aria-hidden />
+            </Link>
+          </h3>
         </div>
-        <Link to="/pricing" className="gm-text-link">
-          Visit the Store <ArrowRight className="h-4 w-4" />
-        </Link>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {SITE_PAGES.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="group flex items-center justify-between rounded-lg border border-border bg-card/40 px-4 py-3 transition-colors hover:border-primary/40 hover:bg-muted/50"
+            >
+              <div>
+                <p className="text-sm font-medium text-foreground group-hover:text-primary">{item.label}</p>
+                <p className="text-xs text-muted-foreground">{item.note}</p>
+              </div>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden />
+            </Link>
+          ))}
+        </div>
       </section>
     </>
   );

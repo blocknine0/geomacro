@@ -48,19 +48,19 @@ describe("Geomacro Finds commercial homepage presentation", () => {
   });
 
   it("has a balanced responsive hero and correct risk-indices route", () => {
-    expect(home).toContain("lg:grid-cols-2");
-    expect(home).toContain("text-[clamp(2.5rem,4.5vw,4rem)]");
+    expect(home).toContain("lg:grid-cols-12");
+    expect(home).toContain("text-[clamp(2.25rem,4.3vw,3.75rem)]");
     expect(home).not.toContain("LiveIntelligenceShowcase");
     expect(home).not.toContain("What GeoMacro is finding now.");
     expect(home).not.toContain("Official releases and unverified source observations are always identified separately.");
     expect(home).not.toContain("home-finds-title");
     expect(home).not.toContain("Explore Geomacro Finds.");
-    expect(home).toContain("Follow the risks that affect your work.");
+    expect(home).toContain("Three risk domains. One schema.");
     expect(home).not.toContain('to="/risk-indices"');
-    expect(home).toContain("Explore Risk Gate");
-    expect(home).toContain("Follow the risks that affect your work.");
+    expect(home).toContain("Try Free Risk Gate (3/day)");
+    expect(home).toContain("Start free. Pay only when you check.");
     expect(home).not.toContain("Not another raw-data feed.");
-    expect(home).toContain("Prepaid Risk Gate packs and direct pay-per-call USDC access on Arc, Base, and Polygon are available on our pricing page.");
+    expect(home).toContain("1,800 to 9,000 credits that never expire. Pay with PayPal USD or USDC across Base, Polygon, Arc, X Layer, and BSC.");
     expect(home).not.toContain("Monthly plans from $9");
   });
 

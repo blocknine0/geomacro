@@ -257,6 +257,7 @@ const approvedPricing = [
     config.approved_live_pulse_map_and_trust_parity_20261227,
     config.approved_real_world_map_geometry_20261227,
     config.approved_map_dark_palette_20261227,
+    config.approved_home_conversion_rewrite_20261227,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,

@@ -50,14 +50,14 @@ describe("commercial public surface v2", () => {
     const home = read("src/components/home/commercial-home.tsx");
     const shell = read("src/components/site-shell.tsx");
 
-    expect(home).toContain("Global risk intelligence · For people & AI agents");
+    expect(home).toContain("Global Risk Intelligence · People & AI Agents");
     expect(home).toContain("Don't let one headline");
     expect(home).toContain("wreck your trade or payout.");
-    expect(home).toContain("Follow the risks that affect your work.");
-    expect(home).toContain("Follow the risks that affect your work.");
-    expect(home).toContain("Your next step");
+    expect(home).toContain("Three risk domains. One schema.");
+    expect(home).toContain("Start free. Pay only when you check.");
+    expect(home).toContain("Every page built for a specific decision");
     expect(home).toContain("Critical Minerals");
-    expect(home).toContain("The same intelligence. Structured for your workflow.");
+    expect(home).toContain("Exact API Response");
     expect(home).not.toContain("AskGeomacroSection");
     expect(home).not.toContain("RiskIndicesSection");
     expect(home).not.toContain("eventCount");
