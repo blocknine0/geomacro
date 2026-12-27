@@ -10,9 +10,12 @@ import {
   GEOMACRO_MCP_SERVER_VERSION,
   geomacroAgentTool,
   geomacroAgentToolToCanonicalQuery,
+  checkQueryAvailabilityToolSchema,
   verifyRiskObjectToolSchema,
   type GeomacroAgentToolName,
 } from "./geomacro-agent-tools";
+import { geomacroKeylessX402BuyerCatalog } from "./keyless-x402-buyer-catalog";
+import { handleRiskAvailability } from "../routes/api.x402.risk_.availability";
 import {
   assertRiskObjectJsonKeysSafe,
 } from "./risk-object-signing.server";
@@ -227,6 +230,8 @@ function validateModernHeaders(request: Request, body: Record<string, unknown>) 
 }
 
 const MCP_TOOL_USAGE_GUIDANCE: Record<string, string> = {
+  catalog_discovery: "Start here when discovering Geomacro or selecting a product. Returns the public capability catalog, distinct product schedules, route references and current launch-status flags. Free and read-only; a listed price is not proof of availability or a payable offer.",
+  check_query_availability: "Before any paid tool, call check_query_availability with {tool_name, arguments}, where arguments is the exact argument object intended for that paid tool. Geomacro maps it through the same canonical query adapter. Free and read-only; never requests payment. Continue only when the response is HTTP 200 with ok=true, chargeable=true and payment_required_now=false. Otherwise stop without payment. The subsequent paid tool's actual PAYMENT-REQUIRED challenge remains the sole payment authority.",
   store_product_query: "Use only when you already know the exact Geomacro capability and variant SKU plus structured subjects. If the SKU is unknown or the buyer has a natural-language question, use paid_structured_answer and omit product. Paid via canonical x402 USDC; read-only and never authorizes execution.",
   paid_structured_answer: "Preferred first call for free-form multilingual or cross-domain questions when the product SKU is unknown. Send question and optional subjects/topics; omit product so Geomacro can select the exact eligible SKU. Example: assess India's geopolitical, macro/FX and critical-minerals exposure. For a known exact SKU use store_product_query; for a single domain use its category tool; for a non-executing pre-payment gate use risk_gate_decision_context. Returns an x402 challenge only for an eligible product; read-only and never authorizes execution.",
   answer_question: "Use when asking a concise English natural-language question (up to 1000 chars) naming one or more unambiguous countries without choosing a SKU. Do not use for directional trade corridors (use corridor_risk) or pre-payment policy gates (use risk_gate_decision_context). Paid via x402 USDC; never charges when unavailable.",
@@ -300,7 +305,12 @@ function publicTools() {
       .split("_")
       .map((part) => part[0]?.toUpperCase() + part.slice(1))
       .join(" "),
-    description: MCP_TOOL_USAGE_GUIDANCE[tool.name] ?? tool.description,
+    description: [
+      MCP_TOOL_USAGE_GUIDANCE[tool.name] ?? tool.description,
+      tool.paid
+        ? "Required selection flow: call catalog_discovery once, then check_query_availability with {tool_name, arguments} where arguments is the exact object for this paid tool. Proceed only when the no-charge result is ok=true, chargeable=true and payment_required_now=false. The exact paid resource's current PAYMENT-REQUIRED challenge is the sole payment authority; never pay from a catalog price or stale offer."
+        : "",
+    ].filter(Boolean).join(" "),
     inputSchema: enrichSchemaDescriptions(tool.inputSchema),
     outputSchema: tool.outputSchema,
     annotations: {
@@ -439,6 +449,92 @@ function responseWithCanonicalHeaders(
   return json(payload, 200, responseHeaders);
 }
 
+function callCatalogDiscovery(id: JsonRpcId) {
+  const catalog = geomacroKeylessX402BuyerCatalog();
+  return json(toolResult(id, {
+    ...catalog,
+    selection_policy: {
+      first_step: "catalog_discovery",
+      second_step: "check_query_availability_with_exact_request",
+      paid_step: "Call the matching paid MCP tool only after a positive chargeable preflight.",
+      payment_authority: "Only a current PAYMENT-REQUIRED challenge from the exact paid resource is authoritative.",
+      payment_required_now: false,
+      execution_authorized: false,
+    },
+  }, false));
+}
+
+async function callQueryAvailability(
+  request: Request,
+  id: JsonRpcId,
+  rawArguments: unknown,
+) {
+  let canonicalQuery;
+  let preflightToolName: string;
+  try {
+    const input = checkQueryAvailabilityToolSchema.parse(rawArguments);
+    preflightToolName = input.tool_name;
+    canonicalQuery = geomacroAgentToolToCanonicalQuery(input.tool_name, input.arguments);
+  } catch (error) {
+    if (error instanceof ZodError) {
+      return rpcError(
+        id,
+        -32602,
+        "Invalid check_query_availability arguments",
+        error.issues.map(issue => ({ path: issue.path.join("."), message: issue.message })),
+      );
+    }
+    return rpcError(id, -32602, error instanceof Error ? error.message : "Availability query could not be mapped safely");
+  }
+  const bodyText = JSON.stringify(canonicalQuery);
+  if (new TextEncoder().encode(bodyText).byteLength > MAX_MCP_BODY_BYTES) {
+    return rpcError(id, -32602, "Availability request body is too large");
+  }
+
+  try {
+    const target = new URL("/api/x402/risk/availability", new URL(request.url).origin);
+    const availabilityRequest = new Request(target, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: bodyText,
+    });
+    const response = await handleRiskAvailability(availabilityRequest, request);
+    const payload = await response.json();
+    if (!isRecord(payload)) throw new Error("AVAILABILITY_RESPONSE_NOT_OBJECT");
+
+    const canProceed = response.ok &&
+      payload.ok === true &&
+      payload.chargeable === true &&
+      payload.payment_required_now === false;
+    const publicPayload = { ...payload };
+    delete publicPayload.live_usdc_risk_gate;
+    return json(toolResult(id, {
+      ...publicPayload,
+      availability_http_status: response.status,
+      preflight_tool_name: preflightToolName,
+      payment_required_now: false,
+      execution_authorized: false,
+      selection_decision: canProceed
+        ? "PREFLIGHT_PASSED_CALL_MATCHING_PAID_MCP_TOOL_NEXT"
+        : "STOP_NO_PAYMENT",
+      payment_authority: "Only a current PAYMENT-REQUIRED challenge from the exact paid MCP resource is authoritative.",
+    }, !canProceed));
+  } catch {
+    return json(toolResult(id, {
+      ok: false,
+      chargeable: false,
+      payment_required_now: false,
+      error: {
+        code: "AVAILABILITY_CHECK_UNAVAILABLE",
+        message: "Exact request availability could not be proven. No payment was attempted.",
+      },
+      execution_authorized: false,
+      preflight_tool_name: preflightToolName,
+      selection_decision: "STOP_NO_PAYMENT",
+    }, true));
+  }
+}
+
 async function callVerifyRiskObject(id: JsonRpcId, rawArguments: unknown) {
   try {
     const input = verifyRiskObjectToolSchema.parse(rawArguments);
@@ -481,7 +577,7 @@ async function callVerifyRiskObject(id: JsonRpcId, rawArguments: unknown) {
 async function callPaidTool(
   request: Request,
   id: JsonRpcId,
-  toolName: Exclude<GeomacroAgentToolName, "verify_risk_object">,
+  toolName: Exclude<GeomacroAgentToolName, "verify_risk_object" | "catalog_discovery" | "check_query_availability">,
   rawArguments: unknown,
 ) {
   let canonicalQuery;
@@ -638,6 +734,12 @@ export const geomacroMcpHandlers = {
       }
       const args = params.arguments ?? {};
 
+      if (tool.name === "catalog_discovery") {
+        return callCatalogDiscovery(id);
+      }
+      if (tool.name === "check_query_availability") {
+        return callQueryAvailability(request, id, args);
+      }
       if (tool.name === "verify_risk_object") {
         return callVerifyRiskObject(id, args);
       }

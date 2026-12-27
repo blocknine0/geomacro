@@ -47,17 +47,16 @@ async function body(request: Request) {
   }
 }
 
-export const Route = createFileRoute("/api/x402/risk_/availability")({
-  server: {
-    handlers: {
-      OPTIONS: async () => new Response(null, { status: 204, headers: corsHeaders }),
-      POST: async ({ request }) => {
-        try {
+export async function handleRiskAvailability(
+  request: Request,
+  clientRequest: Request = request,
+): Promise<Response> {
+  try {
           // No funds, and no secrets: identify the *actual data* blocker even
           // while the Coinbase/mainnet commercial ACK deliberately stays OFF.
           // Query-specific public availability remains rate-limited to
           // protect the free source and D1/B2 budgets.
-          if (!allowPublicDemoRequest(request, {
+          if (!allowPublicDemoRequest(clientRequest, {
             namespace: "coinbase-store-no-funds-readiness",
             windowMs: 60_000, maxPerClient: 12, maxGlobal: 24,
           })) {
@@ -171,8 +170,14 @@ export const Route = createFileRoute("/api/x402/risk_/availability")({
             live_usdc_risk_gate: "POST https://geomacro.live/api/v1/payments/usdc-risk-gate",
               execution_authorized: false,
           }, 503);
-        }
-      },
+  }
+}
+
+export const Route = createFileRoute("/api/x402/risk_/availability")({
+  server: {
+    handlers: {
+      OPTIONS: async () => new Response(null, { status: 204, headers: corsHeaders }),
+      POST: async ({ request }) => handleRiskAvailability(request),
     },
   },
 });

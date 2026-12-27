@@ -17,6 +17,8 @@ export const GEOMACRO_MCP_SERVER_VERSION = "geomacro-mcp-v1" as const;
 export const GEOMACRO_MCP_PATH = "/api/mcp" as const;
 
 export const GEOMACRO_AGENT_TOOL_NAMES = [
+  "catalog_discovery",
+  "check_query_availability",
   "store_product_query",
   "paid_structured_answer",
   "answer_question",
@@ -33,6 +35,26 @@ export const GEOMACRO_AGENT_TOOL_NAMES = [
 ] as const;
 
 export type GeomacroAgentToolName = (typeof GEOMACRO_AGENT_TOOL_NAMES)[number];
+
+export const GEOMACRO_PAID_AGENT_TOOL_NAMES = [
+  "store_product_query",
+  "paid_structured_answer",
+  "answer_question",
+  "geopolitics_query",
+  "macro_fx_query",
+  "critical_minerals_query",
+  "country_risk",
+  "corridor_risk",
+  "change_since_last_verified",
+  "why_changed",
+  "three_domain_state",
+  "risk_gate_decision_context",
+] as const;
+
+export const checkQueryAvailabilityToolSchema = z.object({
+  tool_name: z.enum(GEOMACRO_PAID_AGENT_TOOL_NAMES),
+  arguments: z.record(z.string(), z.unknown()),
+}).strict();
 
 export const GEOMACRO_AGENT_DOMAINS = [
   "geopolitics",
@@ -199,7 +221,7 @@ function subjectFromInput(input: z.infer<typeof subjectIntelligenceToolSchema>) 
 }
 
 export function geomacroAgentToolToCanonicalQuery(
-  toolName: Exclude<GeomacroAgentToolName, "verify_risk_object">,
+  toolName: Exclude<GeomacroAgentToolName, "verify_risk_object" | "catalog_discovery" | "check_query_availability">,
   rawArguments: unknown,
 ): AgentAdaptiveQuery {
   if (toolName === "answer_question") {
@@ -403,6 +425,29 @@ const intelligenceOutputSchema = {
 };
 
 export const GEOMACRO_AGENT_TOOLS = [
+  {
+    name: "catalog_discovery",
+    description: "Free, read-only discovery of Geomacro's public capability catalog, distinct product schedules, route references and launch/eligibility boundaries. Static catalog prices never authorize settlement or prove a payable offer.",
+    paid: false,
+    inputSchema: objectSchema({}, []),
+    outputSchema: { type: "object", description: "Public discovery-only capability catalog. Payability flags are informational and no payment is requested." },
+    example: {},
+  },
+  {
+    name: "check_query_availability",
+    description: "Free, read-only, exact-query preflight. Submit the same subjects, topics, product SKU, freshness and delivery constraints intended for a paid MCP tool. Returns current deliverability and whether a chargeable offer may be requested; it never creates a payment challenge or authorizes settlement.",
+    paid: false,
+    inputSchema: objectSchema({
+      tool_name: { type: "string", enum: [...GEOMACRO_PAID_AGENT_TOOL_NAMES], description: "Exact paid MCP tool that you plan to call next." },
+      arguments: { type: "object", description: "The exact argument object you plan to pass to that paid MCP tool. Geomacro maps it through the same canonical query adapter used by the paid call." },
+    }, ["tool_name", "arguments"]),
+    outputSchema: { type: "object", description: "No-charge deliverability result. payment_required_now is always false and execution_authorized is always false." },
+    example: {
+      subjects: [{ type: "country", country_iso3: "IND" }],
+      topics: ["macro_risk"],
+      question: "Assess current macro and FX risk for India.",
+    },
+  },
   {
     name: "store_product_query",
     description: "Request an exact active Geomacro Store product and price variant through the canonical evidence-qualified x402 engine. Never supplies rights, signatures or payment authorization.",
