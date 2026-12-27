@@ -105,7 +105,7 @@ async function queryD1(sql) {
 }
 
 async function collectRevenueAndTraffic() {
-  const [baseBal, polyBal, cfTraffic, payPerCallRows, predgeRows] = await Promise.all([
+  const [baseBal, polyBal, cfTraffic, payPerCallRows] = await Promise.all([
     fetchUsdcBalance("https://mainnet.base.org", "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", MERCHANT_WALLET),
     fetchUsdcBalance("https://polygon-bor-rpc.publicnode.com", "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", MERCHANT_WALLET),
     fetchCloudflareTraffic(),
@@ -115,7 +115,6 @@ async function collectRevenueAndTraffic() {
       SUM(CASE WHEN occurred_at >= datetime('now', '-1 day') THEN 1 ELSE 0 END) AS calls_24h,
       COALESCE(SUM(CASE WHEN occurred_at >= datetime('now', '-1 day') THEN CAST(amount_atomic AS REAL) ELSE 0 END), 0) / 1000000.0 AS usdc_24h
       FROM usdc_pay_per_call_receipts`),
-    queryD1(`SELECT COUNT(*) AS total_calls FROM predge_paid_risk_gate_usage_ledger`),
   ]);
 
   const lines = ["### Traffic & Revenue Telemetry"];
@@ -132,10 +131,6 @@ async function collectRevenueAndTraffic() {
     lines.push(`- x402 Pay-Per-Call USDC (24h): **${r.calls_24h ?? 0}** paid calls (**$${Number(r.usdc_24h ?? 0).toFixed(2)} USDC**) | All-time: **${r.total_calls ?? 0}** calls (**$${Number(r.total_usdc ?? 0).toFixed(2)} USDC**)`);
   } else {
     lines.push("- D1 x402 revenue: skipped or table empty");
-  }
-
-  if (predgeRows && predgeRows[0]) {
-    lines.push(`- Predge Paid Risk Gate total ledger calls: **${predgeRows[0].total_calls ?? 0}**`);
   }
 
   lines.push(`- Merchant Wallet On-Chain USDC: Base **$${baseBal ?? "n/a"}** | Polygon **$${polyBal ?? "n/a"}**`);
