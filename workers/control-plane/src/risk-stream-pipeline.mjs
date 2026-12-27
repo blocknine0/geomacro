@@ -850,6 +850,9 @@ export async function consumeRiskStreamQueue(batch,env,ctx){
      acked++;
     }catch(itemError){
      lastError=itemError;
+     const code=String(itemError?.message??itemError?.name??"UNKNOWN").slice(0,80);
+     console.error(JSON.stringify({schema:"geomacro.risk-stream-queue-item-retry.v1",
+      attempt:m.attempts??0,error:code}));
      m.retry({delaySeconds:Math.min(300,5*2**Math.min(6,m.attempts??0))});
      retried++;
     }
