@@ -36,7 +36,7 @@ export function privateTitleTopicHint(title) {
 export function rssSourceCategory(payload) {
   // Never promote a generic gold-mine or mining-stock headline to
   // critical-minerals evidence just because it came from MINING.com's feed.
-  if(payload?.source_id==="mining_com_critical_minerals_rss" &&
+  if(String(payload?.source_id??"").startsWith("mining_") &&
      !MINING_INDUSTRY_MINERALS_TITLE.test(String(payload?.headline??"")))
     return null;
   const type=String(payload?.event_type??"").toUpperCase();
