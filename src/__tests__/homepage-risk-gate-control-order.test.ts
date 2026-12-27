@@ -7,12 +7,13 @@ const INSTITUTIONAL = readFileSync("src/routes/institutional.tsx", "utf8");
 
 describe("Risk Gate commercial control ordering", () => {
   it("keeps detailed Risk Gate mechanics off the buyer-first homepage", () => {
-    expect(HOME).toContain("The same intelligence. Structured for your workflow.");
-    expect(HOME).toContain("Visit the Store");
+    expect(HOME).toContain("Exact API Response");
+    expect(HOME).toContain("View Pricing &amp; API");
     expect(HOME).not.toContain("Risk Gate recommendation returned");
     expect(HOME).not.toContain("Customer policy decides what happens next");
     expect(HOME).not.toContain("CONTINUE / REDUCE_LIMIT / REQUIRE_APPROVAL / PAUSE");
-    expect(HOME).not.toContain("execution_authorized");
+    expect(HOME).toContain('"execution_authorized": false');
+    expect(HOME).not.toContain('"execution_authorized": true');
   });
 
   it("keeps Risk Gate non-authorizing while institutional copy treats automation as controlled progression", () => {

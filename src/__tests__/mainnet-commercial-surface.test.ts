@@ -17,10 +17,10 @@ describe("commercial website surface", () => {
     const home = read("src/components/home/commercial-home.tsx");
     const contact = read("src/routes/contact.tsx");
     const institution = read("src/routes/institutional.tsx");
-    expect(home).toContain("Explore intelligence");
+    expect(home).toContain("Three risk domains. One schema.");
     expect(home).not.toContain("View Risk Indices");
-    expect(home).toContain("Explore Risk Gate");
-    expect(home).toContain("Visit the Store");
+    expect(home).toContain("Try Risk Gate");
+    expect(home).toContain("View Pricing &amp; API");
     expect(institution).toContain("For teams");
     expect(institution).toContain("Risk & strategy");
     expect(contact).not.toMatch(/testnet|Prediction Markets|Bridge and Swap/i);
@@ -31,8 +31,8 @@ describe("commercial website surface", () => {
     const home = read("src/components/home/commercial-home.tsx");
     const contact = read("src/routes/contact.tsx");
     const institution = read("src/routes/institutional.tsx");
-    expect(home).toContain("Ask Geomacro");
-    expect(home).toContain("Visit the Store");
+    expect(home).toContain("Ask GeoMacro");
+    expect(home).toContain("View Pricing &amp; API");
     expect(contact).toContain("Product & launch access");
     expect(contact).toContain("Support");
     expect(institution).toContain("Applications & agents");
