@@ -291,6 +291,8 @@ DEFAULT_RSS_FEEDS: list[dict[str, Any]] = [
         "source_id": "xinhua_english_china_rss",
         "name": "Xinhua English China RSS",
         "url": "https://www.xinhuanet.com/english/rss/chinarss.xml",
+        "fallback_url": "https://english.news.cn/china/index.htm",
+        "fallback_link_prefix": "/",
         "event_type": "GEOPOLITICS_BREAKING",
         "source_reliability": 90.0,
         "country_iso3": "CHN",
@@ -1297,6 +1299,68 @@ def parse_official_canada_json_feed(raw: bytes) -> list[dict[str, Any]]:
 
 
 
+
+def enrich_eu_council_url_day(entries: list[Any]) -> int:
+    """Populate day-only published date from official EU Council release URLs.
+
+    The Council RSS omits pubDate/dc:date and article pages return HTTP 403 to
+    automated requests. Strictly extracts YYYY-MM-DD from the publisher's own
+    /en/press/press-releases/YYYY/MM/DD/ path without inventing any clock/hour.
+    """
+    pattern = re.compile(
+        r"^https://www\.consilium\.europa\.eu/en/press/press-releases/(\d{4})/(\d{2})/(\d{2})/"
+    )
+    enriched = 0
+    for entry in entries:
+        if entry.get("published_parsed"):
+            continue
+        if isinstance(entry.get("published"), str) and entry.get("published", "").strip():
+            continue
+        link = str(entry.get("link", "")).strip()
+        match = pattern.match(link)
+        if not match:
+            continue
+        day = f"{match.group(1)}-{match.group(2)}-{match.group(3)}"
+        try:
+            datetime.strptime(day, "%Y-%m-%d")
+        except ValueError:
+            continue
+        entry["published"] = day
+        enriched += 1
+    return enriched
+
+
+def parse_xinhua_china_index_entries(raw: bytes, base_url: str) -> list[dict[str, Any]]:
+    """Parse current Xinhua English China index page using day precision only.
+
+    Xinhua omits timezone offsets on its displayed HH:MM:SS clock, so only the
+    YYYY-MM-DD publication day is preserved (no invented timezone/instant).
+    """
+    text = raw.decode("utf-8", errors="replace")
+    pattern = re.compile(
+        r'<a[^>]+href="([^"]*?/(\d{8})/[^"]+/c\.html)"[^>]*>(.*?)</a>\s*<span[^>]+class="time"[^>]*>\s*(\d{4}-\d{2}-\d{2})',
+        re.IGNORECASE | re.DOTALL,
+    )
+    items: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for match in pattern.finditer(text):
+        href = match.group(1).strip()
+        title = " ".join(re.sub(r"<[^>]+>", " ", match.group(3)).split())
+        day = match.group(4).strip()
+        try:
+            datetime.strptime(day, "%Y-%m-%d")
+        except ValueError:
+            continue
+        full_url = urljoin(base_url, href)
+        if not title or full_url in seen or not full_url.startswith("https://english.news.cn/"):
+            continue
+        seen.add(full_url)
+        items.append({"title": title[:1200], "link": full_url, "id": full_url, "published": day})
+        if len(items) >= 20:
+            break
+    return items
+
+
 def enrich_rdf_dc_date_published(raw: bytes, entries: list[Any]) -> int:
     """Populate published/published_parsed strictly from explicit RDF <dc:date>.
 
@@ -1379,6 +1443,8 @@ def parse_rss_entries(raw: bytes, base_url: str) -> tuple[list[dict[str, Any]], 
     if parsed.entries:
         entries = list(parsed.entries)
         enrich_rdf_dc_date_published(raw, entries)
+        if "consilium.europa.eu" in base_url:
+            enrich_eu_council_url_day(entries)
         return entries, "rss"
 
     # Keep the parser's malformed-feed signal explicit for diagnostics/tests,
@@ -1856,8 +1922,11 @@ async def process_feed(
                     2,
                     3.0,
                 )
-                parser = NewsPageParser(fallback_link_prefix, fallback_url)
-                fallback_entries = parser.feed(fallback_raw)
+                if fallback_url == "https://english.news.cn/china/index.htm":
+                    fallback_entries = parse_xinhua_china_index_entries(fallback_raw, fallback_url)
+                else:
+                    parser = NewsPageParser(fallback_link_prefix, fallback_url)
+                    fallback_entries = parser.feed(fallback_raw)
                 if not fallback_entries:
                     raise RuntimeError(
                         "RSS feed was stale and official fallback page returned no governed news entries"
