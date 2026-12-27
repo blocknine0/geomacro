@@ -255,6 +255,7 @@ const approvedPricing = [
     config.approved_payment_public_consistency_20261227,
     config.approved_llms_discovery_parity_20261227,
     config.approved_live_pulse_map_and_trust_parity_20261227,
+    config.approved_real_world_map_geometry_20261227,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
