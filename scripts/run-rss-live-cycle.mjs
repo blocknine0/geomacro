@@ -257,16 +257,45 @@ async function main() {
             if (Number.isFinite(Date.parse(payload.published_at))) row.date_parseable += 1;
           }
         }
-        console.log(JSON.stringify({
-          schema:"geomacro.rss-private-d1-admission-failure.v2",
-          error:"RSS_PRIVATE_D1_ZERO_ADMITTED",source_diagnostics:diagnostics,
-          source_poll_counts: sourceSummary.source_poll_counts,
-          source_spool_counts: counts,
-          sources_completed: sourceSummary.completed_source_count,
-          sources_configured: sourceSummary.configured_source_count,
-        }));
-        throw Error("RSS_PRIVATE_D1_ZERO_ADMITTED");
+        const allLegitimatelyStale =
+          diagnostics.seen > 0 &&
+          diagnostics.accepted === 0 &&
+          diagnostics.stale_publication_72h === diagnostics.seen &&
+          diagnostics.missing_native_publication === 0 &&
+          diagnostics.invalid_publication_timestamp === 0 &&
+          diagnostics.future_publication_timestamp === 0 &&
+          diagnostics.invalid_headline === 0 &&
+          diagnostics.invalid_source_url === 0 &&
+          diagnostics.invalid_source_id === 0;
+        if (allLegitimatelyStale) {
+          console.log(JSON.stringify({
+            schema:"geomacro.rss-private-d1-admission-stale.v1",
+            status:"ALL_SEEN_ITEMS_LEGITIMATELY_STALE_72H",
+            source_diagnostics:diagnostics,
+            source_poll_counts: sourceSummary.source_poll_counts,
+            source_spool_counts: counts,
+            sources_completed: sourceSummary.completed_source_count,
+            sources_configured: sourceSummary.configured_source_count,
+          }));
+          ingestSummary = {
+            ok:true,attempted:diagnostics.seen,accepted:0,skipped:true,
+            reason:"ALL_SEEN_ITEMS_LEGITIMATELY_STALE_72H",
+            execution_mode:"private_canonical_d1",source_diagnostics:diagnostics,
+            private_d1_receipt:null,
+          };
+        } else {
+          console.log(JSON.stringify({
+            schema:"geomacro.rss-private-d1-admission-failure.v2",
+            error:"RSS_PRIVATE_D1_ZERO_ADMITTED",source_diagnostics:diagnostics,
+            source_poll_counts: sourceSummary.source_poll_counts,
+            source_spool_counts: counts,
+            sources_completed: sourceSummary.completed_source_count,
+            sources_configured: sourceSummary.configured_source_count,
+          }));
+          throw Error("RSS_PRIVATE_D1_ZERO_ADMITTED");
+        }
       }
+      if (!ingestSummary) {
       // Production Worker authorizes the derived CONTROL_PLANE_TOKEN,
       // never the commerce root from GitHub secrets.
       const controlPlaneToken=deriveControlPlaneRootToken(
@@ -276,6 +305,7 @@ async function main() {
       ingestSummary = {ok:true,attempted:diagnostics.seen,accepted:saved.persisted+saved.unchanged,
         execution_mode:"private_canonical_d1",source_diagnostics:diagnostics,
         private_d1_receipt:saved};
+      }
     } else {
       const ingest = await runCommand(
         "bun",
