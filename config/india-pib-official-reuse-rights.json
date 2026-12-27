@@ -19,5 +19,15 @@
   "telegram_content_authorization": false,
   "claim_of_genuine_source_freshness": false,
   "verification_status": "UNVERIFIED_PRIVATE_RESEARCH_ONLY",
-  "commercial_GRO_auto_promotion": false
+  "commercial_GRO_auto_promotion": false,
+  "fallback_url": "https://www.pib.gov.in/AllRelease.aspx?lang=1&reg=1",
+  "fallback_transport": "FIRST_PARTY_HTML_LISTING",
+  "fallback_publication_field": "Posted on",
+  "fallback_precision": "DAY_ONLY",
+  "alternate_feed_url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=3",
+  "alternate_scope": "PIB official RSS region=3",
+  "ingest_enabled": false,
+  "access_status": "PUBLISHER_HTTP_403",
+  "publisher_allowlist_required": true,
+  "access_reason": "Primary RSS, officially listed regional RSS and first-party All Releases fallback were all HTTP 403 from the production CI runner."
 }
