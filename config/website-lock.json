@@ -2272,5 +2272,16 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_llms_discovery_parity_20261227": {
+    "approval": "Founder approved aligning public/llms.txt and public/llms-full.txt with 15 live MCP tools (including catalog_discovery and check_query_availability), BSC (eip155:56), and dedicated X Layer endpoint (2026-12-27).",
+    "approved_source_commit": "ed269920e6231ff51a573b6d636475131a4ff2d6",
+    "approved_paths": [
+      "public/llms-full.txt",
+      "public/llms.txt"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
