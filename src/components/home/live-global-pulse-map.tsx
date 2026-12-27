@@ -171,6 +171,13 @@ function postureMeta(posture: ActionPosture) {
   }
 }
 
+function cleanHumanHeadline(text: string): string {
+  return text
+    .replace(/^GeoMacro\s+[^·]+·\s*/i, "")
+    .replace(/\s*[—–]\s*/g, ": ")
+    .trim();
+}
+
 function formatAge(iso: string): string {
   const ts = Date.parse(iso);
   if (!Number.isFinite(ts)) return "recent";
@@ -552,7 +559,7 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
                     </span>
                   </div>
                   <p className="mt-2 line-clamp-2 text-xs leading-snug text-foreground/90">
-                    {activeSignal.headline}
+                    {cleanHumanHeadline(activeSignal.headline)}
                   </p>
                   <Link
                     to="/risk-gate"
