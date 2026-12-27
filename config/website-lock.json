@@ -2296,5 +2296,15 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_real_world_map_geometry_20261227": {
+    "approval": "Founder approved replacing simplified SVG continents with real Natural Earth world-atlas countries-110m boundaries and adding zoom/pan controls on LiveGlobalPulseMap (2026-12-27).",
+    "approved_source_commit": "7a70a739ae34b089e128f77232031f4f8c70282e",
+    "approved_paths": [
+      "src/components/home/live-global-pulse-map.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }

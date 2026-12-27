@@ -1,6 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Radio } from "lucide-react";
+import { ArrowUpRight, Minus, Plus, Radio, RotateCcw } from "lucide-react";
+import { feature } from "topojson-client";
+import type { Topology, GeometryCollection } from "topojson-specification";
+import type { FeatureCollection, Geometry } from "geojson";
+import worldAtlas from "world-atlas/countries-110m.json";
 
 type ActionPosture = "PAUSE" | "REQUIRE_APPROVAL" | "REDUCE_LIMIT" | "CONTINUE" | "OBSERVED";
 
@@ -63,44 +67,70 @@ const ISO3_COORDS: Record<string, [number, number]> = {
   NZL: [174.9, -40.9],
 };
 
-// Simplified clean world continent silhouettes (equirectangular 1000x500)
-const LAND_PATHS = [
-  // North America
-  "M58,85 L125,62 L210,58 L272,88 L268,128 L238,142 L222,168 L195,188 L178,214 L152,202 L128,175 L100,154 L76,126 Z",
-  // Greenland
-  "M308,42 L370,32 L392,62 L364,104 L322,94 Z",
-  // Central America
-  "M178,214 L198,218 L215,244 L208,256 L186,238 Z",
-  // South America
-  "M218,248 L270,256 L305,296 L312,334 L286,386 L252,438 L232,442 L226,384 L208,334 L202,282 Z",
-  // Europe
-  "M454,96 L516,74 L568,86 L588,122 L566,148 L528,158 L496,162 L462,152 L448,128 Z",
-  // UK/Ireland
-  "M442,102 L456,100 L458,124 L444,126 Z",
-  // Africa
-  "M456,174 L536,172 L584,204 L608,244 L588,308 L556,374 L520,384 L496,338 L478,278 L446,246 L444,204 Z",
-  // Madagascar
-  "M604,316 L618,318 L612,356 L598,350 Z",
-  // Middle East & Asia
-  "M568,86 L660,72 L772,78 L846,108 L856,154 L818,184 L794,218 L758,238 L724,228 L698,248 L674,214 L636,204 L594,206 L566,174 L566,148 Z",
-  // India peninsula
-  "M690,210 L728,214 L736,262 L714,282 L692,248 Z",
-  // Southeast Asia & Indonesia islands
-  "M758,238 L792,244 L802,274 L774,274 Z",
-  "M776,294 L832,292 L846,306 L788,308 Z",
-  // Japan
-  "M852,154 L868,144 L874,174 L858,186 Z",
-  // Australia
-  "M798,334 L882,328 L912,366 L898,408 L844,414 L802,386 Z",
-  // New Zealand
-  "M928,402 L942,396 L938,428 L924,424 Z",
-];
+const MAP_W = 1000;
+const MAP_H = 500;
+const MIN_LAT = -58;
+const MAX_LAT = 82;
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 5;
+
+function toMercatorY(latDeg: number): number {
+  const clamped = Math.max(MIN_LAT, Math.min(MAX_LAT, latDeg));
+  const rad = (clamped * Math.PI) / 180;
+  return Math.log(Math.tan(Math.PI / 4 + rad / 2));
+}
+
+const MERC_TOP = toMercatorY(MAX_LAT);
+const MERC_BOT = toMercatorY(MIN_LAT);
 
 function project(lon: number, lat: number): [number, number] {
-  const x = ((lon + 180) / 360) * 1000;
-  const y = ((90 - lat) / 180) * 500;
+  const x = ((lon + 180) / 360) * MAP_W;
+  const y = ((MERC_TOP - toMercatorY(lat)) / (MERC_TOP - MERC_BOT)) * MAP_H;
   return [x, y];
 }
+
+function ringToPath(ring: number[][]): string {
+  if (ring.length === 0) return "";
+  const parts: string[] = [];
+  for (let i = 0; i < ring.length; i++) {
+    const lon = ring[i][0];
+    const lat = ring[i][1];
+    // Split segments across the antimeridian so lines do not streak across the globe
+    if (i > 0 && Math.abs(lon - ring[i - 1][0]) > 180) {
+      const [px, py] = project(lon, lat);
+      parts.push(`M${px.toFixed(1)},${py.toFixed(1)}`);
+      continue;
+    }
+    const [px, py] = project(lon, lat);
+    parts.push(`${i === 0 ? "M" : "L"}${px.toFixed(1)},${py.toFixed(1)}`);
+  }
+  parts.push("Z");
+  return parts.join("");
+}
+
+function geometryToPath(geom: Geometry | null | undefined): string {
+  if (!geom) return "";
+  if (geom.type === "Polygon") {
+    return geom.coordinates.map(ringToPath).join(" ");
+  }
+  if (geom.type === "MultiPolygon") {
+    return geom.coordinates.map((poly) => poly.map(ringToPath).join(" ")).join(" ");
+  }
+  return "";
+}
+
+const COUNTRY_PATHS: { id: string; d: string }[] = (() => {
+  try {
+    const topo = worldAtlas as unknown as Topology<{ countries: GeometryCollection }>;
+    const fc = feature(topo, topo.objects.countries) as unknown as FeatureCollection;
+    return fc.features
+      .filter((f) => String(f.id) !== "010") // Omit Antarctica for focused commercial view
+      .map((f) => ({ id: String(f.id ?? ""), d: geometryToPath(f.geometry) }))
+      .filter((c) => c.d.length > 0);
+  } catch {
+    return [];
+  }
+})();
 
 function parsePosture(text?: string): ActionPosture {
   if (!text) return "OBSERVED";
@@ -160,6 +190,18 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
   const [domainFilter, setDomainFilter] = useState<string>("all");
   const [loading, setLoading] = useState(true);
 
+  // Interactive pan & zoom state
+  const [zoom, setZoom] = useState(1);
+  const [center, setCenter] = useState<{ x: number; y: number }>({ x: MAP_W / 2, y: MAP_H / 2 });
+  const dragRef = useRef<{ active: boolean; startX: number; startY: number; cx: number; cy: number }>({
+    active: false,
+    startX: 0,
+    startY: 0,
+    cx: MAP_W / 2,
+    cy: MAP_H / 2,
+  });
+  const svgRef = useRef<SVGSVGElement | null>(null);
+
   useEffect(() => {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 8000);
@@ -194,6 +236,72 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
     };
   }, []);
 
+  function clampCenter(nx: number, ny: number, z: number) {
+    const halfW = MAP_W / (2 * z);
+    const halfH = MAP_H / (2 * z);
+    return {
+      x: Math.max(halfW, Math.min(MAP_W - halfW, nx)),
+      y: Math.max(halfH, Math.min(MAP_H - halfH, ny)),
+    };
+  }
+
+  function applyZoom(nextZoom: number) {
+    const z = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(nextZoom.toFixed(2))));
+    setZoom(z);
+    setCenter((prev) => clampCenter(prev.x, prev.y, z));
+  }
+
+  function resetView() {
+    setZoom(1);
+    setCenter({ x: MAP_W / 2, y: MAP_H / 2 });
+  }
+
+  const vbW = MAP_W / zoom;
+  const vbH = MAP_H / zoom;
+  const vbX = center.x - vbW / 2;
+  const vbY = center.y - vbH / 2;
+  const invScale = 1 / Math.sqrt(zoom);
+
+  function handlePointerDown(e: React.PointerEvent<SVGSVGElement>) {
+    if (zoom <= 1) return;
+    if ((e.target as Element).closest("[data-signal-marker='true']")) return;
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      startY: e.clientY,
+      cx: center.x,
+      cy: center.y,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+
+  function handlePointerMove(e: React.PointerEvent<SVGSVGElement>) {
+    if (!dragRef.current.active || !svgRef.current) return;
+    const rect = svgRef.current.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dx = ((e.clientX - dragRef.current.startX) / rect.width) * vbW;
+    const dy = ((e.clientY - dragRef.current.startY) / rect.height) * vbH;
+    setCenter(clampCenter(dragRef.current.cx - dx, dragRef.current.cy - dy, zoom));
+  }
+
+  function handlePointerUp(e: React.PointerEvent<SVGSVGElement>) {
+    if (dragRef.current.active) {
+      dragRef.current.active = false;
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // Ignore if pointer already released
+      }
+    }
+  }
+
+  function handleWheel(e: React.WheelEvent<SVGSVGElement>) {
+    if (!e.ctrlKey && !e.metaKey && zoom <= 1 && e.deltaY > 0) return;
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.25 : 0.8;
+    applyZoom(zoom * factor);
+  }
+
   const signals = useMemo<PlottedSignal[]>(() => {
     const used = new Map<string, number>();
     return cards
@@ -204,8 +312,8 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
         if (!base) return null;
         const n = used.get(iso3) ?? 0;
         used.set(iso3, n + 1);
-        const lonOffset = n === 0 ? 0 : (n % 2 === 1 ? 1 : -1) * 4.5 * Math.ceil(n / 2);
-        const latOffset = n === 0 ? 0 : (n % 2 === 1 ? 1 : -1) * 2.5;
+        const lonOffset = n === 0 ? 0 : (n % 2 === 1 ? 1 : -1) * 7.5 * Math.ceil(n / 2);
+        const latOffset = n === 0 ? 0 : (n % 2 === 1 ? 1 : -1) * 4.0;
         const [x, y] = project(base[0] + lonOffset, base[1] + latOffset);
         return {
           id: c.id,
@@ -254,11 +362,12 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
           ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
           : "border-border bg-muted text-muted-foreground";
 
+  // Tooltip screen position relative to current viewBox
+  const tipX = activeSignal ? ((activeSignal.x - vbX) / vbW) * 100 : 50;
+  const tipY = activeSignal ? ((activeSignal.y - vbY) / vbH) * 100 : 50;
+
   return (
-    <section
-      aria-label="Live global risk pulse map"
-      className="border-b border-border bg-muted/20"
-    >
+    <section aria-label="Live global risk pulse map" className="border-b border-border bg-muted/20">
       <div className="gm-container py-8 sm:py-10">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -314,26 +423,53 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
         </div>
 
         <div className="relative overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
-          {/* World SVG Canvas */}
-          <div className={`relative w-full ${variant === "full" ? "aspect-[2/1] min-h-[340px]" : "aspect-[2.15/1] min-h-[260px]"}`}>
+          <div className={`relative w-full ${variant === "full" ? "aspect-[2/1] min-h-[360px]" : "aspect-[2.1/1] min-h-[290px]"}`}>
             <svg
-              viewBox="0 0 1000 500"
-              className="h-full w-full select-none"
+              ref={svgRef}
+              viewBox={`${vbX.toFixed(1)} ${vbY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}`}
+              className={`h-full w-full select-none ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-default"}`}
               role="img"
               aria-label="Global map plotting live observed geopolitical, macro, and critical mineral signals colored by Action Posture"
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              onWheel={handleWheel}
             >
               {/* Subtle institutional graticule */}
               {[100, 200, 300, 400].map((gy) => (
-                <line key={`h-${gy}`} x1="0" y1={gy} x2="1000" y2={gy} className="stroke-border/60" strokeWidth="0.6" strokeDasharray="3 5" />
+                <line
+                  key={`h-${gy}`}
+                  x1="0"
+                  y1={gy}
+                  x2={MAP_W}
+                  y2={gy}
+                  className="stroke-border/45"
+                  strokeWidth={0.5 * invScale}
+                  strokeDasharray="3 6"
+                />
               ))}
               {[166, 333, 500, 666, 833].map((gx) => (
-                <line key={`v-${gx}`} x1={gx} y1="0" x2={gx} y2="500" className="stroke-border/60" strokeWidth="0.6" strokeDasharray="3 5" />
+                <line
+                  key={`v-${gx}`}
+                  x1={gx}
+                  y1="0"
+                  x2={gx}
+                  y2={MAP_H}
+                  className="stroke-border/45"
+                  strokeWidth={0.5 * invScale}
+                  strokeDasharray="3 6"
+                />
               ))}
 
-              {/* Muted landmasses */}
-              <g className="fill-muted/90 stroke-border/90" strokeWidth="0.9">
-                {LAND_PATHS.map((d, i) => (
-                  <path key={i} d={d} />
+              {/* Real Natural Earth 110m country boundaries */}
+              <g
+                className="fill-slate-200/85 stroke-slate-400/60 dark:fill-slate-800/80 dark:stroke-slate-600/60"
+                strokeWidth={0.55 * invScale}
+                strokeLinejoin="round"
+              >
+                {COUNTRY_PATHS.map((c, i) => (
+                  <path key={c.id || i} d={c.d} />
                 ))}
               </g>
 
@@ -341,9 +477,13 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
               {signals.map((sig) => {
                 const meta = postureMeta(sig.posture);
                 const isSelected = activeId === sig.id;
+                const rCore = (isSelected ? 7 : 5.2) * invScale;
+                const rPulseStart = 6 * invScale;
+                const rPulseEnd = 18 * invScale;
                 return (
                   <g
                     key={sig.id}
+                    data-signal-marker="true"
                     transform={`translate(${sig.x}, ${sig.y})`}
                     className="cursor-pointer focus:outline-none"
                     tabIndex={0}
@@ -355,15 +495,26 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
                     onBlur={() => setActiveId((prev) => (prev === sig.id ? null : prev))}
                     onClick={() => setActiveId((prev) => (prev === sig.id ? null : sig.id))}
                   >
-                    <circle r={isSelected ? 19 : 14} fill={meta.ring} opacity={isSelected ? 0.5 : 0.35}>
-                      <animate attributeName="r" values="7;20;7" dur="2.6s" repeatCount="indefinite" />
-                      <animate attributeName="opacity" values="0.65;0.05;0.65" dur="2.6s" repeatCount="indefinite" />
+                    <circle r={rPulseStart} fill={meta.ring} opacity={isSelected ? 0.5 : 0.35}>
+                      <animate
+                        attributeName="r"
+                        values={`${rPulseStart.toFixed(1)};${rPulseEnd.toFixed(1)};${rPulseStart.toFixed(1)}`}
+                        dur="2.6s"
+                        repeatCount="indefinite"
+                      />
+                      <animate attributeName="opacity" values="0.7;0.05;0.7" dur="2.6s" repeatCount="indefinite" />
                     </circle>
-                    <circle r={isSelected ? 7.5 : 5.5} fill={meta.dot} className="stroke-background" strokeWidth="1.8" />
+                    <circle
+                      r={rCore}
+                      fill={meta.dot}
+                      className="stroke-background"
+                      strokeWidth={1.6 * invScale}
+                    />
                     <text
-                      y={-11}
+                      y={-10 * invScale}
                       textAnchor="middle"
-                      className="fill-foreground/80 font-mono text-[9px] font-semibold"
+                      fontSize={8.5 * invScale}
+                      className="fill-foreground/85 font-mono font-semibold"
                     >
                       {sig.iso3}
                     </text>
@@ -375,9 +526,9 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
             {/* Hover / Active Signal Tooltip */}
             {activeSignal && (() => {
               const meta = postureMeta(activeSignal.posture);
-              const leftPct = Math.min(72, Math.max(4, (activeSignal.x / 1000) * 100 - 10));
-              const topPct = activeSignal.y > 260 ? undefined : `${Math.max(6, (activeSignal.y / 500) * 100 + 5)}%`;
-              const bottomPct = activeSignal.y > 260 ? `${Math.max(8, ((500 - activeSignal.y) / 500) * 100 + 5)}%` : undefined;
+              const leftPct = Math.min(72, Math.max(3, tipX - 8));
+              const topPct = tipY > 56 ? undefined : `${Math.max(4, tipY + 5)}%`;
+              const bottomPct = tipY > 56 ? `${Math.max(10, 100 - tipY + 5)}%` : undefined;
               return (
                 <div
                   style={{ left: `${leftPct}%`, top: topPct, bottom: bottomPct }}
@@ -409,7 +560,45 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
               );
             })()}
 
-            {/* Bottom-left translucent telemetry glass card (GA Realtime inspired) */}
+            {/* Bottom-right Zoom / Reset Controls (GA Realtime inspired) */}
+            <div
+              className="absolute bottom-3 right-3 z-10 flex flex-col overflow-hidden rounded-lg border border-border/80 bg-background/90 shadow-md backdrop-blur-md sm:bottom-4 sm:right-4"
+              aria-label="Map zoom controls"
+            >
+              <button
+                type="button"
+                onClick={() => applyZoom(zoom * 1.4)}
+                disabled={zoom >= MAX_ZOOM}
+                title="Zoom in"
+                aria-label="Zoom in"
+                className="flex h-8 w-8 items-center justify-center border-b border-border/70 text-foreground transition-colors hover:bg-muted disabled:opacity-40"
+              >
+                <Plus className="h-4 w-4" aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={() => applyZoom(zoom / 1.4)}
+                disabled={zoom <= MIN_ZOOM}
+                title="Zoom out"
+                aria-label="Zoom out"
+                className="flex h-8 w-8 items-center justify-center text-foreground transition-colors hover:bg-muted disabled:opacity-40"
+              >
+                <Minus className="h-4 w-4" aria-hidden />
+              </button>
+              {zoom > 1 && (
+                <button
+                  type="button"
+                  onClick={resetView}
+                  title="Reset view"
+                  aria-label="Reset map view"
+                  className="flex h-8 w-8 items-center justify-center border-t border-border/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+                </button>
+              )}
+            </div>
+
+            {/* Bottom-left translucent telemetry glass card */}
             <div className="absolute bottom-3 left-3 z-10 w-[235px] rounded-xl border border-border/80 bg-background/85 p-3 shadow-md backdrop-blur-md sm:bottom-4 sm:left-4 sm:w-[270px] sm:p-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
@@ -435,7 +624,6 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
                 </div>
               </div>
 
-              {/* Real 24h distribution sparkline (12 x 2h buckets) */}
               <div className="mt-3">
                 <div className="flex h-9 items-end gap-[3px]">
                   {hourlyBars.map((count, i) => (
@@ -464,10 +652,9 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
             </div>
           </div>
 
-          {/* Crisp institutional footer strip */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-muted/30 px-4 py-2 font-mono text-[11px] text-muted-foreground">
             <span>
-              Hover or tap a pulsing marker for live posture context. Advisory public-feed summary only (execution_authorized: false).
+              Hover markers for posture context · Use + / - to zoom ({zoom.toFixed(1)}x) and drag to pan · Advisory only (execution_authorized: false).
             </span>
             <Link to="/intelligence" className="inline-flex items-center gap-1 font-medium text-foreground hover:text-primary">
               Full intelligence feed <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
