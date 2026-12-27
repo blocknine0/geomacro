@@ -2319,7 +2319,7 @@
   },
   "approved_home_conversion_rewrite_20261227": {
     "approval": "Founder approved tight conversion-focused homepage layout with exact API output preview, clear 3-domain and 3-access-path structure, and direct links to purpose-built pages (2026-12-27).",
-    "approved_source_commit": "27594fd4c1a185f03228560a09d8f7eb371fc4be",
+    "approved_source_commit": "ba16d9688ee7fce266fcd19458eb71ab0393f106",
     "approved_paths": [
       "src/components/home/commercial-home.tsx"
     ],
