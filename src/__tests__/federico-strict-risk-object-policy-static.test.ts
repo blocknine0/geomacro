@@ -153,7 +153,7 @@ describe("Federico strict Risk Object acceptance policy", () => {
       '"source_id": "xinhua_english_china_rss"',
     );
     expect(worker).toContain(
-      '"url": "https://www.xinhuanet.com/english/rss/chinarss.xml"',
+      '"url": "https://english.news.cn/china/index.htm"',
     );
     expect(worker).toContain(
       '"country_iso3": "CHN"',
