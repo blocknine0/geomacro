@@ -174,7 +174,7 @@ function postureMeta(posture: ActionPosture) {
 function cleanHumanHeadline(text: string): string {
   return text
     .replace(/^GeoMacro\s+[^·]+·\s*/i, "")
-    .replace(/\s*[—–]\s*/g, ": ")
+    .replace(/\s*[\u2014\u2013]\s*/g, ": ")
     .trim();
 }
 
