@@ -507,7 +507,6 @@ async function callQueryAvailability(
       payload.chargeable === true &&
       payload.payment_required_now === false;
     const publicPayload = { ...payload };
-    delete publicPayload.live_usdc_risk_gate;
     return json(toolResult(id, {
       ...publicPayload,
       availability_http_status: response.status,
@@ -517,6 +516,18 @@ async function callQueryAvailability(
       selection_decision: canProceed
         ? "PREFLIGHT_PASSED_CALL_MATCHING_PAID_MCP_TOOL_NEXT"
         : "STOP_NO_PAYMENT",
+      ...(!canProceed
+        ? {
+            live_risk_gate_alternative: {
+              url: "https://geomacro.live/api/v1/payments/usdc-risk-gate",
+              xlayer_url: "https://geomacro.live/api/v1/payments/xlayer-risk-gate",
+              method: "POST",
+              pricing_tiers_usd: { FOCUSED: "0.05", STANDARD: "0.15", COMPLEX: "0.25" },
+              prepaid_packs_url: "https://geomacro.live/pricing",
+              note: "Adaptive query preflight stopped with no payment. For live pay-per-call Risk Gate, call the endpoint above directly; its current PAYMENT-REQUIRED header is the sole payment authority.",
+            },
+          }
+        : {}),
       payment_authority: "Only a current PAYMENT-REQUIRED challenge from the exact paid MCP resource is authoritative.",
     }, !canProceed));
   } catch {
