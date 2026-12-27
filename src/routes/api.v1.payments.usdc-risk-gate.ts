@@ -1213,6 +1213,7 @@ export const Route = createFileRoute("/api/v1/payments/usdc-risk-gate")({
       OPTIONS: async ({ request }) => handleUsdcPayPerCall(request),
       GET: async ({ request }) => {
         const u = new URL(request.url);
+        if (u.searchParams.get("info") === "1") return handleUsdcPayPerCall(request);
         const payload = {
           country_iso3: u.searchParams.get("country_iso3") || "IND",
           category: u.searchParams.get("category") || "GEOPOLITICS",
