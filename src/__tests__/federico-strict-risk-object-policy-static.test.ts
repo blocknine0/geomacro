@@ -159,7 +159,7 @@ describe("Federico strict Risk Object acceptance policy", () => {
       '"country_iso3": "CHN"',
     );
     expect(worker).toContain(
-      '"max_entry_age_hours": 24',
+      '"max_entry_age_hours": 96',
     );
     expect(worker).toContain(
       "def feed_source_timestamp_has_clock(entry: Any) -> bool:",
