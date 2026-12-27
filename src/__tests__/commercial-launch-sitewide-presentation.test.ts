@@ -20,7 +20,7 @@ describe("Geomacro post-launch commercial website presentation", () => {
     expect(shell).not.toContain('to: "/global-risk"');
     expect(shell).not.toContain('to="/risk-indices"');
     expect(shell).toContain('<Link to="/about" className="hover:text-foreground">About & Trust</Link>');
-    expect(institutional).toContain('href: "/intelligence"');
+    expect(institutional).toContain('to="/intelligence"');
     expect(research).toContain('href: "/intelligence"');
     expect(shell).not.toContain('to: "/global-risk", label: "Risk Indices"');
   });
