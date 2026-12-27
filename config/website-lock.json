@@ -2306,5 +2306,15 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_map_dark_palette_20261227": {
+    "approval": "Founder approved dark slate palette, antimeridian polygon fix, legible ISO3 label halos, and compact tooltip positioning on LiveGlobalPulseMap (2026-12-27).",
+    "approved_source_commit": "a537517323b0473bed7993bbdfee601e66e884f4",
+    "approved_paths": [
+      "src/components/home/live-global-pulse-map.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
