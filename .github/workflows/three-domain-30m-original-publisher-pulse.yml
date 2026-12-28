@@ -141,7 +141,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Node.js 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v4
         with:
           node-version: "22"
       - name: Validate three-domain official publisher read-only poll contract
@@ -205,7 +205,7 @@ jobs:
         # This setup is shared with a source-only monitor. It runs even when
         # quota admission denies D1 writes or the main official source pulse.
         if: ${{ !cancelled() }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v4
         with:
           node-version: "22"
       - name: Observe official OFAC sanctions list independent of D1 quota
