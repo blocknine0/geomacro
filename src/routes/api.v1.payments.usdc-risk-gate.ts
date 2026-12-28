@@ -235,13 +235,24 @@ function facilitatorErrorResponse(reason: string): Response {
   return bad(reason, 402);
 }
 
+export type RiskGateCategoryProfile = {
+  resourceUrl: string;
+  description: string;
+  defaultCategory: "GEOPOLITICS" | "MACRO" | "RARE_EARTH";
+};
+
 export async function handleUsdcPayPerCall(
   request: Request,
   fetcher: typeof fetchWithoutRedirect = fetchWithoutRedirect,
   defaultNetwork: MainnetUsdcChainId = "base",
+  categoryProfile?: RiskGateCategoryProfile,
 ): Promise<Response> {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: HEADERS });
-  const resourceUrl = defaultNetwork === "xlayer" ? "https://geomacro.live/api/v1/payments/xlayer-risk-gate" : "https://geomacro.live/api/v1/payments/usdc-risk-gate";
+  const resourceUrl =
+    categoryProfile?.resourceUrl ??
+    (defaultNetwork === "xlayer"
+      ? "https://geomacro.live/api/v1/payments/xlayer-risk-gate"
+      : "https://geomacro.live/api/v1/payments/usdc-risk-gate");
   if (request.method === "GET") {
     const reqUrl = new URL(request.url);
     if (reqUrl.searchParams.get("info") === "1") {
@@ -644,7 +655,9 @@ export async function handleUsdcPayPerCall(
       x402Version: 2,
       resource: {
         url: resourceUrl,
-        description: `GeoMacro Ed25519-signed ${category} Risk Gate (${countryIso3}, ${tier}): returns PAUSE/REDUCE_LIMIT/CONTINUE verdict, 0-100 risk score, exposure cap, and corroboration proof. Pay-per-call USDC, no account. Decision support only.`,
+        description:
+          categoryProfile?.description ??
+          `GeoMacro Ed25519-signed ${category} Risk Gate (${countryIso3}, ${tier}): returns PAUSE/REDUCE_LIMIT/CONTINUE verdict, 0-100 risk score, exposure cap, and corroboration proof. Pay-per-call USDC, no account. Decision support only.`,
         mimeType: "application/json",
       },
       accepts,
