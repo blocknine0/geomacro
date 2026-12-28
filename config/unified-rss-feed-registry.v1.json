@@ -562,7 +562,7 @@
     },
     {
       "name": "ecb_press_original_rss_review",
-      "url": "https://data-api.ecb.europa.eu/service",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
@@ -571,7 +571,7 @@
     },
     {
       "name": "ecb_statistical_press_official_rss_review",
-      "url": "https://data-api.ecb.europa.eu/service",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
@@ -1192,7 +1192,7 @@
     },
     {
       "name": "ecb_public",
-      "url": "https://data-api.ecb.europa.eu/service",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
@@ -1453,7 +1453,7 @@
     },
     {
       "name": "private_repo8_us_bea_release",
-      "url": "https://www.bea.gov/rss/news_releases.xml",
+      "url": "https://apps.bea.gov/rss/rss.xml",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
@@ -1498,7 +1498,7 @@
     },
     {
       "name": "us_bls_public",
-      "url": "https://api.bls.gov/publicAPI/v2",
+      "url": "https://www.bls.gov/feed/bls_latest.rss",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
