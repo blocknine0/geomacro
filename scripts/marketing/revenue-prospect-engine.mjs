@@ -94,6 +94,8 @@ export function buildProspectOutreachDraft(prospect, origin = "https://geomacro.
   if (!prospect || typeof prospect.full_name !== "string") throw new TypeError("prospect.full_name is required");
   const base = new URL(origin);
   if (base.protocol !== "https:") throw new TypeError("origin must use HTTPS");
+  const docsUrl = new URL("/llms.txt", base).toString();
+  const explorerUrl = new URL("/risk-gate", base).toString();
 
   const focus = prospect.matched_segments?.[0] || "AI-enabled decision workflows";
   const description = String(prospect.description || "").trim();
@@ -110,7 +112,7 @@ export function buildProspectOutreachDraft(prospect, origin = "https://geomacro.
     "",
     "Geomacro provides structured geopolitical, macro/FX and critical-minerals risk context for human and machine workflows. It may be useful as an optional pre-execution context check where country, corridor or supply-chain exposure matters. Geomacro returns advisory intelligence; it does not execute transactions or replace your own policy controls.",
     "",
-    "You can review the integration overview at https://geomacro.live/llms.txt and try the public Risk Gate Explorer at https://geomacro.live/risk-gate.",
+    `You can review the integration overview at ${docsUrl} and try the public Risk Gate Explorer at ${explorerUrl}.`,
     "",
     "Would a short, project-specific integration example be useful?",
     "",
