@@ -10,6 +10,15 @@ on:
         required: false
         default: false
         type: boolean
+      pipeline_updates:
+        description: "Optional one-line JSON array to record owner-confirmed CRM events; do not include personal contact details or private message bodies"
+        required: false
+        default: "[]"
+        type: string
+
+concurrency:
+  group: geomacro-auto-gtm-daily
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -26,6 +35,13 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "20"
+      - name: Restore revenue conversion pipeline state
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: artifacts/gtm/revenue-pipeline-state.json
+          key: geomacro-revenue-pipeline-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            geomacro-revenue-pipeline-v1-
       - name: Run Auto-GTM Daily Distribution
         env:
           AUTO_GTM_DRY_RUN: ${{ inputs.dry_run || 'false' }}
@@ -36,10 +52,22 @@ jobs:
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID || secrets.D1_DATABASE_ID }}
         run: node scripts/ops/auto-gtm-daily.mjs
-      - name: Upload structured GTM and prospect report
+      - name: Apply owner-recorded revenue pipeline updates
+        env:
+          REVENUE_PIPELINE_UPDATES_JSON: ${{ inputs.pipeline_updates || '[]' }}
+        run: node scripts/marketing/revenue-pipeline.mjs
+      - name: Save revenue conversion pipeline state
+        if: success()
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: artifacts/gtm/revenue-pipeline-state.json
+          key: geomacro-revenue-pipeline-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload structured GTM, prospect and conversion report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: geomacro-auto-gtm-${{ github.run_id }}
-          path: artifacts/gtm/latest-run.json
+          path: |
+            artifacts/gtm/latest-run.json
+            artifacts/gtm/revenue-pipeline-report.json
           if-no-files-found: error
           retention-days: 14
