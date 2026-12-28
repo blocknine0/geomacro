@@ -117,6 +117,9 @@ import { Route as ApiV1PaymentsCryptoQuoteRouteImport } from './routes/api.v1.pa
 import { Route as ApiV1PaymentsCryptoVerifyRouteImport } from './routes/api.v1.payments.crypto.verify'
 import { Route as ApiV1PaymentsPaypalCaptureOrderRouteImport } from './routes/api.v1.payments.paypal_.capture-order'
 import { Route as ApiV1PaymentsPaypalCreateOrderRouteImport } from './routes/api.v1.payments.paypal_.create-order'
+import { Route as ApiV1PaymentsRiskGateCriticalMineralsRouteImport } from './routes/api.v1.payments.risk-gate.critical-minerals'
+import { Route as ApiV1PaymentsRiskGateGeopoliticsRouteImport } from './routes/api.v1.payments.risk-gate.geopolitics'
+import { Route as ApiV1PaymentsRiskGateMacroFxRouteImport } from './routes/api.v1.payments.risk-gate.macro-fx'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -679,6 +682,24 @@ const ApiV1PaymentsPaypalCreateOrderRoute =
     path: '/api/v1/payments/paypal/create-order',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiV1PaymentsRiskGateCriticalMineralsRoute =
+  ApiV1PaymentsRiskGateCriticalMineralsRouteImport.update({
+    id: '/api/v1/payments/risk-gate/critical-minerals',
+    path: '/api/v1/payments/risk-gate/critical-minerals',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1PaymentsRiskGateGeopoliticsRoute =
+  ApiV1PaymentsRiskGateGeopoliticsRouteImport.update({
+    id: '/api/v1/payments/risk-gate/geopolitics',
+    path: '/api/v1/payments/risk-gate/geopolitics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiV1PaymentsRiskGateMacroFxRoute =
+  ApiV1PaymentsRiskGateMacroFxRouteImport.update({
+    id: '/api/v1/payments/risk-gate/macro-fx',
+    path: '/api/v1/payments/risk-gate/macro-fx',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -789,6 +810,9 @@ export interface FileRoutesByFullPath {
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
   '/api/v1/payments/paypal/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
   '/api/v1/payments/paypal/create-order': typeof ApiV1PaymentsPaypalCreateOrderRoute
+  '/api/v1/payments/risk-gate/critical-minerals': typeof ApiV1PaymentsRiskGateCriticalMineralsRoute
+  '/api/v1/payments/risk-gate/geopolitics': typeof ApiV1PaymentsRiskGateGeopoliticsRoute
+  '/api/v1/payments/risk-gate/macro-fx': typeof ApiV1PaymentsRiskGateMacroFxRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -899,6 +923,9 @@ export interface FileRoutesByTo {
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
   '/api/v1/payments/paypal/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
   '/api/v1/payments/paypal/create-order': typeof ApiV1PaymentsPaypalCreateOrderRoute
+  '/api/v1/payments/risk-gate/critical-minerals': typeof ApiV1PaymentsRiskGateCriticalMineralsRoute
+  '/api/v1/payments/risk-gate/geopolitics': typeof ApiV1PaymentsRiskGateGeopoliticsRoute
+  '/api/v1/payments/risk-gate/macro-fx': typeof ApiV1PaymentsRiskGateMacroFxRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1010,6 +1037,9 @@ export interface FileRoutesById {
   '/api/v1/payments/crypto/verify': typeof ApiV1PaymentsCryptoVerifyRoute
   '/api/v1/payments/paypal_/capture-order': typeof ApiV1PaymentsPaypalCaptureOrderRoute
   '/api/v1/payments/paypal_/create-order': typeof ApiV1PaymentsPaypalCreateOrderRoute
+  '/api/v1/payments/risk-gate/critical-minerals': typeof ApiV1PaymentsRiskGateCriticalMineralsRoute
+  '/api/v1/payments/risk-gate/geopolitics': typeof ApiV1PaymentsRiskGateGeopoliticsRoute
+  '/api/v1/payments/risk-gate/macro-fx': typeof ApiV1PaymentsRiskGateMacroFxRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1122,6 +1152,9 @@ export interface FileRouteTypes {
     | '/api/v1/payments/crypto/verify'
     | '/api/v1/payments/paypal/capture-order'
     | '/api/v1/payments/paypal/create-order'
+    | '/api/v1/payments/risk-gate/critical-minerals'
+    | '/api/v1/payments/risk-gate/geopolitics'
+    | '/api/v1/payments/risk-gate/macro-fx'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1232,6 +1265,9 @@ export interface FileRouteTypes {
     | '/api/v1/payments/crypto/verify'
     | '/api/v1/payments/paypal/capture-order'
     | '/api/v1/payments/paypal/create-order'
+    | '/api/v1/payments/risk-gate/critical-minerals'
+    | '/api/v1/payments/risk-gate/geopolitics'
+    | '/api/v1/payments/risk-gate/macro-fx'
   id:
     | '__root__'
     | '/'
@@ -1342,6 +1378,9 @@ export interface FileRouteTypes {
     | '/api/v1/payments/crypto/verify'
     | '/api/v1/payments/paypal_/capture-order'
     | '/api/v1/payments/paypal_/create-order'
+    | '/api/v1/payments/risk-gate/critical-minerals'
+    | '/api/v1/payments/risk-gate/geopolitics'
+    | '/api/v1/payments/risk-gate/macro-fx'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1453,6 +1492,9 @@ export interface RootRouteChildren {
   ApiV1PaymentsCryptoVerifyRoute: typeof ApiV1PaymentsCryptoVerifyRoute
   ApiV1PaymentsPaypalCaptureOrderRoute: typeof ApiV1PaymentsPaypalCaptureOrderRoute
   ApiV1PaymentsPaypalCreateOrderRoute: typeof ApiV1PaymentsPaypalCreateOrderRoute
+  ApiV1PaymentsRiskGateCriticalMineralsRoute: typeof ApiV1PaymentsRiskGateCriticalMineralsRoute
+  ApiV1PaymentsRiskGateGeopoliticsRoute: typeof ApiV1PaymentsRiskGateGeopoliticsRoute
+  ApiV1PaymentsRiskGateMacroFxRoute: typeof ApiV1PaymentsRiskGateMacroFxRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -2213,6 +2255,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PaymentsPaypalCreateOrderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/payments/risk-gate/critical-minerals': {
+      id: '/api/v1/payments/risk-gate/critical-minerals'
+      path: '/api/v1/payments/risk-gate/critical-minerals'
+      fullPath: '/api/v1/payments/risk-gate/critical-minerals'
+      preLoaderRoute: typeof ApiV1PaymentsRiskGateCriticalMineralsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/payments/risk-gate/geopolitics': {
+      id: '/api/v1/payments/risk-gate/geopolitics'
+      path: '/api/v1/payments/risk-gate/geopolitics'
+      fullPath: '/api/v1/payments/risk-gate/geopolitics'
+      preLoaderRoute: typeof ApiV1PaymentsRiskGateGeopoliticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/payments/risk-gate/macro-fx': {
+      id: '/api/v1/payments/risk-gate/macro-fx'
+      path: '/api/v1/payments/risk-gate/macro-fx'
+      fullPath: '/api/v1/payments/risk-gate/macro-fx'
+      preLoaderRoute: typeof ApiV1PaymentsRiskGateMacroFxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2328,6 +2391,10 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1PaymentsCryptoVerifyRoute: ApiV1PaymentsCryptoVerifyRoute,
   ApiV1PaymentsPaypalCaptureOrderRoute: ApiV1PaymentsPaypalCaptureOrderRoute,
   ApiV1PaymentsPaypalCreateOrderRoute: ApiV1PaymentsPaypalCreateOrderRoute,
+  ApiV1PaymentsRiskGateCriticalMineralsRoute:
+    ApiV1PaymentsRiskGateCriticalMineralsRoute,
+  ApiV1PaymentsRiskGateGeopoliticsRoute: ApiV1PaymentsRiskGateGeopoliticsRoute,
+  ApiV1PaymentsRiskGateMacroFxRoute: ApiV1PaymentsRiskGateMacroFxRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
