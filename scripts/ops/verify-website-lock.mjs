@@ -266,6 +266,7 @@ const approvedPricing = [
     config.approved_final_copy_parity_20261228,
     config.approved_checkout_card_refund_polish_20261228,
     config.approved_checkout_grid_fullwidth_20261228,
+    config.approved_wallet_disconnect_and_quality_20261228,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
