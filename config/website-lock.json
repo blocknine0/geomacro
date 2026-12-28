@@ -2434,5 +2434,15 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_stop_arc_testnet_rpc_20261228": {
+    "approval": "Founder approved stopping Arc Testnet balance RPC polling when the connected wallet is on a non-Arc network (2026-12-28).",
+    "approved_source_commit": "73ebfa7bfdb497f4743399ac9b475000a35fa1c1",
+    "approved_paths": [
+      "src/hooks/use-wallet.ts"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
