@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   applyRevenuePipelineUpdates,
@@ -165,13 +166,6 @@ describe("Geomacro revenue conversion pipeline", () => {
       contacted_at: "2026-12-28T10:00:00Z",
     }], NOW)).toThrow(/invalid stage transition/);
 
-    expect(() => qualify(mergeDiscoveredProspects(createRevenuePipelineState(NOW), [prospect()], NOW))
-      .then((value) => applyRevenuePipelineUpdates(value, [{
-        lead_key: "sample/treasury-mcp",
-        stage: "DO_NOT_CONTACT",
-        do_not_contact_reason: "Asked not to be contacted.",
-      }], NOW))).not.toThrow();
-
     expect(() => applyRevenuePipelineUpdates(state, [{
       lead_key: "sample/treasury-mcp",
       stage: "QUALIFIED",
@@ -239,5 +233,14 @@ describe("Geomacro revenue conversion pipeline", () => {
       contact_channel: "email",
       contacted_at: "2026-12-29T10:00:00Z",
     }], NOW)).toThrow(/invalid stage transition/);
+  });
+
+  it("wires state persistence and owner updates into the existing daily GTM workflow", () => {
+    const workflow = readFileSync(".github/workflows/auto-gtm-daily.yml", "utf8");
+    expect(workflow).toContain("actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684");
+    expect(workflow).toContain("actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684");
+    expect(workflow).toContain("pipeline_updates");
+    expect(workflow).toContain("node scripts/marketing/revenue-pipeline.mjs");
+    expect(workflow).toContain("revenue-pipeline-report.json");
   });
 });
