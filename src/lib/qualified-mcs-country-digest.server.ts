@@ -52,7 +52,9 @@ async function read(url: string, fetchImpl: typeof fetch, limit: number, fileRed
       break;
     } catch (error) {
       lastErr = error;
-      if (attempt < 2) {
+      const isTransient = error instanceof TypeError ||
+        (error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError"));
+      if (isTransient && attempt < 2) {
         await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
         continue;
       }
