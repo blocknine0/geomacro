@@ -1,5 +1,9 @@
-import crypto from "node:crypto";
 import fs from "node:fs";
+import {
+  buildProspectSearches,
+  rankProspectCandidates,
+  buildProspectOutreachDraft,
+} from "../marketing/revenue-prospect-engine.mjs";
 
 const DRY_RUN = process.argv.includes("--dry-run") || process.env.AUTO_GTM_DRY_RUN === "true";
 const BASE_URL = "https://geomacro.live";
@@ -11,7 +15,7 @@ async function fetchJson(url, options = {}) {
   const res = await fetch(url, {
     ...options,
     headers: {
-      "user-agent": "GeoMacro-AutoGTM/1.0 (+https://geomacro.live)",
+      "user-agent": "GeoMacro-AutoGTM/2.0 (+https://geomacro.live)",
       accept: "application/json",
       ...(options.headers || {}),
     },
@@ -119,87 +123,118 @@ async function collectRevenueAndTraffic() {
 
   const lines = ["### Traffic & Revenue Telemetry"];
   if (cfTraffic && cfTraffic.length > 0) {
-    for (const g of cfTraffic) {
-      lines.push(`- Cloudflare (${g.dimensions?.date}): **${g.uniq?.uniques ?? 0}** unique visitors, **${g.sum?.pageViews ?? 0}** pageviews, **${g.sum?.requests ?? 0}** total requests`);
+    for (const group of cfTraffic) {
+      lines.push(`- Cloudflare (${group.dimensions?.date}): **${group.uniq?.uniques ?? 0}** unique visitors, **${group.sum?.pageViews ?? 0}** pageviews, **${group.sum?.requests ?? 0}** total requests`);
     }
   } else {
-    lines.push("- Cloudflare traffic: skipped (missing `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ZONE_ID` or no data)");
+    lines.push("- Cloudflare traffic: unavailable (missing read-only credentials or no data)");
   }
 
   if (payPerCallRows && payPerCallRows[0]) {
-    const r = payPerCallRows[0];
-    lines.push(`- x402 Pay-Per-Call USDC (24h): **${r.calls_24h ?? 0}** paid calls (**$${Number(r.usdc_24h ?? 0).toFixed(2)} USDC**) | All-time: **${r.total_calls ?? 0}** calls (**$${Number(r.total_usdc ?? 0).toFixed(2)} USDC**)`);
+    const row = payPerCallRows[0];
+    lines.push(`- x402 Pay-Per-Call ledger (24h): **${row.calls_24h ?? 0}** recorded calls (**$${Number(row.usdc_24h ?? 0).toFixed(2)} USDC**) | All-time: **${row.total_calls ?? 0}** calls (**$${Number(row.total_usdc ?? 0).toFixed(2)} USDC**)`);
+    lines.push("- Ledger totals are operational telemetry, not independently reconciled external-customer revenue.");
   } else {
-    lines.push("- D1 x402 revenue: skipped or table empty");
+    lines.push("- D1 x402 revenue: unavailable or no matching receipt rows");
   }
 
-  lines.push(`- Merchant Wallet On-Chain USDC: Base **$${baseBal ?? "n/a"}** | Polygon **$${polyBal ?? "n/a"}**`);
+  lines.push(`- Merchant wallet balance observation: Base **$${baseBal ?? "n/a"}** | Polygon **$${polyBal ?? "n/a"}** USDC`);
+  lines.push("- Wallet balance is not a revenue measure; transfers, treasury movements and other receipts may affect it.");
   return lines;
 }
 
-
 async function collectDailyLeads() {
-  const since = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
-  const segments = [
-    { name: "Algo & Crypto Traders", q: "trading bot fork:false" },
-    { name: "x402 & USDC Agent Builders", q: "x402 fork:false" },
-    { name: "MCP Finance & Macro Builders", q: "mcp finance fork:false" },
-    { name: "Treasury & Supply-Chain Risk", q: "treasury risk fork:false" },
-  ];
-  const headers = { accept: "application/vnd.github+json", ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
-  const lines = ["### Daily Target Leads (Traders, Agents & B2B Builders)"];
-  for (const seg of segments) {
+  const since = new Date(Date.now() - 14 * 86400000).toISOString();
+  const segments = buildProspectSearches(since);
+  const headers = {
+    accept: "application/vnd.github+json",
+    ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+  };
+
+  const searched = await Promise.all(segments.map(async (segment) => {
     try {
-      const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(seg.q)}&sort=updated&order=desc&per_page=3`;
-      const res = await fetchJson(url, { headers });
-      const items = Array.isArray(res.data?.items) ? res.data.items : [];
-      lines.push(`- **${seg.name}**:`);
-      if (items.length === 0) {
-        lines.push("  - No recent matches");
-        continue;
+      const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(segment.query)}&sort=updated&order=desc&per_page=10`;
+      const response = await fetchJson(url, { headers });
+      if (!response.ok) {
+        return { segment, items: [], error: `HTTP ${response.status}` };
       }
-      for (const repo of items) {
-        const owner = repo.owner?.login;
-        let extra = "";
-        if (owner) {
-          const u = await fetchJson(`https://api.github.com/users/${owner}`, { headers });
-          const parts = [];
-          if (u.data?.twitter_username) parts.push(`X: @${u.data.twitter_username}`);
-          if (u.data?.blog) parts.push(`Web: ${u.data.blog}`);
-          if (u.data?.email) parts.push(`Email: ${u.data.email}`);
-          if (u.data?.location) parts.push(u.data.location);
-          if (parts.length > 0) extra = ` (${parts.join(" | ")})`;
-        }
-        const desc = String(repo.description || "").replace(/\s+/g, " ").trim().slice(0, 90);
-        lines.push(`  - [${repo.full_name}](${repo.html_url}) by **${owner}**${extra} - ${desc}`);
-      }
-    } catch {
-      lines.push(`- **${seg.name}**: lookup skipped`);
+      return { segment, items: Array.isArray(response.data?.items) ? response.data.items : [], error: null };
+    } catch (error) {
+      return { segment, items: [], error: error instanceof Error ? error.message : String(error) };
     }
+  }));
+
+  const candidates = searched.flatMap(({ segment, items }) =>
+    items.map((repository) => ({ repository, segment_label: segment.label })),
+  );
+  const prospects = rankProspectCandidates(candidates, 8).map((prospect) => ({
+    ...prospect,
+    outreach_draft: buildProspectOutreachDraft(prospect, BASE_URL),
+    source_type: "PUBLIC_GITHUB_REPOSITORY_METADATA",
+    buying_intent_verified: false,
+    contact_attempted: false,
+  }));
+
+  const lines = [
+    "### Daily Prospect Candidates",
+    `- Discovery window: projects pushed in the previous 14 days (since ${since.slice(0, 10)})`,
+    "- Fit scores measure public technical relevance only; they do not prove buying intent, budget, consent or a customer relationship.",
+    "- No messages, DMs or emails are sent by this lead-discovery stage.",
+  ];
+
+  for (const result of searched) {
+    if (result.error) lines.push(`- ${result.segment.label}: lookup unavailable (${result.error})`);
   }
-  return lines;
+
+  if (prospects.length === 0) {
+    lines.push("- No recent public repositories met the current minimum fit threshold.");
+  }
+
+  for (const prospect of prospects) {
+    lines.push(
+      `- **${prospect.full_name}** — ${prospect.fit_band} fit (${prospect.fit_score}/100), ${prospect.stars} stars`,
+      `  - Project: ${prospect.html_url || "URL unavailable"}`,
+      `  - Segments: ${prospect.matched_segments.join("; ") || "general technical fit"}`,
+      `  - Signals: ${prospect.fit_reasons.join("; ")}`,
+      "  - Contact stage: DRAFT ONLY; no contact attempted.",
+      "  - Suggested one-to-one note:",
+      "    ```text",
+      ...prospect.outreach_draft.split("\n").map((line) => `    ${line}`),
+      "    ```",
+    );
+  }
+
+  return {
+    lines,
+    prospects,
+    search_errors: searched.filter((result) => result.error).map((result) => ({
+      segment: result.segment.id,
+      error: result.error,
+    })),
+    searched_since: since,
+  };
 }
 
 function selectQualityFinds(payload) {
   const cards = Array.isArray(payload?.cards) ? payload.cards : [];
   const seen = new Set();
   const deduped = [];
-  for (const c of cards) {
-    const domain = String(c?.domain || "global").toUpperCase();
-    const rawH = String(c?.headline || "").trim();
-    const key = domain + ":" + rawH.toLowerCase();
-    if (!rawH || seen.has(key)) continue;
+  for (const card of cards) {
+    const domain = String(card?.domain || "global").toUpperCase();
+    const rawHeadline = String(card?.headline || "").trim();
+    const key = domain + ":" + rawHeadline.toLowerCase();
+    if (!rawHeadline || seen.has(key)) continue;
     seen.add(key);
-    deduped.push(c);
+    deduped.push(card);
   }
   const byDomain = [];
-  for (const d of ["macro", "geopolitics", "rare_earth"]) {
-    const match = deduped.find((c) => String(c?.domain || "").toLowerCase() === d);
+  for (const domain of ["macro", "geopolitics", "rare_earth"]) {
+    const match = deduped.find((card) => String(card?.domain || "").toLowerCase() === domain);
     if (match) byDomain.push(match);
   }
-  for (const c of deduped) {
+  for (const card of deduped) {
     if (byDomain.length >= 5) break;
-    if (!byDomain.includes(c)) byDomain.push(c);
+    if (!byDomain.includes(card)) byDomain.push(card);
   }
   return byDomain;
 }
@@ -213,9 +248,7 @@ function formatFindBullet(item) {
     headline = headline.replace(/^actor not verified:\s*/i, rawDomain === "rare_earth" ? "Supply-Chain Signal: " : "Policy & Security Signal: ");
   }
   let why = String(item.why_it_matters || "").replace(/^WHY IT MATTERS\s*[—-]\s*/i, "").replace(/\s+/g, " ").trim();
-  if (why.length > 220) {
-    why = why.slice(0, 220).replace(/\s+\S*$/, "") + "...";
-  }
+  if (why.length > 220) why = why.slice(0, 220).replace(/\s+\S*$/, "") + "...";
   const tag = countries ? `[${domain} | ${countries}]` : `[${domain}]`;
   return why ? `- **${tag}** ${headline} - ${why}` : `- **${tag}** ${headline}`;
 }
@@ -224,47 +257,39 @@ const BUYER_ANGLES = [
   {
     tag: "fintech",
     titlePrefix: "Cross-Border Treasury & FX Risk Gate Brief",
-    hook: "Cross-border payment and treasury pipelines face sudden sanctions, central-bank, and corridor shocks. Run a deterministic pre-execution Risk Gate before releasing payouts.",
+    hook: "Cross-border payment and treasury workflows can be exposed to sudden sanctions, central-bank and corridor shocks. Geomacro provides structured risk context for human and machine decisions.",
   },
   {
     tag: "supplychain",
-    titlePrefix: "Critical Minerals & Supply-Chain Risk Gate Brief",
-    hook: "Rare-earth export controls and maritime disruptions hit procurement margins fast. Screen your target countries before automated POs or shipments execute.",
+    titlePrefix: "Critical Minerals & Supply-Chain Risk Brief",
+    hook: "Export controls and corridor disruptions can affect procurement and supplier-country exposure. Geomacro provides structured country and corridor context for supply-chain workflows.",
   },
   {
     tag: "agents",
-    titlePrefix: "AI Agent & Quant Pre-Trade Risk Gate Brief",
-    hook: "Wire a deterministic geopolitical, macro, and critical-minerals Risk Gate into any MCP or x402 agent in under two minutes, with Ed25519-signed decision receipts.",
+    titlePrefix: "AI Agent & Quant Risk Gate Brief",
+    hook: "AI agents and automated workflows can benefit from a separate geopolitical, macro and critical-minerals context check before an action is considered.",
   },
 ];
 
 function buildDevtoArticle(finds) {
-  const top = finds.slice(0, 5);
-  const bullets = top.map(formatFindBullet).join("\n");
+  const bullets = finds.slice(0, 5).map(formatFindBullet).join("\n");
   const dayIndex = Math.floor(Date.now() / 86400000) % BUYER_ANGLES.length;
   const angle = BUYER_ANGLES[dayIndex];
   const title = `${angle.titlePrefix} (${TODAY})`;
   const body = `${angle.hook}
 
-## Today's Verified Risk Signals
-${bullets}
+## Today's Public Risk Signals
+${bullets || "- No qualifying public risk signals were available for this brief."}
 
-## Try It in 10 Seconds (Free Explorer, MCP & x402 v2 USDC)
-Before your agent or treasury workflow executes, GeoMacro returns a fail-closed, Ed25519-signed verdict (\`CONTINUE\`, \`REDUCE_LIMIT\`, \`REQUIRE_APPROVAL\`, or \`PAUSE\`) with \`execution_authorized=false\`:
+## Explore Geomacro
+Geomacro provides structured geopolitical, macro/FX and critical-minerals risk context. It is an advisory intelligence layer, not an execution system.
 
-- **Free Public Explorer (no wallet needed)**: https://geomacro.live/risk-gate
-- **Live x402 v2 Probe (Base / Polygon / Arc, $0.15-$0.30 USDC)**:
-\`\`\`bash
-curl -sS "https://geomacro.live/api/v1/payments/usdc-risk-gate?country=IND&category=GEOPOLITICS&tier=BASIC&network=base"
-\`\`\`
-- **Streamable HTTP MCP Config (13 tools)**:
-\`\`\`json
-{ "mcpServers": { "geomacro": { "type": "http", "url": "https://geomacro.live/api/mcp" } } }
-\`\`\`
-- **Discovery & Verification**: [OpenAPI Spec](https://geomacro.live/openapi.json) | [Glama](https://glama.ai/mcp/connectors/io.github.blocknine0/geomacro) | [x402scan](https://www.x402scan.com/recipient/0x95ba71d21c41bda8bba9533f96d25f793e4137b5/resources) | [Ed25519 Public Key](https://geomacro.live/v1/risk-stream/commercial-public-key)
+- **Public Risk Gate Explorer**: https://geomacro.live/risk-gate
+- **Check current availability before any paid request**: https://geomacro.live/api/x402/risk/availability
+- **Machine integration overview**: https://geomacro.live/llms.txt
+- **MCP endpoint and API documentation**: https://geomacro.live/openapi.json
 
-## For Small Enterprises: Custom Monthly Packs
-Test a live Risk Gate check free at https://geomacro.live/risk-gate, or start with self-serve packs ($15 / $30 / $60) at https://geomacro.live/pricing. Need custom countries, domains, or cadence? Email **contact@geomacro.live** to design a paid Custom Monthly Pack (including curated 1950-2025 Critical Minerals & Macro historical baselines paired with live Risk Gate) tailored to your exact workflow.
+A listed price or marketplace entry alone does not mean a capability is available for sale. Check current availability and commercial eligibility before use.
 `;
   return { title, body, extraTag: angle.tag };
 }
@@ -275,57 +300,36 @@ function buildTweetText(finds) {
   const domain = rawDomain === "rare_earth" ? "CRITICAL_MINERALS" : rawDomain.toUpperCase();
   let headline = String(first?.headline || "Live global risk signals updated").replace(/\s+/g, " ").trim();
   headline = headline.replace(/^actor not verified:\s*/i, "").slice(0, 125);
-  return `GeoMacro Risk Brief (${TODAY}) [${domain}]: ${headline}\n\nVerify before your agent or bot executes ($0.15 USDC on Base, Polygon, Arc): https://geomacro.live/risk-gate`;
+  return `Geomacro Risk Brief (${TODAY}) [${domain}]: ${headline}\n\nExplore the public Risk Gate and check current availability: https://geomacro.live/risk-gate`;
 }
 
 function buildSecondTweetText() {
   const dayIndex = Math.floor(Date.now() / 86400000) % BUYER_ANGLES.length;
   const variants = [
-    "Cross-border treasury & FX teams: screen corridor & sanctions shocks before payouts run. Free explorer + $0.15 x402 USDC calls + Custom Monthly Packs: https://geomacro.live/risk-gate",
-    "Supply-chain & critical-minerals teams: pair 1950-2025 mineral baselines with a live pre-execution Risk Gate (Ed25519 signed). Try free: https://geomacro.live/risk-gate",
-    "Algo traders & MCP devs: wire GeoMacro into your bot in 10s via POST https://geomacro.live/api/mcp (13 tools) or x402 USDC on Base, Polygon & Arc: https://geomacro.live/pricing",
+    "Cross-border treasury and FX teams: add structured country and corridor risk context before payout workflows proceed. Explore: https://geomacro.live/risk-gate",
+    "Supply-chain teams: monitor geopolitical and critical-minerals exposure with structured country and corridor intelligence. Explore: https://geomacro.live/llms.txt",
+    "AI-agent and MCP developers: inspect Geomacro's advisory Risk Gate and machine integration documentation. Check current availability before use: https://geomacro.live/openapi.json",
   ];
   return variants[dayIndex] || variants[0];
-}
-
-async function oauth1Header({ method, url, consumerId, consumerCred, tokenId, tokenCred }) {
-  const oauth = {
-    oauth_consumer_key: consumerId,
-    oauth_nonce: crypto.randomBytes(16).toString("hex"),
-    oauth_signature_method: "HMAC-SHA1",
-    oauth_timestamp: String(Math.floor(Date.now() / 1000)),
-    oauth_token: tokenId,
-    oauth_version: "1.0",
-  };
-  const enc = (v) => encodeURIComponent(v).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
-  const paramStr = Object.keys(oauth).sort().map((k) => `${enc(k)}=${enc(oauth[k])}`).join("&");
-  const baseStr = `${method.toUpperCase()}&${enc(url)}&${enc(paramStr)}`;
-  const keyBytes = new TextEncoder().encode(`${enc(consumerCred)}&${enc(tokenCred)}`);
-  const hmacKey = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
-  const sigBuf = await crypto.subtle.sign("HMAC", hmacKey, new TextEncoder().encode(baseStr));
-  oauth.oauth_signature = Buffer.from(sigBuf).toString("base64");
-  return "OAuth " + Object.keys(oauth).sort().map((k) => `${enc(k)}="${enc(oauth[k])}"`).join(", ");
 }
 
 async function run() {
   const summaryLines = [`## GeoMacro Auto-GTM Run (${TODAY})`, `Dry run: \`${DRY_RUN}\``];
 
-  const [findsRes, keyRes, telemetryLines, leadLines] = await Promise.all([
+  const [findsRes, keyRes, telemetryLines, leadReport] = await Promise.all([
     fetchJson(`${BASE_URL}/api/v1/finds`),
     fetchJson(`${BASE_URL}/v1/risk-stream/commercial-public-key`),
     collectRevenueAndTraffic(),
     collectDailyLeads(),
   ]);
 
-  if (!findsRes.ok) {
-    throw new Error(`Failed to fetch /api/v1/finds: HTTP ${findsRes.status}`);
-  }
+  if (!findsRes.ok) throw new Error(`Failed to fetch /api/v1/finds: HTTP ${findsRes.status}`);
   const finds = selectQualityFinds(findsRes.data);
   summaryLines.push(`- High-signal finds selected: **${finds.length}**`);
-  summaryLines.push(`- Commercial public key status: **HTTP ${keyRes.status}**`);
+  summaryLines.push(`- Commercial public-key endpoint HTTP status: **${keyRes.status}** (availability is not inferred from this status)`);
 
   if (finds.length === 0) {
-    summaryLines.push("- Fail-closed: 0 high-signal finds available, skipping external publishing.");
+    summaryLines.push("- No qualifying public signals; external content publishing skipped.");
   } else {
     const article = buildDevtoArticle(finds);
     const tweetText = buildTweetText(finds);
@@ -333,7 +337,6 @@ async function run() {
 
     if (DRY_RUN) {
       summaryLines.push(`- [DRY RUN] Dev.to title: \`${article.title}\``);
-      summaryLines.push(`- [DRY RUN] X post (${tweetText.length} chars): \`${tweetText.replace(/\n/g, " ")}\``);
     } else {
       const indexRes = await fetchJson("https://api.indexnow.org/indexnow", {
         method: "POST",
@@ -374,45 +377,55 @@ async function run() {
         });
         summaryLines.push(`- Dev.to publish: **HTTP ${devtoRes.status}** ${devtoRes.data?.url || ""}`);
       } else {
-        summaryLines.push("- Dev.to publish: skipped (`DEVTO_API_KEY` not configured)");
-      }
-
-      const xCreds = [process.env.X_API_KEY, process.env.X_API_SECRET, process.env.X_ACCESS_TOKEN, process.env.X_ACCESS_SECRET];
-      if (xCreds.every(Boolean)) {
-        const xUrl = "https://api.x.com/2/tweets";
-        const auth = await oauth1Header({
-          method: "POST",
-          url: xUrl,
-          consumerId: xCreds[0],
-          consumerCred: xCreds[1],
-          tokenId: xCreds[2],
-          tokenCred: xCreds[3],
-        });
-        const xRes = await fetchJson(xUrl, {
-          method: "POST",
-          headers: {
-            authorization: auth,
-            "content-type": "application/json",
-          },
-          body: JSON.stringify({ text: tweetText }),
-        });
-        summaryLines.push(`- X post: **HTTP ${xRes.status}** ${xRes.data?.data?.id || ""}`);
-      } else {
-        summaryLines.push("- X post: skipped (`X_API_*` secrets not configured)");
+        summaryLines.push("- Dev.to publish: skipped (DEVTO_API_KEY not configured)");
       }
     }
-    summaryLines.push("", "### Ready-to-Copy X Posts (@GeomacroLive)", "**Post 1 (Daily Signal):**", "```text", tweetText, "```", "**Post 2 (Target Buyer Angle):**", "```text", secondTweet, "```");
+
+    summaryLines.push(
+      "",
+      "### Ready-to-Copy X Posts (@GeomacroLive) — manual publishing only; no X API call is made",
+      "**Post 1 (Daily Signal):**",
+      "```text",
+      tweetText,
+      "```",
+      "**Post 2 (Target Buyer Angle):**",
+      "```text",
+      secondTweet,
+      "```",
+    );
   }
 
-  summaryLines.push("", ...telemetryLines, "", ...leadLines);
+  summaryLines.push("", ...leadReport.lines, "", ...telemetryLines);
   const output = summaryLines.join("\n");
   console.log(output);
+
+  const artifact = {
+    schema_version: "geomacro.autonomous-revenue-operator-run.v1",
+    generated_at_utc: new Date().toISOString(),
+    mode: DRY_RUN ? "dry_run" : "daily_gtm",
+    prospect_discovery: {
+      searched_since: leadReport.searched_since,
+      source: "PUBLIC_GITHUB_REPOSITORY_METADATA",
+      buying_intent_verified: false,
+      contact_attempted: false,
+      search_errors: leadReport.search_errors,
+      prospects: leadReport.prospects,
+    },
+    high_signal_find_count: finds.length,
+    public_key_endpoint_http_status: keyRes.status,
+    telemetry_summary: telemetryLines,
+    external_sales_messages_sent: 0,
+    x_api_used: false,
+  };
+  fs.mkdirSync("artifacts/gtm", { recursive: true });
+  fs.writeFileSync("artifacts/gtm/latest-run.json", JSON.stringify(artifact, null, 2) + "\n", { mode: 0o600 });
+
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, output + "\n");
   }
 }
 
-run().catch((err) => {
-  console.error("Auto-GTM error:", err);
+run().catch((error) => {
+  console.error("Auto-GTM error:", error);
   process.exitCode = 1;
 });
