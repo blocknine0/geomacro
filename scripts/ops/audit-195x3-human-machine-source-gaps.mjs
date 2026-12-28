@@ -128,9 +128,16 @@ function errorCode(json) {
  const value=json?.error?.code??json?.error_code??json?.code??json?.reason;
  return typeof value==="string"?value.slice(0,110):null;
 }
-function classify(status,code) {
+function classify(status,code,json) {
  if(status===402)return "X402_CHALLENGE_UNPAID_NOT_DELIVERED";
- if(status===200)return "SECURITY_ALERT_UNPAID_200";
+ if(status===200){
+  const isNoChargeStatus=json?.chargeable===false&&
+   json?.payment_required_now===false&&
+   json?.response_kind==="NO_CHARGE_RESEARCH_EVIDENCE_STATUS"&&
+   json?.structured_answer?.answer==null;
+  if(isNoChargeStatus)return "NO_CHARGE_INSUFFICIENT_EVIDENCE_200";
+  return "SECURITY_ALERT_UNPAID_200";
+ }
  if(status===429)return "RATE_LIMIT";
  if(status===400 || status===415)return "INPUT_SCHEMA_OR_QUERY_INTERPRETATION";
  if(status===422)return /SOURCE|EVIDENCE|UNAVAILABLE|FRESH|SIGN|LICEN|RIGHT|QUALIF|PROOF/iu.test(code??"")
@@ -159,7 +166,7 @@ for (const [i,item] of selected.entries()) {
    outcome={...outcome,http_status:response.status,error_code:errorCode(json),
      payment_header_present:Boolean(response.headers.get("payment-required")),
      delivery_hash_header_present:Boolean(response.headers.get("x-geomacro-delivery-sha256")),
-     status:safe?classify(response.status,errorCode(json)):"NON_JSON_OR_OVERSIZED"};
+     status:safe?classify(response.status,errorCode(json),json):"NON_JSON_OR_OVERSIZED"};
  }catch(error){outcome.error_code=String(error?.name??"NETWORK_ERROR").slice(0,64);}
  item.response_status=outcome.status;
  item.http_status=outcome.http_status;
