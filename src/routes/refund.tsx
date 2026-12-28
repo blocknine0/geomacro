@@ -33,7 +33,7 @@ function RefundPage() {
       items={[
         {
           title: "1. One-Time Credit Packs (14-Day Refund Window)",
-          text: "If you purchase a Monthly Credit Pack ($15, $30, or $60) and have not consumed any credits, you may request a full refund within 14 calendar days of purchase. Duplicate charges or verified billing errors are always refunded in full.",
+          text: "If you purchase a One-Time Credit Pack ($15, $30, or $60) and have not consumed any credits, you may request a full refund within 14 calendar days of purchase. Duplicate charges or verified billing errors are always refunded in full.",
         },
         {
           title: "2. Pay-Per-Call (x402 USDC / USDt0)",
