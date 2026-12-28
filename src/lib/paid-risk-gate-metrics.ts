@@ -113,10 +113,10 @@ export function buildTierPlaybookAndEscalation(input: {
 
 function inferBusinessChannel(text: string, category: "geopolitics" | "macro_fx" | "critical_minerals"): string {
   const u = text.toUpperCase();
-  if (/(SANCTION|OFAC|BIS|EXPORT CONTROL|ENTITY LIST)/.test(u)) return "Sanctions, export controls & counterparty compliance";
-  if (/(TARIFF|QUOTA|CUSTOMS|LITHIUM|COBALT|MINERAL|COPPER|NICKEL|RARE EARTH|SHORTAGE)/.test(u)) return "Customs holds, tariff/quota shifts & critical mineral supply";
-  if (/(MARITIME|SHIPPING|PORT|BLOCKADE|FREIGHT|STRAIT|CHOKEPOINT|VESSEL)/.test(u)) return "Freight lanes, transit delays & marine insurance";
-  if (/(FX|CURRENCY|RATE HIKE|INFLATION|DEPEG|SETTLEMENT|LIQUIDITY|BOND|YIELD)/.test(u)) return "FX repatriation, cross-border settlement & rate exposure";
+  if (/(\bSANCTIONS?\b|\bOFAC\b|\bBIS\b|\bEXPORT CONTROLS?\b|\bENTITY LIST\b)/.test(u)) return "Sanctions, export controls & counterparty compliance";
+  if (/(\bTARIFFS?\b|\bQUOTAS?\b|\bCUSTOMS\b|\bLITHIUM\b|\bCOBALT\b|\bMINERALS?\b|\bCOPPER\b|\bNICKEL\b|\bRARE EARTHS?\b|\bSHORTAGES?\b)/.test(u)) return "Customs holds, tariff/quota shifts & critical mineral supply";
+  if (/(\bMARITIME\b|\bSHIPPING\b|\bPORTS?\b|\bBLOCKADES?\b|\bFREIGHT\b|\bSTRAITS?\b|\bCHOKEPOINTS?\b|\bVESSELS?\b)/.test(u)) return "Freight lanes, transit delays & marine insurance";
+  if (/(\bFX\b|\bCURRENCY\b|\bRATE HIKES?\b|\bINFLATION\b|\bDEPEG\b|\bSETTLEMENT\b|\bLIQUIDITY\b|\bBONDS?\b|\bYIELDS?\b)/.test(u)) return "FX repatriation, cross-border settlement & rate exposure";
   if (category === "critical_minerals") return "Critical-mineral supply chain & FEOC compliance";
   if (category === "macro_fx") return "Macro, FX & sovereign funding corridors";
   return "Country & directional-corridor geopolitical exposure";
