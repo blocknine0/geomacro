@@ -238,7 +238,7 @@ function facilitatorErrorResponse(reason: string): Response {
 export type RiskGateCategoryProfile = {
   resourceUrl: string;
   description: string;
-  defaultCategory: "GEOPOLITICS" | "MACRO" | "RARE_EARTH";
+  defaultCategory: "GEOPOLITICS" | "MACRO" | "CRITICAL_MINERALS";
 };
 
 export async function handleUsdcPayPerCall(
@@ -453,10 +453,12 @@ export async function handleUsdcPayPerCall(
     body.mode !== "prepare" &&
     Object.keys(body).length === 0;
   const category = isUnpaidDiscoveryProbe
-    ? "geopolitics"
-    : typeof body.category === "string"
+    ? CATEGORIES[categoryProfile?.defaultCategory ?? "GEOPOLITICS"]
+    : typeof body.category === "string" && body.category.trim().length > 0
       ? CATEGORIES[body.category as keyof typeof CATEGORIES]
-      : undefined;
+      : categoryProfile
+        ? CATEGORIES[categoryProfile.defaultCategory]
+        : undefined;
   const rawTier = typeof body.tier === "string" && body.tier.trim().length > 0 ? body.tier.trim() : "basic_focused";
   const tier = TIER_ALIASES[rawTier as keyof typeof TIER_ALIASES] ?? rawTier;
   const rawCountry =
