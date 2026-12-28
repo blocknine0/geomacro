@@ -481,10 +481,10 @@ async function run() {
     };
     delete artifact.revenue_pipeline_report;
     await writeJsonAtomic(artifactPath, artifact);
-    process.stdout.write("Revenue conversion tracking is safely disabled until its encryption key is configured.\\n");
+    process.stdout.write("Revenue conversion tracking is safely disabled until its encryption key is configured.\n");
     if (process.env.GITHUB_STEP_SUMMARY) {
       await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,
-        "\\n### Revenue Conversion Pipeline\\n- Tracking is disabled until the production Environment secret REVENUE_PIPELINE_STATE_KEY is configured.\\n- No private buyer state was written to a public cache or artifact.\\n- Automated outbound messages sent: **0**\\n",
+        "\n### Revenue Conversion Pipeline\n- Tracking is disabled until the production Environment secret REVENUE_PIPELINE_STATE_KEY is configured.\n- No private buyer state was written to a public cache or artifact.\n- Automated outbound messages sent: **0**\n",
         "utf8");
     }
     return;
@@ -507,10 +507,10 @@ async function run() {
   await writeJsonAtomic(statePath, state);
   await writeJsonAtomic(reportPath, report);
   await writeJsonAtomic(artifactPath, artifact);
-  process.stdout.write("Revenue conversion pipeline processed; private state and report will be encrypted before persistence.\\n");
+  process.stdout.write("Revenue conversion pipeline processed; private state and report will be encrypted before persistence.\n");
   if (process.env.GITHUB_STEP_SUMMARY) {
     await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,
-      "\\n### Revenue Conversion Pipeline\\n- Owner-recorded CRM update processed.\\n- Private state and report are encrypted before cache/artifact persistence.\\n- Automated outbound messages sent: **0**\\n",
+      "\n### Revenue Conversion Pipeline\n- Owner-recorded CRM update processed.\n- Private state and report are encrypted before cache/artifact persistence.\n- Automated outbound messages sent: **0**\n",
       "utf8");
   }
 }
