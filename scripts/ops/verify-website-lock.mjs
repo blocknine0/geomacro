@@ -259,6 +259,7 @@ const approvedPricing = [
     config.approved_map_dark_palette_20261227,
     config.approved_home_conversion_rewrite_20261227,
     config.approved_institutional_page_rewrite_20261227,
+    config.approved_checkout_ux_clarity_20261228,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
