@@ -266,7 +266,13 @@ describe("Geomacro revenue conversion pipeline", () => {
     expect(workflow).toContain("node scripts/marketing/seal-revenue-pipeline-state.mjs --encrypt");
     expect(workflow).toContain("pipeline_updates");
     expect(workflow).toContain("node scripts/marketing/revenue-pipeline.mjs");
-    expect(workflow).not.toContain("path: artifacts/gtm/revenue-pipeline-state.json");
-    expect(workflow).not.toContain("artifacts/gtm/revenue-pipeline-report.json");
+    const publicUpload = workflow.split("      - name: Upload structured public GTM and prospect report")[1]
+      ?.split("      - name: Upload encrypted private conversion report")[0] || "";
+    const privateUpload = workflow.split("      - name: Upload encrypted private conversion report")[1] || "";
+    expect(publicUpload).toContain("path: artifacts/gtm/latest-run.json");
+    expect(publicUpload).not.toContain("revenue-pipeline-state.json");
+    expect(publicUpload).not.toContain("revenue-pipeline-report.json");
+    expect(privateUpload).toContain(".private-revenue-state/revenue-pipeline-state.enc");
+    expect(privateUpload).toContain(".private-revenue-state/revenue-pipeline-report.enc");
   });
 });
