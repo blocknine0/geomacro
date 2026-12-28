@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 export const PIPELINE_SCHEMA_VERSION = "geomacro.revenue-pipeline-state.v1";
 
@@ -122,6 +123,7 @@ export function mergeDiscoveredProspects(state, prospects, now = new Date()) {
 
     if (existing) {
       existing.last_seen_at = timestamp;
+      existing.source_reference = projectUrl;
       existing.source_url = projectUrl;
       existing.fit_score = fitScore;
       existing.fit_band = cleanText(prospect.fit_band, "prospect.fit_band", 24, false) || existing.fit_band;
@@ -143,6 +145,7 @@ export function mergeDiscoveredProspects(state, prospects, now = new Date()) {
       lead_name: fullName,
       source_kind: "PUBLIC_GITHUB_PROJECT",
       source_url: projectUrl,
+      source_reference: projectUrl,
       source_summary: cleanText(prospect.description, "prospect.description", 240, false) || "",
       fit_score: fitScore,
       fit_band: cleanText(prospect.fit_band, "prospect.fit_band", 24, false) || "exploratory",
@@ -198,7 +201,8 @@ function applyInboundLead(state, input, timestamp) {
     lead_key: leadKey,
     lead_name: leadName,
     source_kind: "OWNER_RECORDED_INBOUND",
-    source_url: sourceUrl || evidence.reference,
+    source_url: sourceUrl,
+    source_reference: evidence.reference,
     source_summary: evidence.summary,
     fit_score: null,
     fit_band: "inbound",
@@ -375,6 +379,7 @@ export function buildRevenuePipelineReport(state, now = new Date()) {
     lead_name: lead.lead_name,
     source_kind: lead.source_kind,
     source_url: lead.source_url,
+    source_reference: lead.source_reference || null,
     fit_score: lead.fit_score,
     fit_band: lead.fit_band,
     stage: lead.stage,
@@ -441,6 +446,7 @@ async function writeJsonAtomic(filePath, value) {
 }
 
 function parseUpdates(raw) {
+  if (String(raw || "").length > 20000) throw new RangeError("pipeline updates JSON exceeds 20,000 characters");
   const parsed = JSON.parse(raw || "[]");
   if (!Array.isArray(parsed)) throw new TypeError("REVENUE_PIPELINE_UPDATES_JSON must be a JSON array");
   return parsed;
@@ -473,9 +479,23 @@ async function run() {
   await writeJsonAtomic(reportPath, report);
   await writeJsonAtomic(artifactPath, artifact);
   process.stdout.write(JSON.stringify(report.summary, null, 2) + "\n");
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const summaryLines = [
+      "",
+      "### Revenue Conversion Pipeline",
+      "- Leads: **" + report.summary.total_leads + "**",
+      "- Qualified or later: **" + report.summary.qualified_or_later + "**",
+      "- Owner-confirmed manual contacts: **" + report.summary.owner_confirmed_contacts + "**",
+      "- Replies: **" + report.summary.replies + "** | Active trials: **" + report.summary.active_trials + "**",
+      "- Owner-verified paid customers: **" + report.summary.owner_verified_paid_customers + "** | USDC: **" + report.summary.owner_verified_paid_usdc.toFixed(6) + "**",
+      "- Due follow-ups: **" + report.summary.due_follow_ups + "** | Suppressed: **" + report.summary.suppressed_leads + "**",
+      "- Automated outbound messages sent: **0**",
+    ];
+    await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summaryLines.join("\n") + "\n", "utf8");
+  }
 }
 
-if (process.argv[1] && import.meta.url === new URL("file://" + path.resolve(process.argv[1])).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   run().catch((error) => {
     process.stderr.write("Revenue pipeline error: " + (error?.message || String(error)) + "\n");
     process.exitCode = 1;
