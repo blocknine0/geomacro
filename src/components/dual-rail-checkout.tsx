@@ -197,7 +197,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           Pay instantly with native USDC on Base, Polygon PoS, or Arc. International buyers can also pay in USD with PayPal Business (cross-border only).
         </p>
       </div></div>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+      <div className={`grid gap-5 ${rail === "agent_x402" ? "lg:grid-cols-1" : "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"}`}>
         <aside hidden={rail === "agent_x402"} aria-label="Selected pricing product" className="self-start rounded-xl border border-border bg-background p-5">
           <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Selected product</p>
           <h3 className="mt-3 text-lg font-semibold">{activeSelection.name}</h3>
