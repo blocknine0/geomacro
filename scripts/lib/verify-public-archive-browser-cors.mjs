@@ -34,7 +34,7 @@ export async function verifyPublicArchiveBrowserCors({
    let verified=0;
    for(const path of paths){
     const expected=loadFile(assetRoot+path,"utf8");
-    if(typeof expected!=="string"||expected.length>2_000_000||expected.length===0)
+    if(typeof expected!=="string"||expected.length>10_000_000||expected.length===0)
      fail("LOCAL_ASSET_MISSING_OR_OVERSIZE");
     const response=await fetchImpl(base+path+"?browser_origin_verify="+attempt,{
      method:"GET",redirect:"error",headers:{Origin:origin,Accept:"application/json",
@@ -46,7 +46,7 @@ export async function verifyPublicArchiveBrowserCors({
        response.headers.get("Access-Control-Allow-Credentials")==="true")
      fail("CORS_MISSING_OR_CREDENTIALLED");
     const actual=await response.text();
-    if(actual.length>2_000_000||SHA(expected)!==SHA(actual))
+    if(actual.length>10_000_000||SHA(expected)!==SHA(actual))
      fail("IMMUTABLE_BYTES_MISMATCH");
     verified++;
    }
