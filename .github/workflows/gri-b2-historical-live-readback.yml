@@ -43,7 +43,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Validate strict no-funds one-object GET contract
@@ -72,7 +72,7 @@ jobs:
           ref: main
           persist-credentials: false
       - name: Setup Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Classify authenticated D1 original anchor without B2, Supabase or funds
@@ -105,7 +105,7 @@ jobs:
           ref: main
           persist-credentials: false
       - name: Setup Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: "22"
       - name: Require credentials and no Supabase fallback
