@@ -2390,5 +2390,18 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_final_copy_parity_20261228": {
+    "approval": "Founder approved final 5-line sitewide copy parity cleanup for 15-tool MCP, one-time pack framing, and live cross-border PayPal Business wording (2026-12-28).",
+    "approved_source_commit": "b71fb507c3814e5b24d9712b6b890e1482197de1",
+    "approved_paths": [
+      "src/components/low-barrier-pricing.tsx",
+      "src/routes/blog.tsx",
+      "src/routes/ecosystem.tsx",
+      "src/routes/status.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
