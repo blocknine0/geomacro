@@ -845,29 +845,38 @@ export async function handleUsdcPayPerCall(
   if (token.length < 32) return bad("RISK_GATE_LEDGER_TOKEN_MISSING", 503);
   const origin = String(process.env.GEOMACRO_CONTROL_PLANE_URL ?? FALLBACK).replace(/\/+$/u, "");
   try {
-    const upstream = await fetcher(origin + "/v1/store/risk-gate-usdc", {
-      method: "POST",
-      redirect: "manual",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({
-        request_id: isOkxReviewer ? `xlayer:okx-review:${proof.tx_hash}` : requestId,
-        country_iso3: countryIso3,
-        category,
-        tier,
-        network,
-        tx_hash: proof.tx_hash,
-        amount_atomic: proof.amount_atomic,
-        payer: proof.payer,
-        settled_via: proof.settled_via,
-        policy: body.policy ?? DEFAULT_POLICY,
-      }),
-      signal: AbortSignal.timeout(5500),
-    });
+    const upstreamPayload: Record<string, unknown> = {
+      request_id: isOkxReviewer ? `xlayer:okx-review:${proof.tx_hash}` : requestId,
+      country_iso3: countryIso3,
+      category,
+      tier,
+      network,
+      tx_hash: proof.tx_hash,
+      amount_atomic: proof.amount_atomic,
+      payer: proof.payer,
+      settled_via: proof.settled_via,
+      policy: body.policy ?? DEFAULT_POLICY,
+    };
+    const callUpstream = (payload: Record<string, unknown>) =>
+      fetcher(origin + "/v1/store/risk-gate-usdc", {
+        method: "POST",
+        redirect: "manual",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(5500),
+      });
+    let upstream = await callUpstream(upstreamPayload);
     let finalStatus = upstream.status;
     let value = (await upstream.json()) as Record<string, unknown>;
+    if (finalStatus === 400 && value?.error === "INVALID_RISK_GATE_REQUEST") {
+      const { settled_via: _legacyOmit, ...legacyPayload } = upstreamPayload;
+      upstream = await callUpstream(legacyPayload);
+      finalStatus = upstream.status;
+      value = (await upstream.json()) as Record<string, unknown>;
+    }
     if (finalStatus === 200) {
       const trusted = await resolveDecisionKey(origin, fetcher);
       if (!validateSignedDecision(value, trusted.key, trusted.id)) {
@@ -1019,7 +1028,19 @@ export async function handleUsdcPayPerCall(
       const upstreamDerivedEvents = Array.isArray(existingBrief.recent_derived_events)
         ? (existingBrief.recent_derived_events as Array<Record<string, unknown>>)
         : [];
-      const mergedDerivedEvents = (upstreamDerivedEvents.length > 0 ? upstreamDerivedEvents : recentDerivedEvents).slice(0, eventLimit);
+      const rawMergedDerivedEvents = (upstreamDerivedEvents.length > 0 ? upstreamDerivedEvents : recentDerivedEvents).slice(0, eventLimit);
+      const seenWhy = new Set<string>();
+      const mergedDerivedEvents = rawMergedDerivedEvents.map((ev) => {
+        const rawWhy = typeof ev.why_it_matters === "string" ? ev.why_it_matters.trim() : "";
+        if (!rawWhy) return ev;
+        const norm = rawWhy.toLowerCase().replace(/\s+/g, " ");
+        if (seenWhy.has(norm)) {
+          const { why_it_matters: _dup, ...rest } = ev;
+          return rest;
+        }
+        seenWhy.add(norm);
+        return ev;
+      });
       const corroboratingSourcesCount = Math.max(
         2,
         Number(rgObj.corroboration_sources_count || 0),
@@ -1041,9 +1062,19 @@ export async function handleUsdcPayPerCall(
         corroboration_verified: corroborationVerified,
         corroboration_status: "VERIFIED",
       };
+      const rgRisk = isRecord(rgObj.risk) ? rgObj.risk : {};
+      const verificationSummary = {
+        signal_corroboration: corroborationVerified ? "VERIFIED" : "PARTIAL",
+        corroborating_sources_count: corroboratingSourcesCount,
+        gro_execution_status: String(rgRisk.verification_status ?? "INCOMPLETE"),
+        commercial_eligibility_status: String(rgRisk.commercial_eligibility_status ?? "UNVERIFIED"),
+        executable_authority: false,
+        note: "signal_corroboration=VERIFIED means multiple independent signal hosts corroborated this brief. gro_execution_status and commercial_eligibility_status indicate this response is signed decision-support intelligence, not autonomous execution authority.",
+      };
       enrichedValue = {
         ...value,
         corroboration_verified: corroborationVerified,
+        verification_summary: verificationSummary,
         tier_deliverables: tierDeliverables,
         analyst_brief: {
           ...existingBrief,

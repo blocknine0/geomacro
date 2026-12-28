@@ -37,7 +37,7 @@ function PrivacyPage() {
         },
         {
           title: "2. Payment Security",
-          text: "Card and fiat transactions are handled by our Merchant of Record (Paddle) or on-chain USDC settlement. Geomacro never receives or stores full credit card numbers or private wallet keys.",
+          text: "International USD fiat transactions are handled by PayPal Business (cross-border only; India domestic payments excluded), and crypto payments settle directly on-chain in USDC/USDT or on-chain USDC settlement. Geomacro never receives or stores full credit card numbers or private wallet keys.",
         },
         {
           title: "3. Zero Raw Source Redistribution",

@@ -83,7 +83,7 @@ function shareOnXUrl(card: FindCard): string {
   const text =
     `[${domainLabel} Signal] ${title}\n\n` +
     `${summary}.\n\n` +
-    `Skip $20k/yr terminals. Signed Risk Gate verdicts: $0.05/call or $15/mo (110+ countries).\n` +
+    `Skip $20k/yr terminals. Signed Risk Gate verdicts: $0.05/call or $15 one-time (110+ countries).\n` +
     `Proof (${card.id}):`;
   return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(URL)}`;
 }
@@ -92,7 +92,7 @@ function shareDailySummaryOnXUrl(): string {
   const text =
     `Live GeoMacro Risk Gate Proof (${new Date().toISOString().slice(0, 10)})\n\n` +
     `Real-time Geopolitics, Macro/FX & Critical Minerals verdicts across 110+ countries.\n\n` +
-    `Skip $20k/yr terminals: $0.05/call (x402) or $15/mo (1,800 credits):`;
+    `Skip $20k/yr terminals: $0.05/call (x402) or $15 one-time pack (1,800 credits):`;
   return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(URL)}`;
 }
 
@@ -100,8 +100,8 @@ const COMPARISON = [
   { feature: "Hallucination & Rumor Guard", llm: "Generates plausible guesses even with no data", legacy: "Manual analyst judgment, delayed", geomacro: "Returns INSUFFICIENT_EVIDENCE at $0 cost" },
   { feature: "Source Provenance", llm: "Opaque web scrape, copyright risk", legacy: "Paywalled narrative PDFs", geomacro: "2 independent open-license official wires, zero raw text" },
   { feature: "Auditability", llm: "No signature or replay proof", legacy: "No machine-verifiable receipt", geomacro: "Ed25519 cryptographic receipt + execution_authorized: false" },
-  { feature: "Workflow Integration", llm: "Unstructured prose", legacy: "Human reading required", geomacro: "35ms edge / structured JSON, 13-tool MCP, 5-chain x402 & API" },
-  { feature: "Pricing for Lean Teams", llm: "Token burn + wrong decisions", legacy: "$15,000-$50,000/yr enterprise seats", geomacro: "$15/mo (1,800 credits) or $0.05/call pay-per-use" },
+  { feature: "Workflow Integration", llm: "Unstructured prose", legacy: "Human reading required", geomacro: "35ms edge / structured JSON, 15-tool MCP, 5-chain x402 & API" },
+  { feature: "Pricing for Lean Teams", llm: "Token burn + wrong decisions", legacy: "$15,000-$50,000/yr enterprise seats", geomacro: "$15 one-time pack (1,800 credits) or $0.05/call pay-per-use" },
 ];
 
 export const Route = createFileRoute("/blog")({
@@ -194,7 +194,7 @@ function BlogPage() {
             to="/pricing"
             className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground hover:opacity-90"
           >
-            Start for $15/mo (Card or USDC) <ArrowRight className="h-4 w-4" aria-hidden />
+            Start for $15 one-time (PayPal USD or USDC) <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
           <Link
             to="/risk-gate"
@@ -267,7 +267,7 @@ function BlogPage() {
               Built for small teams that cannot justify $20,000/yr terminal fees
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Get automated geopolitical, macro/FX, and critical-minerals verdicts across 110+ countries. Start with a $15/mo pack (1,800 credits, fiat or USDC) or pay $0.05 per call via x402.
+              Get automated geopolitical, macro/FX, and critical-minerals verdicts across 110+ countries. Start with a $15 one-time pack (1,800 credits, PayPal USD or USDC) or pay $0.05 per call via x402.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -275,7 +275,7 @@ function BlogPage() {
               to="/pricing"
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              Get 1,800 Credits ($15/mo) <ArrowRight className="h-4 w-4" aria-hidden />
+              Get 1,800 Credits ($15 one-time) <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <Link
               to="/data-api"

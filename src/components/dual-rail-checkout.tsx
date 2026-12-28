@@ -1,3 +1,4 @@
+import { WalletPayPerCall } from "@/components/wallet-pay-per-call";
 import { useEffect, useState } from "react";
 import { GEOMACRO_USDC_NATIVE_RAILS } from "@/lib/usdc-native-rail-identities";
 import { encodeUsdcPackTransferCalldata, USDC_PACK_RECIPIENT } from "@/lib/usdc-pack-checkout";
@@ -196,8 +197,8 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           Pay instantly with native USDC on Base, Polygon PoS, or Arc. International buyers can also pay in USD with PayPal Business (cross-border only).
         </p>
       </div></div>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-        <aside aria-label="Selected pricing product" className="self-start rounded-xl border border-border bg-background p-5">
+      <div className={`grid gap-5 ${rail === "agent_x402" ? "lg:grid-cols-1" : "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"}`}>
+        <aside hidden={rail === "agent_x402"} aria-label="Selected pricing product" className="self-start rounded-xl border border-border bg-background p-5">
           <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Selected product</p>
           <h3 className="mt-3 text-lg font-semibold">{activeSelection.name}</h3>
           <p className="mt-3 text-4xl font-semibold">{"$"}{activeSelection.amountUsd}<span className="ml-2 text-sm font-normal text-muted-foreground">USD / USDC</span></p>
@@ -213,7 +214,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           </div>
           <a href="#plans" onClick={e => { e.preventDefault(); window.dispatchEvent(new CustomEvent("geomacro:change-pack")); }} className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Change pack</a>
           <div className="mt-5 border-t border-border pt-4">
-            {user ? (
+            {user && rail === "paypal" ? (
               <>
                 <button type="button" disabled={busy} onClick={()=>void safely(startPayPalCheckout)}
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#0070ba] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#005ea6] disabled:opacity-50">
@@ -223,11 +224,11 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
                   Cross-border international USD buyers only (India domestic payments are not supported by PayPal).
                 </p>
               </>
-            ) : (
+            ) : !user ? (
               <p className="rounded-lg border border-dashed border-border bg-muted/30 p-3 text-xs leading-5 text-muted-foreground">
                 Step 1: Sign in with your email to unlock PayPal USD (international) and Mainnet USDC pack checkout.
               </p>
-            )}
+            ) : null}
           </div>
         </aside>
         <div className="rounded-xl border border-border bg-background p-4 sm:p-5">
@@ -242,7 +243,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
             </button>
             <button id="gm-agent-x402-tab" type="button" role="tab" aria-controls="gm-agent-x402-panel" aria-selected={rail==="agent_x402"} tabIndex={rail==="agent_x402"?0:-1}
               onClick={()=>setRail("agent_x402")} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${rail==="agent_x402"?"bg-background text-foreground shadow-sm":"text-muted-foreground hover:text-foreground"}`}>
-              <Bot className="h-4 w-4" aria-hidden/>AI Agents x402
+              <Bot className="h-4 w-4" aria-hidden/>Pay-Per-Call ($0.05)
             </button>
           </div>
           <section id="gm-paypal-panel" role="tabpanel" aria-labelledby="gm-paypal-tab" hidden={rail!=="paypal"} className="mt-5 space-y-4">
@@ -266,7 +267,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
                     <button type="button" disabled={busy||otp.length!==6} onClick={()=>void safely(verifyEmail)}
                       className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50">Verify email</button>
                   </div>
-                  {emailNotice&&<p role="status" className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-foreground">{emailNotice}</p>}
+                  {emailNotice&&!walletAddress&&<p role="status" className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-foreground">{emailNotice}</p>}
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -299,7 +300,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
             </div>
             {user ? (<>
             <div>
-              <label htmlFor="gm-usdc-network" className="block text-sm font-medium">Step 2 · Or pay with Crypto USDC (choose mainnet)</label>
+              <label htmlFor="gm-usdc-network" className="block text-sm font-medium">Step 2 · Choose mainnet for Crypto USDC</label>
               <select id="gm-usdc-network" value={network} onChange={event=>setNetwork(event.target.value as Network)}
                 className="mt-2 w-full rounded-lg border border-input bg-background px-3 py-3 text-sm">
                 <option value="base">Base Mainnet</option><option value="polygon">Polygon PoS Mainnet</option><option value="arc">Arc Mainnet</option>
@@ -310,7 +311,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
               <p className="mt-1"><span className="font-medium">Recipient:</span> <code className="break-all">{USDC_PACK_RECIPIENT}</code></p>
               <p className="mt-1"><span className="font-medium">Chain ID:</span> {chain.chain_id} ({chain.caip2})</p>
               <p className="mt-1 break-all font-mono text-xs text-muted-foreground">Native USDC contract: {chain.asset}</p>
-              <p className="mt-3 text-xs leading-5 text-muted-foreground">Send exactly this amount of native USDC on the selected mainnet. Unsupported tokens and testnets are not credited.</p>
+              <p className="mt-3 text-xs leading-5 text-muted-foreground">Send exactly this amount of native USDC on the selected mainnet and keep a small amount of native gas token (for example, ETH on Base or POL on Polygon PoS). Unsupported tokens and testnets are not credited.</p>
             </div>
             <div className="rounded-lg border border-border p-4 space-y-3">
               <h3 className="font-semibold">Connect and bind your wallet</h3>
@@ -341,6 +342,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           </section>
           <section id="gm-agent-x402-panel" role="tabpanel" aria-labelledby="gm-agent-x402-tab" hidden={rail!=="agent_x402"} className="mt-5 space-y-4">
             <h3 className="font-semibold">AI Agents Keyless Pay-Per-Call USDC</h3>
+            <WalletPayPerCall compact />
             <p className="text-sm leading-6 text-muted-foreground">Agent payments use the keyless pay-per-call USDC route across Base, Polygon, Arc, X Layer, and BNB Smart Chain. Pack checkout and per-call settlement are separate.</p>
             <p className="text-sm">Risk Gate tiers: FOCUSED $0.05, STANDARD $0.15, COMPLEX $0.25 per eligible delivery.</p>
             <a href="/api/v1/payments/usdc-risk-gate" className="break-all font-mono text-sm text-primary underline">/api/v1/payments/usdc-risk-gate</a>

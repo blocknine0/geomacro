@@ -2336,5 +2336,113 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_checkout_ux_clarity_20261228": {
+    "approval": "Founder approved pack checkout UX clarity fixes on /pricing: hide stale email verification notice after wallet binding, show left-card PayPal button only on PayPal tab, clarify Step 2 mainnet heading, and add neutral native gas token reminder (2026-12-28).",
+    "approved_source_commit": "7dc0ae97e70b446edfa2f54317b8e4ccc30488e2",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
+  },
+  "approved_wallet_pay_per_call_20261228": {
+    "approval": "Founder approved permanent browser wallet pay-per-call ($0.05/$0.15/$0.25 EIP-3009 USDC) on /risk-gate and /pricing x402 tab, plus stale 1,800-credit pack and live PayPal terms copy fixes (2026-12-28).",
+    "approved_source_commit": "0c12eacb17e87208856b36383109a3057e01259b",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx",
+      "src/components/wallet-pay-per-call.tsx",
+      "src/routes/risk-gate.tsx",
+      "src/routes/terms.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
+  },
+  "approved_wallet_pay_network_fix_20261228": {
+    "approval": "Founder approved sending explicit network field in browser wallet pay-per-call requests to prevent INVALID_RISK_GATE_REQUEST (2026-12-28).",
+    "approved_source_commit": "f85db2ce5986af18d1255de3f6e8b9b2c050a755",
+    "approved_paths": [
+      "src/components/wallet-pay-per-call.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
+  },
+  "approved_sitewide_payment_parity_20261228": {
+    "approval": "Founder approved sitewide payment hub consolidation (/pricing#payment-checkout), PayPal/Paddle legal cleanup, one-time pack framing, chain/API/country parity, and dropdown/typo fixes (2026-12-28).",
+    "approved_source_commit": "22bcba2f532fb85ff50491c9a2be2efa524b0da6",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx",
+      "src/components/low-barrier-pricing.tsx",
+      "src/components/wallet-pay-per-call.tsx",
+      "src/routes/blog.tsx",
+      "src/routes/countries.$iso3.tsx",
+      "src/routes/ecosystem.tsx",
+      "src/routes/pricing.tsx",
+      "src/routes/privacy.tsx",
+      "src/routes/refund.tsx",
+      "src/routes/risk-gate.tsx",
+      "src/routes/status.tsx",
+      "src/routes/terms.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
+  },
+  "approved_final_copy_parity_20261228": {
+    "approval": "Founder approved final 5-line sitewide copy parity cleanup for 15-tool MCP, one-time pack framing, and live cross-border PayPal Business wording (2026-12-28).",
+    "approved_source_commit": "b71fb507c3814e5b24d9712b6b890e1482197de1",
+    "approved_paths": [
+      "src/components/low-barrier-pricing.tsx",
+      "src/routes/blog.tsx",
+      "src/routes/ecosystem.tsx",
+      "src/routes/status.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
+  },
+  "approved_checkout_card_refund_polish_20261228": {
+    "approval": "Founder approved hiding the $15 pack left card when Pay-Per-Call ($0.05) tab is selected and updating singular Monthly Credit Pack wording in /refund (2026-12-28).",
+    "approved_source_commit": "8e35f33b3aa7bbe50d3b50b9f07694435e4ed213",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx",
+      "src/routes/refund.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
+  },
+  "approved_checkout_grid_fullwidth_20261228": {
+    "approval": "Founder approved collapsing dual-rail checkout grid to full width when Pay-Per-Call ($0.05) tab hides the left pack card (2026-12-28).",
+    "approved_source_commit": "ec544a398277bc08f70caba15fd132ed5d2bbe88",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
+  },
+  "approved_wallet_disconnect_and_quality_20261228": {
+    "approval": "Founder approved adding wallet Disconnect button, EIP-1193 accountsChanged/disconnect auto-sync, and message-first error surfacing in wallet pay-per-call component (2026-12-28).",
+    "approved_source_commit": "83dc3dc48c820e7d7f9f219fea8a916657e155f4",
+    "approved_paths": [
+      "src/components/wallet-pay-per-call.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
+  },
+  "approved_stop_arc_testnet_rpc_20261228": {
+    "approval": "Founder approved stopping Arc Testnet balance RPC polling when the connected wallet is on a non-Arc network (2026-12-28).",
+    "approved_source_commit": "73ebfa7bfdb497f4743399ac9b475000a35fa1c1",
+    "approved_paths": [
+      "src/hooks/use-wallet.ts"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }

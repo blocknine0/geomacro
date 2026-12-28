@@ -3,7 +3,7 @@ import { EditorialPage } from "@/components/editorial-page";
 
 const TITLE = "Live System Status & Uptime · Geomacro";
 const DESCRIPTION =
-  "Live health endpoint, 5-chain x402 v2 settlement, 13-tool MCP, and machine discovery status for Geomacro.";
+  "Live health endpoint, 5-chain x402 v2 settlement, 15-tool MCP, and machine discovery status for Geomacro.";
 const URL = "https://geomacro.live/status";
 
 export const Route = createFileRoute("/status")({
@@ -42,7 +42,7 @@ function StatusPage() {
         },
         {
           title: "x402 & MCP Endpoints",
-          text: "Keyless x402 v2 settlement on Base, Polygon, Arc, X Layer, and BNB Smart Chain alongside 13-tool streamable-http MCP and A2A.",
+          text: "Keyless x402 v2 settlement on Base, Polygon, Arc, X Layer, and BNB Smart Chain alongside 15-tool streamable-http MCP and A2A.",
           href: "/.well-known/agent.json",
           label: "Inspect agent.json v1.4",
         },
@@ -53,7 +53,7 @@ function StatusPage() {
           label: "Contact engineering",
         },
       ]}
-      note="Public status reflects live endpoint checks and external directory probes. For custom enterprise SLAs, contact pallab@geomacro.live."
+      note="Public status reflects live endpoint checks and external directory probes. For custom enterprise SLAs, contact contact@geomacro.live."
     />
   );
 }

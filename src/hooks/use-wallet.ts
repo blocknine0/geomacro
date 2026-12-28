@@ -197,8 +197,8 @@ export function useWalletInternal() {
    * only a wallet/network change, window focus, or an explicit call re-reads.
    */
   const refreshBalance = useCallback(async (force = false) => {
-    const net = network ?? preferredNetwork();
-    if (!address) return;
+    if (!address || !network) return;
+    const net = network;
     const key = `${net.key}:${address.toLowerCase()}`;
     if (balanceInFlight.current) return;
     if (!force && balanceKeyRef.current === key && balance !== null) return;
@@ -214,9 +214,9 @@ export function useWalletInternal() {
     }
   }, [address, network, balance]);
 
-  // (Re)load the balance on wallet/network change and on window focus only.
+  // (Re)load the balance on wallet/network change and on window focus only when connected to Arc.
   useEffect(() => {
-    if (!address) {
+    if (!address || !network) {
       setBalance(null);
       balanceKeyRef.current = null;
       return;

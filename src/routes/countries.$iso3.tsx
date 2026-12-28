@@ -179,7 +179,7 @@ function CountryRiskSeoPage() {
 }`}
         </pre>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-muted-foreground">Keyless pay-per-call via 5-chain x402 ($0.05 USDC) or prepaid API keys from $15/mo.</p>
+          <p className="text-xs text-muted-foreground">Keyless pay-per-call via 5-chain x402 ($0.05 USDC) or prepaid API keys from $15 one-time.</p>
           <Link to="/risk-gate">
             <Button size="sm">Unlock Full Risk Gate ($0.05) <ArrowRight className="ml-1.5 h-3.5 w-3.5" /></Button>
           </Link>

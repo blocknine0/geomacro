@@ -53,7 +53,7 @@ const LIVE_LISTINGS = [
   { name: "Glama MCP Directory", role: "Ownership Verified · 100% Uptime Probe", href: "https://glama.ai" },
   { name: "MCPCost Live Probe", role: "HTTP 200 · 15 Tools Verified", href: "https://geomacro.live/api/mcp" },
   { name: "MCPRush, Apify, RapidAPI & Open-402", role: "Live MCP, Actor, REST & x402 v2 Distribution", href: "https://geomacro.live/pricing" },
-  { name: "MCPServers.org", role: "13-Tool MCP Server Listing", href: "https://mcpservers.org/servers/geomacro-live-risk-gate" },
+  { name: "MCPServers.org", role: "15-Tool MCP Server Listing", href: "https://mcpservers.org/servers/geomacro-live-risk-gate" },
   { name: "Moltbook Agent Network", role: "Verified Agent @geomacroriskgate", href: "https://www.moltbook.com/u/geomacroriskgate" },
   { name: "npm (geomacro-risk-gate-mcp@1.2.0)", role: "880+ Week-1 Installs · 3-Call Free Demo Fallback", href: "https://www.npmjs.com/package/geomacro-risk-gate-mcp" },
   { name: "OKX.AI A2MCP Marketplace (#16453)", role: "Live AI Agent Listing · X Layer $0.05 USDC", href: "https://www.okx.ai/agents" },
@@ -100,7 +100,7 @@ function EcosystemPage() {
       title="Where GeoMacro is verified."
       intro="Public registries, security posture, and live distribution across institutional and agent marketplaces for GeoMacro Live Risk Gate."
       items={[
-        { title: "Store & API", text: "Compare FOCUSED ($0.05), STANDARD ($0.15), COMPLEX ($0.25), and monthly packs.", href: "/pricing", label: "Open Store & API" },
+        { title: "Store & API", text: "Compare FOCUSED ($0.05), STANDARD ($0.15), COMPLEX ($0.25), and one-time packs.", href: "/pricing", label: "Open Store & API" },
         { title: "Daily Proof & Blog", text: "Inspect timestamped Risk Gate snapshots against real daily market reactions.", href: "/blog", label: "View Daily Proof" },
         { title: "Documentation", text: "Read MCP tool contracts, x402 headers, and Ed25519 verification rules.", href: "/docs", label: "Read Docs" },
         { title: "Partnerships", text: "Discuss custom corridors, SLAs, or institutional distribution.", href: "/contact", label: "Contact Pallab Das" },

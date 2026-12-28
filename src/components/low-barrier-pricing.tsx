@@ -33,12 +33,12 @@ export function LowBarrierPricing({
   return (
     <section aria-label="Monthly Risk Gate packs" data-pricing-version={GEOMACRO_LOW_BARRIER_VERSION} className="space-y-9">
       <div className={activeView === "payment" ? "hidden" : ""}>
-        <p className="gm-eyebrow">Monthly Risk Gate Packs</p>
+        <p className="gm-eyebrow">One-Time Risk Gate Packs</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight">Choose a balance for your Risk Gate workload.</h2>
         <p className="mt-3 text-sm text-muted-foreground">
-          Each pack is a monthly purchase amount, not an expiring subscription. 1 credit = $0.01 USD;
+          Each pack is a one-time purchase, not an expiring subscription. 1 credit = $0.01 USD;
           eligible Risk Gate deliveries cost 5 FOCUSED, 15 STANDARD, or 25 COMPLEX credits across all three categories.
-          One-time credit packs (unused credits never expire). Mainnet USDC pack activation supports Base, Polygon, and Arc; PayPal international USD checkout is pending merchant approval and live verification.
+          One-time credit packs (unused credits never expire). Mainnet USDC pack activation supports Base, Polygon, and Arc; PayPal international USD checkout is live (cross-border only; India domestic payments excluded).
         </p>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {RISK_GATE_PACKS.map(pack => (

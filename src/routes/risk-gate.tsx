@@ -103,7 +103,7 @@ function RiskGatePage() {
               Risk Gate verifies a signed country or corridor Risk Object, evaluates the current external-risk context and returns a bounded pre-decision recommendation before the customer&apos;s own system acts.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button asChild size="lg" className="h-12 gap-2 px-6"><Link to="/pricing" hash="payment-checkout">Run Risk Gate or Buy Pack <ArrowRight className="h-4 w-4" /></Link></Button>
+              <Button asChild size="lg" className="h-12 gap-2 px-6"><Link to="/pricing" hash="payment-checkout">Run from $0.05 or Buy Pack <ArrowRight className="h-4 w-4" /></Link></Button>
               <Button asChild size="lg" variant="outline" className="h-12 px-6"><Link to="/intelligence">See live intelligence</Link></Button>
             </div>
             <p className="mt-5 max-w-3xl text-xs leading-5 text-muted-foreground">
@@ -176,7 +176,7 @@ function RiskGatePage() {
                 </div>
                 <div className="pt-2 text-[11px] text-primary">
                   <Link to="/pricing" hash="payment-checkout" className="underline underline-offset-2">
-                    Upgrade to 500-credit pack ($15 one-time) or $0.05/call x402
+                    Upgrade to 1,800-credit pack ($15 one-time) or $0.05/call x402
                   </Link>
                 </div>
               </div>
