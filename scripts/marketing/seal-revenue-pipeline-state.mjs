@@ -1,6 +1,7 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const VERSION = "geomacro.revenue-pipeline-state.enc.v1";
 const ALGORITHM = "aes-256-gcm";
@@ -84,7 +85,7 @@ async function main() {
   process.stdout.write("Revenue pipeline state encryption step completed.\n");
 }
 
-if (process.argv[1] && import.meta.url === new URL("file://" + path.resolve(process.argv[1])).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().catch((error) => {
     process.stderr.write("Revenue pipeline state encryption error: " + (error?.message || String(error)) + "\n");
     process.exitCode = 1;
