@@ -205,6 +205,18 @@
       "classification": "PRODUCTION",
       "status": "NO_FUNDS_PREFLIGHT"
     },
+    "/api/v1/payments/risk-gate/critical-minerals": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/api/v1/payments/risk-gate/geopolitics": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
+    "/api/v1/payments/risk-gate/macro-fx": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
     "/api/v1/payments/usdc-pack-activate": {
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
