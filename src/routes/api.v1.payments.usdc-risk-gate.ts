@@ -802,7 +802,19 @@ export async function handleUsdcPayPerCall(
           ...reqForFacilitator,
           ...(reqVer === 2 ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}),
         };
-        const cdpOut = await settleRiskGateWithCoinbaseCdp(paymentPayload as Record<string, unknown>, cdpReq);
+        const rawCdpPayload = paymentPayload as Record<string, unknown>;
+        const cdpPayload = {
+          ...rawCdpPayload,
+          ...(reqVer === 2
+            ? {
+                extensions: {
+                  ...RISK_GATE_BAZAAR_EXTENSION,
+                  ...(isRecord(rawCdpPayload.extensions) ? rawCdpPayload.extensions : {}),
+                },
+              }
+            : {}),
+        };
+        const cdpOut = await settleRiskGateWithCoinbaseCdp(cdpPayload, cdpReq);
         if (!cdpOut.ok) {
           return facilitatorErrorResponse(cdpOut.error);
         }
