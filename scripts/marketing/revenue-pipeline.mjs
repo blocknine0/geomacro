@@ -397,7 +397,7 @@ export function buildRevenuePipelineReport(state, now = new Date()) {
     payment_reference: lead.payment?.reference || null,
   }));
 
-  const paid = ordered.filter((lead) => lead.stage === "VERIFIED_PAID" && lead.payment?.verified_by_owner === true);
+  const paid = ordered.filter((lead) => lead.payment?.verified_by_owner === true);
   return {
     schema_version: "geomacro.revenue-pipeline-report.v1",
     generated_at: new Date(now).toISOString(),
@@ -415,6 +415,7 @@ export function buildRevenuePipelineReport(state, now = new Date()) {
       suppressed_leads: counts.DO_NOT_CONTACT,
       outbound_messages_sent_by_automation: 0,
       payment_verification_mode: "OWNER_ATTESTED_REFERENCE_REQUIRED; WALLET_BALANCE_IS_NOT_REVENUE",
+      state_persistence_mode: "GITHUB_ACTIONS_CACHE_BEST_EFFORT_NOT_A_FINANCIAL_SYSTEM_OF_RECORD",
     },
     due_follow_ups: dueFollowUps,
     leads,
