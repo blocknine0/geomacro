@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-28T12:18:15.013Z",
+  "checked_at": "2026-12-28T13:10:14.700Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -15,10 +15,10 @@
   "item_count": 600,
   "counts": {
     "geopolitics": 462,
-    "macro": 105,
-    "rare_earth": 33
+    "macro": 104,
+    "rare_earth": 34
   },
-  "source_native_ids_sha256": "91f5f5f1bb145100296ab13c607aa005c3e2d224f619870bae28de696bfabc08",
+  "source_native_ids_sha256": "0b7a02216596765804c39cf17534ecfc559aee906a7c2fa134aa90a673caaae9",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,27 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "rare_earth-747d842e",
+      "category": "rare_earth",
+      "title": "GeoMacro Critical Minerals Brief · Rare-Earth Supply & Processing — China (CHN)",
+      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported review or discussion by mineral processors and refining operators, affecting Rare-Earth Supply & Processing in China; direction is uncertain (a watchpoint with direction not yet established).",
+      "why_it_matters": "WHY IT MATTERS — Risk: uncertain Rare-Earth Supply & Processing pressure in China → Downstream effect: processor access, conversion capacity and industrial input availability may shift → Price impact channel: critical-mineral benchmark and regional concentrate premiums. Action Posture: REQUIRE_APPROVAL.",
+      "topic": "Rare-Earth Supply & Processing",
+      "geography": "China",
+      "country_iso3": "CHN",
+      "corridor": null,
+      "event_direction": "uncertain",
+      "event_action": "Reported Review or Discussion",
+      "development_type": "unverified OSINT feed observation",
+      "published_at": "2026-12-28T12:43:56.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-9a0f5598",
       "category": "geopolitics",
@@ -12601,27 +12622,6 @@
       "event_action": "Reported Update",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-26T11:14:23.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "macro-0a8c5f2e",
-      "category": "macro",
-      "title": "GeoMacro Macro/FX Brief · Inflation And Prices — Egypt (EGY)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported increase by national statistical and fiscal authorities, affecting inflation and prices in Egypt; direction is easing (easing or restoration pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: easing inflation and prices pressure in Egypt → Downstream effect: local funding, settlement and import costs may shift → Price impact channel: the local currency versus USD and sovereign spreads. Action Posture: CONTINUE.",
-      "topic": "inflation and prices",
-      "geography": "Egypt",
-      "country_iso3": "EGY",
-      "corridor": null,
-      "event_direction": "easing",
-      "event_action": "Reported Increase",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-26T11:11:03.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
