@@ -10,7 +10,9 @@ It does not send email, DMs, replies, reminders or sales messages. It does not a
 
 The existing Auto-GTM workflow runs daily at 13:30 UTC (19:00 Asia/Kolkata). It discovers recently active public GitHub projects, scores technical relevance, and writes the existing GTM artifact. The conversion pipeline then merges those candidates into a persistent state file, creates a stage report, and uploads the report with the GTM artifact.
 
-The workflow uses a GitHub Actions cache to carry the state file between daily runs. This is best-effort operational continuity, not a durable CRM or financial ledger. The cache may expire or be evicted; do not use it as the sole record of customer agreements, personal contact information, or payments.
+The workflow encrypts the private state and report with AES-256-GCM before putting the state ciphertext in a GitHub Actions cache or uploading the short-lived encrypted report artifact. The encryption key is never stored in the repository or in the cache. GitHub notes that anyone who can open a pull request against a public repository can read its base-branch caches, so plaintext buyer and payment history must never be cached or uploaded. See the [GitHub Actions cache security guidance](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching).
+
+This is best-effort operational continuity, not a durable CRM or financial ledger. The cache may expire or be evicted. Keep formal customer agreements and accounting records in the appropriate private business system.
 
 ## Stages and evidence
 
@@ -30,7 +32,9 @@ A GitHub fit score is not buying intent. Qualification requires a buyer signal s
 
 ## Recording updates
 
-Open **Actions → Auto-GTM Daily Distribution → Run workflow**. Leave the normal dry-run setting unchanged unless you deliberately want the existing distribution workflow's normal behaviour. Put a one-line JSON array in the `pipeline_updates` input. Each run accepts at most 10 updates and one update per lead key.
+Before enabling CRM tracking, create a 32-byte encryption key locally (for example, `openssl rand -hex 32`) and save its 64-character hexadecimal value as the GitHub Actions Environment secret `REVENUE_PIPELINE_STATE_KEY` in the repository's `production` environment. Do not commit the key, put it in a workflow input, or paste it into an issue/comment. Without this secret, automatic prospect discovery still runs, but private pipeline tracking is disabled; any non-empty CRM update is rejected so it cannot be silently lost or written in plaintext.
+
+Open **Actions → Auto-GTM Daily Distribution → Run workflow**. Set `dry_run` to `true` when you are only recording CRM events, so the existing content-distribution stage does not publish as part of the CRM update. Put a one-line JSON array in the `pipeline_updates` input. Keep personal details and private message bodies out of the input; use non-sensitive references and short summaries. Each run accepts at most 10 updates and one update per lead key.
 
 A discovered GitHub lead uses its lowercase `owner/repository` as `lead_key`. For an inbound buyer who is not a GitHub candidate, use a stable lowercase slug.
 
@@ -110,7 +114,7 @@ Payment is marked **owner-attested**, not independently verified by this pipelin
 
 Each successful run uploads:
 
-- `latest-run.json`: the existing GTM/prospect artifact plus pipeline counts.
-- `revenue-pipeline-report.json`: stages, next actions, due follow-ups and owner-attested paid totals.
+- `latest-run.json`: the existing public GTM/prospect artifact with only a non-sensitive tracking-enabled flag.
+- `geomacro-revenue-pipeline-encrypted-*.zip`: encrypted state and report. The encrypted report contains stages, next actions, due follow-ups and owner-attested paid totals. It can only be decrypted with the Environment secret value.
 
-The report excludes personal email addresses and private message bodies. Follow-ups appear as manual tasks only. `DO_NOT_CONTACT` suppresses all further sales actions for that lead.
+The plaintext state/report exist only in the ephemeral runner workspace during the job. The workflow does not upload them, print lead names or CRM metrics to public logs, or include private pipeline details in the public GTM artifact. Follow-ups appear as manual tasks only. `DO_NOT_CONTACT` suppresses all further sales actions for that lead.
