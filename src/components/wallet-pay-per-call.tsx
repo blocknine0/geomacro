@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Loader2, Wallet, Copy, Check } from "lucide-react";
 
 type Category = "GEOPOLITICS" | "MACRO_FX" | "CRITICAL_MINERALS";
@@ -7,6 +7,8 @@ type PayNetwork = "eip155:8453" | "eip155:137";
 
 interface Eip1193Provider {
   request(args: { method: string; params?: unknown[] }): Promise<unknown>;
+  on?(event: string, listener: (...args: unknown[]) => void): void;
+  removeListener?(event: string, listener: (...args: unknown[]) => void): void;
 }
 
 interface X402Accept {
@@ -94,6 +96,32 @@ export function WalletPayPerCall({ compact = false }: { compact?: boolean }) {
     return eth ?? null;
   };
 
+  useEffect(() => {
+    const provider = getProvider();
+    if (!provider?.on) return;
+    const handleAccountsChanged = (raw: unknown) => {
+      const accounts = Array.isArray(raw)
+        ? raw.filter((a): a is string => typeof a === "string" && a.length > 0)
+        : [];
+      if (accounts.length === 0) {
+        setAddress("");
+        setStatus("Wallet disconnected.");
+      } else {
+        setAddress(accounts[0]);
+      }
+    };
+    const handleDisconnect = () => {
+      setAddress("");
+      setStatus("Wallet disconnected.");
+    };
+    provider.on("accountsChanged", handleAccountsChanged);
+    provider.on("disconnect", handleDisconnect);
+    return () => {
+      provider.removeListener?.("accountsChanged", handleAccountsChanged);
+      provider.removeListener?.("disconnect", handleDisconnect);
+    };
+  }, []);
+
   const connectWallet = async () => {
     setError("");
     const provider = getProvider();
@@ -109,6 +137,23 @@ export function WalletPayPerCall({ compact = false }: { compact?: boolean }) {
     }
     setAddress(selected);
     setStatus("Wallet connected.");
+  };
+
+  const disconnectWallet = async () => {
+    setError("");
+    const provider = getProvider();
+    if (provider) {
+      try {
+        await provider.request({
+          method: "wallet_revokePermissions",
+          params: [{ eth_accounts: {} }],
+        });
+      } catch {
+        // Not all wallets support EIP-2255 permission revocation.
+      }
+    }
+    setAddress("");
+    setStatus("Wallet disconnected.");
   };
 
   const runPaidCall = async () => {
@@ -252,7 +297,7 @@ export function WalletPayPerCall({ compact = false }: { compact?: boolean }) {
 
       const paidData = (await paidRes.json().catch(() => ({}))) as Record<string, unknown>;
       if (!paidRes.ok) {
-        const msg = typeof paidData.error === "string" ? paidData.error : `Payment call failed (${paidRes.status}).`;
+        const msg = typeof paidData.message === "string" ? paidData.message : typeof paidData.error === "string" ? paidData.error : `Payment call failed (${paidRes.status}).`;
         throw new Error(msg);
       }
 
@@ -287,9 +332,19 @@ export function WalletPayPerCall({ compact = false }: { compact?: boolean }) {
           </p>
         </div>
         {address ? (
-          <span className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-500">
-            {address.slice(0, 6)}...{address.slice(-4)}
-          </span>
+          <div className="inline-flex items-center gap-2">
+            <span className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs text-emerald-500">
+              {address.slice(0, 6)}...{address.slice(-4)}
+            </span>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void disconnectWallet()}
+              className="rounded-md border border-border px-2.5 py-1 text-xs font-medium text-muted-foreground transition hover:border-destructive/50 hover:text-destructive disabled:opacity-50"
+            >
+              Disconnect
+            </button>
+          </div>
         ) : (
           <button
             type="button"

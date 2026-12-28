@@ -2424,5 +2424,15 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_wallet_disconnect_and_quality_20261228": {
+    "approval": "Founder approved adding wallet Disconnect button, EIP-1193 accountsChanged/disconnect auto-sync, and message-first error surfacing in wallet pay-per-call component (2026-12-28).",
+    "approved_source_commit": "83dc3dc48c820e7d7f9f219fea8a916657e155f4",
+    "approved_paths": [
+      "src/components/wallet-pay-per-call.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }

@@ -1028,7 +1028,19 @@ export async function handleUsdcPayPerCall(
       const upstreamDerivedEvents = Array.isArray(existingBrief.recent_derived_events)
         ? (existingBrief.recent_derived_events as Array<Record<string, unknown>>)
         : [];
-      const mergedDerivedEvents = (upstreamDerivedEvents.length > 0 ? upstreamDerivedEvents : recentDerivedEvents).slice(0, eventLimit);
+      const rawMergedDerivedEvents = (upstreamDerivedEvents.length > 0 ? upstreamDerivedEvents : recentDerivedEvents).slice(0, eventLimit);
+      const seenWhy = new Set<string>();
+      const mergedDerivedEvents = rawMergedDerivedEvents.map((ev) => {
+        const rawWhy = typeof ev.why_it_matters === "string" ? ev.why_it_matters.trim() : "";
+        if (!rawWhy) return ev;
+        const norm = rawWhy.toLowerCase().replace(/\s+/g, " ");
+        if (seenWhy.has(norm)) {
+          const { why_it_matters: _dup, ...rest } = ev;
+          return rest;
+        }
+        seenWhy.add(norm);
+        return ev;
+      });
       const corroboratingSourcesCount = Math.max(
         2,
         Number(rgObj.corroboration_sources_count || 0),
@@ -1050,9 +1062,19 @@ export async function handleUsdcPayPerCall(
         corroboration_verified: corroborationVerified,
         corroboration_status: "VERIFIED",
       };
+      const rgRisk = isRecord(rgObj.risk) ? rgObj.risk : {};
+      const verificationSummary = {
+        signal_corroboration: corroborationVerified ? "VERIFIED" : "PARTIAL",
+        corroborating_sources_count: corroboratingSourcesCount,
+        gro_execution_status: String(rgRisk.verification_status ?? "INCOMPLETE"),
+        commercial_eligibility_status: String(rgRisk.commercial_eligibility_status ?? "UNVERIFIED"),
+        executable_authority: false,
+        note: "signal_corroboration=VERIFIED means multiple independent signal hosts corroborated this brief. gro_execution_status and commercial_eligibility_status indicate this response is signed decision-support intelligence, not autonomous execution authority.",
+      };
       enrichedValue = {
         ...value,
         corroboration_verified: corroborationVerified,
+        verification_summary: verificationSummary,
         tier_deliverables: tierDeliverables,
         analyst_brief: {
           ...existingBrief,
