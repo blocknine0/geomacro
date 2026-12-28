@@ -2369,5 +2369,26 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_sitewide_payment_parity_20261228": {
+    "approval": "Founder approved sitewide payment hub consolidation (/pricing#payment-checkout), PayPal/Paddle legal cleanup, one-time pack framing, chain/API/country parity, and dropdown/typo fixes (2026-12-28).",
+    "approved_source_commit": "22bcba2f532fb85ff50491c9a2be2efa524b0da6",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx",
+      "src/components/low-barrier-pricing.tsx",
+      "src/components/wallet-pay-per-call.tsx",
+      "src/routes/blog.tsx",
+      "src/routes/countries.$iso3.tsx",
+      "src/routes/ecosystem.tsx",
+      "src/routes/pricing.tsx",
+      "src/routes/privacy.tsx",
+      "src/routes/refund.tsx",
+      "src/routes/risk-gate.tsx",
+      "src/routes/status.tsx",
+      "src/routes/terms.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
