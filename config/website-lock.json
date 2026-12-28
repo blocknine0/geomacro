@@ -2403,5 +2403,16 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_checkout_card_refund_polish_20261228": {
+    "approval": "Founder approved hiding the $15 pack left card when Pay-Per-Call ($0.05) tab is selected and updating singular Monthly Credit Pack wording in /refund (2026-12-28).",
+    "approved_source_commit": "8e35f33b3aa7bbe50d3b50b9f07694435e4ed213",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx",
+      "src/routes/refund.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
