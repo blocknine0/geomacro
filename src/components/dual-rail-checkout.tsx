@@ -213,7 +213,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           </div>
           <a href="#plans" onClick={e => { e.preventDefault(); window.dispatchEvent(new CustomEvent("geomacro:change-pack")); }} className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Change pack</a>
           <div className="mt-5 border-t border-border pt-4">
-            {user ? (
+            {user && rail === "paypal" ? (
               <>
                 <button type="button" disabled={busy} onClick={()=>void safely(startPayPalCheckout)}
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#0070ba] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#005ea6] disabled:opacity-50">
@@ -223,11 +223,11 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
                   Cross-border international USD buyers only (India domestic payments are not supported by PayPal).
                 </p>
               </>
-            ) : (
+            ) : !user ? (
               <p className="rounded-lg border border-dashed border-border bg-muted/30 p-3 text-xs leading-5 text-muted-foreground">
                 Step 1: Sign in with your email to unlock PayPal USD (international) and Mainnet USDC pack checkout.
               </p>
-            )}
+            ) : null}
           </div>
         </aside>
         <div className="rounded-xl border border-border bg-background p-4 sm:p-5">
@@ -266,7 +266,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
                     <button type="button" disabled={busy||otp.length!==6} onClick={()=>void safely(verifyEmail)}
                       className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50">Verify email</button>
                   </div>
-                  {emailNotice&&<p role="status" className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-foreground">{emailNotice}</p>}
+                  {emailNotice&&!walletAddress&&<p role="status" className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs text-foreground">{emailNotice}</p>}
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -299,7 +299,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
             </div>
             {user ? (<>
             <div>
-              <label htmlFor="gm-usdc-network" className="block text-sm font-medium">Step 2 · Or pay with Crypto USDC (choose mainnet)</label>
+              <label htmlFor="gm-usdc-network" className="block text-sm font-medium">Step 2 · Choose mainnet for Crypto USDC</label>
               <select id="gm-usdc-network" value={network} onChange={event=>setNetwork(event.target.value as Network)}
                 className="mt-2 w-full rounded-lg border border-input bg-background px-3 py-3 text-sm">
                 <option value="base">Base Mainnet</option><option value="polygon">Polygon PoS Mainnet</option><option value="arc">Arc Mainnet</option>
@@ -310,7 +310,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
               <p className="mt-1"><span className="font-medium">Recipient:</span> <code className="break-all">{USDC_PACK_RECIPIENT}</code></p>
               <p className="mt-1"><span className="font-medium">Chain ID:</span> {chain.chain_id} ({chain.caip2})</p>
               <p className="mt-1 break-all font-mono text-xs text-muted-foreground">Native USDC contract: {chain.asset}</p>
-              <p className="mt-3 text-xs leading-5 text-muted-foreground">Send exactly this amount of native USDC on the selected mainnet. Unsupported tokens and testnets are not credited.</p>
+              <p className="mt-3 text-xs leading-5 text-muted-foreground">Send exactly this amount of native USDC on the selected mainnet and keep a small amount of native gas token (for example, ETH on Base or POL on Polygon PoS). Unsupported tokens and testnets are not credited.</p>
             </div>
             <div className="rounded-lg border border-border p-4 space-y-3">
               <h3 className="font-semibold">Connect and bind your wallet</h3>
