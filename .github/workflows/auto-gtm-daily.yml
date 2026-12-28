@@ -30,12 +30,16 @@ jobs:
         env:
           AUTO_GTM_DRY_RUN: ${{ inputs.dry_run || 'false' }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          GITHUB_TOKEN: ${{ github.token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID || secrets.D1_DATABASE_ID }}
         run: node scripts/ops/auto-gtm-daily.mjs
+      - name: Upload structured GTM and prospect report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: geomacro-auto-gtm-${{ github.run_id }}
+          path: artifacts/gtm/latest-run.json
+          if-no-files-found: error
+          retention-days: 14
