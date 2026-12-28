@@ -36,6 +36,7 @@ export function portwatchDailyQueryUrl(){
 }
 export function inspectPortwatchDailyResponse(data,now=new Date()){
  if(!(now instanceof Date)||!Number.isFinite(now.getTime()))throw Error("PORTWATCH_CLOCK_INVALID");
+ if(data?.error && [401,403,429].includes(Number(data.error.code)))throw Error("PORTWATCH_DENIED_OR_QUOTA");
  if(data?.error || !Array.isArray(data?.features) || data.features.length>LIMIT ||
     data.features.length===0)throw Error("PORTWATCH_RESPONSE_INVALID");
  const lastDay=now.toISOString().slice(0,10);
@@ -122,12 +123,31 @@ async function readBounded(response){
  try{return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(all))}
  catch{throw Error("PORTWATCH_JSON_INVALID")}
 }
-export async function observePortwatchDaily({fetchImpl=fetch,now=new Date()}={}){
+export async function observePortwatchDaily({
+ fetchImpl=fetch,now=new Date(),
+ sleepImpl=ms=>new Promise(resolve=>setTimeout(resolve,ms)),
+ maxRetries=2
+}={}){
  if(!(now instanceof Date)||!Number.isFinite(now.getTime()))throw Error("PORTWATCH_CLOCK_INVALID");
- const response=await fetchImpl(portwatchDailyQueryUrl(),{
-   method:"GET",redirect:"error",signal:AbortSignal.timeout(12_000),
-   headers:{accept:"application/json"}
- });
- const parsed=await readBounded(response);
- return inspectPortwatchDailyResponse(parsed,now);
+ let parsed;
+ let calls=0;
+ for(let attempt=0;attempt<=maxRetries;attempt++){
+   calls++;
+   const response=await fetchImpl(portwatchDailyQueryUrl(),{
+     method:"GET",redirect:"error",signal:AbortSignal.timeout(12_000),
+     headers:{accept:"application/json"}
+   });
+   if((response.status===429||response.status>=500)&&attempt<maxRetries){
+     await sleepImpl(response.status===429?65_000:2_000*(attempt+1));
+     continue;
+   }
+   parsed=await readBounded(response);
+   if(Number(parsed?.error?.code)===429&&attempt<maxRetries){
+     await sleepImpl(65_000);
+     continue;
+   }
+   break;
+ }
+ const result=inspectPortwatchDailyResponse(parsed,now);
+ return {...result,provider_calls:calls};
 }
