@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Preview output without publishing"
+        description: "Preview existing distribution without publishing"
         required: false
-        default: false
+        default: true
         type: boolean
       pipeline_updates:
-        description: "Optional one-line JSON array to record owner-confirmed CRM events; do not include personal contact details or private message bodies"
+        description: "Optional one-line JSON array of owner-recorded CRM events; keep private details out of this input"
         required: false
         default: "[]"
         type: string
@@ -35,13 +35,19 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "20"
-      - name: Restore revenue conversion pipeline state
+      - name: Restore encrypted revenue conversion state
+        id: revenue_state_cache
         uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
-          path: artifacts/gtm/revenue-pipeline-state.json
+          path: .private-revenue-state/revenue-pipeline-state.enc
           key: geomacro-revenue-pipeline-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             geomacro-revenue-pipeline-v1-
+      - name: Decrypt revenue conversion state
+        if: steps.revenue_state_cache.outputs.cache-hit == 'true' && env.REVENUE_PIPELINE_STATE_KEY != ''
+        env:
+          REVENUE_PIPELINE_STATE_KEY: ${{ secrets.REVENUE_PIPELINE_STATE_KEY }}
+        run: node scripts/marketing/seal-revenue-pipeline-state.mjs --decrypt --input=.private-revenue-state/revenue-pipeline-state.enc --output=artifacts/gtm/revenue-pipeline-state.json
       - name: Run Auto-GTM Daily Distribution
         env:
           AUTO_GTM_DRY_RUN: ${{ inputs.dry_run || 'false' }}
@@ -55,19 +61,36 @@ jobs:
       - name: Apply owner-recorded revenue pipeline updates
         env:
           REVENUE_PIPELINE_UPDATES_JSON: ${{ inputs.pipeline_updates || '[]' }}
+          REVENUE_PIPELINE_STATE_KEY: ${{ secrets.REVENUE_PIPELINE_STATE_KEY }}
         run: node scripts/marketing/revenue-pipeline.mjs
-      - name: Save revenue conversion pipeline state
-        if: success()
+      - name: Encrypt private revenue conversion state and report
+        if: success() && env.REVENUE_PIPELINE_STATE_KEY != ''
+        env:
+          REVENUE_PIPELINE_STATE_KEY: ${{ secrets.REVENUE_PIPELINE_STATE_KEY }}
+        run: |
+          node scripts/marketing/seal-revenue-pipeline-state.mjs --encrypt --input=artifacts/gtm/revenue-pipeline-state.json --output=.private-revenue-state/revenue-pipeline-state.enc
+          node scripts/marketing/seal-revenue-pipeline-state.mjs --encrypt --input=artifacts/gtm/revenue-pipeline-report.json --output=.private-revenue-state/revenue-pipeline-report.enc
+      - name: Save encrypted revenue conversion state
+        if: success() && env.REVENUE_PIPELINE_STATE_KEY != ''
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
-          path: artifacts/gtm/revenue-pipeline-state.json
+          path: .private-revenue-state/revenue-pipeline-state.enc
           key: geomacro-revenue-pipeline-v1-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Upload structured GTM, prospect and conversion report
+      - name: Upload structured public GTM and prospect report
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: geomacro-auto-gtm-${{ github.run_id }}
-          path: |
-            artifacts/gtm/latest-run.json
-            artifacts/gtm/revenue-pipeline-report.json
-          if-no-files-found: error
+          name: geomacro-auto-gtm-public-${{ github.run_id }}
+          path: artifacts/gtm/latest-run.json
+          if-no-files-found: warn
           retention-days: 14
+      - name: Upload encrypted private conversion report
+        if: success() && env.REVENUE_PIPELINE_STATE_KEY != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: geomacro-revenue-pipeline-encrypted-${{ github.run_id }}
+          path: |
+            .private-revenue-state/revenue-pipeline-state.enc
+            .private-revenue-state/revenue-pipeline-report.enc
+          if-no-files-found: error
+          retention-days: 7
