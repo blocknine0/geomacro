@@ -2414,5 +2414,15 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_checkout_grid_fullwidth_20261228": {
+    "approval": "Founder approved collapsing dual-rail checkout grid to full width when Pay-Per-Call ($0.05) tab hides the left pack card (2026-12-28).",
+    "approved_source_commit": "ec544a398277bc08f70caba15fd132ed5d2bbe88",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
