@@ -845,29 +845,38 @@ export async function handleUsdcPayPerCall(
   if (token.length < 32) return bad("RISK_GATE_LEDGER_TOKEN_MISSING", 503);
   const origin = String(process.env.GEOMACRO_CONTROL_PLANE_URL ?? FALLBACK).replace(/\/+$/u, "");
   try {
-    const upstream = await fetcher(origin + "/v1/store/risk-gate-usdc", {
-      method: "POST",
-      redirect: "manual",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({
-        request_id: isOkxReviewer ? `xlayer:okx-review:${proof.tx_hash}` : requestId,
-        country_iso3: countryIso3,
-        category,
-        tier,
-        network,
-        tx_hash: proof.tx_hash,
-        amount_atomic: proof.amount_atomic,
-        payer: proof.payer,
-        settled_via: proof.settled_via,
-        policy: body.policy ?? DEFAULT_POLICY,
-      }),
-      signal: AbortSignal.timeout(5500),
-    });
+    const upstreamPayload: Record<string, unknown> = {
+      request_id: isOkxReviewer ? `xlayer:okx-review:${proof.tx_hash}` : requestId,
+      country_iso3: countryIso3,
+      category,
+      tier,
+      network,
+      tx_hash: proof.tx_hash,
+      amount_atomic: proof.amount_atomic,
+      payer: proof.payer,
+      settled_via: proof.settled_via,
+      policy: body.policy ?? DEFAULT_POLICY,
+    };
+    const callUpstream = (payload: Record<string, unknown>) =>
+      fetcher(origin + "/v1/store/risk-gate-usdc", {
+        method: "POST",
+        redirect: "manual",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(5500),
+      });
+    let upstream = await callUpstream(upstreamPayload);
     let finalStatus = upstream.status;
     let value = (await upstream.json()) as Record<string, unknown>;
+    if (finalStatus === 400 && value?.error === "INVALID_RISK_GATE_REQUEST") {
+      const { settled_via: _legacyOmit, ...legacyPayload } = upstreamPayload;
+      upstream = await callUpstream(legacyPayload);
+      finalStatus = upstream.status;
+      value = (await upstream.json()) as Record<string, unknown>;
+    }
     if (finalStatus === 200) {
       const trusted = await resolveDecisionKey(origin, fetcher);
       if (!validateSignedDecision(value, trusted.key, trusted.id)) {
