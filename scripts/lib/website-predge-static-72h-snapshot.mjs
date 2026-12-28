@@ -114,7 +114,7 @@ export function buildWebsitePilotSnapshot(archiveRows,now=Date.now(),options={})
 export function verifyWebsitePilotStaticReadback(expected,actual,now=Date.now()){
  if(!Number.isFinite(now)||!expected||!actual||
     actual.schema!==WEBSITE_PILOT_SNAPSHOT_SCHEMA||
-    actual.complete!==true||actual.free_website_only!==true||
+    actual.complete!==expected.complete||(actual.complete!==true&&actual.retention_diagnostics?.overflow_strategy!=="balanced_recency")||actual.free_website_only!==true||
     actual.attributed_research_only!==true||
     actual.raw_upstream_delivered!==false||actual.signed!==false||
     actual.chargeable!==false||
