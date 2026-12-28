@@ -117,11 +117,11 @@ if(import.meta.main){
   const now=new Date(),{trust}=lowReviewerMaterial();await assertLowReviewTrust(trust);
   const retained=await readPrivateSourceHandoffs({keys:loadRiskObjectVerificationKeysFromEnv(),trust,now});
   let signals;
-  try{signals=await fetchAllDerivedNews(fetch,now.getTime());}
+  try{signals=await fetchAllDerivedNews(fetch,Date.now());}
   catch(error){
    const code=error instanceof Error?error.message:"";
    if(code!=="DERIVED_NEWS_PAGE_STALE_READBACK"&&code!=="DERIVED_NEWS_BUNDLE_STALE_READBACK")throw error;
-   await new Promise((resolve)=>setTimeout(resolve,1000));
+   await new Promise((resolve)=>setTimeout(resolve,2000));
    signals=await fetchAllDerivedNews(fetch,Date.now(),{fresh:true});
   }
   const originalRefs=new Map();
