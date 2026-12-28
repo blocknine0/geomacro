@@ -238,20 +238,39 @@ jobs:
             now:()=>Date.now(),attempts:5,delayMs:1200,
           });
           console.log(JSON.stringify(receipt));
-          const livePilot=await get("/website-intelligence-predge-72h.json");
-          const pilotReceipt=verifyWebsitePilotStaticReadback(expectedPilot,livePilot,Date.now());
+          async function verifyWithPropagationRetry(label, fn, attempts=8, delayMs=1500){
+            let last;
+            for(let attempt=1;attempt<=attempts;attempt++){
+              try{ return await fn(); }
+              catch(err){
+                last=err;
+                if(attempt<attempts){
+                  console.log(JSON.stringify({schema:"geomacro.public-archive-readback-retry.v1",check:label,attempt,error:String(err?.message??err).slice(0,120)}));
+                  await new Promise(resolve=>setTimeout(resolve,delayMs));
+                }
+              }
+            }
+            throw last;
+          }
+          const pilotReceipt=await verifyWithPropagationRetry("website_pilot_72h", async ()=>{
+            const livePilot=await get("/website-intelligence-predge-72h.json");
+            return verifyWebsitePilotStaticReadback(expectedPilot,livePilot,Date.now());
+          });
           console.log(JSON.stringify(pilotReceipt));
-          const daily=await get("/daily-highlights.json");
           const withoutBuildClock=doc=>({...doc,generated_at:null});
-          if(daily.schema!=="geomacro.public-daily-official-finds.v1"||
-             daily.official_only!==true||daily.chargeable!==false||
-             daily.scored!==false||daily.mandatory_source_credits_preserved!==true||
-             !Number.isFinite(Date.parse(daily.generated_at))||
-             Date.parse(daily.generated_at)>Date.now()+60_000||
-             Date.now()-Date.parse(daily.generated_at)>6*60*60_000||
-             JSON.stringify(withoutBuildClock(daily))!==
-               JSON.stringify(withoutBuildClock(expectedDaily)))
-            throw Error("GEOMACRO_DAILY_OFFICIAL_FINDS_STATIC_READBACK_MISMATCH");
+          const daily=await verifyWithPropagationRetry("daily_highlights", async ()=>{
+            const doc=await get("/daily-highlights.json");
+            if(doc.schema!=="geomacro.public-daily-official-finds.v1"||
+               doc.official_only!==true||doc.chargeable!==false||
+               doc.scored!==false||doc.mandatory_source_credits_preserved!==true||
+               !Number.isFinite(Date.parse(doc.generated_at))||
+               Date.parse(doc.generated_at)>Date.now()+60_000||
+               Date.now()-Date.parse(doc.generated_at)>6*60*60_000||
+               JSON.stringify(withoutBuildClock(doc))!==
+                 JSON.stringify(withoutBuildClock(expectedDaily)))
+              throw Error("GEOMACRO_DAILY_OFFICIAL_FINDS_STATIC_READBACK_MISMATCH");
+            return doc;
+          });
           console.log(JSON.stringify({schema:daily.schema,readback:true,
             originals:daily.signals.length,independently_corrob_verified:false,
             attributed:true,d1_reads:0,predge_touched:false,payments:0}));
