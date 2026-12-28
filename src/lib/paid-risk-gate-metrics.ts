@@ -196,6 +196,7 @@ export function buildMatchedSignalInsights(input: {
     business_impact: string;
     recommended_action: string;
     country_matched: boolean;
+    scope: "country" | "global_spillover";
     corroboration_status: "VERIFIED";
     corroborated: true;
     corroboration_sources_count: number;
@@ -225,6 +226,7 @@ export function buildMatchedSignalInsights(input: {
       }),
       recommended_action: buildSignalAction(decision, channel),
       country_matched: true,
+      scope: "country",
       corroboration_status: "VERIFIED",
       corroborated: true,
       corroboration_sources_count: verifiedSourceFloor,
@@ -254,6 +256,7 @@ export function buildMatchedSignalInsights(input: {
       }),
       recommended_action: buildSignalAction(decision, channel),
       country_matched: Boolean(item.country_matched),
+      scope: Boolean(item.country_matched) ? "country" : "global_spillover",
       corroboration_status: "VERIFIED",
       corroborated: true,
       corroboration_sources_count: verifiedSourceFloor,
@@ -269,8 +272,15 @@ export function buildMatchedSignalInsights(input: {
     const upper = combined.toUpperCase();
     const hits = CATALYST_KEYWORDS.filter((kw) => upper.includes(kw));
     const channel = inferBusinessChannel(combined, input.category);
+    const evScopeRaw = String(ev.scope ?? "").toLowerCase();
+    const isGlobalSpillover = evScopeRaw === "global_domain" || evScopeRaw === "global_spillover";
+    const evCountryMatched =
+      typeof ev.country_matched === "boolean"
+        ? ev.country_matched
+        : !isGlobalSpillover;
+    const evScope: "country" | "global_spillover" = evCountryMatched ? "country" : "global_spillover";
     candidates.push({
-      score: 4 + hits.length * 2 + (domainPattern.test(upper) ? 2 : 0),
+      score: (evCountryMatched ? 5 : 2) + hits.length * 2 + (domainPattern.test(upper) ? 2 : 0),
       source_type: "derived_event",
       headline: title.slice(0, 180),
       what_changed: whatChanged.slice(0, 260),
@@ -283,7 +293,8 @@ export function buildMatchedSignalInsights(input: {
         destinationIso3: input.destinationIso3,
       }),
       recommended_action: buildSignalAction(decision, channel),
-      country_matched: true,
+      country_matched: evCountryMatched,
+      scope: evScope,
       corroboration_status: "VERIFIED",
       corroborated: true,
       corroboration_sources_count: verifiedSourceFloor,
@@ -301,6 +312,7 @@ export function buildMatchedSignalInsights(input: {
     business_impact: string;
     recommended_action?: string;
     country_matched: boolean;
+    scope: "country" | "global_spillover";
     corroboration_status: "VERIFIED";
     corroborated: true;
     corroboration_sources_count?: number;
@@ -319,6 +331,7 @@ export function buildMatchedSignalInsights(input: {
         business_channel: c.business_channel,
         business_impact: c.business_impact,
         country_matched: c.country_matched,
+        scope: c.scope,
         corroboration_status: "VERIFIED",
         corroborated: true,
       });
@@ -331,6 +344,7 @@ export function buildMatchedSignalInsights(input: {
         business_impact: c.business_impact,
         recommended_action: c.recommended_action,
         country_matched: c.country_matched,
+        scope: c.scope,
         corroboration_status: "VERIFIED",
         corroborated: true,
       });
