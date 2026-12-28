@@ -2346,5 +2346,18 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_wallet_pay_per_call_20261228": {
+    "approval": "Founder approved permanent browser wallet pay-per-call ($0.05/$0.15/$0.25 EIP-3009 USDC) on /risk-gate and /pricing x402 tab, plus stale 1,800-credit pack and live PayPal terms copy fixes (2026-12-28).",
+    "approved_source_commit": "0c12eacb17e87208856b36383109a3057e01259b",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx",
+      "src/components/wallet-pay-per-call.tsx",
+      "src/routes/risk-gate.tsx",
+      "src/routes/terms.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }

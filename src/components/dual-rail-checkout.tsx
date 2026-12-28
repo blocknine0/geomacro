@@ -1,3 +1,4 @@
+import { WalletPayPerCall } from "@/components/wallet-pay-per-call";
 import { useEffect, useState } from "react";
 import { GEOMACRO_USDC_NATIVE_RAILS } from "@/lib/usdc-native-rail-identities";
 import { encodeUsdcPackTransferCalldata, USDC_PACK_RECIPIENT } from "@/lib/usdc-pack-checkout";
@@ -341,6 +342,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
           </section>
           <section id="gm-agent-x402-panel" role="tabpanel" aria-labelledby="gm-agent-x402-tab" hidden={rail!=="agent_x402"} className="mt-5 space-y-4">
             <h3 className="font-semibold">AI Agents Keyless Pay-Per-Call USDC</h3>
+            <WalletPayPerCall compact />
             <p className="text-sm leading-6 text-muted-foreground">Agent payments use the keyless pay-per-call USDC route across Base, Polygon, Arc, X Layer, and BNB Smart Chain. Pack checkout and per-call settlement are separate.</p>
             <p className="text-sm">Risk Gate tiers: FOCUSED $0.05, STANDARD $0.15, COMPLEX $0.25 per eligible delivery.</p>
             <a href="/api/v1/payments/usdc-risk-gate" className="break-all font-mono text-sm text-primary underline">/api/v1/payments/usdc-risk-gate</a>
