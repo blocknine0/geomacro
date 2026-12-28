@@ -3,7 +3,7 @@ import { EditorialPage } from "@/components/editorial-page";
 
 const TITLE = "Refund Policy | Geomacro";
 const DESCRIPTION =
-  "Refund and cancellation policy for GeoMacro Monthly Credit Packs and Risk Gate API calls.";
+  "Refund and cancellation policy for GeoMacro One-Time Credit Packs and Risk Gate API calls.";
 const URL = "https://geomacro.live/refund";
 
 export const Route = createFileRoute("/refund")({
@@ -28,11 +28,11 @@ function RefundPage() {
       eyebrow={"Legal · Refund Policy"}
       title={"Refund Policy"}
       intro={
-        "Transparent refund terms for Monthly Credit Packs and pay-per-call Risk Gate deliveries, operated by Pallab Das (contact@geomacro.live)."
+        "Transparent refund terms for One-Time Credit Packs and pay-per-call Risk Gate deliveries, operated by Pallab Das (contact@geomacro.live)."
       }
       items={[
         {
-          title: "1. Monthly Credit Packs (14-Day Refund Window)",
+          title: "1. One-Time Credit Packs (14-Day Refund Window)",
           text: "If you purchase a Monthly Credit Pack ($15, $30, or $60) and have not consumed any credits, you may request a full refund within 14 calendar days of purchase. Duplicate charges or verified billing errors are always refunded in full.",
         },
         {
@@ -41,7 +41,7 @@ function RefundPage() {
         },
         {
           title: "3. How to Request a Refund",
-          text: "Email contact@geomacro.live with your order ID, account email, or transaction hash, or submit a request directly through our Merchant of Record (Paddle) receipt link. Approved refunds are processed within 5 to 7 business days.",
+          text: "Email contact@geomacro.live with your order ID, account email, or transaction hash, or email contact@geomacro.live with your PayPal transaction ID or on-chain transaction hash. Approved refunds are processed within 5 to 7 business days.",
           href: "mailto:contact@geomacro.live?subject=Geomacro%20Refund%20Request",
           label: "Request a refund",
         },

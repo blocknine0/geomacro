@@ -243,7 +243,7 @@ export function LockedDualRailCheckout({ selection }: { selection: CheckoutSelec
             </button>
             <button id="gm-agent-x402-tab" type="button" role="tab" aria-controls="gm-agent-x402-panel" aria-selected={rail==="agent_x402"} tabIndex={rail==="agent_x402"?0:-1}
               onClick={()=>setRail("agent_x402")} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${rail==="agent_x402"?"bg-background text-foreground shadow-sm":"text-muted-foreground hover:text-foreground"}`}>
-              <Bot className="h-4 w-4" aria-hidden/>AI Agents x402
+              <Bot className="h-4 w-4" aria-hidden/>Pay-Per-Call ($0.05)
             </button>
           </div>
           <section id="gm-paypal-panel" role="tabpanel" aria-labelledby="gm-paypal-tab" hidden={rail!=="paypal"} className="mt-5 space-y-4">
