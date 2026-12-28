@@ -3,7 +3,7 @@ import { EditorialPage } from "@/components/editorial-page";
 
 const TITLE = "Live System Status & Uptime · Geomacro";
 const DESCRIPTION =
-  "Live health endpoint, 5-chain x402 v2 settlement, 13-tool MCP, and machine discovery status for Geomacro.";
+  "Live health endpoint, 5-chain x402 v2 settlement, 15-tool MCP, and machine discovery status for Geomacro.";
 const URL = "https://geomacro.live/status";
 
 export const Route = createFileRoute("/status")({
