@@ -134,7 +134,8 @@ export function WalletPayPerCall({ compact = false }: { compact?: boolean }) {
         setAddress(activeAddr);
       }
 
-      const bodyStr = JSON.stringify({ country_iso3: iso3, category, tier });
+      const netName = network === "eip155:8453" ? "base" : "polygon";
+      const bodyStr = JSON.stringify({ country_iso3: iso3, category, tier, network: netName });
       setStatus("Requesting live 402 price quote...");
       const quoteRes = await fetch("/api/v1/payments/usdc-risk-gate", {
         method: "POST",
@@ -144,8 +145,8 @@ export function WalletPayPerCall({ compact = false }: { compact?: boolean }) {
       });
 
       if (quoteRes.status !== 402) {
-        const data = (await quoteRes.json().catch(() => ({}))) as { error?: string };
-        throw new Error(data.error || `Expected HTTP 402 quote, got ${quoteRes.status}.`);
+        const data = (await quoteRes.json().catch(() => ({}))) as { error?: string; message?: string };
+        throw new Error(data.message || data.error || `Expected HTTP 402 quote, got ${quoteRes.status}.`);
       }
 
       const requiredHeader = quoteRes.headers.get("payment-required");

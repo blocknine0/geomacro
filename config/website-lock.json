@@ -2359,5 +2359,15 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_wallet_pay_network_fix_20261228": {
+    "approval": "Founder approved sending explicit network field in browser wallet pay-per-call requests to prevent INVALID_RISK_GATE_REQUEST (2026-12-28).",
+    "approved_source_commit": "f85db2ce5986af18d1255de3f6e8b9b2c050a755",
+    "approved_paths": [
+      "src/components/wallet-pay-per-call.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
