@@ -100,7 +100,7 @@ function EcosystemPage() {
       title="Where GeoMacro is verified."
       intro="Public registries, security posture, and live distribution across institutional and agent marketplaces for GeoMacro Live Risk Gate."
       items={[
-        { title: "Store & API", text: "Compare FOCUSED ($0.05), STANDARD ($0.15), COMPLEX ($0.25), and monthly packs.", href: "/pricing", label: "Open Store & API" },
+        { title: "Store & API", text: "Compare FOCUSED ($0.05), STANDARD ($0.15), COMPLEX ($0.25), and one-time packs.", href: "/pricing", label: "Open Store & API" },
         { title: "Daily Proof & Blog", text: "Inspect timestamped Risk Gate snapshots against real daily market reactions.", href: "/blog", label: "View Daily Proof" },
         { title: "Documentation", text: "Read MCP tool contracts, x402 headers, and Ed25519 verification rules.", href: "/docs", label: "Read Docs" },
         { title: "Partnerships", text: "Discuss custom corridors, SLAs, or institutional distribution.", href: "/contact", label: "Contact Pallab Das" },

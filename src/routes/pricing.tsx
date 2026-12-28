@@ -101,7 +101,7 @@ function PricingPage() {
             <div className="space-y-3 text-sm">
               {[
                 "Request-specific verified intelligence",
-                "4 specialized corridor, sanctions, airspace & watchlist APIs from $0.05",
+                "5 specialized corridor, sanctions, airspace, watchlist & Pre-Action Guard APIs from $0.05",
                 "No charge for unqualified results",
               ].map((item) => (
                 <p key={item} className="flex items-start gap-2">
@@ -111,7 +111,7 @@ function PricingPage() {
               ))}
             </div>
             <p className="mt-6 rounded-lg bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">
-              Pay with native USDC/USDT/USDt0 on Base, Polygon, Arc, X Layer, or BNB Smart Chain. International USD checkout via PayPal Business is pending merchant approval and live checkout verification (cross-border only; not yet capturing funds, and India domestic payments are not supported).
+              Pay with native USDC/USDT/USDt0 on Base, Polygon, Arc, X Layer, or BNB Smart Chain. International USD checkout via PayPal Business is live for cross-border international USD buyers (India domestic payments are not supported by PayPal).
             </p>
           </div>
         </div>

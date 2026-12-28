@@ -1,4 +1,3 @@
-import { WalletPayPerCall } from "@/components/wallet-pay-per-call";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -104,7 +103,7 @@ function RiskGatePage() {
               Risk Gate verifies a signed country or corridor Risk Object, evaluates the current external-risk context and returns a bounded pre-decision recommendation before the customer&apos;s own system acts.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button asChild size="lg" className="h-12 gap-2 px-6"><a href="#wallet-pay-per-call">Pay $0.05 with Wallet <ArrowRight className="h-4 w-4" /></a></Button>
+              <Button asChild size="lg" className="h-12 gap-2 px-6"><Link to="/pricing" hash="payment-checkout">Run from $0.05 or Buy Pack <ArrowRight className="h-4 w-4" /></Link></Button>
               <Button asChild size="lg" variant="outline" className="h-12 px-6"><Link to="/intelligence">See live intelligence</Link></Button>
             </div>
             <p className="mt-5 max-w-3xl text-xs leading-5 text-muted-foreground">
@@ -198,9 +197,6 @@ function RiskGatePage() {
             </div>
           </div>
         </div>
-      </section>
-      <section id="wallet-pay-per-call" className="mx-auto max-w-5xl px-4 pb-10 sm:px-6">
-        <WalletPayPerCall />
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20">

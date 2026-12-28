@@ -302,7 +302,7 @@ export function WalletPayPerCall({ compact = false }: { compact?: boolean }) {
         )}
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className={compact ? "grid gap-3 sm:grid-cols-2" : "grid gap-3 sm:grid-cols-2 lg:grid-cols-4"}>
         <label className="block text-xs font-medium">
           Country (ISO3)
           <input
