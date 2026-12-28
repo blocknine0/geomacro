@@ -153,7 +153,7 @@ jobs:
           writeFileSync(join(assetsDir,"daily-highlights.json"),JSON.stringify(daily,null,2)+"\n",{mode:0o644});
           const coverage=buildCurrentArchiveEligibility(recent,now,latest.signals);
           writeFileSync(join(assetsDir,"coverage-72h.json"),JSON.stringify(coverage,null,2)+"\n",{mode:0o644});
-          const websitePilot=buildWebsitePilotSnapshot(recent,now);
+          const websitePilot=buildWebsitePilotSnapshot(recent,now,{overflowStrategy:"balanced_recency",deduplicateExact:true});
           writeFileSync(join(assetsDir,"website-intelligence-predge-72h.json"),
             JSON.stringify(websitePilot,null,2)+"\n",{mode:0o644});
           // The archive index, rather than the rolling latest feed, is the permanent source of truth.
