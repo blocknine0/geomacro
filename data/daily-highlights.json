@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-28T16:31:50.177Z",
+  "generated_at": "2026-12-28T18:14:04.536Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,25 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-7b518275",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council Sanctions Committee Concerning Democratic Republic of the Congo Discusses Midterm: reported of Group of Experts · Democratic Republic of the Congo",
+      "why_it_matters": "Official sanctions-related developments can affect settlement, trade routing and cross-border exposure. The direction and enforceability of any change still need case-specific review.",
+      "what_changed": "Security Council Sanctions Committee Concerning Democratic Republic of the Congo Discusses Midterm reported of Group of Experts. Country or region mentioned: Democratic Republic of the Congo.",
+      "geography": "Democratic Republic of the Congo",
+      "development_type": "trade restriction",
+      "topic": "sanctions and trade restrictions",
+      "published_at": "2026-12-28T17:50:35.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-1cdb84e1",
       "category": "geopolitics",
@@ -300,25 +319,6 @@
       "development_type": "security",
       "topic": "security and diplomacy",
       "published_at": "2026-12-15T21:18:27.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Contains public sector information licensed under the Open Government Licence v3.0."
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-f85398f8",
-      "category": "geopolitics",
-      "title": "Geomacro finds United Kingdom issued a statement concerning The Libyan people seek a democratic choice, stability and economic opportunity · United Kingdom",
-      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
-      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning The Libyan people seek a democratic choice, stability and economic opportunity. Country or region mentioned: United Kingdom.",
-      "geography": "United Kingdom",
-      "development_type": "security",
-      "topic": "security and diplomacy",
-      "published_at": "2026-12-15T16:32:13.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [

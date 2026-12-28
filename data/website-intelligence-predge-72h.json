@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-28T16:31:50.177Z",
+  "checked_at": "2026-12-28T18:14:04.536Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -18,7 +18,7 @@
     "macro": 104,
     "rare_earth": 38
   },
-  "source_native_ids_sha256": "fd46c2be19a6278aa11a6659f6a90fe9c2bbd4b8a9d7cace1a790fac32fb5f54",
+  "source_native_ids_sha256": "1c4dadb5b54c63d9d01695255f4536c56241a4b0d9821beffac9f2dc093470d3",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -29,6 +29,25 @@
   "raw_upstream_delivered": false,
   "payments": 0,
   "signals": [
+    {
+      "id": "geopolitics-7b518275",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council Sanctions Committee Concerning Democratic Republic of the Congo Discusses Midterm: reported of Group of Experts · Democratic Republic of the Congo",
+      "why_it_matters": "Official sanctions-related developments can affect settlement, trade routing and cross-border exposure. The direction and enforceability of any change still need case-specific review.",
+      "what_changed": "Security Council Sanctions Committee Concerning Democratic Republic of the Congo Discusses Midterm reported of Group of Experts. Country or region mentioned: Democratic Republic of the Congo.",
+      "geography": "Democratic Republic of the Congo",
+      "development_type": "trade restriction",
+      "topic": "sanctions and trade restrictions",
+      "published_at": "2026-12-28T17:50:35.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "rare_earth-e89461bd",
       "category": "rare_earth",
@@ -12601,27 +12620,6 @@
       "event_action": "Reported Update",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-26T12:00:00.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-6991d406",
-      "category": "geopolitics",
-      "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Russia (RUS)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Russia; direction is easing (easing or restoration pressure).",
-      "why_it_matters": "WHY IT MATTERS — Risk: easing geopolitical security pressure in Russia → Downstream effect: routing, transit continuity and insurance costs may shift → Price impact channel: regional freight and war-risk insurance rates. Action Posture: CONTINUE.",
-      "topic": "geopolitical security",
-      "geography": "Russia",
-      "country_iso3": "RUS",
-      "corridor": null,
-      "event_direction": "easing",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-26T11:59:00.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
