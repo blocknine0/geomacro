@@ -68,7 +68,7 @@ export async function emitRiskStreamCandidates({originals,sourceRegistry,now=Dat
  expectedControlPlaneSourceSha=process.env.GEOMACRO_EXPECTED_CONTROL_PLANE_SOURCE_SHA,
  factsPublicB64=process.env.RISK_STREAM_MACHINE_FACTS_SPKI_B64,
  rightsPublicB64=process.env.RISK_STREAM_MACHINE_RIGHTS_SPKI_B64,
- fetchImpl=fetch,sleepImpl=wait,rightsManifest}={}){
+ fetchImpl=fetch,sleepImpl=wait,rightsManifest,preDedupe=false}={}){
  // An excluded item must not poison an otherwise eligible batch, and must
  // never reach either attester or D1. Only item-license exclusions are
  // skippable here; structural, registry, event-identity, and clock failures
@@ -159,17 +159,55 @@ export async function emitRiskStreamCandidates({originals,sourceRegistry,now=Dat
   }
  };
  await Promise.all(Array.from({length:Math.min(5,drafts.length)},()=>attestNext()));
- for(let offset=0;offset<candidates.length;offset+=10){
-  const items=candidates.slice(offset,offset+10);
+ const allObservationIds=candidates.map(item=>createHash("sha256")
+  .update(riskStreamOriginalClaims(item)).digest("hex"));
+ const readbackUrl=new URL("/v1/internal/risk-stream/readback",controlPlaneUrl).href;
+ let pendingCandidates=candidates;
+ let observationIds=allObservationIds;
+ let alreadyPresent=0;
+ if(preDedupe&&allObservationIds.length>0){
+  const existing=new Set();
+  for(let offset=0;offset<allObservationIds.length;offset+=100){
+   const ids=allObservationIds.slice(offset,offset+100);
+   try{
+    const pre=await requestJson(fetchImpl,readbackUrl,{method:"POST",
+     headers:{Authorization:"Bearer "+controlPlaneToken,"Content-Type":"application/json"},
+     body:JSON.stringify({schema:"geomacro.risk-stream-readback-request.v1",
+      observation_ids:ids})},{sleepImpl,retries:2});
+    if(pre?.ok===true&&Array.isArray(pre.observation_ids)){
+     for(const id of pre.observation_ids)existing.add(id);
+    }
+   }catch{}
+  }
+  if(existing.size>0){
+   const nextCandidates=[];
+   const nextIds=[];
+   for(let i=0;i<candidates.length;i++){
+    if(existing.has(allObservationIds[i]))alreadyPresent++;
+    else{nextCandidates.push(candidates[i]);nextIds.push(allObservationIds[i]);}
+   }
+   pendingCandidates=nextCandidates;
+   observationIds=nextIds;
+  }
+  console.log(JSON.stringify({schema:"geomacro.risk-stream-pre-dedupe.v1",
+   total_candidates:candidates.length,already_present:alreadyPresent,
+   to_enqueue:pendingCandidates.length}));
+ }
+ if(pendingCandidates.length===0){
+  return {status:"POSTED",paired_events:pairing.pairs.length,
+   candidate_count:candidates.length,contradictions:pairing.contradictions.length,
+   item_license_skipped:itemLicenseSkipped,posted_items:0,
+   already_present:alreadyPresent,collector_acknowledged:true,
+   d1_readback_verified:true,control_plane_source_sha:runtime.deployed_source_sha};
+ }
+ for(let offset=0;offset<pendingCandidates.length;offset+=10){
+  const items=pendingCandidates.slice(offset,offset+10);
   const receipt=await requestJson(fetchImpl,endpoint.href,{method:"POST",
    headers:{Authorization:"Bearer "+controlPlaneToken,"Content-Type":"application/json"},
    body:JSON.stringify({schema:"geomacro.risk-stream-ingest-batch.v1",items})},{sleepImpl});
   if(receipt?.ok!==true||receipt.accepted!==items.length||receipt.commercial_delivery!==false)
    fail("CONTROL_PLANE_RECEIPT_INVALID");
  }
- const observationIds=candidates.map(item=>createHash("sha256")
-  .update(riskStreamOriginalClaims(item)).digest("hex"));
- const readbackUrl=new URL("/v1/internal/risk-stream/readback",controlPlaneUrl).href;
  for(let offset=0;offset<observationIds.length;offset+=100){
   const ids=observationIds.slice(offset,offset+100);
   let lastReadbackCount=0;
@@ -195,7 +233,8 @@ export async function emitRiskStreamCandidates({originals,sourceRegistry,now=Dat
  }
  return {status:"POSTED",paired_events:pairing.pairs.length,
   candidate_count:candidates.length,contradictions:pairing.contradictions.length,
-  item_license_skipped:itemLicenseSkipped,posted_items:candidates.length,
+  item_license_skipped:itemLicenseSkipped,posted_items:pendingCandidates.length,
+  already_present:alreadyPresent,
   collector_acknowledged:true,d1_readback_verified:true,
   control_plane_source_sha:runtime.deployed_source_sha};
 }
@@ -209,7 +248,8 @@ async function main(){
  const result=await emitRiskStreamCandidates({originals,sourceRegistry:registry,
   dryRun,
   controlPlaneUrl:process.env.CONTROL_PLANE_URL,
-  controlPlaneToken:process.env.CONTROL_PLANE_TOKEN});
+  controlPlaneToken:process.env.CONTROL_PLANE_TOKEN,
+  preDedupe:process.env.RISK_STREAM_PRE_DEDUPE!=="0"});
  console.log(JSON.stringify(result));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)
