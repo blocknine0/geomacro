@@ -2336,5 +2336,15 @@
     "exact_blob_lock": true,
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_checkout_ux_clarity_20261228": {
+    "approval": "Founder approved pack checkout UX clarity fixes on /pricing: hide stale email verification notice after wallet binding, show left-card PayPal button only on PayPal tab, clarify Step 2 mainnet heading, and add neutral native gas token reminder (2026-12-28).",
+    "approved_source_commit": "7dc0ae97e70b446edfa2f54317b8e4ccc30488e2",
+    "approved_paths": [
+      "src/components/dual-rail-checkout.tsx"
+    ],
+    "exact_blob_lock": true,
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
