@@ -58,7 +58,8 @@ describe("Geomacro revenue prospect engine", () => {
     expect(draft).toContain("https://geomacro.live/llms.txt");
     expect(draft).toContain("https://geomacro.live/risk-gate");
     expect(draft).toContain("does not execute transactions");
-    expect(draft).not.toMatch(/\\$0\\.15|guaranteed|we noticed you need/i);
+    expect(draft).not.toContain("$0.15");
+    expect(draft).not.toMatch(/guaranteed|we noticed you need/i);
   });
 
   it("rejects invalid dates and non-HTTPS origins", () => {
