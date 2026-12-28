@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { parseRevenuePipelineKey } from "./seal-revenue-pipeline-state.mjs";
 
 export const PIPELINE_SCHEMA_VERSION = "geomacro.revenue-pipeline-state.v1";
 
@@ -468,31 +469,49 @@ async function run() {
   let updatesRaw = process.env.REVENUE_PIPELINE_UPDATES_JSON || "[]";
   if (args.has("updates-file")) updatesRaw = await fs.readFile(path.resolve(root, String(args.get("updates-file"))), "utf8");
   const updates = parseUpdates(updatesRaw);
+  const stateKey = process.env.REVENUE_PIPELINE_STATE_KEY;
+  if (!stateKey) {
+    if (updates.length > 0) {
+      throw new Error("CRM updates are disabled until the production Environment secret REVENUE_PIPELINE_STATE_KEY is configured; no private buyer data was written");
+    }
+    artifact.revenue_pipeline = {
+      tracking_enabled: false,
+      reason: "REVENUE_PIPELINE_STATE_KEY is not configured; private CRM state is not persisted in a public repository",
+      outbound_messages_sent_by_automation: 0,
+    };
+    delete artifact.revenue_pipeline_report;
+    await writeJsonAtomic(artifactPath, artifact);
+    process.stdout.write("Revenue conversion tracking is safely disabled until its encryption key is configured.\\n");
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,
+        "\\n### Revenue Conversion Pipeline\\n- Tracking is disabled until the production Environment secret REVENUE_PIPELINE_STATE_KEY is configured.\\n- No private buyer state was written to a public cache or artifact.\\n- Automated outbound messages sent: **0**\\n",
+        "utf8");
+    }
+    return;
+  }
+  parseRevenuePipelineKey(stateKey);
   const previousState = await readJson(statePath, createRevenuePipelineState());
   const discovered = artifact.prospect_discovery?.prospects || [];
   const mergedState = mergeDiscoveredProspects(previousState, discovered);
   const state = applyRevenuePipelineUpdates(mergedState, updates);
   const report = buildRevenuePipelineReport(state);
 
-  artifact.revenue_pipeline = report.summary;
-  artifact.revenue_pipeline_report = path.relative(root, reportPath).replace(/\\/g, "/");
+  artifact.revenue_pipeline = {
+    tracking_enabled: true,
+    report_encrypted: true,
+    state_encrypted: true,
+    outbound_messages_sent_by_automation: 0,
+    payment_verification_mode: "OWNER_ATTESTED_REFERENCE_REQUIRED",
+  };
+  delete artifact.revenue_pipeline_report;
   await writeJsonAtomic(statePath, state);
   await writeJsonAtomic(reportPath, report);
   await writeJsonAtomic(artifactPath, artifact);
-  process.stdout.write(JSON.stringify(report.summary, null, 2) + "\n");
+  process.stdout.write("Revenue conversion pipeline processed; private state and report will be encrypted before persistence.\\n");
   if (process.env.GITHUB_STEP_SUMMARY) {
-    const summaryLines = [
-      "",
-      "### Revenue Conversion Pipeline",
-      "- Leads: **" + report.summary.total_leads + "**",
-      "- Qualified or later: **" + report.summary.qualified_or_later + "**",
-      "- Owner-confirmed manual contacts: **" + report.summary.owner_confirmed_contacts + "**",
-      "- Replies: **" + report.summary.replies + "** | Active trials: **" + report.summary.active_trials + "**",
-      "- Owner-verified paid customers: **" + report.summary.owner_verified_paid_customers + "** | USDC: **" + report.summary.owner_verified_paid_usdc.toFixed(6) + "**",
-      "- Due follow-ups: **" + report.summary.due_follow_ups + "** | Suppressed: **" + report.summary.suppressed_leads + "**",
-      "- Automated outbound messages sent: **0**",
-    ];
-    await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summaryLines.join("\n") + "\n", "utf8");
+    await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,
+      "\\n### Revenue Conversion Pipeline\\n- Owner-recorded CRM update processed.\\n- Private state and report are encrypted before cache/artifact persistence.\\n- Automated outbound messages sent: **0**\\n",
+      "utf8");
   }
 }
 
