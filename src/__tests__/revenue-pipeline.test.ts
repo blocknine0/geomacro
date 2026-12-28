@@ -1,6 +1,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  decryptRevenuePipelineState,
+  encryptRevenuePipelineState,
+  parseRevenuePipelineKey,
+} from "../../scripts/marketing/seal-revenue-pipeline-state.mjs";
+import {
   applyRevenuePipelineUpdates,
   buildRevenuePipelineReport,
   createRevenuePipelineState,
@@ -235,12 +240,33 @@ describe("Geomacro revenue conversion pipeline", () => {
     }], NOW)).toThrow(/invalid stage transition/);
   });
 
-  it("wires state persistence and owner updates into the existing daily GTM workflow", () => {
+  it("encrypts private CRM state with authenticated AES-256-GCM", () => {
+    const key = "a".repeat(64);
+    const plaintext = JSON.stringify({ lead: "sample/treasury-mcp", stage: "CONTACTED", amount_usdc: 0.15 });
+    const encrypted = encryptRevenuePipelineState(plaintext, key);
+    expect(encrypted.algorithm).toBe("aes-256-gcm");
+    expect(JSON.stringify(encrypted)).not.toContain("sample/treasury-mcp");
+    expect(decryptRevenuePipelineState(encrypted, key)).toBe(plaintext);
+    expect(() => decryptRevenuePipelineState(encrypted, "b".repeat(64))).toThrow();
+    const tampered = { ...encrypted, ciphertext: encrypted.ciphertext.slice(0, -4) + "AAAA" };
+    expect(() => decryptRevenuePipelineState(tampered, key)).toThrow();
+  });
+
+  it("rejects malformed encryption keys", () => {
+    expect(() => parseRevenuePipelineKey("too-short")).toThrow(/64 hexadecimal/);
+    expect(() => parseRevenuePipelineKey("g".repeat(64))).toThrow(/64 hexadecimal/);
+  });
+
+  it("wires encrypted state persistence and owner updates into the existing daily GTM workflow", () => {
     const workflow = readFileSync(".github/workflows/auto-gtm-daily.yml", "utf8");
     expect(workflow).toContain("actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684");
     expect(workflow).toContain("actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684");
+    expect(workflow).toContain(".private-revenue-state/revenue-pipeline-state.enc");
+    expect(workflow).toContain("REVENUE_PIPELINE_STATE_KEY");
+    expect(workflow).toContain("node scripts/marketing/seal-revenue-pipeline-state.mjs --encrypt");
     expect(workflow).toContain("pipeline_updates");
     expect(workflow).toContain("node scripts/marketing/revenue-pipeline.mjs");
-    expect(workflow).toContain("revenue-pipeline-report.json");
+    expect(workflow).not.toContain("path: artifacts/gtm/revenue-pipeline-state.json");
+    expect(workflow).not.toContain("artifacts/gtm/revenue-pipeline-report.json");
   });
 });
