@@ -38,8 +38,30 @@ async function read(url: string, fetchImpl: typeof fetch, limit: number, fileRed
   // The official file service may redirect to its disclosed object-store asset.
   // Only this pinned-file read may follow a bounded HTTPS object-store redirect;
   // metadata redirects, HTTP denials and challenge pages remain rejected.
-  const res = await fetchImpl(url, { redirect: "manual", signal: AbortSignal.timeout(12_000),
-    headers: { Accept: u.hostname === "api.datacite.org" ? "application/json" : "application/json,text/csv" } });
+  let res: Response | undefined;
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      res = await fetchImpl(url, { redirect: "manual", signal: AbortSignal.timeout(20_000),
+        headers: { Accept: u.hostname === "api.datacite.org" ? "application/json" : "application/json,text/csv" } });
+      if ((res.status === 429 || res.status >= 500) && attempt < 2) {
+        await res.body?.cancel();
+        await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+        continue;
+      }
+      break;
+    } catch (error) {
+      lastErr = error;
+      const isTransient = error instanceof TypeError ||
+        (error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError"));
+      if (isTransient && attempt < 2) {
+        await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+        continue;
+      }
+      throw lastErr;
+    }
+  }
+  if (!res) throw Error("MCS_DIGEST_SOURCE_FETCH_FAILED");
   if ([301, 302, 303, 307, 308].includes(res.status) && fileRedirects > 0) {
     const target = new URL(res.headers.get("location") ?? "", url);
     if (!/^[a-z0-9.-]+\.amazonaws\.com$/u.test(target.hostname)) throw Error("MCS_DIGEST_FILE_REDIRECT_REJECTED");
