@@ -100,7 +100,7 @@ export function buildProspectOutreachDraft(prospect, origin = "https://geomacro.
   const focus = prospect.matched_segments?.[0] || "AI-enabled decision workflows";
   const description = String(prospect.description || "").trim();
   const context = description
-    ? `Your public project description mentions: "${description.slice(0, 180)}".`
+    ? `I found your public project ${prospect.full_name} while researching ${focus.toLowerCase()}. Its public description mentions: "${description.slice(0, 180)}".`
     : `I found your public project ${prospect.full_name} while researching ${focus.toLowerCase()}.`;
 
   return [
