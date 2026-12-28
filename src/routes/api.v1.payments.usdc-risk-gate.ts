@@ -25,7 +25,7 @@ const RISK_GATE_BAZAAR_EXTENSION = {
         type: "http",
         method: "POST",
         bodyType: "json",
-        body: { country_iso3: "IND", category: "GEOPOLITICS", tier: "BASIC" },
+        body: { country_iso3: "IND", category: "GEOPOLITICS", tier: "FOCUSED" },
       },
       output: {
         type: "json",
@@ -39,11 +39,21 @@ const RISK_GATE_BAZAAR_EXTENSION = {
         input: {
           type: "object",
           properties: {
-            country_iso3: { type: "string" },
-            category: { type: "string", enum: ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"] },
-            tier: { type: "string", enum: ["FOCUSED", "BASIC", "STANDARD", "COMPLEX"] },
+            type: { type: "string", const: "http" },
+            method: { type: "string", const: "POST" },
+            bodyType: { type: "string", const: "json" },
+            body: {
+              type: "object",
+              properties: {
+                country_iso3: { type: "string" },
+                category: { type: "string", enum: ["GEOPOLITICS", "MACRO_FX", "CRITICAL_MINERALS"] },
+                tier: { type: "string", enum: ["FOCUSED", "BASIC", "STANDARD", "COMPLEX"] },
+              },
+              required: ["country_iso3", "category"],
+              additionalProperties: false,
+            },
           },
-          required: ["country_iso3", "category"],
+          required: ["type", "method", "bodyType", "body"],
           additionalProperties: false,
         },
       },
