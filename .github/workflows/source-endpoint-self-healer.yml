@@ -48,6 +48,7 @@ jobs:
           HEALED_COUNT=$(node -e 'const r=JSON.parse(require("fs").readFileSync("artifacts/source-self-healer/report.json","utf8"));console.log(r.summary.auto_healed);')
           git commit -m "chore(sources): auto-heal ${HEALED_COUNT} verified RSS endpoint(s)"
           AUTH_HEADER=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" fetch origin "$BRANCH" 2>/dev/null || true
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" push --force-with-lease -u origin "$BRANCH"
           BODY=$(node -e '
             const r=JSON.parse(require("fs").readFileSync("artifacts/source-self-healer/report.json","utf8"));
