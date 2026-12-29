@@ -118,7 +118,7 @@ export function originalPublisherPrivateCandidates(xml,source,now=new Date(),{ca
      !["rss","atom"].includes(source?.media)||
      !Array.isArray(source.original_hosts)||source.original_hosts.length===0)
     throw Error("PRIVATE_ORIGINAL_SOURCE_NOT_APPROVED_FOR_METADATA_PROBE");
-  if(typeof xml!=="string"||Buffer.byteLength(xml,"utf8")>192*1024||
+  if(typeof xml!=="string"||Buffer.byteLength(xml,"utf8")>1024*1024||
      /<!DOCTYPE|<!ENTITY/iu.test(xml))throw Error("PRIVATE_ORIGINAL_FEED_UNTRUSTED");
   const rss=source.media==="rss";
   if(rss&&!/<rss(?:\s|>)/iu.test(xml))throw Error("PRIVATE_ORIGINAL_RSS_INVALID");
@@ -182,7 +182,7 @@ export function originalPublisherPrivatePageDateCandidate(xml,source,{
      !Object.hasOwn(APPROVED_SOURCE_ORGS,source?.id)||
      !["rss","atom"].includes(source?.media)||
      !Array.isArray(source.original_hosts)||source.original_hosts.length===0||
-     typeof xml!=="string"||Buffer.byteLength(xml,"utf8")>192*1024||
+     typeof xml!=="string"||Buffer.byteLength(xml,"utf8")>1024*1024||
      /<!DOCTYPE|<!ENTITY/iu.test(xml))
     throw Error("PRIVATE_ORIGINAL_PAGE_DATE_SOURCE_INVALID");
   if(source.media==="rss"&&!/<rss(?:\s|>)/iu.test(xml))return null;

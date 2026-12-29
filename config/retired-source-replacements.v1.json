@@ -4,22 +4,10 @@
   "scope": "PROTECTED_INTERNAL_OSINT_ONLY",
   "retired": [
     {
-      "id": "private_priority_aus_ga_news",
-      "url": "https://www.ga.gov.au/news-events/news/rss",
-      "reason": "PREVIOUSLY_RETIRED",
-      "evidence_run_id": null
-    },
-    {
-      "id": "private_priority_iea_news",
-      "url": "https://www.iea.org/news/rss",
-      "reason": "PREVIOUSLY_RETIRED",
-      "evidence_run_id": null
-    },
-    {
-      "id": "private_mineral_aus_industry_news",
-      "url": null,
-      "reason": "PREVIOUSLY_RETIRED",
-      "evidence_run_id": null
+      "id": "private_expansion_adb_asia_pacific",
+      "url": "https://www.adb.org/rss.xml",
+      "reason": "DENIED",
+      "evidence_run_id": 42419005003
     },
     {
       "id": "private_expansion_au_industry_news",
@@ -76,6 +64,18 @@
       "evidence_run_id": null
     },
     {
+      "id": "private_expansion_miningweekly_africa",
+      "url": "https://www.miningweekly.com/page/latest-news/feed",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_expansion_ng_fmino_rss",
+      "url": "https://fmino.gov.ng/feed/",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
       "id": "private_expansion_ph_pna_news",
       "url": "https://www.pna.gov.ph/latest.rss",
       "reason": "PREVIOUSLY_RETIRED",
@@ -100,10 +100,118 @@
       "evidence_run_id": null
     },
     {
+      "id": "private_expansion_za_dsti_news",
+      "url": "https://www.dsti.gov.za/rss.xml",
+      "reason": "MALFORMED",
+      "evidence_run_id": 42419005003
+    },
+    {
       "id": "private_expansion_za_engineering_mining",
       "url": "https://www.engineeringnews.co.za/page/mining-news/feed",
       "reason": "PREVIOUSLY_RETIRED",
       "evidence_run_id": null
+    },
+    {
+      "id": "private_gap_jor_ammon",
+      "url": "https://en.ammonnews.net/rss.php?id=2&type=news",
+      "reason": "MALFORMED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gap_sau_arabnews",
+      "url": "https://www.arabnews.com/rss.xml",
+      "reason": "DENIED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gap_ukr_cabinet",
+      "url": "https://www.kmu.gov.ua/api/rss",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_ago_28",
+      "url": "https://www.jornaldeangola.ao/feed/",
+      "reason": "MALFORMED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_atg_supplement",
+      "url": "https://antiguanewsroom.com/feed/",
+      "reason": "DENIED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_blr_13",
+      "url": "https://charter97.org/en/news/rss/",
+      "reason": "DENIED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_brn_supplement",
+      "url": "https://borneobulletin.com.bn/feed/",
+      "reason": "DENIED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_btn_supplement",
+      "url": "https://kuenselonline.com/feed/",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_civ_27",
+      "url": "https://www.fratmat.info/rss",
+      "reason": "MALFORMED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_cmr_supplement",
+      "url": "https://www.cameroon-tribune.cm/feed/",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_cpv_supplement",
+      "url": "https://expressodasilhas.cv/feed/",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_eri_supplement",
+      "url": "https://shabait.com/feed/",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 44463071714
+    },
+    {
+      "id": "private_gaplane_gmb_34",
+      "url": "https://standard.gm/feed/",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_gnq_supplement",
+      "url": "https://ahoraeg.com/feed/",
+      "reason": "MALFORMED",
+      "evidence_run_id": 44463071714
+    },
+    {
+      "id": "private_gaplane_hnd_supplement",
+      "url": "https://www.laprensa.hn/rss",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_irq_supplement",
+      "url": "https://shafaq.com/en/rss",
+      "reason": "MALFORMED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_kwt_21",
+      "url": "https://timeskuwait.com/feed/",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 44463071714
     },
     {
       "id": "private_gaplane_lby_supplement",
@@ -148,6 +256,66 @@
       "evidence_run_id": null
     },
     {
+      "id": "private_gaplane_svk_44",
+      "url": "https://spravy.pravda.sk/rss/xml/",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_syc_supplement",
+      "url": "https://www.nation.sc/rss",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_tgo_37",
+      "url": "https://www.republiquetogolaise.com/rss/",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_tjk_supplement",
+      "url": "https://asiaplustj.info/en/rss",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_tkm_supplement",
+      "url": "https://turkmenportal.com/en/rss",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_tto_supplement",
+      "url": "https://newsday.co.tt/feed/",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_vut_supplement",
+      "url": "https://www.dailypost.vu/site/rss/",
+      "reason": "MALFORMED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_gaplane_wsm_supplement",
+      "url": "https://www.samoaobserver.ws/rss",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_local_candidate_id_antara",
+      "url": "https://www.antaranews.com/en/rss/news",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_local_candidate_zw_newsday",
+      "url": "https://www.newsday.co.zw/feed/",
+      "reason": "DENIED",
+      "evidence_run_id": 42419005003
+    },
+    {
       "id": "private_mesh_972_magazine",
       "url": "https://www.972mag.com/feed/",
       "reason": "PREVIOUSLY_RETIRED",
@@ -172,10 +340,52 @@
       "evidence_run_id": null
     },
     {
+      "id": "private_mesh_infobae_americas",
+      "url": "https://www.infobae.com/arc/outboundfeeds/rss/",
+      "reason": "MALFORMED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_mesh_nos_nieuws",
+      "url": "https://feeds.nos.nl/nosnieuwsalgemeen",
+      "reason": "MALFORMED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_mesh_pbs_newshour",
+      "url": "https://www.pbs.org/newshour/feeds/rss/headlines",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
       "id": "private_mesh_telex",
       "url": "https://telex.hu/rss",
       "reason": "PREVIOUSLY_RETIRED",
       "evidence_run_id": null
+    },
+    {
+      "id": "private_mesh_the_reporter_ethiopia",
+      "url": "https://www.thereporterethiopia.com/feed/",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 44463071714
+    },
+    {
+      "id": "private_mineral_aus_industry_news",
+      "url": null,
+      "reason": "PREVIOUSLY_RETIRED",
+      "evidence_run_id": null
+    },
+    {
+      "id": "private_mineral_zaf_dmpr_media",
+      "url": "https://www.dmpr.gov.za/Media-Centre/News/ctl/rss/mid/2215",
+      "reason": "MALFORMED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_mining_technology",
+      "url": "https://www.mining-technology.com/news/feed/",
+      "reason": "DENIED",
+      "evidence_run_id": 42419005003
     },
     {
       "id": "private_official_ind_pib_press_reg1",
@@ -220,6 +430,24 @@
       "evidence_run_id": null
     },
     {
+      "id": "private_priority_aus_ga_news",
+      "url": "https://www.ga.gov.au/news-events/news/rss",
+      "reason": "PREVIOUSLY_RETIRED",
+      "evidence_run_id": null
+    },
+    {
+      "id": "private_priority_gdacs_24h",
+      "url": "https://www.gdacs.org/xml/rss_24h.xml",
+      "reason": "MALFORMED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_priority_iea_news",
+      "url": "https://www.iea.org/news/rss",
+      "reason": "PREVIOUSLY_RETIRED",
+      "evidence_run_id": null
+    },
+    {
       "id": "private_repo8_can_boc_release",
       "url": "https://www.bankofcanada.ca/feeds/media-releases/",
       "reason": "PREVIOUSLY_RETIRED",
@@ -250,6 +478,12 @@
       "evidence_run_id": null
     },
     {
+      "id": "private_repo_0c6af81c318e74500bda",
+      "url": "https://www.rp.pl/rss_main",
+      "reason": "DENIED",
+      "evidence_run_id": 44463071714
+    },
+    {
       "id": "private_repo_0d2728a58f6f8c835917",
       "url": "https://news.google.com/rss/search?q=(\"corporate+bond\"+OR+\"high+yield\"+OR+\"investment+grade\"+OR+\"credit+spread\")+when:3d&hl=en-US&gl=US&ceid=US:en",
       "reason": "PREVIOUSLY_RETIRED",
@@ -266,6 +500,12 @@
       "url": "https://www.timesofisrael.com/feed/",
       "reason": "PREVIOUSLY_RETIRED",
       "evidence_run_id": null
+    },
+    {
+      "id": "private_repo_143016f4f089bc2fb3ad",
+      "url": "https://pt.euronews.com/rss?format=xml",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
     },
     {
       "id": "private_repo_14de982a576a6695dc9b",
@@ -304,6 +544,12 @@
       "evidence_run_id": null
     },
     {
+      "id": "private_repo_3a717bddc9306b392bdb",
+      "url": "https://de.euronews.com/rss?format=xml",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
       "id": "private_repo_43dfda49275421da921b",
       "url": "https://news.google.com/rss/search?q=(\"bond+market\"+OR+\"treasury+yields\"+OR+\"bond+yields\"+OR+\"fixed+income\")+when:2d&hl=en-US&gl=US&ceid=US:en",
       "reason": "PREVIOUSLY_RETIRED",
@@ -316,16 +562,40 @@
       "evidence_run_id": null
     },
     {
+      "id": "private_repo_4fc76c8a74bf3b048b56",
+      "url": "https://ru.euronews.com/rss?format=xml",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_repo_50592643e816ec2f2867",
+      "url": "https://www.haaretz.com/srv/middle-east-news-rss",
+      "reason": "DENIED",
+      "evidence_run_id": 42419005003
+    },
+    {
       "id": "private_repo_542bbdb1197cf101dca6",
       "url": "https://news.google.com/rss/search?q=(\"China+tech+strategy\"+OR+\"Chinese+AI\"+OR+\"China+semiconductor\")+analysis+when:7d&hl=en-US&gl=US&ceid=US:en",
       "reason": "PREVIOUSLY_RETIRED",
       "evidence_run_id": null
     },
     {
+      "id": "private_repo_580d34e95fd121da2b3a",
+      "url": "https://tvn24.pl/swiat.xml",
+      "reason": "DENIED",
+      "evidence_run_id": 42419005003
+    },
+    {
       "id": "private_repo_6036bc3dab2910295e6d",
       "url": "https://news.google.com/rss/search?q=(PIF+OR+\"DP+World\"+OR+Mubadala+OR+ADNOC+OR+Masdar+OR+\"ACWA+Power\")+infrastructure+when:7d&hl=en-US&gl=US&ceid=US:en",
       "reason": "PREVIOUSLY_RETIRED",
       "evidence_run_id": null
+    },
+    {
+      "id": "private_repo_6089f0804e11b1f84ee1",
+      "url": "https://fr.euronews.com/rss?format=xml",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
     },
     {
       "id": "private_repo_612d078555600e2a6ec2",
@@ -352,10 +622,22 @@
       "evidence_run_id": null
     },
     {
+      "id": "private_repo_6aa8323245737bd59a6c",
+      "url": "https://www.brasilparalelo.com.br/noticias/feed.xml",
+      "reason": "DENIED",
+      "evidence_run_id": 42419005003
+    },
+    {
       "id": "private_repo_721cb94a49e3095c4db8",
       "url": "https://news.google.com/rss/search?q=(\"market+outlook\"+OR+\"stock+market+forecast\"+OR+\"bull+market\"+OR+\"bear+market\")+when:3d&hl=en-US&gl=US&ceid=US:en",
       "reason": "PREVIOUSLY_RETIRED",
       "evidence_run_id": null
+    },
+    {
+      "id": "private_repo_785b58e8749bd508f81a",
+      "url": "https://www.schneier.com/feed/",
+      "reason": "DENIED",
+      "evidence_run_id": 42419005003
     },
     {
       "id": "private_repo_792f8d4602eb8b5ccbda",
@@ -392,6 +674,18 @@
       "url": "https://news.google.com/rss/search?q=(tariff+OR+\"trade+war\"+OR+\"trade+deficit\"+OR+sanctions)+when:2d&hl=en-US&gl=US&ceid=US:en",
       "reason": "PREVIOUSLY_RETIRED",
       "evidence_run_id": null
+    },
+    {
+      "id": "private_repo_968c06a6ef758076c983",
+      "url": "https://www.militarytimes.com/feed/",
+      "reason": "MALFORMED",
+      "evidence_run_id": 42419005003
+    },
+    {
+      "id": "private_repo_b43996d173bd42476265",
+      "url": "https://es.euronews.com/rss?format=xml",
+      "reason": "UNAVAILABLE",
+      "evidence_run_id": 42419005003
     },
     {
       "id": "private_repo_b77e7e6da0ae1adbfe86",
@@ -476,324 +770,6 @@
       "url": "https://news.google.com/rss/search?q=(\"Asia+Pacific\"+tech+policy+OR+\"Lowy+Institute\"+technology)+when:14d&hl=en-US&gl=US&ceid=US:en",
       "reason": "PREVIOUSLY_RETIRED",
       "evidence_run_id": null
-    },
-    {
-      "id": "private_mesh_pbs_newshour",
-      "url": "https://www.pbs.org/newshour/feeds/rss/headlines",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_mesh_infobae_americas",
-      "url": "https://www.infobae.com/arc/outboundfeeds/rss/",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_mining_technology",
-      "url": "https://www.mining-technology.com/news/feed/",
-      "reason": "DENIED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_mesh_nos_nieuws",
-      "url": "https://feeds.nos.nl/nosnieuwsalgemeen",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_repo_6aa8323245737bd59a6c",
-      "url": "https://www.brasilparalelo.com.br/noticias/feed.xml",
-      "reason": "DENIED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_mesh_cna",
-      "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_mesh_lefaso_net",
-      "url": "https://lefaso.net/spip.php?page=backend",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_mesh_dawn",
-      "url": "https://www.dawn.com/feeds/home/",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_expansion_miningweekly_africa",
-      "url": "https://www.miningweekly.com/page/latest-news/feed",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_mesh_err_news",
-      "url": "https://news.err.ee/rss",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_expansion_za_dsti_news",
-      "url": "https://www.dsti.gov.za/rss.xml",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_expansion_ng_fmino_rss",
-      "url": "https://fmino.gov.ng/feed/",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_local_candidate_zw_newsday",
-      "url": "https://www.newsday.co.zw/feed/",
-      "reason": "DENIED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_repo_3a717bddc9306b392bdb",
-      "url": "https://de.euronews.com/rss?format=xml",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_repo_b43996d173bd42476265",
-      "url": "https://es.euronews.com/rss?format=xml",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_repo_6089f0804e11b1f84ee1",
-      "url": "https://fr.euronews.com/rss?format=xml",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_repo_50592643e816ec2f2867",
-      "url": "https://www.haaretz.com/srv/middle-east-news-rss",
-      "reason": "DENIED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_repo_143016f4f089bc2fb3ad",
-      "url": "https://pt.euronews.com/rss?format=xml",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_repo_4fc76c8a74bf3b048b56",
-      "url": "https://ru.euronews.com/rss?format=xml",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_repo_580d34e95fd121da2b3a",
-      "url": "https://tvn24.pl/swiat.xml",
-      "reason": "DENIED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_expansion_adb_asia_pacific",
-      "url": "https://www.adb.org/rss.xml",
-      "reason": "DENIED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_repo_968c06a6ef758076c983",
-      "url": "https://www.militarytimes.com/feed/",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_local_candidate_id_antara",
-      "url": "https://www.antaranews.com/en/rss/news",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gap_jor_ammon",
-      "url": "https://en.ammonnews.net/rss.php?id=2&type=news",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gap_sau_arabnews",
-      "url": "https://www.arabnews.com/rss.xml",
-      "reason": "DENIED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gap_ukr_cabinet",
-      "url": "https://www.kmu.gov.ua/api/rss",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_repo_785b58e8749bd508f81a",
-      "url": "https://www.schneier.com/feed/",
-      "reason": "DENIED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_priority_gdacs_24h",
-      "url": "https://www.gdacs.org/xml/rss_24h.xml",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_mineral_zaf_dmpr_media",
-      "url": "https://www.dmpr.gov.za/Media-Centre/News/ctl/rss/mid/2215",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_ago_28",
-      "url": "https://www.jornaldeangola.ao/feed/",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_atg_supplement",
-      "url": "https://antiguanewsroom.com/feed/",
-      "reason": "DENIED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_blr_13",
-      "url": "https://charter97.org/en/news/rss/",
-      "reason": "DENIED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_brn_supplement",
-      "url": "https://borneobulletin.com.bn/feed/",
-      "reason": "DENIED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_btn_supplement",
-      "url": "https://kuenselonline.com/feed/",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_civ_27",
-      "url": "https://www.fratmat.info/rss",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_cmr_supplement",
-      "url": "https://www.cameroon-tribune.cm/feed/",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_cpv_supplement",
-      "url": "https://expressodasilhas.cv/feed/",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_gmb_34",
-      "url": "https://standard.gm/feed/",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_hnd_supplement",
-      "url": "https://www.laprensa.hn/rss",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_irq_supplement",
-      "url": "https://shafaq.com/en/rss",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_svk_44",
-      "url": "https://spravy.pravda.sk/rss/xml/",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_syc_supplement",
-      "url": "https://www.nation.sc/rss",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_tgo_37",
-      "url": "https://www.republiquetogolaise.com/rss/",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_tjk_supplement",
-      "url": "https://asiaplustj.info/en/rss",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_tkm_supplement",
-      "url": "https://turkmenportal.com/en/rss",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_tto_supplement",
-      "url": "https://newsday.co.tt/feed/",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_vut_supplement",
-      "url": "https://www.dailypost.vu/site/rss/",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_wsm_supplement",
-      "url": "https://www.samoaobserver.ws/rss",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_gaplane_eri_supplement",
-      "url": "https://shabait.com/feed/",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 44463071714
-    },
-    {
-      "id": "private_gaplane_kwt_21",
-      "url": "https://timeskuwait.com/feed/",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 44463071714
-    },
-    {
-      "id": "private_mesh_the_reporter_ethiopia",
-      "url": "https://www.thereporterethiopia.com/feed/",
-      "reason": "UNAVAILABLE",
-      "evidence_run_id": 44463071714
-    },
-    {
-      "id": "private_gaplane_gnq_supplement",
-      "url": "https://ahoraeg.com/feed/",
-      "reason": "MALFORMED",
-      "evidence_run_id": 44463071714
-    },
-    {
-      "id": "private_repo_0c6af81c318e74500bda",
-      "url": "https://www.rp.pl/rss_main",
-      "reason": "DENIED",
-      "evidence_run_id": 44463071714
     }
   ],
   "replacements": [

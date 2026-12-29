@@ -17,10 +17,10 @@ test("all 225 catalogue pins remain auditable while retired endpoints never re-e
  assert.equal(new Set(registry.map(s=>s.id)).size,registry.length);
  assert.equal(summary.distinct_nonretired_direct_endpoints,
   registry.filter(s=>s.private_hot50_retired_reprobe!==true).length);
- assert.equal(summary.retired_source_ids.length,27);
+ assert.equal(summary.retired_source_ids.length,25);
  assert.equal(HOT50_RETIRED_REPROBES_PER_SLOT,0);
  assert.equal(summary.retired_reprobes_this_tick,0);
- assert.equal(summary.previously_retired_excluded,27);
+ assert.equal(summary.previously_retired_excluded,25);
  assert.equal(summary.retired_reprobe_full_cycle_nominal_minutes,null);
  assert.equal(summary.retired_reprobe_does_not_prove_recovery,true);
  assert.ok(registry.every(s=>["rss","atom","rdf","xml","json"].includes(s.type)&&
@@ -82,7 +82,7 @@ test("three consecutive 20m slots never re-probe any permanently removed endpoin
   assert.equal(registry.filter(x=>x.private_hot50_retired_reprobe===true).length,0);
   for(const id of summary.retired_reprobe_ids_this_tick)seen.add(id);
  }
- assert.equal(registered.length,27);
+ assert.equal(registered.length,25);
  assert.equal(seen.size,0);
 });
 test("direct-only cannot obtain article, verified transport, country attribution or commercial rights from registration",()=>{
