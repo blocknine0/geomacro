@@ -1716,6 +1716,349 @@
       "category": "MACRO_FX",
       "feed_url": "https://www.rbi.org.in/pressreleases_rss.xml",
       "format": "rss"
+    },
+    {
+      "source_id": "mmr_irrawaddy_geo",
+      "owner_country_iso3": "MMR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.irrawaddy.com/feed",
+      "format": "rss"
+    },
+    {
+      "source_id": "mmr_myanmar_now_geo",
+      "owner_country_iso3": "MMR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://myanmar-now.org/en/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "mmr_gnlm_macro",
+      "owner_country_iso3": "MMR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.gnlm.com.mm/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "mmr_gnlm_minerals",
+      "owner_country_iso3": "MMR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.gnlm.com.mm/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "mng_news_mn_geo",
+      "owner_country_iso3": "MNG",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://news.mn/en/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "mng_ikon_macro",
+      "owner_country_iso3": "MNG",
+      "category": "MACRO_FX",
+      "feed_url": "https://ikon.mn/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "mng_ikon_minerals",
+      "owner_country_iso3": "MNG",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://ikon.mn/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "che_swissinfo_en_geo",
+      "owner_country_iso3": "CHE",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://cdn.prod.swi-services.ch/rss/eng/rssxml/latest-news/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "che_nzz_recent_geo",
+      "owner_country_iso3": "CHE",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.nzz.ch/recent.rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "chl_df_cl_macro",
+      "owner_country_iso3": "CHL",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.df.cl/noticias/site/list/port/rss.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "per_andina_en_macro",
+      "owner_country_iso3": "PER",
+      "category": "MACRO_FX",
+      "feed_url": "https://andina.pe/ingles/rss.aspx",
+      "format": "rss"
+    },
+    {
+      "source_id": "are_thenational_biz_fx",
+      "owner_country_iso3": "ARE",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/?outputType=xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "are_thenational_biz_min",
+      "owner_country_iso3": "ARE",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/?outputType=xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "bel_vrt_en_macro",
+      "owner_country_iso3": "BEL",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.vrt.be/vrtnws/en.rss.articles.xml",
+      "format": "atom"
+    },
+    {
+      "source_id": "bel_vrt_en_minerals",
+      "owner_country_iso3": "BEL",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.vrt.be/vrtnws/en.rss.articles.xml",
+      "format": "atom"
+    },
+    {
+      "source_id": "bgd_prothomalo_en_macro",
+      "owner_country_iso3": "BGD",
+      "category": "MACRO_FX",
+      "feed_url": "https://en.prothomalo.com/feed",
+      "format": "rss"
+    },
+    {
+      "source_id": "bgd_prothomalo_en_min",
+      "owner_country_iso3": "BGD",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://en.prothomalo.com/feed",
+      "format": "rss"
+    },
+    {
+      "source_id": "bol_opinion_macro",
+      "owner_country_iso3": "BOL",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.opinion.com.bo/rss/",
+      "format": "rss"
+    },
+    {
+      "source_id": "bol_opinion_minerals",
+      "owner_country_iso3": "BOL",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.opinion.com.bo/rss/",
+      "format": "rss"
+    },
+    {
+      "source_id": "irq_iraqinews_macro",
+      "owner_country_iso3": "IRQ",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.iraqinews.com/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "irq_iraqinews_minerals",
+      "owner_country_iso3": "IRQ",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.iraqinews.com/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "mys_malaymail_money_fx",
+      "owner_country_iso3": "MYS",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.malaymail.com/feed/rss/money",
+      "format": "rss"
+    },
+    {
+      "source_id": "mys_fmt_biz_minerals",
+      "owner_country_iso3": "MYS",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.freemalaysiatoday.com/category/business/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "qat_gulftimes_biz_fx",
+      "owner_country_iso3": "QAT",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.gulf-times.com/rssFeed/2",
+      "format": "rss"
+    },
+    {
+      "source_id": "qat_dohanews_minerals",
+      "owner_country_iso3": "QAT",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://dohanews.co/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "rus_cbr_event_macro",
+      "owner_country_iso3": "RUS",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.cbr.ru/rss/eventrss",
+      "format": "rss"
+    },
+    {
+      "source_id": "rus_tass_en_minerals",
+      "owner_country_iso3": "RUS",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://tass.com/rss/v2.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "sau_saudigazette_macro",
+      "owner_country_iso3": "SAU",
+      "category": "MACRO_FX",
+      "feed_url": "https://saudigazette.com.sa/rssFeed/74",
+      "format": "rss"
+    },
+    {
+      "source_id": "sau_aawsat_en_minerals",
+      "owner_country_iso3": "SAU",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://english.aawsat.com/feed",
+      "format": "rss"
+    },
+    {
+      "source_id": "tha_bangkokpost_biz_fx",
+      "owner_country_iso3": "THA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.bangkokpost.com/rss/data/business.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "tha_bangkokpost_biz_min",
+      "owner_country_iso3": "THA",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.bangkokpost.com/rss/data/business.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "ukr_ukrinform_macro",
+      "owner_country_iso3": "UKR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.ukrinform.net/rss/block-lastnews",
+      "format": "rss"
+    },
+    {
+      "source_id": "ukr_ukrinform_minerals",
+      "owner_country_iso3": "UKR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.ukrinform.net/rss/block-lastnews",
+      "format": "rss"
+    },
+    {
+      "source_id": "zmb_lusakatimes_macro",
+      "owner_country_iso3": "ZMB",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.lusakatimes.com/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "zmb_zambianobs_minerals",
+      "owner_country_iso3": "ZMB",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://zambianobserver.com/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_bbc_world_geo",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_bbc_biz_macro",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "qat_aljazeera_all_geo",
+      "owner_country_iso3": "QAT",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_guardian_world_geo",
+      "owner_country_iso3": "GBR",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.theguardian.com/world/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "gbr_guardian_biz_macro",
+      "owner_country_iso3": "GBR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.theguardian.com/business/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "deu_dw_world_geo",
+      "owner_country_iso3": "DEU",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://rss.dw.com/xml/rss-en-world",
+      "format": "rss"
+    },
+    {
+      "source_id": "deu_dw_biz_macro",
+      "owner_country_iso3": "DEU",
+      "category": "MACRO_FX",
+      "feed_url": "https://rss.dw.com/xml/rss-en-bus",
+      "format": "rss"
+    },
+    {
+      "source_id": "fra_france24_en_geo",
+      "owner_country_iso3": "FRA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://www.france24.com/en/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_cnbc_top_macro",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_cnbc_econ_macro",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_nyt_world_geo",
+      "owner_country_iso3": "USA",
+      "category": "GEOPOLITICS",
+      "feed_url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_nyt_econ_macro",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml",
+      "format": "rss"
+    },
+    {
+      "source_id": "hkg_scmp_biz_macro",
+      "owner_country_iso3": "HKG",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.scmp.com/rss/92/feed",
+      "format": "rss"
+    },
+    {
+      "source_id": "usa_zerohedge_macro",
+      "owner_country_iso3": "USA",
+      "category": "MACRO_FX",
+      "feed_url": "https://feeds.feedburner.com/zerohedge/feed",
+      "format": "rss"
     }
   ]
 }
