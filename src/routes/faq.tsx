@@ -13,7 +13,7 @@ const FAQS = [
   },
   {
     q: "What risks does it check?",
-    a: "It tracks four core areas across 110+ countries: Geopolitics (sanctions, conflict, policy shifts), Macro/FX (currency stress, inflation, capital controls), Maritime Chokepoints (Suez, Panama, Strait of Hormuz disruptions), and Critical Minerals / FEOC compliance.",
+    a: "It tracks four core areas across 100+ countries: Geopolitics (sanctions, conflict, policy shifts), Macro/FX (currency stress, inflation, capital controls), Maritime Chokepoints (Suez, Panama, Strait of Hormuz disruptions), and Critical Minerals / FEOC compliance.",
   },
   {
     q: "How do different teams and systems connect to GeoMacro?",

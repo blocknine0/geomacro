@@ -74,7 +74,7 @@ const TEAM_WORKFLOWS = [
 const DOMAIN_SPECS = [
   {
     domain: "Geopolitics",
-    coverage: "110+ countries & bilateral corridors",
+    coverage: "100+ countries & bilateral corridors",
     outputs: [
       "OFAC sanctions, BIS export-control tiers, and Federal Register notices",
       "FATF AML status and US State Dept Level 1 to 4 advisories",
@@ -168,7 +168,7 @@ const TRUST_CONTROLS = [
 ] as const;
 
 const SNAPSHOT_STATS = [
-  { label: "Coverage", value: "110+ countries" },
+  { label: "Coverage", value: "100+ countries" },
   { label: "Domains", value: "3 unified schemas" },
   { label: "MCP Tools", value: "15 live tools" },
   { label: "Settlement", value: "PayPal USD & 5 EVM chains" },
