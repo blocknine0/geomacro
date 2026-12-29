@@ -5,7 +5,7 @@ on:
     types: [closed]
   workflow_dispatch:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "41 * * * *"
 
 permissions:
   contents: read

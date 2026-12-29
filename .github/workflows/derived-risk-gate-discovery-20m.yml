@@ -2,7 +2,7 @@ name: Derived Risk Gate Discovery 20m
 
 on:
   schedule:
-    - cron: "*/20 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]

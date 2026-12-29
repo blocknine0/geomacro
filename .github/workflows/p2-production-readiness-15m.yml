@@ -2,7 +2,7 @@ name: P2 Production Readiness 15m
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "11 * * * *"
   push:
     branches: [main]
     paths:
