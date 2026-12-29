@@ -2,8 +2,27 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-29T16:20:00.113Z",
+  "updated_at": "2026-12-29T16:46:58.186Z",
   "signals": [
+    {
+      "id": "geopolitics-b0ad09af",
+      "category": "geopolitics",
+      "title": "Geomacro finds United Kingdom issued a statement concerning The United Kingdom is concerned by developments in Cuba · United Kingdom",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning The United Kingdom is concerned by developments in Cuba. Country or region mentioned: United Kingdom.",
+      "geography": "United Kingdom",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-29T16:25:42.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Contains public sector information licensed under the Open Government Licence v3.0."
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-7c12330b",
       "category": "geopolitics",
