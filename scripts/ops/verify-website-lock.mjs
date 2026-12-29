@@ -269,6 +269,7 @@ const approvedPricing = [
     config.approved_wallet_disconnect_and_quality_20261228,
     config.approved_stop_arc_testnet_rpc_20261228,
   config.approved_ecosystem_4section_parity_20261229,
+  config.approved_docs_onetime_credit_packs_20261229,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
