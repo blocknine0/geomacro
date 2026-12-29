@@ -2461,7 +2461,7 @@
     ]
   },
   "approved_x402_manifest_accepts_100plus_20261229": {
-    "approved_source_commit": "72b59f080",
+    "approved_source_commit": "72b59f0807c1dc82bf1642a0ba61b9086fa5fa1d",
     "exact_blob_lock": true,
     "approved_paths": [
       "public/.well-known/x402",
