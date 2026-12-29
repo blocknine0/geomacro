@@ -1,7 +1,7 @@
 {
   "ok": true,
   "schema": "geomacro.public-daily-official-finds.v1",
-  "generated_at": "2026-12-29T00:47:53.655Z",
+  "generated_at": "2026-12-29T02:20:11.881Z",
   "selection_window_days": 30,
   "source_window": "archived_original_release",
   "official_only": true,
@@ -11,6 +11,25 @@
   "source_urls_returned": false,
   "mandatory_source_credits_preserved": true,
   "signals": [
+    {
+      "id": "geopolitics-79f9f83a",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council: adopted Presidential Statement Addressing Drug Trafficking Threat to Peace, Security in Africa · Africa",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "Security Council adopted Presidential Statement Addressing Drug Trafficking Threat to Peace, Security in Africa. Country or region mentioned: Africa.",
+      "geography": "Africa",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-29T00:05:44.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
     {
       "id": "geopolitics-7b518275",
       "category": "geopolitics",
@@ -304,25 +323,6 @@
       "observed_release_count": 1,
       "sources_credited": [
         "Statistics Canada"
-      ],
-      "status": "official_release_observed_unscored",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-2ec1e82a",
-      "category": "geopolitics",
-      "title": "Geomacro finds United Kingdom issued a statement concerning The challenge before us is not simply to recognise young people's contribution to peace, but to support it · United Kingdom",
-      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
-      "what_changed": "United Kingdom issued a statement at the UN Security Council concerning The challenge before us is not simply to recognise young people's contribution to peace, but to support it. Country or region mentioned: United Kingdom.",
-      "geography": "United Kingdom",
-      "development_type": "security",
-      "topic": "security and diplomacy",
-      "published_at": "2026-12-15T21:18:27.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [
-        "Contains public sector information licensed under the Open Government Licence v3.0."
       ],
       "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,

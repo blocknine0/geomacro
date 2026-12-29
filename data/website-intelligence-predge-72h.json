@@ -1,7 +1,7 @@
 {
   "schema": "geomacro.website-intelligence-three-category-72h.v1",
   "ok": true,
-  "checked_at": "2026-12-29T00:47:53.655Z",
+  "checked_at": "2026-12-29T02:20:11.881Z",
   "source": "GEOMACRO_PUBLIC_WEBSITE_INTELLIGENCE_ARCHIVE",
   "categories": [
     "geopolitics",
@@ -18,7 +18,7 @@
     "macro": 114,
     "rare_earth": 47
   },
-  "source_native_ids_sha256": "f34ed339b7f61c897662ad6a16b98452ba103466bd203f963a933a673ce8a37c",
+  "source_native_ids_sha256": "d28305fa9ba9cce69020fc74f7a76435c2527fe88da3906d62c17d0ac8073088",
   "free_website_only": true,
   "attributed_research_only": true,
   "scored": false,
@@ -110,6 +110,25 @@
       "observed_release_count": 1,
       "sources_credited": [],
       "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-79f9f83a",
+      "category": "geopolitics",
+      "title": "Geomacro finds Security Council: adopted Presidential Statement Addressing Drug Trafficking Threat to Peace, Security in Africa · Africa",
+      "why_it_matters": "Security and diplomatic developments may change country or corridor operating assumptions; this release alone does not establish a change in conflict risk.",
+      "what_changed": "Security Council adopted Presidential Statement Addressing Drug Trafficking Threat to Peace, Security in Africa. Country or region mentioned: Africa.",
+      "geography": "Africa",
+      "development_type": "security",
+      "topic": "security and diplomacy",
+      "published_at": "2026-12-29T00:05:44.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "United Nations"
+      ],
+      "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
     },
@@ -12599,27 +12618,6 @@
       "event_action": "Reported Exposure to Supply Constraints",
       "development_type": "unverified OSINT feed observation",
       "published_at": "2026-12-27T01:04:00.000Z",
-      "date_precision": "exact",
-      "observed_release_count": 1,
-      "sources_credited": [],
-      "status": "osint_feed_observed_unverified",
-      "same_event_corrob_verified": false,
-      "severity": null
-    },
-    {
-      "id": "geopolitics-4ae74812",
-      "category": "geopolitics",
-      "title": "GeoMacro Geopolitics Brief · Geopolitical Security — Israel (ISR)",
-      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported update by public authorities and security actors, affecting geopolitical security in Israel; direction is uncertain (a watchpoint with direction not yet established).",
-      "why_it_matters": "WHY IT MATTERS — Risk: uncertain geopolitical security pressure in Israel → Downstream effect: routing, transit continuity and insurance costs may shift → Price impact channel: regional freight and war-risk insurance rates. Action Posture: REQUIRE_APPROVAL.",
-      "topic": "geopolitical security",
-      "geography": "Israel",
-      "country_iso3": "ISR",
-      "corridor": null,
-      "event_direction": "uncertain",
-      "event_action": "Reported Update",
-      "development_type": "unverified OSINT feed observation",
-      "published_at": "2026-12-27T00:58:50.000Z",
       "date_precision": "exact",
       "observed_release_count": 1,
       "sources_credited": [],
