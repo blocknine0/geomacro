@@ -2,7 +2,7 @@
 
 ## Status
 
-Risk Gate is **live in production** at `https://geomacro.live` with 5-chain x402 v2 machine payments, metered API credit packs (`gmk_live`), and a 13-tool MCP server (`geomacro-risk-gate-mcp`).
+Risk Gate is **live in production** at `https://geomacro.live` with 5-chain x402 v2 machine payments, metered API credit packs (`gmk_live`), and a 15-tool MCP server (`geomacro-risk-gate-mcp`).
 
 The current repository implements the commercial backend foundation for country and directional corridor pre-flight risk evaluation, including:
 

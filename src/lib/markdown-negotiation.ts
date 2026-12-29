@@ -235,7 +235,7 @@ export const GEOMACRO_SKILL_MD = [
   "## Endpoints",
   "- Base / Polygon / Arc (USDC): `GET https://geomacro.live/api/v1/payments/usdc-risk-gate`",
   "- X Layer (USDt0 / USDC): `GET https://geomacro.live/api/v1/payments/xlayer-risk-gate`",
-  "- MCP Server (13 tools): `https://geomacro.live/api/mcp`",
+  "- MCP Server (15 tools): `https://geomacro.live/api/mcp`",
   "- OpenAPI Spec: `https://geomacro.live/openapi-x402.json`",
   "",
   "## Pricing",
