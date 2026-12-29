@@ -13,7 +13,7 @@ const OUT="artifacts/source-rights/current-source-terms-audit.json";
 const ALLOWED_HOSTS=new Set([
  "datacatalog.worldbank.org","www.worldbank.org","www.unhcr.org","gdeltproject.org",
  "ucdp.uu.se","www.usgs.gov","www.gdeltproject.org","ec.europa.eu",
- "reliefweb.int","api.reliefweb.int","www.reliefweb.int"
+ "reliefweb.int","api.reliefweb.int","www.reliefweb.int","www.ecb.europa.eu"
 ]);
 const sha=b=>createHash("sha256").update(b).digest("hex");
 const invalid=()=>{throw Error("SOURCE_RIGHTS_TERMS_AUDIT_INVALID")};
