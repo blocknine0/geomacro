@@ -46,12 +46,6 @@
       "evidence_run_id": null
     },
     {
-      "id": "private_expansion_kr_msit_press",
-      "url": "https://www.msit.go.kr/user/rss/rss.do?bbsSeqNo=94",
-      "reason": "PREVIOUSLY_RETIRED",
-      "evidence_run_id": null
-    },
-    {
       "id": "private_expansion_lka_cbsl_monthly_indicators",
       "url": "https://www.cbsl.gov.lk/en/statistics/economic-indicators/meirss",
       "reason": "PREVIOUSLY_RETIRED",
@@ -508,33 +502,9 @@
       "evidence_run_id": 42419005003
     },
     {
-      "id": "private_mesh_cna",
-      "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_mesh_lefaso_net",
-      "url": "https://lefaso.net/spip.php?page=backend",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_mesh_dawn",
-      "url": "https://www.dawn.com/feeds/home/",
-      "reason": "MALFORMED",
-      "evidence_run_id": 42419005003
-    },
-    {
       "id": "private_expansion_miningweekly_africa",
       "url": "https://www.miningweekly.com/page/latest-news/feed",
       "reason": "UNAVAILABLE",
-      "evidence_run_id": 42419005003
-    },
-    {
-      "id": "private_mesh_err_news",
-      "url": "https://news.err.ee/rss",
-      "reason": "MALFORMED",
       "evidence_run_id": 42419005003
     },
     {

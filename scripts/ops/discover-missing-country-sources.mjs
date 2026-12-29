@@ -61,7 +61,7 @@ async function probeJsonSource(source,{fetchImpl=fetch,now=new Date()}={}){
    status:"UNSUPPORTED_FORMAT",failure_reason:"BODY_MISSING"};
   const chunks=[];let size=0;
   try{while(true){const {done,value}=await reader.read();if(done)break;
-   size+=value.byteLength;if(size>192*1024)throw Error("SIZE_LIMIT");chunks.push(value);}}
+   size+=value.byteLength;if(size>1024*1024)throw Error("SIZE_LIMIT");chunks.push(value);}}
   finally{await reader.cancel().catch(()=>{});}
   const bytes=new Uint8Array(size);let offset=0;
   for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
