@@ -162,7 +162,7 @@ function DocsIndexPage() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
-                Monthly packs
+                One-time credit packs
               </p>
               <h2 id="docs-packs-title" className="mt-2 text-2xl font-semibold tracking-tight">
                 Recharge when it suits your team
