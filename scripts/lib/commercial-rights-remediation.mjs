@@ -29,6 +29,7 @@ export const SOURCE_DOMAIN_HINTS=frozen({
  eurostat_government_finance:["macro"],
  usgs_earthquake_hazards:["geopolitics"],
  reliefweb:["geopolitics","macro","rare_earth"],
+ ecb_fx:["macro"],
 });
 const ONLY_USGS_PRODUCED=new Set(["usgs_mcs","usgs_earthquake_hazards"]);
 const isAttribution=license=>/CC\s*BY|with citation|acknowledg|attribution|with credit/i.test(license??"");
