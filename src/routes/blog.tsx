@@ -83,7 +83,7 @@ function shareOnXUrl(card: FindCard): string {
   const text =
     `[${domainLabel} Signal] ${title}\n\n` +
     `${summary}.\n\n` +
-    `Skip $20k/yr terminals. Signed Risk Gate verdicts: $0.05/call or $15 one-time (110+ countries).\n` +
+    `Skip $20k/yr terminals. Signed Risk Gate verdicts: $0.05/call or $15 one-time (100+ countries).\n` +
     `Proof (${card.id}):`;
   return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(URL)}`;
 }
@@ -91,7 +91,7 @@ function shareOnXUrl(card: FindCard): string {
 function shareDailySummaryOnXUrl(): string {
   const text =
     `Live GeoMacro Risk Gate Proof (${new Date().toISOString().slice(0, 10)})\n\n` +
-    `Real-time Geopolitics, Macro/FX & Critical Minerals verdicts across 110+ countries.\n\n` +
+    `Real-time Geopolitics, Macro/FX & Critical Minerals verdicts across 100+ countries.\n\n` +
     `Skip $20k/yr terminals: $0.05/call (x402) or $15 one-time pack (1,800 credits):`;
   return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(URL)}`;
 }
@@ -267,7 +267,7 @@ function BlogPage() {
               Built for small teams that cannot justify $20,000/yr terminal fees
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Get automated geopolitical, macro/FX, and critical-minerals verdicts across 110+ countries. Start with a $15 one-time pack (1,800 credits, PayPal USD or USDC) or pay $0.05 per call via x402.
+              Get automated geopolitical, macro/FX, and critical-minerals verdicts across 100+ countries. Start with a $15 one-time pack (1,800 credits, PayPal USD or USDC) or pay $0.05 per call via x402.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

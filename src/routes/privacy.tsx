@@ -33,7 +33,7 @@ function PrivacyPage() {
       items={[
         {
           title: "1. Data We Process",
-          text: "For account and Monthly Credit Pack purchases, we store your email address, API key hash, credit balance, and order references. For keyless x402 calls, we log only payment transaction hashes, network identifiers, payer wallet addresses, and request timestamps.",
+          text: "For account and One-time Credit Pack purchases, we store your email address, API key hash, credit balance, and order references. For keyless x402 calls, we log only payment transaction hashes, network identifiers, payer wallet addresses, and request timestamps.",
         },
         {
           title: "2. Payment Security",

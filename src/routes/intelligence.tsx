@@ -260,7 +260,7 @@ function IntelligencePage() {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground">Coverage</span>
-              <span className="font-mono text-foreground">110+ Countries</span>
+              <span className="font-mono text-foreground">100+ Countries</span>
             </div>
           </div>
           <p className="mt-4 text-[11px] leading-5 text-muted-foreground">

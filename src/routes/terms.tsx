@@ -33,7 +33,7 @@ function TermsPage() {
       items={[
         {
           title: "1. Service & Advisory Scope",
-          text: "Geomacro provides machine-readable Pre-Execution Risk Gate verdicts and derived risk telemetry across 110+ countries (Geopolitics, Macro / FX, Critical Minerals). All outputs are strictly advisory (execution_authorized: false) and do not constitute financial, investment, or legal advice.",
+          text: "Geomacro provides machine-readable Pre-Execution Risk Gate verdicts and derived risk telemetry across 100+ countries (Geopolitics, Macro / FX, Critical Minerals). All outputs are strictly advisory (execution_authorized: false) and do not constitute financial, investment, or legal advice.",
         },
         {
           title: "2. Pricing, Credits & Checkout",

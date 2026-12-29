@@ -6,7 +6,7 @@ import {
 
 const CATEGORY_PROFILE: RiskGateCategoryProfile = {
   resourceUrl: "https://geomacro.live/api/v1/payments/risk-gate/macro-fx",
-  description: "GeoMacro Ed25519-signed Macro, FX & Payment Corridor Risk Gate: currency volatility, capital controls, inflation, central bank rate shocks, and cross-border settlement and treasury risk across 195 countries. Pay-per-call USDC ($0.05/$0.15/$0.25), no account. Decision support only.",
+  description: "GeoMacro Ed25519-signed Macro, FX & Payment Corridor Risk Gate: currency volatility, capital controls, inflation, central bank rate shocks, and cross-border settlement and treasury risk across 100+ countries. Pay-per-call USDC ($0.05/$0.15/$0.25), no account. Decision support only.",
   defaultCategory: "MACRO",
 };
 

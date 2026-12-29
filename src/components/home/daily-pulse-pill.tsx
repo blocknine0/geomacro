@@ -83,7 +83,7 @@ export function DailyPulsePill() {
         <span className={`relative inline-flex h-2 w-2 rounded-full ${styles.dot}`} />
       </span>
       {pulse === null ? (
-        <span>LIVE 24H RISK PULSE · 110+ COUNTRIES</span>
+        <span>LIVE 24H RISK PULSE · 100+ COUNTRIES</span>
       ) : view.status === "UNAVAILABLE" ? (
         <span>LIVE 24H RISK PULSE · OPEN GATE</span>
       ) : (

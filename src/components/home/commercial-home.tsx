@@ -44,7 +44,7 @@ const ACCESS_PATHS = [
     step: "01",
     title: "Free Web Check",
     price: "$0",
-    detail: "3 live checks per day across 110+ countries. No card or wallet required.",
+    detail: "3 live checks per day across 100+ countries. No card or wallet required.",
     cta: "Try Risk Gate",
     to: "/risk-gate",
     icon: ShieldCheck,
@@ -94,7 +94,7 @@ export function CommercialHome() {
               <span className="text-primary">wreck your trade or payout.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
-              Call one API or MCP endpoint before executing. Get a single Ed25519-signed advisory verdict (<code className="font-mono text-sm text-foreground">CONTINUE</code>, <code className="font-mono text-sm text-foreground">REDUCE_LIMIT</code>, <code className="font-mono text-sm text-foreground">REQUIRE_APPROVAL</code>, or <code className="font-mono text-sm text-foreground">PAUSE</code>) across 110+ countries.
+              Call one API or MCP endpoint before executing. Get a single Ed25519-signed advisory verdict (<code className="font-mono text-sm text-foreground">CONTINUE</code>, <code className="font-mono text-sm text-foreground">REDUCE_LIMIT</code>, <code className="font-mono text-sm text-foreground">REQUIRE_APPROVAL</code>, or <code className="font-mono text-sm text-foreground">PAUSE</code>) across 100+ countries.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Button asChild size="lg">
