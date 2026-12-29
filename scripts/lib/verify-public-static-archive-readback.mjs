@@ -82,11 +82,11 @@ export function verifyPublicStaticArchiveReadback({
 export async function verifyConvergedPublicStaticArchiveReadback({
   read,expectedIndex,expectedLatest,expectedCoverage,
   now=()=>Date.now(),sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),
-  attempts=5,delayMs=1200
+  attempts=10,delayMs=2000
 }={}){
   if(typeof read!=="function"||typeof now!=="function"||
      typeof sleep!=="function"||!Number.isSafeInteger(attempts)||
-     attempts<1||attempts>5||!Number.isSafeInteger(delayMs)||
+     attempts<1||attempts>12||!Number.isSafeInteger(delayMs)||
      delayMs<0||delayMs>2500)fail("COHORT_RETRY_CONFIG_INVALID");
   let last=null;
   for(let i=0;i<attempts;i++){
