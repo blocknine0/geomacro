@@ -75,7 +75,7 @@ describe("#1827 unified production and Federico launch guard", () => {
   it("keeps periodic and on-close fail-closed reopening for only #1827", () => {
     expect(workflow).toContain("types: [closed]");
     expect(workflow).toContain("workflow_dispatch:");
-    expect(workflow).toContain('cron: "*/15 * * * *"');
+    expect(workflow).toContain('cron: "41 * * * *"');
     expect(workflow).toContain("issues: write");
     expect(runner).toContain("evaluateIssue1414Acceptance(issue?.body ??");
     expect(runner).toContain('JSON.stringify({ state: "open" })');
