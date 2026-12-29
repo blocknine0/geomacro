@@ -31,5 +31,5 @@ See `check-corridor-risk.mjs` for the complete zero-dependency helper:
 - **OpenSSF Scorecard:** 7.4/10 (10/10 Vulnerabilities, SAST, Fuzzing, Dangerous-Workflow)
 - **CSA STAR Level 1:** CAIQ v4.1.0 Listed (Dec 14, 2026)
 - **NVIDIA SkillSpector v2.14.0:** `risk_score: 0/100` across 3 Official MCP Registry entries
-- **MCP Package:** `geomacro-risk-gate-mcp` (13 tools)
+- **MCP Package:** `geomacro-risk-gate-mcp` (15 tools)
 - **Discovery Manifests:** `/.well-known/agent.json`, `/.well-known/x402.json`, `/openapi-x402.json`, `/llms.txt`

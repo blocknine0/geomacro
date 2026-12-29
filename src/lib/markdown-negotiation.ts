@@ -203,7 +203,7 @@ export const AUTH_MD_CONTENT = [
   "",
   "- OpenAPI Spec: `https://geomacro.live/openapi-x402.json`",
   "- x402 Discovery: `https://geomacro.live/.well-known/x402`",
-  "- MCP Server (`13` tools): `https://geomacro.live/api/mcp` and `https://geomacro.live/.well-known/mcp/server-card.json`",
+  "- MCP Server (`15` tools): `https://geomacro.live/api/mcp` and `https://geomacro.live/.well-known/mcp/server-card.json`",
   "- ERC-8004 Agent Registration: `https://geomacro.live/.well-known/agent-registration.json`",
   "",
 ].join("\n");

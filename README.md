@@ -33,7 +33,7 @@ flowchart LR
 
 ## 10-Second Developer Quickstart
 
-### 1. Connect via Streamable HTTP MCP (13 Tools, Free Discovery)
+### 1. Connect via Streamable HTTP MCP (15 Tools, Free Discovery)
 Compatible with **Claude, Cursor, VS Code, and Cline**:
 
 ```json
