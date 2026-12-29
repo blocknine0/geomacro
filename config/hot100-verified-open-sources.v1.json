@@ -2465,6 +2465,34 @@
       "category": "GEOPOLITICS",
       "feed_url": "https://it.euronews.com/rss?format=xml",
       "format": "rss"
+    },
+    {
+      "source_id": "jor_jordannews_macro",
+      "owner_country_iso3": "JOR",
+      "category": "MACRO_FX",
+      "feed_url": "https://www.jordannews.jo/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "jor_jordannews_minerals",
+      "owner_country_iso3": "JOR",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://www.jordannews.jo/rss",
+      "format": "rss"
+    },
+    {
+      "source_id": "pry_marketdata_macro",
+      "owner_country_iso3": "PRY",
+      "category": "MACRO_FX",
+      "feed_url": "https://marketdata.com.py/feed/",
+      "format": "rss"
+    },
+    {
+      "source_id": "pry_independiente_minerals",
+      "owner_country_iso3": "PRY",
+      "category": "CRITICAL_MINERALS",
+      "feed_url": "https://independiente.com.py/feed/",
+      "format": "rss"
     }
   ]
 }
