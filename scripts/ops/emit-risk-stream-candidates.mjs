@@ -68,7 +68,7 @@ export async function emitRiskStreamCandidates({originals,sourceRegistry,now=Dat
  expectedControlPlaneSourceSha=process.env.GEOMACRO_EXPECTED_CONTROL_PLANE_SOURCE_SHA,
  factsPublicB64=process.env.RISK_STREAM_MACHINE_FACTS_SPKI_B64,
  rightsPublicB64=process.env.RISK_STREAM_MACHINE_RIGHTS_SPKI_B64,
- fetchImpl=fetch,sleepImpl=wait,rightsManifest,preDedupe=false}={}){
+ fetchImpl=fetch,sleepImpl=wait,rightsManifest,preDedupe=false,maxEnqueue=0}={}){
  // An excluded item must not poison an otherwise eligible batch, and must
  // never reach either attester or D1. Only item-license exclusions are
  // skippable here; structural, registry, event-identity, and clock failures
@@ -189,9 +189,15 @@ export async function emitRiskStreamCandidates({originals,sourceRegistry,now=Dat
    pendingCandidates=nextCandidates;
    observationIds=nextIds;
   }
+  let deferredByCap=0;
+  if(Number.isSafeInteger(maxEnqueue)&&maxEnqueue>0&&pendingCandidates.length>maxEnqueue){
+   deferredByCap=pendingCandidates.length-maxEnqueue;
+   pendingCandidates=pendingCandidates.slice(0,maxEnqueue);
+   observationIds=observationIds.slice(0,maxEnqueue);
+  }
   console.log(JSON.stringify({schema:"geomacro.risk-stream-pre-dedupe.v1",
    total_candidates:candidates.length,already_present:alreadyPresent,
-   to_enqueue:pendingCandidates.length}));
+   to_enqueue:pendingCandidates.length,deferred_by_cap:deferredByCap}));
  }
  if(pendingCandidates.length===0){
   return {status:"POSTED",paired_events:pairing.pairs.length,

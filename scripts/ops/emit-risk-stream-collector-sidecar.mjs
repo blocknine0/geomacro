@@ -31,7 +31,8 @@ if(!input||!existsSync(input)){
   controlPlaneToken:((!process.env.CONTROL_PLANE_TOKEN||process.env.CONTROL_PLANE_TOKEN===process.env.ROOT_LEDGER_TOKEN)&&process.env.ROOT_LEDGER_TOKEN)?createHmac("sha256",process.env.ROOT_LEDGER_TOKEN).update("geomacro-control-plane-v1").digest("hex"):process.env.CONTROL_PLANE_TOKEN,
   factsPublicB64:process.env.RISK_STREAM_MACHINE_FACTS_SPKI_B64,
   rightsPublicB64:process.env.RISK_STREAM_MACHINE_RIGHTS_SPKI_B64,
-  preDedupe:process.env.RISK_STREAM_PRE_DEDUPE!=="0"})
+  preDedupe:process.env.RISK_STREAM_PRE_DEDUPE!=="0",
+  maxEnqueue:(()=>{const r=process.env.RISK_STREAM_MAX_ENQUEUE_PER_RUN;const n=r===undefined||r===""?50:Number(r);return Number.isSafeInteger(n)&&n>=0?n:50;})()})
   .then(result=>console.log(JSON.stringify({...result,
    queue_provider_receipt_verified:true,queue_provider_id:providerId,
    queue_provider_receipt_sha256:providerReceipt})))
