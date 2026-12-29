@@ -2467,5 +2467,20 @@
       "public/.well-known/x402",
       "public/.well-known/x402.json"
     ]
+  },
+  "approved_100plus_and_onetime_privacy_20261229": {
+    "approved_source_commit": "24567fd3cde5aacc6dda22e6cbc574449ef6cfaf",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "public/apis.json",
+      "src/components/home/commercial-home.tsx",
+      "src/components/home/daily-pulse-pill.tsx",
+      "src/routes/blog.tsx",
+      "src/routes/faq.tsx",
+      "src/routes/institutional.tsx",
+      "src/routes/intelligence.tsx",
+      "src/routes/privacy.tsx",
+      "src/routes/terms.tsx"
+    ]
   }
 }
