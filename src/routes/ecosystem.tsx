@@ -40,26 +40,52 @@ const FEATURED_SIGNALS = [
   },
 ];
 
-const LIVE_LISTINGS = [
-  { name: "Agent-Tools.cloud", role: "Verified A2A Agent Directory Listing", href: "https://agent-tools.cloud" },
-  { name: "AltHunt Comparison", role: "GeoMacro Live Risk Gate vs Tavily", href: "https://althunt.io/compare/geomacro-live-risk-gate-vs-tavily" },
-  { name: "APIs.io OpenAPI Index", role: "Machine-Readable APIs.json & OpenAPI", href: "https://apis.io/providers/geomacro-live/" },
-  { name: "Circle Agent Marketplace", role: "Live x402 Agent Marketplace · Free Finds + $0.05 USDC Risk Gate", href: "https://agents.circle.com/services/geomacro" },
-  { name: "Circle Alliance Partner Directory", role: "Circle Alliance Member Directory Listing", href: "https://partners.circle.com/partner/geomacro" },
-  { name: "CSA STAR Level 1 Registry", role: "CAIQ v4.1.0 Listed · Dec 14, 2026", href: "https://cloudsecurityalliance.org/star/registry" },
-  { name: "DoraHacks BUIDL", role: "Verified Build #49179", href: "https://dorahacks.io/buidl/49179" },
-  { name: "GitHub CodeQL & CI Audits", role: "Automated Security Scans & Open Audit Trail", href: "https://github.com/blocknine0/geomacro/actions" },
-  { name: "GitHub Open Source", role: "Public Engine, Schemas & Audit Logs", href: "https://github.com/blocknine0/geomacro" },
-  { name: "Glama MCP Directory", role: "Ownership Verified · 100% Uptime Probe", href: "https://glama.ai" },
-  { name: "MCPCost Live Probe", role: "HTTP 200 · 15 Tools Verified", href: "https://geomacro.live/api/mcp" },
-  { name: "MCPRush, Apify, RapidAPI & Open-402", role: "Live MCP, Actor, REST & x402 v2 Distribution", href: "https://geomacro.live/pricing" },
-  { name: "MCPServers.org", role: "15-Tool MCP Server Listing", href: "https://mcpservers.org/servers/geomacro-live-risk-gate" },
-  { name: "Moltbook Agent Network", role: "Verified Agent @geomacroriskgate", href: "https://www.moltbook.com/u/geomacroriskgate" },
-  { name: "npm (geomacro-risk-gate-mcp@1.2.0)", role: "880+ Week-1 Installs · 3-Call Free Demo Fallback", href: "https://www.npmjs.com/package/geomacro-risk-gate-mcp" },
-  { name: "OKX.AI A2MCP Marketplace (#16453)", role: "Live AI Agent Listing · X Layer $0.05 USDC", href: "https://www.okx.ai/agents" },
-  { name: "OpenSSF Scorecard (7.4/10)", role: "10/10 SAST, Fuzzing, Vulnerabilities & Dangerous-Workflow", href: "https://scorecard.dev/viewer/?uri=github.com/blocknine0/geomacro" },
-  { name: "Stork.AI MCP Directory", role: "Verified Liveness · 15 Tools · streamable-http", href: "https://geomacro.live/api/mcp" },
+const LISTING_SECTIONS = [
+  {
+    title: "Live Marketplaces",
+    subtitle: "Direct external storefronts & package distribution",
+    items: [
+      { name: "Circle Agent Marketplace", role: "Live x402 Agent Marketplace · Free Finds + $0.05 USDC Risk Gate", href: "https://agents.circle.com/services/geomacro" },
+      { name: "OKX.AI A2MCP Marketplace (#16453)", role: "Live AI Agent Listing · X Layer $0.05 USDC", href: "https://www.okx.ai/agents" },
+      { name: "npm (geomacro-risk-gate-mcp@1.2.0)", role: "880+ Week-1 Installs · 3-Call Free Demo Fallback", href: "https://www.npmjs.com/package/geomacro-risk-gate-mcp" },
+    ],
+  },
+  {
+    title: "Developer Directories",
+    subtitle: "External MCP, A2A, OpenAPI & ecosystem listings",
+    items: [
+      { name: "Agent-Tools.cloud", role: "Verified A2A Agent Directory Listing", href: "https://agent-tools.cloud" },
+      { name: "AltHunt Comparison", role: "GeoMacro Live Risk Gate vs Tavily", href: "https://althunt.io/compare/geomacro-live-risk-gate-vs-tavily" },
+      { name: "APIs.io OpenAPI Index", role: "Machine-Readable APIs.json & OpenAPI", href: "https://apis.io/providers/geomacro-live/" },
+      { name: "Circle Alliance Partner Directory", role: "Circle Alliance Member Directory Listing", href: "https://partners.circle.com/partner/geomacro" },
+      { name: "DoraHacks BUIDL", role: "Verified Build #49179", href: "https://dorahacks.io/buidl/49179" },
+      { name: "Glama MCP Directory", role: "Ownership Verified · 100% Uptime Probe", href: "https://glama.ai" },
+      { name: "MCPServers.org", role: "15-Tool MCP Server Listing", href: "https://mcpservers.org/servers/geomacro-live-risk-gate" },
+      { name: "Moltbook Agent Network", role: "Verified Agent @geomacroriskgate", href: "https://www.moltbook.com/u/geomacroriskgate" },
+    ],
+  },
+  {
+    title: "Security & Trust Registries",
+    subtitle: "Public assurance, CI scans & open source provenance",
+    items: [
+      { name: "CSA STAR Level 1 Registry", role: "CAIQ v4.1.0 Listed · Dec 14, 2026", href: "https://cloudsecurityalliance.org/star/registry" },
+      { name: "GitHub CodeQL & CI Audits", role: "Automated Security Scans & Open Audit Trail", href: "https://github.com/blocknine0/geomacro/actions" },
+      { name: "GitHub Open Source", role: "Public Engine, Schemas & Audit Logs", href: "https://github.com/blocknine0/geomacro" },
+      { name: "OpenSSF Scorecard (7.4/10)", role: "10/10 SAST, Fuzzing, Vulnerabilities & Dangerous-Workflow", href: "https://scorecard.dev/viewer/?uri=github.com/blocknine0/geomacro" },
+    ],
+  },
+  {
+    title: "First-party API & Machine Interfaces",
+    subtitle: "Links to geomacro.live endpoints pending standalone external listing URLs",
+    items: [
+      { name: "MCPCost Live Probe", role: "HTTP 200 · 15 Tools Verified (first-party endpoint link)", href: "https://geomacro.live/api/mcp" },
+      { name: "MCPRush, Apify, RapidAPI & Open-402", role: "Live distribution channels (links to pricing until individual external URLs are verified)", href: "https://geomacro.live/pricing" },
+      { name: "Stork.AI MCP Directory", role: "Verified Liveness · 15 Tools · streamable-http (first-party endpoint link)", href: "https://geomacro.live/api/mcp" },
+    ],
+  },
 ];
+
+const LIVE_LISTINGS = LISTING_SECTIONS.flatMap((section) => section.items);
 
 const IN_REVIEW = [
   { name: "Alchemy Dapp Store", status: "Submitted · Base & Polygon" },
@@ -166,44 +192,51 @@ function EcosystemPage() {
           </div>
         </section>
 
-        <section>
-          <div className="mb-3 flex items-baseline justify-between gap-4">
-            <h2 className="text-lg font-semibold tracking-tight text-foreground">All Live Verified Directories</h2>
-            <span className="font-mono text-xs text-muted-foreground">{LIVE_LISTINGS.length} listings · A-Z</span>
-          </div>
+        <div className="space-y-8">
+          {LISTING_SECTIONS.map((section) => (
+            <section key={section.title}>
+              <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2 className="text-lg font-semibold tracking-tight text-foreground">{section.title}</h2>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{section.subtitle}</p>
+                </div>
+                <span className="font-mono text-xs text-muted-foreground">{section.items.length} entries</span>
+              </div>
 
-          <div className="overflow-hidden rounded-2xl border border-border bg-border/60">
-            <ul className="grid gap-px md:grid-cols-2">
-              {LIVE_LISTINGS.map((item) => (
-                <li key={item.name} className="bg-card/95">
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex h-full flex-col justify-between gap-2.5 p-5 transition-colors hover:bg-card"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="inline-flex min-w-0 items-center gap-2 text-sm font-medium text-foreground transition-colors group-hover:text-primary">
-                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />
-                          <span className="truncate">{item.name}</span>
+              <div className="overflow-hidden rounded-2xl border border-border bg-border/60">
+                <ul className="grid gap-px md:grid-cols-2">
+                  {section.items.map((item) => (
+                    <li key={item.name} className="bg-card/95">
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group flex h-full flex-col justify-between gap-2.5 p-5 transition-colors hover:bg-card"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-3">
+                            <span className="inline-flex min-w-0 items-center gap-2 text-sm font-medium text-foreground transition-colors group-hover:text-primary">
+                              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />
+                              <span className="truncate">{item.name}</span>
+                            </span>
+                            <ArrowUpRight
+                              className="h-4 w-4 shrink-0 text-muted-foreground/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                              aria-hidden
+                            />
+                          </div>
+                          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.role}</p>
+                        </div>
+                        <span className="truncate font-mono text-[11px] text-muted-foreground group-hover:text-primary group-hover:underline">
+                          {formatDisplayUrl(item.href)}
                         </span>
-                        <ArrowUpRight
-                          className="h-4 w-4 shrink-0 text-muted-foreground/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
-                          aria-hidden
-                        />
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.role}</p>
-                    </div>
-                    <span className="truncate font-mono text-[11px] text-muted-foreground group-hover:text-primary group-hover:underline">
-                      {formatDisplayUrl(item.href)}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ))}
+        </div>
 
         <section>
           <div className="mb-3 flex items-baseline justify-between gap-4">
