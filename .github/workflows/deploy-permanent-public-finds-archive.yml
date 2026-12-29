@@ -235,7 +235,7 @@ jobs:
           // Success requires a subsequent complete exact readback.
           const receipt=await verifyConvergedPublicStaticArchiveReadback({
             read:get,expectedIndex,expectedLatest,expectedCoverage,
-            now:()=>Date.now(),attempts:5,delayMs:1200,
+            now:()=>Date.now(),attempts:10,delayMs:2000,
           });
           console.log(JSON.stringify(receipt));
           async function verifyWithPropagationRetry(label, fn, attempts=8, delayMs=1500){
