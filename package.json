@@ -158,7 +158,7 @@
     "zod": "4.6.6",
     "undici": "6.29.1",
     "seroval": "1.6.12",
-    "minimatch": "^11.0.8",
+    "minimatch": "^11.0.25",
     "ws": "^8.23.0"
   },
   "resolutions": {
@@ -172,7 +172,7 @@
     "zod": "4.6.6",
     "undici": "6.29.1",
     "seroval": "1.6.12",
-    "minimatch": "^11.0.8",
+    "minimatch": "^11.0.25",
     "ws": "^8.23.0"
   }
 }
