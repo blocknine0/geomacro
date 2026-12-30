@@ -76,6 +76,8 @@ import { Route as ApiV1AgentRouteImport } from './routes/api.v1.agent'
 import { Route as ApiV1BadgeRouteImport } from './routes/api.v1.badge'
 import { Route as ApiV1CatalystsRouteImport } from './routes/api.v1.catalysts'
 import { Route as ApiV1FindsRouteImport } from './routes/api.v1.finds'
+import { Route as ApiV1MeshProofRouteImport } from './routes/api.v1.mesh-proof'
+import { Route as ApiV1MeshScorecardRouteImport } from './routes/api.v1.mesh-scorecard'
 import { Route as ApiV1PricingRouteImport } from './routes/api.v1.pricing'
 import { Route as ApiV1PulseRouteImport } from './routes/api.v1.pulse'
 import { Route as ApiV1RiskGateRouteImport } from './routes/api.v1.risk-gate'
@@ -457,6 +459,16 @@ const ApiV1FindsRoute = ApiV1FindsRouteImport.update({
   path: '/api/v1/finds',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1MeshProofRoute = ApiV1MeshProofRouteImport.update({
+  id: '/api/v1/mesh-proof',
+  path: '/api/v1/mesh-proof',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1MeshScorecardRoute = ApiV1MeshScorecardRouteImport.update({
+  id: '/api/v1/mesh-scorecard',
+  path: '/api/v1/mesh-scorecard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1PricingRoute = ApiV1PricingRouteImport.update({
   id: '/api/v1/pricing',
   path: '/api/v1/pricing',
@@ -769,6 +781,8 @@ export interface FileRoutesByFullPath {
   '/api/v1/badge': typeof ApiV1BadgeRoute
   '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
+  '/api/v1/mesh-proof': typeof ApiV1MeshProofRoute
+  '/api/v1/mesh-scorecard': typeof ApiV1MeshScorecardRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
   '/api/v1/pulse': typeof ApiV1PulseRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
@@ -882,6 +896,8 @@ export interface FileRoutesByTo {
   '/api/v1/badge': typeof ApiV1BadgeRoute
   '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
+  '/api/v1/mesh-proof': typeof ApiV1MeshProofRoute
+  '/api/v1/mesh-scorecard': typeof ApiV1MeshScorecardRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
   '/api/v1/pulse': typeof ApiV1PulseRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
@@ -996,6 +1012,8 @@ export interface FileRoutesById {
   '/api/v1/badge': typeof ApiV1BadgeRoute
   '/api/v1/catalysts': typeof ApiV1CatalystsRoute
   '/api/v1/finds': typeof ApiV1FindsRoute
+  '/api/v1/mesh-proof': typeof ApiV1MeshProofRoute
+  '/api/v1/mesh-scorecard': typeof ApiV1MeshScorecardRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
   '/api/v1/pulse': typeof ApiV1PulseRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
@@ -1111,6 +1129,8 @@ export interface FileRouteTypes {
     | '/api/v1/badge'
     | '/api/v1/catalysts'
     | '/api/v1/finds'
+    | '/api/v1/mesh-proof'
+    | '/api/v1/mesh-scorecard'
     | '/api/v1/pricing'
     | '/api/v1/pulse'
     | '/api/v1/risk-gate'
@@ -1224,6 +1244,8 @@ export interface FileRouteTypes {
     | '/api/v1/badge'
     | '/api/v1/catalysts'
     | '/api/v1/finds'
+    | '/api/v1/mesh-proof'
+    | '/api/v1/mesh-scorecard'
     | '/api/v1/pricing'
     | '/api/v1/pulse'
     | '/api/v1/risk-gate'
@@ -1337,6 +1359,8 @@ export interface FileRouteTypes {
     | '/api/v1/badge'
     | '/api/v1/catalysts'
     | '/api/v1/finds'
+    | '/api/v1/mesh-proof'
+    | '/api/v1/mesh-scorecard'
     | '/api/v1/pricing'
     | '/api/v1/pulse'
     | '/api/v1/risk-gate'
@@ -1451,6 +1475,8 @@ export interface RootRouteChildren {
   ApiV1BadgeRoute: typeof ApiV1BadgeRoute
   ApiV1CatalystsRoute: typeof ApiV1CatalystsRoute
   ApiV1FindsRoute: typeof ApiV1FindsRoute
+  ApiV1MeshProofRoute: typeof ApiV1MeshProofRoute
+  ApiV1MeshScorecardRoute: typeof ApiV1MeshScorecardRoute
   ApiV1PricingRoute: typeof ApiV1PricingRoute
   ApiV1PulseRoute: typeof ApiV1PulseRoute
   ApiV1RiskGateRoute: typeof ApiV1RiskGateRoute
@@ -1968,6 +1994,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1FindsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/mesh-proof': {
+      id: '/api/v1/mesh-proof'
+      path: '/api/v1/mesh-proof'
+      fullPath: '/api/v1/mesh-proof'
+      preLoaderRoute: typeof ApiV1MeshProofRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/mesh-scorecard': {
+      id: '/api/v1/mesh-scorecard'
+      path: '/api/v1/mesh-scorecard'
+      fullPath: '/api/v1/mesh-scorecard'
+      preLoaderRoute: typeof ApiV1MeshScorecardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/pricing': {
       id: '/api/v1/pricing'
       path: '/api/v1/pricing'
@@ -2347,6 +2387,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1BadgeRoute: ApiV1BadgeRoute,
   ApiV1CatalystsRoute: ApiV1CatalystsRoute,
   ApiV1FindsRoute: ApiV1FindsRoute,
+  ApiV1MeshProofRoute: ApiV1MeshProofRoute,
+  ApiV1MeshScorecardRoute: ApiV1MeshScorecardRoute,
   ApiV1PricingRoute: ApiV1PricingRoute,
   ApiV1PulseRoute: ApiV1PulseRoute,
   ApiV1RiskGateRoute: ApiV1RiskGateRoute,
