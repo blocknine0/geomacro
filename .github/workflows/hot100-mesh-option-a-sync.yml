@@ -1,0 +1,38 @@
+name: Hot 100+ Mesh Option A Sync
+
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hot100-mesh-option-a-sync
+  cancel-in-progress: false
+
+jobs:
+  verify-and-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Pull English-normalized Hot 100+ bundle (1 GET, private read-only)
+        env:
+          GEOMACRO_NEWS_MESH_READ_TOKEN: ${{ secrets.GEOMACRO_NEWS_MESH_READ_TOKEN }}
+        run: node scripts/ops/sync-hot100-mesh-bundle.mjs /tmp/hot100-mesh-bundle.json
+      - name: Validate Hot 100+ attestation invariants without leaking private list
+        run: |
+          node --experimental-strip-types -e "
+            import { readFileSync } from 'node:fs';
+            import { validateHot100AttestationBundle } from './src/risk/hot100Attestation.ts';
+            const bundle = JSON.parse(readFileSync('/tmp/hot100-mesh-bundle.json', 'utf8'));
+            const result = validateHot100AttestationBundle(bundle);
+            console.log(JSON.stringify({ attestation: result }));
+          "
