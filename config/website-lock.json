@@ -2492,5 +2492,15 @@
     ],
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_homepage_map_hot100_live_onboarding_20261231": {
+    "approval": "Founder explicitly approved merging live Hot 100+ corroborated mesh signals into LiveGlobalPulseMap and adding a direct Risk Gate API (-bash.05) onboarding CTA on 2026-12-31.",
+    "approved_source_commit": "9a4d18e6cae25632a926f3a55ba0d62815d4b824",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "src/components/home/live-global-pulse-map.tsx"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
