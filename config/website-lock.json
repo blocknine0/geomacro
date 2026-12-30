@@ -2502,5 +2502,15 @@
     ],
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_homepage_map_hud_sync_20261231": {
+    "approval": "Founder approved syncing the bottom-left LiveGlobalPulseMap HUD active and domain counts with merged live cards/signals on 2026-12-31.",
+    "approved_source_commit": "6878f4a51d3a57ba6c69ed1df4a4d6eba50b2a76",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "src/components/home/live-global-pulse-map.tsx"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
