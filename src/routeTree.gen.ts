@@ -78,6 +78,7 @@ import { Route as ApiV1CatalystsRouteImport } from './routes/api.v1.catalysts'
 import { Route as ApiV1FindsRouteImport } from './routes/api.v1.finds'
 import { Route as ApiV1MeshProofRouteImport } from './routes/api.v1.mesh-proof'
 import { Route as ApiV1MeshScorecardRouteImport } from './routes/api.v1.mesh-scorecard'
+import { Route as ApiV1MeshSignalsRouteImport } from './routes/api.v1.mesh-signals'
 import { Route as ApiV1PricingRouteImport } from './routes/api.v1.pricing'
 import { Route as ApiV1PulseRouteImport } from './routes/api.v1.pulse'
 import { Route as ApiV1RiskGateRouteImport } from './routes/api.v1.risk-gate'
@@ -469,6 +470,11 @@ const ApiV1MeshScorecardRoute = ApiV1MeshScorecardRouteImport.update({
   path: '/api/v1/mesh-scorecard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1MeshSignalsRoute = ApiV1MeshSignalsRouteImport.update({
+  id: '/api/v1/mesh-signals',
+  path: '/api/v1/mesh-signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1PricingRoute = ApiV1PricingRouteImport.update({
   id: '/api/v1/pricing',
   path: '/api/v1/pricing',
@@ -783,6 +789,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/mesh-proof': typeof ApiV1MeshProofRoute
   '/api/v1/mesh-scorecard': typeof ApiV1MeshScorecardRoute
+  '/api/v1/mesh-signals': typeof ApiV1MeshSignalsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
   '/api/v1/pulse': typeof ApiV1PulseRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
@@ -898,6 +905,7 @@ export interface FileRoutesByTo {
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/mesh-proof': typeof ApiV1MeshProofRoute
   '/api/v1/mesh-scorecard': typeof ApiV1MeshScorecardRoute
+  '/api/v1/mesh-signals': typeof ApiV1MeshSignalsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
   '/api/v1/pulse': typeof ApiV1PulseRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
@@ -1014,6 +1022,7 @@ export interface FileRoutesById {
   '/api/v1/finds': typeof ApiV1FindsRoute
   '/api/v1/mesh-proof': typeof ApiV1MeshProofRoute
   '/api/v1/mesh-scorecard': typeof ApiV1MeshScorecardRoute
+  '/api/v1/mesh-signals': typeof ApiV1MeshSignalsRoute
   '/api/v1/pricing': typeof ApiV1PricingRoute
   '/api/v1/pulse': typeof ApiV1PulseRoute
   '/api/v1/risk-gate': typeof ApiV1RiskGateRoute
@@ -1131,6 +1140,7 @@ export interface FileRouteTypes {
     | '/api/v1/finds'
     | '/api/v1/mesh-proof'
     | '/api/v1/mesh-scorecard'
+    | '/api/v1/mesh-signals'
     | '/api/v1/pricing'
     | '/api/v1/pulse'
     | '/api/v1/risk-gate'
@@ -1246,6 +1256,7 @@ export interface FileRouteTypes {
     | '/api/v1/finds'
     | '/api/v1/mesh-proof'
     | '/api/v1/mesh-scorecard'
+    | '/api/v1/mesh-signals'
     | '/api/v1/pricing'
     | '/api/v1/pulse'
     | '/api/v1/risk-gate'
@@ -1361,6 +1372,7 @@ export interface FileRouteTypes {
     | '/api/v1/finds'
     | '/api/v1/mesh-proof'
     | '/api/v1/mesh-scorecard'
+    | '/api/v1/mesh-signals'
     | '/api/v1/pricing'
     | '/api/v1/pulse'
     | '/api/v1/risk-gate'
@@ -1477,6 +1489,7 @@ export interface RootRouteChildren {
   ApiV1FindsRoute: typeof ApiV1FindsRoute
   ApiV1MeshProofRoute: typeof ApiV1MeshProofRoute
   ApiV1MeshScorecardRoute: typeof ApiV1MeshScorecardRoute
+  ApiV1MeshSignalsRoute: typeof ApiV1MeshSignalsRoute
   ApiV1PricingRoute: typeof ApiV1PricingRoute
   ApiV1PulseRoute: typeof ApiV1PulseRoute
   ApiV1RiskGateRoute: typeof ApiV1RiskGateRoute
@@ -2008,6 +2021,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1MeshScorecardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/mesh-signals': {
+      id: '/api/v1/mesh-signals'
+      path: '/api/v1/mesh-signals'
+      fullPath: '/api/v1/mesh-signals'
+      preLoaderRoute: typeof ApiV1MeshSignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/pricing': {
       id: '/api/v1/pricing'
       path: '/api/v1/pricing'
@@ -2389,6 +2409,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1FindsRoute: ApiV1FindsRoute,
   ApiV1MeshProofRoute: ApiV1MeshProofRoute,
   ApiV1MeshScorecardRoute: ApiV1MeshScorecardRoute,
+  ApiV1MeshSignalsRoute: ApiV1MeshSignalsRoute,
   ApiV1PricingRoute: ApiV1PricingRoute,
   ApiV1PulseRoute: ApiV1PulseRoute,
   ApiV1RiskGateRoute: ApiV1RiskGateRoute,

@@ -232,18 +232,61 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
           signal: controller.signal,
           headers: { Accept: "application/json" },
         }).then((r) => (r.ok ? r.json() : null)),
+        fetch("/api/v1/mesh-signals", {
+          cache: "no-store",
+          signal: controller.signal,
+          headers: { Accept: "application/json" },
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null),
       ])
-        .then(([findsJson, pulseJson]) => {
+        .then(([findsJson, pulseJson, meshJson]) => {
           if (!active) return;
           const hasFinds = Boolean(findsJson && Array.isArray((findsJson as { cards?: FindCard[] }).cards));
           const hasPulse = Boolean(pulseJson && typeof (pulseJson as PulseData).status === "string");
-          if (hasFinds) {
-            setCards((findsJson as { cards: FindCard[] }).cards);
+          const meshRaw =
+            meshJson && Array.isArray((meshJson as { signals?: unknown[] }).signals)
+              ? ((meshJson as {
+                  signals: Array<{
+                    id: string;
+                    domain: string;
+                    published_at: string;
+                    country_iso3: string;
+                    risk_score_0_100: number;
+                    corroboration_sources_count: number;
+                    summary: string;
+                  }>;
+                }).signals)
+              : [];
+          const meshDomainMap: Record<string, string> = {
+            GEOPOLITICS: "geopolitics",
+            MACRO_FX: "macro",
+            CRITICAL_MINERALS: "rare_earth",
+          };
+          const meshCards: FindCard[] = meshRaw.map((m) => ({
+            id: m.id,
+            domain: meshDomainMap[m.domain] || "geopolitics",
+            published_at: m.published_at,
+            headline: m.summary,
+            why_it_matters: `Hot 100+ corroborated risk score: ${m.risk_score_0_100}/100 (${m.corroboration_sources_count} independent sources).`,
+            subjects: { countries: [m.country_iso3] },
+          }));
+          if (hasFinds || meshCards.length > 0) {
+            const baseCards = hasFinds ? (findsJson as { cards: FindCard[] }).cards : [];
+            const seenIds = new Set(baseCards.map((c) => c.id));
+            const merged = [...baseCards];
+            for (const mc of meshCards) {
+              if (!seenIds.has(mc.id)) {
+                seenIds.add(mc.id);
+                merged.push(mc);
+              }
+            }
+            setCards(merged);
           }
           if (hasPulse) {
             setPulse(pulseJson as PulseData);
           }
-          if (hasFinds || hasPulse) {
+          if (hasFinds || hasPulse || meshCards.length > 0) {
             setLastSyncUtc(new Date().toISOString().slice(11, 16) + " UTC");
             setSyncError(false);
           } else {
@@ -757,9 +800,14 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
             <span>
               Hover markers for posture context · Use + / - to zoom ({zoom.toFixed(1)}x) and drag to pan · Advisory only (execution_authorized: false).
             </span>
-            <Link to="/intelligence" className="inline-flex items-center gap-1 font-medium text-foreground hover:text-primary">
-              Full intelligence feed <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link to="/intelligence" className="inline-flex items-center gap-1 font-medium text-foreground hover:text-primary">
+                Full intelligence feed <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+              <Link to="/pricing" className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 font-medium text-primary-foreground hover:opacity-90">
+                Try Risk Gate API ($0.05) <ArrowUpRight className="h-3 w-3" aria-hidden />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
