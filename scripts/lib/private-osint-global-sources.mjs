@@ -417,7 +417,7 @@ const sourceRef=(s,c)=>createHash("sha256").update([s.id,s.url,c].join("\n")).di
 
 const HEALTHY_SOURCE_STATES=new Set(["OBSERVED","EMPTY_OR_OUTSIDE_WINDOW"]);
 const KNOWN_SOURCE_STATES=new Set(["OBSERVED","EMPTY_OR_OUTSIDE_WINDOW","UNAVAILABLE","UNSUPPORTED_FORMAT","DENIED","MALFORMED","NOT_DUE"]);
-const COUNTRY_CONTINENT=Object.fromEntries(Object.entries(CONTINENT_COUNTRIES_195).flatMap(([continent,countries])=>countries.map(iso3=>[iso3,continent])));
+const COUNTRY_CONTINENT={...Object.fromEntries(Object.entries(CONTINENT_COUNTRIES_195).flatMap(([continent,countries])=>countries.map(iso3=>[iso3,continent]))),HKG:"asia"};
 
 /**
  * 195-country × 3-category acquisition matrix for the private source registry.
