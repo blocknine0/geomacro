@@ -173,6 +173,14 @@
       "classification": "PRODUCTION",
       "status": "CONTROLLED_PRELAUNCH"
     },
+    "/api/v1/mesh-proof": {
+      "classification": "PRODUCTION",
+      "status": "FREE_DERIVED_ONLY"
+    },
+    "/api/v1/mesh-scorecard": {
+      "classification": "PRODUCTION",
+      "status": "FREE_DERIVED_ONLY"
+    },
     "/api/v1/payments/crypto-macro-gate": {
       "classification": "PRODUCTION",
       "status": "LIVE"

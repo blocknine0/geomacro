@@ -36,3 +36,11 @@ jobs:
             const result = validateHot100AttestationBundle(bundle);
             console.log(JSON.stringify({ attestation: result }));
           "
+      - name: Build privacy-safe public scorecard, proof archive, and live signals
+        run: node scripts/ops/build-public-mesh-artifacts.mjs /tmp/hot100-mesh-bundle.json /tmp/public-mesh-out
+      - name: Dispatch risk alerts (score >= 75 or delta >= 15, dry-run safe)
+        env:
+          RISK_ALERT_WEBHOOK_URL: ${{ secrets.RISK_ALERT_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/ops/dispatch-risk-alerts.mjs /tmp/public-mesh-out

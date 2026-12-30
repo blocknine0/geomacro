@@ -1,0 +1,17 @@
+{
+  "schema_version": "geomacro.public-mesh-scorecard.v1",
+  "generated_at": "2026-12-30T18:02:25.991Z",
+  "source_generated_at": "2026-12-30T17:37:44Z",
+  "window_hours": 72,
+  "coverage_tier": "100+",
+  "total_cells": 327,
+  "populated_cells": 49,
+  "rolling_72h_signals": 153,
+  "translated_count": 118,
+  "dropped_noise": 5,
+  "active_corroborated_alerts": 15,
+  "median_ingest_latency_minutes": 692,
+  "bundle_sha256": "73dc0edbc08b7ab341ff82db64c65578871da853cb26aefcd2d3de529f489f06",
+  "english_normalized": true,
+  "execution_authorized": false
+}
