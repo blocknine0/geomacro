@@ -29,45 +29,30 @@ const RISK_GATE_BAZAAR_EXTENSION = {
       },
       output: {
         type: "json",
-        example: {
-          ok: true,
-          country_iso3: "IND",
-          category: "GEOPOLITICS",
-          decision: "PAUSE",
-          risk_score_0_100: 78,
-          exposure_cap_ratio: 0,
-          corroboration_sources_count: 8,
-          decision_signature_scheme: "Ed25519",
-          execution_authorized: false,
-        },
+        example: { ok: true, decision: "PAUSE", risk_score_0_100: 78 },
       },
     },
     schema: {
-      $schema: "https://json-schema.org/draft/2020-12/schema",
       type: "object",
       properties: {
         input: {
           type: "object",
           properties: {
-            type: { type: "string", const: "http" },
-            method: { type: "string", const: "POST" },
-            bodyType: { type: "string", const: "json" },
+            type: { const: "http" },
+            method: { const: "POST" },
+            bodyType: { const: "json" },
             body: {
               type: "object",
               properties: {
                 country_iso3: { type: "string" },
-                destination_iso3: { type: "string" },
-                category: { type: "string", enum: ["GEOPOLITICS", "MACRO_FX", "MACRO", "CRITICAL_MINERALS"] },
-                tier: { type: "string", enum: ["FOCUSED", "BASIC", "STANDARD", "COMPLEX"] },
-                network: { type: "string", enum: ["base", "polygon", "arc", "xlayer", "bsc"] },
-                currency: { type: "string", enum: ["USDC", "USDT"] },
+                category: { type: "string" },
+                tier: { type: "string" },
+                network: { type: "string" },
               },
               required: ["country_iso3", "category"],
-              additionalProperties: false,
             },
           },
           required: ["type", "method", "bodyType", "body"],
-          additionalProperties: false,
         },
       },
       required: ["input"],
@@ -395,7 +380,7 @@ export async function handleUsdcPayPerCall(
         headers: {
           ...HEADERS,
           "PAYMENT-REQUIRED": Buffer.from(
-            JSON.stringify({ x402Version: 2, resource: getResource, accepts: getAccepts.map((entry) => slimAcceptForV2Header(entry as Record<string, unknown>)), ...(getChain.id === "base" ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}) }),
+            JSON.stringify({ x402Version: 2, resource: { url: getResource.url, description: "GeoMacro signed Risk Gate. Decision support only.", mimeType: getResource.mimeType }, accepts: getAccepts.map((entry) => slimAcceptForV2Header(entry as Record<string, unknown>)), ...(getChain.id === "base" ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}) }),
             "utf8",
           ).toString("base64"),
         },
@@ -684,7 +669,7 @@ export async function handleUsdcPayPerCall(
       status: 402,
       headers: {
         ...HEADERS,
-        "PAYMENT-REQUIRED": Buffer.from(JSON.stringify({ x402Version: 2, resource: x402Body.resource, accepts: accepts.map(slimAcceptForV2Header), ...(chain.id === "base" ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}) }), "utf8").toString("base64"),
+        "PAYMENT-REQUIRED": Buffer.from(JSON.stringify({ x402Version: 2, resource: { url: x402Body.resource.url, description: "GeoMacro signed Risk Gate. Decision support only.", mimeType: x402Body.resource.mimeType }, accepts: accepts.map(slimAcceptForV2Header), ...(chain.id === "base" ? { extensions: RISK_GATE_BAZAAR_EXTENSION } : {}) }), "utf8").toString("base64"),
       },
     });
   }
