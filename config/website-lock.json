@@ -2482,5 +2482,15 @@
       "src/routes/privacy.tsx",
       "src/routes/terms.tsx"
     ]
+  },
+  "approved_homepage_map_category_toggle_and_score_20261230": {
+    "approval": "Founder explicitly approved upgrading LiveGlobalPulseMap on homepage with category toggle pills, 1-pin-per-country grouping, category-synced 24H sparkline, and live 0-100 risk score tooltip on 2026-12-30.",
+    "approved_source_commit": "0b1f802f8f6bb98f789973b657b546dbed362abf",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "src/components/home/live-global-pulse-map.tsx"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
