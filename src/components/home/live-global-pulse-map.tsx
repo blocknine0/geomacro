@@ -746,7 +746,7 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
             <div className="absolute bottom-3 left-3 z-10 w-[235px] rounded-xl border border-border/80 bg-background/85 p-3 shadow-md backdrop-blur-md sm:bottom-4 sm:left-4 sm:w-[270px] sm:p-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-                  24h Active Signals
+                  Live active signals
                 </span>
                 <span className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${statusBadgeClass}`}>
                   {pulseStatus === "UNKNOWN" ? (loading ? "SYNC" : "LIVE") : pulseStatus}
@@ -756,7 +756,7 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
               <div className="mt-1 flex items-baseline gap-4 font-mono tabular-nums">
                 <div>
                   <span className="text-2xl font-semibold leading-none tracking-tight sm:text-3xl">
-                    {pulse?.active_signal_count ?? (loading ? ".." : signals.length)}
+                    {loading && signals.length === 0 ? ".." : signals.length}
                   </span>
                   <span className="ml-1.5 text-[10px] uppercase text-muted-foreground">active</span>
                 </div>
@@ -789,9 +789,9 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
               </div>
 
               <div className="mt-2.5 flex items-center justify-between border-t border-border/70 pt-2 font-mono text-[10px] text-muted-foreground tabular-nums">
-                <span>Geo {pulse?.domain_counts?.geopolitics ?? 0}</span>
-                <span>Macro {pulse?.domain_counts?.macro ?? 0}</span>
-                <span>Minerals {pulse?.domain_counts?.rare_earth ?? 0}</span>
+                <span>Geo {cards.filter((c) => c.domain === "geopolitics").length}</span>
+                <span>Macro {cards.filter((c) => c.domain === "macro").length}</span>
+                <span>Minerals {cards.filter((c) => c.domain === "rare_earth").length}</span>
               </div>
             </div>
           </div>
