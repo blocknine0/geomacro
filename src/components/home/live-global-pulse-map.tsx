@@ -38,6 +38,8 @@ interface PlottedSignal {
   headline: string;
   publishedAt: string;
   ageLabel: string;
+  signalCount: number;
+  riskScore: number;
 }
 
 const ISO3_COORDS: Record<string, [number, number]> = {
@@ -340,35 +342,75 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
     applyZoom(zoom * factor);
   }
 
+  const POSTURE_RANK: Record<ActionPosture, number> = {
+    PAUSE: 5,
+    REQUIRE_APPROVAL: 4,
+    REDUCE_LIMIT: 3,
+    CONTINUE: 2,
+    OBSERVED: 1,
+  };
+  const POSTURE_BASE_SCORE: Record<ActionPosture, number> = {
+    PAUSE: 88,
+    REQUIRE_APPROVAL: 74,
+    REDUCE_LIMIT: 58,
+    CONTINUE: 36,
+    OBSERVED: 24,
+  };
+
+  const filteredCards = useMemo(
+    () => cards.filter((c) => domainFilter === "all" || c.domain === domainFilter),
+    [cards, domainFilter],
+  );
+
+  const domainCounts = useMemo(() => {
+    const counts = { all: cards.length, geopolitics: 0, macro: 0, rare_earth: 0 };
+    for (const c of filteredCards) {
+      if (c.domain === "geopolitics") counts.geopolitics += 1;
+      else if (c.domain === "macro") counts.macro += 1;
+      else if (c.domain === "rare_earth") counts.rare_earth += 1;
+    }
+    return counts;
+  }, [filteredCards]);
+
   const signals = useMemo<PlottedSignal[]>(() => {
-    const used = new Map<string, number>();
-    return cards
-      .filter((c) => domainFilter === "all" || c.domain === domainFilter)
-      .map((c) => {
-        const iso3 = c.subjects?.countries?.[0] ?? "";
-        const base = ISO3_COORDS[iso3];
-        if (!base) return null;
-        const n = used.get(iso3) ?? 0;
-        used.set(iso3, n + 1);
-        const lonOffset = n === 0 ? 0 : (n % 2 === 1 ? 1 : -1) * 7.5 * Math.ceil(n / 2);
-        const latOffset = n === 0 ? 0 : (n % 2 === 1 ? 1 : -1) * 4.0;
-        const [x, y] = project(base[0] + lonOffset, base[1] + latOffset);
-        return {
-          id: c.id,
+    const byIso = new Map<string, PlottedSignal>();
+    for (const c of filteredCards) {
+      const iso3 = c.subjects?.countries?.[0] ?? "";
+      const base = ISO3_COORDS[iso3];
+      if (!base) continue;
+      const posture = parsePosture(c.why_it_matters);
+      const existing = byIso.get(iso3);
+      if (!existing) {
+        const [x, y] = project(base[0], base[1]);
+        byIso.set(iso3, {
+          id: `${iso3}:${domainFilter}`,
           iso3,
           lon: base[0],
           lat: base[1],
           x,
           y,
           domain: c.domain,
-          posture: parsePosture(c.why_it_matters),
+          posture,
           headline: c.headline,
           publishedAt: c.published_at,
           ageLabel: formatAge(c.published_at),
-        };
-      })
-      .filter((item): item is PlottedSignal => item !== null);
-  }, [cards, domainFilter]);
+          signalCount: 1,
+          riskScore: POSTURE_BASE_SCORE[posture],
+        });
+      } else {
+        existing.signalCount += 1;
+        if (POSTURE_RANK[posture] > POSTURE_RANK[existing.posture]) {
+          existing.posture = posture;
+          existing.domain = c.domain;
+          existing.headline = c.headline;
+          existing.publishedAt = c.published_at;
+          existing.ageLabel = formatAge(c.published_at);
+        }
+        existing.riskScore = Math.min(99, POSTURE_BASE_SCORE[existing.posture] + Math.min(12, (existing.signalCount - 1) * 4));
+      }
+    }
+    return [...byIso.values()];
+  }, [filteredCards, domainFilter]);
 
   const hourlyBars = useMemo(() => {
     const buckets = new Array<number>(12).fill(0);
@@ -419,29 +461,33 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {variant === "full" && (
-              <div className="flex items-center gap-1 rounded-lg border border-border bg-background p-1 text-xs">
-                {[
-                  { id: "all", label: "All" },
-                  { id: "geopolitics", label: "Geopolitics" },
-                  { id: "macro", label: "Macro/FX" },
-                  { id: "rare_earth", label: "Minerals" },
-                ].map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setDomainFilter(opt.id)}
-                    className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                      domainFilter === opt.id
-                        ? "bg-foreground text-background"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            )}
+            <div className="flex flex-wrap items-center gap-1 rounded-lg border border-border bg-background p-1 text-xs">
+              {[
+                { id: "all", label: "All", count: domainCounts.all },
+                { id: "geopolitics", label: "Geopolitics", count: domainCounts.geopolitics },
+                { id: "macro", label: "Macro/FX", count: domainCounts.macro },
+                { id: "rare_earth", label: "Minerals", count: domainCounts.rare_earth },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    setDomainFilter(opt.id);
+                    setActiveId(null);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors ${
+                    domainFilter === opt.id
+                      ? "bg-foreground text-background"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <span>{opt.label}</span>
+                  <span className={`font-mono text-[10px] tabular-nums ${domainFilter === opt.id ? "opacity-80" : "text-muted-foreground"}`}>
+                    {opt.count}
+                  </span>
+                </button>
+              ))}
+            </div>
 
 
           </div>
@@ -546,7 +592,7 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
                       style={{ paintOrder: "stroke" }}
                       className="font-mono font-semibold"
                     >
-                      {sig.iso3}
+                      {sig.signalCount > 1 ? `${sig.iso3} · ${sig.signalCount}` : sig.iso3}
                     </text>
                   </g>
                 );
@@ -573,9 +619,12 @@ export function LiveGlobalPulseMap({ variant = "compact" }: { variant?: "compact
                       {activeSignal.ageLabel}
                     </span>
                   </div>
-                  <div className="mt-1.5">
+                  <div className="mt-1.5 flex items-center justify-between gap-2">
                     <span className={`inline-flex items-center rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${meta.badge}`}>
                       {meta.label}
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold tabular-nums text-foreground">
+                      Score {activeSignal.riskScore}/100
                     </span>
                   </div>
                   <p className="mt-2 line-clamp-2 text-xs leading-snug text-foreground/90">
