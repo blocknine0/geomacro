@@ -2,7 +2,7 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2026-12",
   "category": "geopolitics",
-  "updated_at": "2026-12-31T10:59:14.555Z",
+  "updated_at": "2026-12-31T12:54:40.481Z",
   "signals": [
     {
       "id": "geopolitics-2bb93766",
@@ -7120,6 +7120,25 @@
       "observed_release_count": 1,
       "sources_credited": [],
       "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    },
+    {
+      "id": "geopolitics-c2866deb",
+      "category": "geopolitics",
+      "title": "Geomacro finds Minister Anand: condemned Russia’s latest attack on Ukraine · Russia",
+      "why_it_matters": "Potential implications include logistics access, operational continuity and regional exposure. Independent event confirmation remains necessary.",
+      "what_changed": "Minister Anand condemned Russia’s latest attack on Ukraine. Country or region mentioned: Russia.",
+      "geography": "Russia",
+      "development_type": "official update",
+      "topic": "geopolitical security",
+      "published_at": "2026-12-30",
+      "date_precision": "day",
+      "observed_release_count": 1,
+      "sources_credited": [
+        "Global Affairs Canada"
+      ],
+      "status": "official_release_observed_unscored",
       "same_event_corrob_verified": false,
       "severity": null
     },
