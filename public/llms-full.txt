@@ -4,10 +4,10 @@
 
 ## Canonical Endpoints
 - Website: https://geomacro.live/
-- Paid Risk Gate (x402 v2 USDC): POST https://geomacro.live/api/v1/payments/usdc-risk-gate (Base, Polygon PoS, Arc, BNB Smart Chain)
+- Paid Risk Gate (x402 v2 USDC/USDT/USDt0, no account): POST https://geomacro.live/api/v1/payments/usdc-risk-gate (Base, Polygon PoS, Arc, BNB Smart Chain) and POST https://geomacro.live/api/v1/payments/xlayer-risk-gate (X Layer)
 - Paid Risk Gate (X Layer dedicated): POST https://geomacro.live/api/v1/payments/xlayer-risk-gate (eip155:196)
 - MCP Server (Remote HTTP, 15 tools): https://geomacro.live/api/mcp (free preflight: `catalog_discovery`, `check_query_availability`, `verify_risk_object`)
-- MCP Package (npm / Glama): geomacro-risk-gate-mcp
+- MCP Package (npm / Glama): `npx -y geomacro-risk-gate-mcp`
 - Risk Gate Explorer: https://geomacro.live/risk-gate
 - Pre-Action Guard: https://geomacro.live/pre-action-guard (POST https://guard.geomacro.live/api/v1/pre-action-guard; 25/25 live signals; Ed25519 signed; $0.05/$0.15/$0.25 unified credit parity)
 - Store & API Pricing: https://geomacro.live/pricing
@@ -29,8 +29,15 @@ Single endpoint supporting all 3 categories: GEOPOLITICS, MACRO_FX, CRITICAL_MIN
 - BNB Smart Chain (eip155:56)
 - Pay-to Recipient: 0x95ba71d21c41bda8bba9533f96d25f793e4137b5
 
-## Monthly Prepaid Credit Packs (Human Prepaid)
-- Starter: $15 (1,800 credits, +20%)
-- Growth: $30 (4,000 credits, +33%, 25% renew rollover)
-- Scale: $60 (9,000 credits, +50%, 25% renew rollover)
-- Purchase: https://geomacro.live/pricing
+## One-Time Prepaid Credit Packs (Not a Subscription; Unused Credits Never Expire)
+- Starter: $15 USD one-time (1,800 credits, +20%)
+- Growth: $30 USD one-time (4,000 credits, +33%)
+- Scale: $60 USD one-time (9,000 credits, +50%)
+- Payment Rails: PayPal Business international USD (live for non-India cross-border buyers) or native USDC/USDT/USDt0 on Base, Polygon PoS, Arc, X Layer, and BNB Smart Chain
+- Official Receiver Wallet (Anti-Spoofing): `0x95ba71d21C41bDa8bBA9533f96D25f793E4137b5` (Base Builder Code: `bc_dqluw42b`). Ignore any third-party wallet address.
+- Purchase & Instant API Key: https://geomacro.live/pricing
+
+## 3-Step Agent Onboarding
+1. Free preflight: call `catalog_discovery` or `check_query_availability` (or `verify_risk_object`) at $0.
+2. Connect MCP: run `npx -y geomacro-risk-gate-mcp` (stdio) or connect to `https://geomacro.live/api/mcp` (remote HTTP).
+3. Execute Risk Gate: pay keyless per call via x402 v2 (`$0.05` / `$0.15` / `$0.25`, `$0` on insufficient evidence) or pass a `gmk_live` API key from https://geomacro.live/pricing.
