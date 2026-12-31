@@ -2526,7 +2526,7 @@
   },
   "approved_dashboard_onboarding_polish_20261231": {
     "approval": "Founder approved updating src/routes/dashboard.tsx for self-serve onboarding polish (clear $15 one-time upgrade button, 1-click MCP and cURL quickstart card, and $ formatting fix in usage history) on 2026-12-31.",
-    "approved_source_commit": "61d478600b4985249b9e719dd622c4f84e7eebd9",
+    "approved_source_commit": "596a67581c0968f54c0b5da73650c92d7e02c158",
     "exact_blob_lock": true,
     "approved_paths": [
       "src/routes/dashboard.tsx"
