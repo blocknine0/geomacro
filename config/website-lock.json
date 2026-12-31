@@ -2512,5 +2512,16 @@
     ],
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_llms_onboarding_parity_20261231": {
+    "approval": "Founder approved updating public/llms.txt and public/llms-full.txt for customer and AI-agent onboarding parity (live PayPal international USD checkout, 5-chain x402, one-time non-expiring credit packs, official Base receiver wallet anti-spoofing, and 3-step agent onboarding) on 2026-12-31.",
+    "approved_source_commit": "b009404981dd267b3380a54c5936b93771dd7c0f",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "public/llms-full.txt",
+      "public/llms.txt"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
