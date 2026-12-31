@@ -7,6 +7,7 @@ export const Route=createFileRoute("/dashboard")({
   {name:"robots",content:"noindex,nofollow"}]}),
  component:CustomerDashboard,
 });
+const QUICKSTART_CURL = 'curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate -H "Content-Type: application/json" -d \'{"country_iso3":"USA","category":"GEOPOLITICS","tier":"FOCUSED"}\'';
 type KeyMeta={key_id:string;enabled:boolean;scopes:string[];created_at:string;expires_at:string|null;revoked_at:string|null;last_used_at:string|null};
 type WalletMeta={wallet_address:string;created_at:string};
 type PaymentMeta={receipt_id:string;provider:string;environment:string;sku:string;amount_minor_units:number;currency:string;settled_at:string;network?:string|null;tx_hash?:string|null;wallet_address?:string|null};
@@ -155,8 +156,10 @@ function CustomerDashboard(){
       <div className="rounded-lg bg-muted p-3">
        <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-medium text-muted-foreground">Risk Gate API (cURL)</span>
-        <button type="button" onClick={()=>void navigator.clipboard.writeText("curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate -H 'Content-Type: application/json' -d '{"country_iso3":"USA","category":"GEOPOLITICS","tier":"FOCUSED"}'")} className="flex items-center gap-1 text-xs font-medium text-primary"><Copy className="h-3.5 w-3.5"/>Copy</button>
+        <button type="button" onClick={()=>void navigator.clipboard.writeText(QUICKSTART_CURL)} className="flex items-center gap-1 text-xs font-medium text-primary"><Copy className="h-3.5 w-3.5"/>Copy</button>
        </div>
+       <code className="mt-1 block break-all text-xs">{QUICKSTART_CURL}</code>
+      </div>
        <code className="mt-1 block break-all text-xs">curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate -H &apos;Content-Type: application/json&apos; -d &apos;&#123;&quot;country_iso3&quot;:&quot;USA&quot;,&quot;category&quot;:&quot;GEOPOLITICS&quot;,&quot;tier&quot;:&quot;FOCUSED&quot;&#125;&apos;</code>
       </div>
      </div>
