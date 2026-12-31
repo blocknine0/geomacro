@@ -1048,7 +1048,7 @@
     },
     {
       "name": "private_expansion_fj_rbf_press_candidate",
-      "url": "https://www.rbf.gov.fj/category/press/feed/",
+      "url": "https://www.rbf.gov.fj/feed/",
       "source_type": "official",
       "credibility_score": 0.95,
       "risk_category": "macro_economics",
