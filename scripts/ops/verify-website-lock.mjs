@@ -275,6 +275,7 @@ const approvedPricing = [
   config.approved_homepage_map_category_toggle_and_score_20261230,
   config.approved_homepage_map_hot100_live_onboarding_20261231,
   config.approved_homepage_map_hud_sync_20261231,
+  config.approved_llms_onboarding_parity_20261231,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
