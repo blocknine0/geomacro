@@ -160,8 +160,6 @@ function CustomerDashboard(){
        </div>
        <code className="mt-1 block break-all text-xs">{QUICKSTART_CURL}</code>
       </div>
-       <code className="mt-1 block break-all text-xs">curl -sS -X POST https://geomacro.live/api/v1/payments/usdc-risk-gate -H &apos;Content-Type: application/json&apos; -d &apos;&#123;&quot;country_iso3&quot;:&quot;USA&quot;,&quot;category&quot;:&quot;GEOPOLITICS&quot;,&quot;tier&quot;:&quot;FOCUSED&quot;&#125;&apos;</code>
-      </div>
      </div>
     </section>
     <section className="rounded-xl border border-border p-6">
