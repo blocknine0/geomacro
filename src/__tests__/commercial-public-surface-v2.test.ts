@@ -52,7 +52,7 @@ describe("commercial public surface v2", () => {
 
     expect(home).toContain("Global Risk Intelligence · People & AI Agents");
     expect(home).toContain("Signed country risk checks");
-    expect(home).toContain("wreck your trade or payout.");
+    expect(home).toContain("before your agent pays or ships.");
     expect(home).toContain("Three risk domains. One schema.");
     expect(home).toContain("Start free. Pay only when you check.");
     expect(home).toContain("Every page built for a specific decision");
