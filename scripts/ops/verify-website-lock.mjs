@@ -279,6 +279,7 @@ const approvedPricing = [
   config.approved_dashboard_onboarding_polish_20261231,
   config.approved_ai_agent_pre_payment_page_20270101,
   config.approved_critical_minerals_order_page_20270101,
+  config.approved_home_hero_conversion_20270101,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
