@@ -20,6 +20,7 @@ import { Route as BridgeRouteImport } from './routes/bridge'
 import { Route as BridgeSwapRouteImport } from './routes/bridge-swap'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CorridorsRouteImport } from './routes/corridors'
+import { Route as CriticalMineralsSupplierOrderRiskCheckRouteImport } from './routes/critical-minerals-supplier-order-risk-check'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DataApiRouteImport } from './routes/data-api'
 import { Route as DemoRouteImport } from './routes/demo'
@@ -181,6 +182,12 @@ const CorridorsRoute = CorridorsRouteImport.update({
   path: '/corridors',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CriticalMineralsSupplierOrderRiskCheckRoute =
+  CriticalMineralsSupplierOrderRiskCheckRouteImport.update({
+    id: '/critical-minerals-supplier-order-risk-check',
+    path: '/critical-minerals-supplier-order-risk-check',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -738,6 +745,7 @@ export interface FileRoutesByFullPath {
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
   '/corridors': typeof CorridorsRoute
+  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -855,6 +863,7 @@ export interface FileRoutesByTo {
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
   '/corridors': typeof CorridorsRoute
+  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -973,6 +982,7 @@ export interface FileRoutesById {
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
   '/corridors': typeof CorridorsRoute
+  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -1092,6 +1102,7 @@ export interface FileRouteTypes {
     | '/bridge-swap'
     | '/contact'
     | '/corridors'
+    | '/critical-minerals-supplier-order-risk-check'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -1209,6 +1220,7 @@ export interface FileRouteTypes {
     | '/bridge-swap'
     | '/contact'
     | '/corridors'
+    | '/critical-minerals-supplier-order-risk-check'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -1326,6 +1338,7 @@ export interface FileRouteTypes {
     | '/bridge-swap'
     | '/contact'
     | '/corridors'
+    | '/critical-minerals-supplier-order-risk-check'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -1444,6 +1457,7 @@ export interface RootRouteChildren {
   BridgeSwapRoute: typeof BridgeSwapRoute
   ContactRoute: typeof ContactRoute
   CorridorsRoute: typeof CorridorsRoute
+  CriticalMineralsSupplierOrderRiskCheckRoute: typeof CriticalMineralsSupplierOrderRiskCheckRoute
   DashboardRoute: typeof DashboardRoute
   DataApiRoute: typeof DataApiRoute
   DemoRoute: typeof DemoRoute
@@ -1627,6 +1641,13 @@ declare module '@tanstack/react-router' {
       path: '/corridors'
       fullPath: '/corridors'
       preLoaderRoute: typeof CorridorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/critical-minerals-supplier-order-risk-check': {
+      id: '/critical-minerals-supplier-order-risk-check'
+      path: '/critical-minerals-supplier-order-risk-check'
+      fullPath: '/critical-minerals-supplier-order-risk-check'
+      preLoaderRoute: typeof CriticalMineralsSupplierOrderRiskCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -2372,6 +2393,8 @@ const rootRouteChildren: RootRouteChildren = {
   BridgeSwapRoute: BridgeSwapRoute,
   ContactRoute: ContactRoute,
   CorridorsRoute: CorridorsRoute,
+  CriticalMineralsSupplierOrderRiskCheckRoute:
+    CriticalMineralsSupplierOrderRiskCheckRoute,
   DashboardRoute: DashboardRoute,
   DataApiRoute: DataApiRoute,
   DemoRoute: DemoRoute,

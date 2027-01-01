@@ -2545,5 +2545,17 @@
     ],
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_critical_minerals_order_page_20270101": {
+    "approval": "Founder approved adding /critical-minerals-supplier-order-risk-check page with verified FAQ JSON-LD, sitemap entry, and cross-link on 2027-01-01.",
+    "approved_source_commit": "774866f4eb124b5d205ae7c5ad8a32b757cd7c10",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "public/sitemap.xml",
+      "src/routeTree.gen.ts",
+      "src/routes/critical-minerals-supplier-order-risk-check.tsx"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }

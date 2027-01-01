@@ -401,6 +401,10 @@
       "classification": "PRODUCTION",
       "status": "LIVE"
     },
+    "/critical-minerals-supplier-order-risk-check": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
     "/pricing": {
       "classification": "PRODUCTION",
       "status": "LIVE"
