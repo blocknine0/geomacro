@@ -117,9 +117,9 @@ function CriticalMineralsSupplierOrderRiskCheckPage() {
         </p>
         <div className="flex flex-wrap gap-3 pt-2">
           <Button asChild>
-            <Link to="/minerals/rare-earths">
+            <a href="/minerals/rare-earths">
               Inspect the rare-earths matrix <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
+            </a>
           </Button>
           <Button variant="outline" asChild>
             <Link to="/risk-gate">Run a free Risk Gate check</Link>
@@ -145,11 +145,11 @@ function CriticalMineralsSupplierOrderRiskCheckPage() {
           then use Risk Gate for a dated, signed country or corridor recommendation.
         </p>
         <div className="flex flex-wrap gap-2 pt-1 text-sm">
-          <Link to="/minerals/rare-earths" className="rounded-md border px-3 py-1 hover:bg-muted">Rare Earths</Link>
-          <Link to="/minerals/lithium" className="rounded-md border px-3 py-1 hover:bg-muted">Lithium</Link>
-          <Link to="/minerals/graphite" className="rounded-md border px-3 py-1 hover:bg-muted">Graphite</Link>
-          <Link to="/minerals/gallium" className="rounded-md border px-3 py-1 hover:bg-muted">Gallium</Link>
-          <Link to="/minerals/cobalt" className="rounded-md border px-3 py-1 hover:bg-muted">Cobalt</Link>
+          <a href="/minerals/rare-earths" className="rounded-md border px-3 py-1 hover:bg-muted">Rare Earths</a>
+          <a href="/minerals/lithium" className="rounded-md border px-3 py-1 hover:bg-muted">Lithium</a>
+          <a href="/minerals/graphite" className="rounded-md border px-3 py-1 hover:bg-muted">Graphite</a>
+          <a href="/minerals/gallium" className="rounded-md border px-3 py-1 hover:bg-muted">Gallium</a>
+          <a href="/minerals/cobalt" className="rounded-md border px-3 py-1 hover:bg-muted">Cobalt</a>
         </div>
       </section>
       <section className="space-y-4">

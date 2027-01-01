@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiAgentPrePaymentRiskCheckRouteImport } from './routes/ai-agent-pre-payment-risk-check'
+import { Route as CriticalMineralsSupplierOrderRiskCheckRouteImport } from './routes/critical-minerals-supplier-order-risk-check'
 import { Route as ArenaRouteImport } from './routes/arena'
 import { Route as AskGeomacroRouteImport } from './routes/ask-geomacro'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -139,6 +140,12 @@ const AiAgentPrePaymentRiskCheckRoute =
   AiAgentPrePaymentRiskCheckRouteImport.update({
     id: '/ai-agent-pre-payment-risk-check',
     path: '/ai-agent-pre-payment-risk-check',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CriticalMineralsSupplierOrderRiskCheckRoute =
+  CriticalMineralsSupplierOrderRiskCheckRouteImport.update({
+    id: '/critical-minerals-supplier-order-risk-check',
+    path: '/critical-minerals-supplier-order-risk-check',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ArenaRoute = ArenaRouteImport.update({
@@ -730,6 +737,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-agent-pre-payment-risk-check': typeof AiAgentPrePaymentRiskCheckRoute
+  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
@@ -847,6 +855,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-agent-pre-payment-risk-check': typeof AiAgentPrePaymentRiskCheckRoute
+  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
@@ -965,6 +974,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-agent-pre-payment-risk-check': typeof AiAgentPrePaymentRiskCheckRoute
+  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
@@ -1084,6 +1094,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-agent-pre-payment-risk-check'
+    | '/critical-minerals-supplier-order-risk-check'
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
@@ -1201,6 +1212,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-agent-pre-payment-risk-check'
+    | '/critical-minerals-supplier-order-risk-check'
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
@@ -1318,6 +1330,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-agent-pre-payment-risk-check'
+    | '/critical-minerals-supplier-order-risk-check'
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
@@ -1436,6 +1449,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AiAgentPrePaymentRiskCheckRoute: typeof AiAgentPrePaymentRiskCheckRoute
+  CriticalMineralsSupplierOrderRiskCheckRoute: typeof CriticalMineralsSupplierOrderRiskCheckRoute
   ArenaRoute: typeof ArenaRoute
   AskGeomacroRoute: typeof AskGeomacroRoute
   AuthRoute: typeof AuthRoute
@@ -1571,6 +1585,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-agent-pre-payment-risk-check'
       fullPath: '/ai-agent-pre-payment-risk-check'
       preLoaderRoute: typeof AiAgentPrePaymentRiskCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/critical-minerals-supplier-order-risk-check': {
+      id: '/critical-minerals-supplier-order-risk-check'
+      path: '/critical-minerals-supplier-order-risk-check'
+      fullPath: '/critical-minerals-supplier-order-risk-check'
+      preLoaderRoute: typeof CriticalMineralsSupplierOrderRiskCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/arena': {
@@ -2364,6 +2385,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AiAgentPrePaymentRiskCheckRoute: AiAgentPrePaymentRiskCheckRoute,
+  CriticalMineralsSupplierOrderRiskCheckRoute:
+    CriticalMineralsSupplierOrderRiskCheckRoute,
   ArenaRoute: ArenaRoute,
   AskGeomacroRoute: AskGeomacroRoute,
   AuthRoute: AuthRoute,
