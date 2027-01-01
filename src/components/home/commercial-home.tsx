@@ -89,9 +89,9 @@ export function CommercialHome() {
             <p className="gm-eyebrow">Global Risk Intelligence · People & AI Agents</p>
             <DailyPulsePill />
             <h1 className="mt-5 text-[clamp(2.25rem,4.3vw,3.75rem)] font-semibold leading-[1.03] tracking-[-0.045em]">
-              Don't let one headline
+              Signed country risk checks
               <br />
-              <span className="text-primary">wreck your trade or payout.</span>
+              <span className="text-primary">before your agent pays or ships.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
               Call one API or MCP endpoint before executing. Get a single Ed25519-signed advisory verdict (<code className="font-mono text-sm text-foreground">CONTINUE</code>, <code className="font-mono text-sm text-foreground">REDUCE_LIMIT</code>, <code className="font-mono text-sm text-foreground">REQUIRE_APPROVAL</code>, or <code className="font-mono text-sm text-foreground">PAUSE</code>) across 100+ countries.
@@ -124,6 +124,12 @@ export function CommercialHome() {
               </Link>
               <Link to="/docs" className="text-foreground/85 hover:text-primary hover:underline">
                 Docs
+              </Link>
+              <Link to="/ai-agent-pre-payment-risk-check" className="text-foreground/85 hover:text-primary hover:underline">
+                AI Agent Pre-Payment Guide
+              </Link>
+              <Link to="/critical-minerals-supplier-order-risk-check" className="text-foreground/85 hover:text-primary hover:underline">
+                Critical Minerals Order Check
               </Link>
             </div>
             <p className="mt-5 font-mono text-[11px] text-muted-foreground tabular-nums">
