@@ -53,9 +53,10 @@ describe("quota-aware genuine immutable historical GRI retry",()=>{
    await expect(readGriHistoryQuotaAdmission({env,now,fetchImpl:vi.fn(async()=>res)})).rejects.toThrow();
   }
  });
- it("protects scheduled retry, quota gate, and no-funds inputs",()=>{
+ it("protects manual retry, quota gate, and no-funds inputs",()=>{
   const y=readFileSync(".github/workflows/gri-pinned-version-recovery.yml","utf8");
-  expect(y).toContain('cron: "17 0 * * *"');
+  expect(y).toContain("workflow_dispatch: {}");
+  expect(y).not.toContain('cron: "17 0 * * *"');
   expect(y).toContain("id: gri_history_quota");
   expect(y).toContain("node scripts/ops/preflight-gri-historical-shared-quota.mjs");
   expect(y).toContain("steps.gri_history_quota.outputs.ready == 'true'");
