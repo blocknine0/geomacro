@@ -32,6 +32,7 @@ import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as OnchainRouteImport } from './routes/onchain'
 import { Route as PipelineRouteImport } from './routes/pipeline'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as AiAgentPrePaymentRiskCheckRouteImport } from './routes/ai-agent-pre-payment-risk-check'
 import { Route as PreActionGuardRouteImport } from './routes/pre-action-guard'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -237,6 +238,11 @@ const PipelineRoute = PipelineRouteImport.update({
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiAgentPrePaymentRiskCheckRoute = AiAgentPrePaymentRiskCheckRouteImport.update({
+  id: '/ai-agent-pre-payment-risk-check',
+  path: '/ai-agent-pre-payment-risk-check',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PreActionGuardRoute = PreActionGuardRouteImport.update({
@@ -743,6 +749,7 @@ export interface FileRoutesByFullPath {
   '/onchain': typeof OnchainRoute
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
+  '/ai-agent-pre-payment-risk-check': typeof AiAgentPrePaymentRiskCheckRoute
   '/pre-action-guard': typeof PreActionGuardRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -859,6 +866,7 @@ export interface FileRoutesByTo {
   '/onchain': typeof OnchainRoute
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
+  '/ai-agent-pre-payment-risk-check': typeof AiAgentPrePaymentRiskCheckRoute
   '/pre-action-guard': typeof PreActionGuardRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -976,6 +984,7 @@ export interface FileRoutesById {
   '/onchain': typeof OnchainRoute
   '/pipeline': typeof PipelineRoute
   '/portfolio': typeof PortfolioRoute
+  '/ai-agent-pre-payment-risk-check': typeof AiAgentPrePaymentRiskCheckRoute
   '/pre-action-guard': typeof PreActionGuardRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -1094,6 +1103,7 @@ export interface FileRouteTypes {
     | '/onchain'
     | '/pipeline'
     | '/portfolio'
+    | '/ai-agent-pre-payment-risk-check'
     | '/pre-action-guard'
     | '/pricing'
     | '/privacy'
@@ -1210,6 +1220,7 @@ export interface FileRouteTypes {
     | '/onchain'
     | '/pipeline'
     | '/portfolio'
+    | '/ai-agent-pre-payment-risk-check'
     | '/pre-action-guard'
     | '/pricing'
     | '/privacy'
@@ -1326,6 +1337,7 @@ export interface FileRouteTypes {
     | '/onchain'
     | '/pipeline'
     | '/portfolio'
+    | '/ai-agent-pre-payment-risk-check'
     | '/pre-action-guard'
     | '/pricing'
     | '/privacy'
@@ -1443,6 +1455,7 @@ export interface RootRouteChildren {
   OnchainRoute: typeof OnchainRoute
   PipelineRoute: typeof PipelineRoute
   PortfolioRoute: typeof PortfolioRoute
+  AiAgentPrePaymentRiskCheckRoute: typeof AiAgentPrePaymentRiskCheckRoute
   PreActionGuardRoute: typeof PreActionGuardRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -1697,6 +1710,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio'
       fullPath: '/portfolio'
       preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-agent-pre-payment-risk-check': {
+      id: '/ai-agent-pre-payment-risk-check'
+      path: '/ai-agent-pre-payment-risk-check'
+      fullPath: '/ai-agent-pre-payment-risk-check'
+      preLoaderRoute: typeof AiAgentPrePaymentRiskCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pre-action-guard': {
@@ -2363,6 +2383,7 @@ const rootRouteChildren: RootRouteChildren = {
   OnchainRoute: OnchainRoute,
   PipelineRoute: PipelineRoute,
   PortfolioRoute: PortfolioRoute,
+  AiAgentPrePaymentRiskCheckRoute: AiAgentPrePaymentRiskCheckRoute,
   PreActionGuardRoute: PreActionGuardRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
