@@ -51,7 +51,7 @@ describe("independent production website failure diagnostics", () => {
     const finds = read("src/components/home/live-intelligence-showcase.tsx");
     const about = read("src/routes/about.tsx");
     const ask = read("src/routes/ask-geomacro.tsx");
-    for (const phrase of ["Signed country risk checks", "wreck your trade or payout."]) {
+    for (const phrase of ["Signed country risk checks", "before your agent pays or ships."]) {
       expect(homepage).toContain(phrase);
       expect(workflow).toContain("if(!html.includes(marker))");
       expect(workflow).toContain("'" + phrase.replaceAll("'", "\\'") + "'");
