@@ -2536,7 +2536,7 @@
   },
   "approved_ai_agent_pre_payment_page_20270101": {
     "approval": "Founder approved adding /ai-agent-pre-payment-risk-check page with verified FAQ JSON-LD and sitemap entry on 2027-01-01.",
-    "approved_source_commit": "e0b2ff1705cc5c90a2d6440fb082649dd227ec17",
+    "approved_source_commit": "ebe915cba8813d0691be6d46480ccfcec00fe821",
     "exact_blob_lock": true,
     "approved_paths": [
       "public/sitemap.xml",
