@@ -2,6 +2,28 @@
   "schema": "geomacro.permanent-derived-news-archive-month.v1",
   "month": "2027-01",
   "category": "macro",
-  "updated_at": "2027-01-01T00:35:03.366Z",
-  "signals": []
+  "updated_at": "2027-01-01T01:21:10.680Z",
+  "signals": [
+    {
+      "id": "macro-d31cf018",
+      "category": "macro",
+      "title": "GeoMacro Macro/FX Brief · Inflation And Prices — Thailand (THA)",
+      "what_changed": "WHAT CHANGED: GeoMacro's dated observation records a reported increase by national statistical and fiscal authorities, affecting inflation and prices in Thailand; direction is easing (easing or restoration pressure).",
+      "why_it_matters": "WHY IT MATTERS — Risk: easing inflation and prices pressure in Thailand → Downstream effect: local funding, settlement and import costs may shift → Price impact channel: THB/USD and Thailand sovereign spreads. Action Posture: CONTINUE.",
+      "topic": "inflation and prices",
+      "geography": "Thailand",
+      "country_iso3": "THA",
+      "corridor": null,
+      "event_direction": "easing",
+      "event_action": "Reported Increase",
+      "development_type": "unverified OSINT feed observation",
+      "published_at": "2027-01-01T00:53:00.000Z",
+      "date_precision": "exact",
+      "observed_release_count": 1,
+      "sources_credited": [],
+      "status": "osint_feed_observed_unverified",
+      "same_event_corrob_verified": false,
+      "severity": null
+    }
+  ]
 }
