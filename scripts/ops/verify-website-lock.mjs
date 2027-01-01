@@ -277,6 +277,7 @@ const approvedPricing = [
   config.approved_homepage_map_hud_sync_20261231,
   config.approved_llms_onboarding_parity_20261231,
   config.approved_dashboard_onboarding_polish_20261231,
+  config.approved_ai_agent_pre_payment_page_20270101,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
