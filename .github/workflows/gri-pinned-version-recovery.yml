@@ -4,8 +4,6 @@ name: GRI Pinned Historical Version Recovery
 on:
   # One retry per UTC day, after the account-wide B2 quota rolls over.
   # The preflight does not reserve B2 tickets or read provider data.
-  schedule:
-    - cron: "17 0 * * *"
   workflow_dispatch: {}
   push:
     branches: [main]
