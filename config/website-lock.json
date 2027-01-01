@@ -2533,5 +2533,17 @@
     ],
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_ai_agent_pre_payment_page_20270101": {
+    "approval": "Founder approved adding /ai-agent-pre-payment-risk-check page with verified FAQ JSON-LD and sitemap entry on 2027-01-01.",
+    "approved_source_commit": "e0b2ff1705cc5c90a2d6440fb082649dd227ec17",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "public/sitemap.xml",
+      "src/routeTree.gen.ts",
+      "src/routes/ai-agent-pre-payment-risk-check.tsx"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
