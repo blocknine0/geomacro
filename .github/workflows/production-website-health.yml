@@ -862,8 +862,8 @@ jobs:
           // free Finds route look offline. Keep every HTTP/API truth gate.
           for(const [label,html,marker] of [
             ['home-finds',home,'Geomacro Finds'],
-            ['home-heading',home,'Don\'t let one headline'],
-            ['home-message',home,'wreck your trade or payout.'],
+            ['home-heading',home,'Signed country risk checks'],
+            ['home-message',home,'before your agent pays or ships.'],
             ['ask-heading',ask,'Ask Geomacro'],
           ]){
             if(!html.includes(marker))throw Error('PUBLIC_FREE_HTML_MISSING:'+label);

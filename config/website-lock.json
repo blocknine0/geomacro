@@ -2557,5 +2557,15 @@
     ],
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_home_hero_conversion_20270101": {
+    "approval": "Founder approved clarifying homepage hero headline and linking /ai-agent-pre-payment-risk-check and /critical-minerals-supplier-order-risk-check on 2027-01-01.",
+    "approved_source_commit": "e727ecc40105b68f0bea413e3231998e14a52ed1",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "src/components/home/commercial-home.tsx"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
