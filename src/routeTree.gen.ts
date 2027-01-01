@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiAgentPrePaymentRiskCheckRouteImport } from './routes/ai-agent-pre-payment-risk-check'
-import { Route as CriticalMineralsSupplierOrderRiskCheckRouteImport } from './routes/critical-minerals-supplier-order-risk-check'
 import { Route as ArenaRouteImport } from './routes/arena'
 import { Route as AskGeomacroRouteImport } from './routes/ask-geomacro'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -21,6 +20,7 @@ import { Route as BridgeRouteImport } from './routes/bridge'
 import { Route as BridgeSwapRouteImport } from './routes/bridge-swap'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CorridorsRouteImport } from './routes/corridors'
+import { Route as CriticalMineralsSupplierOrderRiskCheckRouteImport } from './routes/critical-minerals-supplier-order-risk-check'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DataApiRouteImport } from './routes/data-api'
 import { Route as DemoRouteImport } from './routes/demo'
@@ -142,12 +142,6 @@ const AiAgentPrePaymentRiskCheckRoute =
     path: '/ai-agent-pre-payment-risk-check',
     getParentRoute: () => rootRouteImport,
   } as any)
-const CriticalMineralsSupplierOrderRiskCheckRoute =
-  CriticalMineralsSupplierOrderRiskCheckRouteImport.update({
-    id: '/critical-minerals-supplier-order-risk-check',
-    path: '/critical-minerals-supplier-order-risk-check',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ArenaRoute = ArenaRouteImport.update({
   id: '/arena',
   path: '/arena',
@@ -188,6 +182,12 @@ const CorridorsRoute = CorridorsRouteImport.update({
   path: '/corridors',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CriticalMineralsSupplierOrderRiskCheckRoute =
+  CriticalMineralsSupplierOrderRiskCheckRouteImport.update({
+    id: '/critical-minerals-supplier-order-risk-check',
+    path: '/critical-minerals-supplier-order-risk-check',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -737,7 +737,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-agent-pre-payment-risk-check': typeof AiAgentPrePaymentRiskCheckRoute
-  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
@@ -746,6 +745,7 @@ export interface FileRoutesByFullPath {
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
   '/corridors': typeof CorridorsRoute
+  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -855,7 +855,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-agent-pre-payment-risk-check': typeof AiAgentPrePaymentRiskCheckRoute
-  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
@@ -864,6 +863,7 @@ export interface FileRoutesByTo {
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
   '/corridors': typeof CorridorsRoute
+  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -974,7 +974,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-agent-pre-payment-risk-check': typeof AiAgentPrePaymentRiskCheckRoute
-  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/arena': typeof ArenaRoute
   '/ask-geomacro': typeof AskGeomacroRoute
   '/auth': typeof AuthRoute
@@ -983,6 +982,7 @@ export interface FileRoutesById {
   '/bridge-swap': typeof BridgeSwapRoute
   '/contact': typeof ContactRoute
   '/corridors': typeof CorridorsRoute
+  '/critical-minerals-supplier-order-risk-check': typeof CriticalMineralsSupplierOrderRiskCheckRoute
   '/dashboard': typeof DashboardRoute
   '/data-api': typeof DataApiRoute
   '/demo': typeof DemoRoute
@@ -1094,7 +1094,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-agent-pre-payment-risk-check'
-    | '/critical-minerals-supplier-order-risk-check'
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
@@ -1103,6 +1102,7 @@ export interface FileRouteTypes {
     | '/bridge-swap'
     | '/contact'
     | '/corridors'
+    | '/critical-minerals-supplier-order-risk-check'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -1212,7 +1212,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-agent-pre-payment-risk-check'
-    | '/critical-minerals-supplier-order-risk-check'
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
@@ -1221,6 +1220,7 @@ export interface FileRouteTypes {
     | '/bridge-swap'
     | '/contact'
     | '/corridors'
+    | '/critical-minerals-supplier-order-risk-check'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -1330,7 +1330,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-agent-pre-payment-risk-check'
-    | '/critical-minerals-supplier-order-risk-check'
     | '/arena'
     | '/ask-geomacro'
     | '/auth'
@@ -1339,6 +1338,7 @@ export interface FileRouteTypes {
     | '/bridge-swap'
     | '/contact'
     | '/corridors'
+    | '/critical-minerals-supplier-order-risk-check'
     | '/dashboard'
     | '/data-api'
     | '/demo'
@@ -1449,7 +1449,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AiAgentPrePaymentRiskCheckRoute: typeof AiAgentPrePaymentRiskCheckRoute
-  CriticalMineralsSupplierOrderRiskCheckRoute: typeof CriticalMineralsSupplierOrderRiskCheckRoute
   ArenaRoute: typeof ArenaRoute
   AskGeomacroRoute: typeof AskGeomacroRoute
   AuthRoute: typeof AuthRoute
@@ -1458,6 +1457,7 @@ export interface RootRouteChildren {
   BridgeSwapRoute: typeof BridgeSwapRoute
   ContactRoute: typeof ContactRoute
   CorridorsRoute: typeof CorridorsRoute
+  CriticalMineralsSupplierOrderRiskCheckRoute: typeof CriticalMineralsSupplierOrderRiskCheckRoute
   DashboardRoute: typeof DashboardRoute
   DataApiRoute: typeof DataApiRoute
   DemoRoute: typeof DemoRoute
@@ -1587,13 +1587,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AiAgentPrePaymentRiskCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/critical-minerals-supplier-order-risk-check': {
-      id: '/critical-minerals-supplier-order-risk-check'
-      path: '/critical-minerals-supplier-order-risk-check'
-      fullPath: '/critical-minerals-supplier-order-risk-check'
-      preLoaderRoute: typeof CriticalMineralsSupplierOrderRiskCheckRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/arena': {
       id: '/arena'
       path: '/arena'
@@ -1648,6 +1641,13 @@ declare module '@tanstack/react-router' {
       path: '/corridors'
       fullPath: '/corridors'
       preLoaderRoute: typeof CorridorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/critical-minerals-supplier-order-risk-check': {
+      id: '/critical-minerals-supplier-order-risk-check'
+      path: '/critical-minerals-supplier-order-risk-check'
+      fullPath: '/critical-minerals-supplier-order-risk-check'
+      preLoaderRoute: typeof CriticalMineralsSupplierOrderRiskCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -2385,8 +2385,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AiAgentPrePaymentRiskCheckRoute: AiAgentPrePaymentRiskCheckRoute,
-  CriticalMineralsSupplierOrderRiskCheckRoute:
-    CriticalMineralsSupplierOrderRiskCheckRoute,
   ArenaRoute: ArenaRoute,
   AskGeomacroRoute: AskGeomacroRoute,
   AuthRoute: AuthRoute,
@@ -2395,6 +2393,8 @@ const rootRouteChildren: RootRouteChildren = {
   BridgeSwapRoute: BridgeSwapRoute,
   ContactRoute: ContactRoute,
   CorridorsRoute: CorridorsRoute,
+  CriticalMineralsSupplierOrderRiskCheckRoute:
+    CriticalMineralsSupplierOrderRiskCheckRoute,
   DashboardRoute: DashboardRoute,
   DataApiRoute: DataApiRoute,
   DemoRoute: DemoRoute,
