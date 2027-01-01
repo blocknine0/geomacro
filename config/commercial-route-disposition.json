@@ -397,6 +397,10 @@
       "classification": "PRODUCTION",
       "status": "LIVE"
     },
+    "/ai-agent-pre-payment-risk-check": {
+      "classification": "PRODUCTION",
+      "status": "LIVE"
+    },
     "/pricing": {
       "classification": "PRODUCTION",
       "status": "LIVE"
