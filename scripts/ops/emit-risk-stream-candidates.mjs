@@ -79,7 +79,8 @@ export async function emitRiskStreamCandidates({originals,sourceRegistry,now=Dat
   try{prepared.push({original,candidate:
    prepareRiskStreamCandidate(original,sourceRegistry,now,{rightsManifest})})}
   catch(error){
-   if(/^RISK_STREAM_ITEM_LICENSE_/u.test(String(error?.message??""))){
+   const msg=String(error?.message??"");
+   if(/^RISK_STREAM_ITEM_LICENSE_/u.test(msg)||msg==="RISK_STREAM_CANDIDATE_BUILDER_ORIGINAL_CLOCK_INVALID"){
     itemLicenseSkipped++;continue;
    }
    throw error;
