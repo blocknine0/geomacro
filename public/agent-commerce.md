@@ -1,6 +1,6 @@
 # Geomacro Agent Commerce
 
-Status: PRODUCTION GATED. Real-money settlement remains disabled until the applicable production acceptance gates pass and the exact release candidate receives explicit owner authorization.
+Status: LIVE. Production x402 v2 USDC settlement (Base, Polygon, Arc, X Layer, BNB Smart Chain) and non-expiring prepaid PayPal packs ($15 / $30 / $60) are active.
 
 Geomacro exposes bounded geopolitical, macroeconomic and critical-mineral risk intelligence to software and AI agents. Payment and discovery providers are adapters around one canonical intelligence contract; they do not fork the underlying methodology or widen data entitlement.
 

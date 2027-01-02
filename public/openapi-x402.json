@@ -4749,9 +4749,21 @@
         "security": [],
         "responses": {
           "402": {
-            "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base (eip155:8453), Polygon (eip155:137), and Arc (eip155:5042) USDC accepts[]."
+            "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base (eip155:8453), Polygon (eip155:137), and Arc (eip155:5042) USDC accepts[].",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ]
       },
       "post": {
         "summary": "Keyless x402 v2 Risk Gate (Base, Polygon, Arc USDC) + mode=prepare preflight",
@@ -4779,9 +4791,21 @@
             }
           },
           "402": {
-            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, and Arc USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX)."
+            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, and Arc USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ]
       }
     },
     "/api/v1/payments/xlayer-risk-gate": {
@@ -4811,9 +4835,21 @@
             }
           },
           "402": {
-            "description": "Payment required on X Layer (eip155:196, USDt0 & USDC)."
+            "description": "Payment required on X Layer (eip155:196, USDt0 & USDC).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ]
       }
     },
     "/api/v1/payments/crypto-macro-gate": {
@@ -4830,9 +4866,21 @@
             "description": "Endpoint capability metadata and live crypto-macro guardrail schema."
           },
           "402": {
-            "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base, Polygon, Arc, and X Layer USDC accepts[]."
+            "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base, Polygon, Arc, and X Layer USDC accepts[].",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ]
       },
       "post": {
         "tags": [
@@ -4864,9 +4912,21 @@
             }
           },
           "402": {
-            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, Arc, and X Layer USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX)."
+            "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, Arc, and X Layer USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ]
       }
     }
   },
