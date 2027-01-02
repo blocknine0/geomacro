@@ -1,3 +1,5 @@
+<p><a href="https://fastdrop.dev/p/geomacro-global-risk-intelligence"><img src="https://fastdrop.dev/badge/geomacro-global-risk-intelligence.svg?award=2026-12&kind=drop-of-the-month" alt="GeoMacro Global Risk Intelligence - Drop of the Month on FastDrop" /></a></p>
+
 # GeoMacro
 
 **Real-Time Geopolitical, Macroeconomic & Critical-Minerals Risk Gate for AI Agents, Traders, and Treasury Workflows.**
