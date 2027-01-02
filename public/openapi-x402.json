@@ -42,34 +42,13 @@
             "description": "Deliverability result. This call never charges."
           },
           "400": {
-            "description": "Invalid or unsupported query",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid or unsupported query"
           },
           "422": {
-            "description": "Requested intelligence is not currently deliverable and payment must not be requested",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Requested intelligence is not currently deliverable and payment must not be requested"
           },
           "503": {
-            "description": "Availability cannot be proven; payment remains disabled",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Availability cannot be proven; payment remains disabled"
           }
         }
       }
@@ -84,14 +63,7 @@
             "description": "Current runtime resource metadata"
           },
           "503": {
-            "description": "Production rail is not configured or remains locked",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Production rail is not configured or remains locked"
           }
         }
       },
@@ -134,44 +106,16 @@
             }
           },
           "402": {
-            "description": "Payment required or payment proof invalid. PAYMENT-REQUIRED is authoritative.",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Payment required or payment proof invalid. PAYMENT-REQUIRED is authoritative."
           },
           "409": {
-            "description": "Replay conflict, duplicate in progress, or payment proof bound to different business terms",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Replay conflict, duplicate in progress, or payment proof bound to different business terms"
           },
           "422": {
-            "description": "Not currently deliverable; payment is not accepted",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Not currently deliverable; payment is not accepted"
           },
           "503": {
-            "description": "Provider, delivery ledger, intelligence dependency, or reconciliation state unavailable; fails closed",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Provider, delivery ledger, intelligence dependency, or reconciliation state unavailable; fails closed"
           }
         }
       }
@@ -186,14 +130,7 @@
             "description": "Current runtime Circle Gateway resource metadata"
           },
           "503": {
-            "description": "Circle production rail is not configured, not currently supported, or remains locked",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Circle production rail is not configured, not currently supported, or remains locked"
           }
         }
       },
@@ -231,44 +168,16 @@
             "description": "Paid structured response with execution_authorized=false"
           },
           "402": {
-            "description": "Circle Gateway payment required or payment proof invalid",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Circle Gateway payment required or payment proof invalid"
           },
           "409": {
-            "description": "Replay, duplicate-processing, or business-term conflict",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Replay, duplicate-processing, or business-term conflict"
           },
           "422": {
-            "description": "Not currently deliverable; payment is not accepted",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Not currently deliverable; payment is not accepted"
           },
           "503": {
-            "description": "Circle provider, delivery ledger, intelligence dependency, or settlement reconciliation state unavailable; fails closed",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Circle provider, delivery ledger, intelligence dependency, or settlement reconciliation state unavailable; fails closed"
           }
         }
       }
@@ -305,44 +214,16 @@
             "description": "Paid structured response with execution_authorized=false"
           },
           "402": {
-            "description": "Provider payment required or proof invalid",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Provider payment required or proof invalid"
           },
           "409": {
-            "description": "Replay or idempotency conflict",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Replay or idempotency conflict"
           },
           "422": {
-            "description": "Not currently deliverable; payment is not accepted",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Not currently deliverable; payment is not accepted"
           },
           "503": {
-            "description": "Provider or intelligence dependency unavailable; fails closed",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Provider or intelligence dependency unavailable; fails closed"
           }
         }
       }
@@ -357,34 +238,13 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         }
       },
@@ -397,54 +257,19 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "415": {
-            "description": "JSON content type required",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "JSON content type required"
           },
           "422": {
-            "description": "Unsupported request or unavailable observation",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Unsupported request or unavailable observation"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         },
         "description": "No payment or signed GRO. Fetched now does not mean published now; country observations have a bounded lookback.",
@@ -532,34 +357,13 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         },
         "deprecated": true
@@ -575,34 +379,13 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         }
       }
@@ -617,34 +400,13 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         }
       }
@@ -659,34 +421,13 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         },
         "parameters": [
@@ -710,54 +451,19 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "402": {
-            "description": "Tool requires a verified x402 offer",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Tool requires a verified x402 offer"
           },
           "405": {
-            "description": "Unsupported transport method",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Unsupported transport method"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         },
         "description": "Initialize first, then use tools/list input schemas. Tool calls preserve their own access and evidence rules.",
@@ -810,34 +516,13 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         }
       }
@@ -2457,84 +2142,28 @@
             "description": "Only when underlying independently verified contract permits it; 200 is not implied by discovery."
           },
           "400": {
-            "description": "Invalid or unsupported query",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid or unsupported query"
           },
           "402": {
-            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer"
           },
           "409": {
-            "description": "Request conflict or recovery required; do not authorize a second payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request conflict or recovery required; do not authorize a second payment"
           },
           "413": {
-            "description": "Request exceeds this endpoint's byte limit",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request exceeds this endpoint's byte limit"
           },
           "415": {
-            "description": "application/json required",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "application/json required"
           },
           "422": {
-            "description": "Not eligible or insufficient original evidence/rights",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Not eligible or insufficient original evidence/rights"
           },
           "429": {
-            "description": "Rate limited; honor Retry-After if present and back off without auto-paying",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; honor Retry-After if present and back off without auto-paying"
           },
           "503": {
-            "description": "Unavailable or unverified data runtime; no paid delivery",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Unavailable or unverified data runtime; no paid delivery"
           }
         }
       }
@@ -2549,34 +2178,13 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         }
       },
@@ -3035,84 +2643,28 @@
             "description": "Only when underlying independently verified contract permits it; 200 is not implied by discovery."
           },
           "400": {
-            "description": "Invalid or unsupported query",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid or unsupported query"
           },
           "402": {
-            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer"
           },
           "409": {
-            "description": "Request conflict or recovery required; do not authorize a second payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request conflict or recovery required; do not authorize a second payment"
           },
           "413": {
-            "description": "Request exceeds this endpoint's byte limit",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request exceeds this endpoint's byte limit"
           },
           "415": {
-            "description": "application/json required",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "application/json required"
           },
           "422": {
-            "description": "Not eligible or insufficient original evidence/rights",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Not eligible or insufficient original evidence/rights"
           },
           "429": {
-            "description": "Rate limited; honor Retry-After if present and back off without auto-paying",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; honor Retry-After if present and back off without auto-paying"
           },
           "503": {
-            "description": "Unavailable or unverified data runtime; no paid delivery",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Unavailable or unverified data runtime; no paid delivery"
           }
         },
         "description": "Use optional product={capability,variant} for an exact Store contract. Structural products require delivery_tier=structural_baseline; full profiles require two or more dimensions. A newly qualified signed object requires a recent issued_after cutoff and an actual verified publisher output. No signer or raw source is created by this request."
@@ -3189,84 +2741,28 @@
             "description": "Only when underlying independently verified contract permits it; 200 is not implied by discovery."
           },
           "400": {
-            "description": "Invalid or unsupported query",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid or unsupported query"
           },
           "402": {
-            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer"
           },
           "409": {
-            "description": "Request conflict or recovery required; do not authorize a second payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request conflict or recovery required; do not authorize a second payment"
           },
           "413": {
-            "description": "Request exceeds this endpoint's byte limit",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request exceeds this endpoint's byte limit"
           },
           "415": {
-            "description": "application/json required",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "application/json required"
           },
           "422": {
-            "description": "Not eligible or insufficient original evidence/rights",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Not eligible or insufficient original evidence/rights"
           },
           "429": {
-            "description": "Rate limited; honor Retry-After if present and back off without auto-paying",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; honor Retry-After if present and back off without auto-paying"
           },
           "503": {
-            "description": "Unavailable or unverified data runtime; no paid delivery",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Unavailable or unverified data runtime; no paid delivery"
           }
         },
         "description": "One endpoint serves geopolitics, macro/FX and critical minerals. mode=prepare performs no-charge shape validation without credentials, evidence reads or settlement; a paid request omits mode and requires a funded customer API key, evidence eligibility and the existing fail-closed commercial checks."
@@ -3282,34 +2778,13 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         },
         "parameters": [
@@ -3732,84 +3207,28 @@
             "description": "Only when underlying independently verified contract permits it; 200 is not implied by discovery."
           },
           "400": {
-            "description": "Invalid or unsupported query",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid or unsupported query"
           },
           "402": {
-            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer"
           },
           "409": {
-            "description": "Request conflict or recovery required; do not authorize a second payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request conflict or recovery required; do not authorize a second payment"
           },
           "413": {
-            "description": "Request exceeds this endpoint's byte limit",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request exceeds this endpoint's byte limit"
           },
           "415": {
-            "description": "application/json required",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "application/json required"
           },
           "422": {
-            "description": "Not eligible or insufficient original evidence/rights",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Not eligible or insufficient original evidence/rights"
           },
           "429": {
-            "description": "Rate limited; honor Retry-After if present and back off without auto-paying",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; honor Retry-After if present and back off without auto-paying"
           },
           "503": {
-            "description": "Unavailable or unverified data runtime; no paid delivery",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Unavailable or unverified data runtime; no paid delivery"
           }
         }
       }
@@ -3824,34 +3243,13 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         },
         "parameters": [
@@ -4275,84 +3673,28 @@
             "description": "Only when underlying independently verified contract permits it; 200 is not implied by discovery."
           },
           "400": {
-            "description": "Invalid or unsupported query",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid or unsupported query"
           },
           "402": {
-            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer"
           },
           "409": {
-            "description": "Request conflict or recovery required; do not authorize a second payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request conflict or recovery required; do not authorize a second payment"
           },
           "413": {
-            "description": "Request exceeds this endpoint's byte limit",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request exceeds this endpoint's byte limit"
           },
           "415": {
-            "description": "application/json required",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "application/json required"
           },
           "422": {
-            "description": "Not eligible or insufficient original evidence/rights",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Not eligible or insufficient original evidence/rights"
           },
           "429": {
-            "description": "Rate limited; honor Retry-After if present and back off without auto-paying",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; honor Retry-After if present and back off without auto-paying"
           },
           "503": {
-            "description": "Unavailable or unverified data runtime; no paid delivery",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Unavailable or unverified data runtime; no paid delivery"
           }
         }
       }
@@ -4367,34 +3709,13 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         },
         "parameters": [
@@ -4817,84 +4138,28 @@
             "description": "Only when underlying independently verified contract permits it; 200 is not implied by discovery."
           },
           "400": {
-            "description": "Invalid or unsupported query",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid or unsupported query"
           },
           "402": {
-            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer"
           },
           "409": {
-            "description": "Request conflict or recovery required; do not authorize a second payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request conflict or recovery required; do not authorize a second payment"
           },
           "413": {
-            "description": "Request exceeds this endpoint's byte limit",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request exceeds this endpoint's byte limit"
           },
           "415": {
-            "description": "application/json required",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "application/json required"
           },
           "422": {
-            "description": "Not eligible or insufficient original evidence/rights",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Not eligible or insufficient original evidence/rights"
           },
           "429": {
-            "description": "Rate limited; honor Retry-After if present and back off without auto-paying",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; honor Retry-After if present and back off without auto-paying"
           },
           "503": {
-            "description": "Unavailable or unverified data runtime; no paid delivery",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Unavailable or unverified data runtime; no paid delivery"
           }
         }
       }
@@ -4909,34 +4174,13 @@
             "description": "Read the response scope and clocks; success does not establish commercial eligibility."
           },
           "400": {
-            "description": "Invalid query parameters",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid query parameters"
           },
           "429": {
-            "description": "Rate limited; back off without automatic payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; back off without automatic payment"
           },
           "503": {
-            "description": "Required runtime or product unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Required runtime or product unavailable"
           }
         }
       },
@@ -5345,84 +4589,28 @@
             "description": "Only when underlying independently verified contract permits it; 200 is not implied by discovery."
           },
           "400": {
-            "description": "Invalid or unsupported query",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid or unsupported query"
           },
           "402": {
-            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Only after canonical deliverability and payment preflight, not a blanket price offer"
           },
           "409": {
-            "description": "Request conflict or recovery required; do not authorize a second payment",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request conflict or recovery required; do not authorize a second payment"
           },
           "413": {
-            "description": "Request exceeds this endpoint's byte limit",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Request exceeds this endpoint's byte limit"
           },
           "415": {
-            "description": "application/json required",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "application/json required"
           },
           "422": {
-            "description": "Not eligible or insufficient original evidence/rights",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Not eligible or insufficient original evidence/rights"
           },
           "429": {
-            "description": "Rate limited; honor Retry-After if present and back off without auto-paying",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Rate limited; honor Retry-After if present and back off without auto-paying"
           },
           "503": {
-            "description": "Unavailable or unverified data runtime; no paid delivery",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Unavailable or unverified data runtime; no paid delivery"
           }
         },
         "description": "Rejects payment and authorization headers. Positive preflight does not charge or prove live payment readiness."
@@ -5566,14 +4754,7 @@
             "description": "Derived only, ANNOUNCED/LIMITED may be returned; no GRO entitlement."
           },
           "503": {
-            "description": "Publisher journal unavailable",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Publisher journal unavailable"
           }
         }
       }

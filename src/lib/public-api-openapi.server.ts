@@ -83,9 +83,9 @@ export function queryOpenApiBody(schema: unknown, example: unknown) {
 export function publicReadOperation(operationId: string, summary: string) {
   return { operationId, summary, security: [], responses: {
     "200": { description: "Read the response scope and clocks; success does not establish commercial eligibility." },
-    "400": { description: "Invalid query parameters", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ProblemDetails" } } } },
-    "429": { description: "Rate limited; back off without automatic payment", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ProblemDetails" } } } },
-    "503": { description: "Required runtime or product unavailable", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ProblemDetails" } } } },
+    "400": { description: "Invalid query parameters" },
+    "429": { description: "Rate limited; back off without automatic payment" },
+    "503": { description: "Required runtime or product unavailable" },
   } };
 }
 
@@ -124,7 +124,7 @@ export const GEOMACRO_SUPPORT_OPENAPI_PATHS = {
     requestBody: queryOpenApiBody({ type: "object", required: ["jsonrpc", "method"], properties: {
       jsonrpc: { const: "2.0" }, id: { type: ["string", "number"] }, method: { type: "string" }, params: { type: "object" },
     } }, { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
-    responses: { ...publicReadOperation("", "").responses, "402": { description: "Tool requires a verified x402 offer", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ProblemDetails" } } } }, "405": { description: "Unsupported transport method", content: { "application/problem+json": { schema: { $ref: "#/components/schemas/ProblemDetails" } } } } },
+    responses: { ...publicReadOperation("", "").responses, "402": { description: "Tool requires a verified x402 offer" }, "405": { description: "Unsupported transport method" } },
   } },
   "/api/a2a": { get: publicReadOperation("discoverGeomacroA2a", "A2A agent card and protocol discovery; task access is separately authenticated") },
 };
