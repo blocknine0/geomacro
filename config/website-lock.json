@@ -2578,5 +2578,18 @@
     ],
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_agent_readiness_batch1_20270102": {
+    "approval": "Founder approved agent readiness batch 1 (server-card v1.2.0, agent-onboarding.json, apis.json link, openapi-x402 auth/ProblemDetails/429/503/idempotency/reversibility) on 2027-01-02.",
+    "approved_source_commit": "d793ef42d1e520dce98c6e2e0eb55d3533dbf19d",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "public/.well-known/mcp/server-card.json",
+      "public/.well-known/agent-onboarding.json",
+      "public/apis.json",
+      "public/openapi-x402.json"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }

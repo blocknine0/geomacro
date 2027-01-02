@@ -2,10 +2,10 @@
   "serverInfo": {
     "name": "geomacro",
     "title": "GeoMacro Global Risk Gate",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "description": "Explainable pre-execution Risk Gate and global risk intelligence across Geopolitics, Macro / FX, and Critical Minerals. Returns Ed25519-signed advisory verdicts (execution_authorized=false).",
     "websiteUrl": "https://geomacro.live/risk-gate",
-    "registryId": "io.github.blocknine0/geomacro",
+    "registryId": "io.github.blocknine0/geomacro-risk-gate-mcp",
     "keywords": [
       "pre-execution-risk-gate",
       "geopolitical-risk",
@@ -26,7 +26,9 @@
       "xlayer",
       "erc-8004",
       "a2a",
-      "mcp"
+      "mcp",
+      "bsc",
+      "bnb-smart-chain"
     ]
   },
   "transport": {

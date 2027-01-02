@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0",
+  "provider": "GeoMacro",
+  "website": "https://geomacro.live",
+  "docs": "https://geomacro.live/docs",
+  "status": "https://geomacro.live/status",
+  "openapi": "https://geomacro.live/openapi-x402.json",
+  "mcp": {
+    "endpoint": "https://geomacro.live/api/mcp",
+    "serverCard": "https://geomacro.live/.well-known/mcp/server-card.json",
+    "registryId": "io.github.blocknine0/geomacro-risk-gate-mcp",
+    "version": "1.2.0"
+  },
+  "a2a": "https://geomacro.live/.well-known/agent.json",
+  "accessModes": [
+    {
+      "mode": "free_trial",
+      "auth": "none",
+      "quota": "3 checks/day",
+      "url": "https://geomacro.live/risk-gate"
+    },
+    {
+      "mode": "x402_pay_per_call",
+      "auth": "PAYMENT-SIGNATURE header (x402 v2)",
+      "networks": [
+        "base",
+        "polygon",
+        "arc",
+        "xlayer",
+        "bsc"
+      ],
+      "pricingUsd": {
+        "FOCUSED": 0.05,
+        "STANDARD": 0.15,
+        "COMPLEX": 0.25,
+        "weak_evidence": 0.0
+      },
+      "endpoint": "https://geomacro.live/api/v1/payments/usdc-risk-gate"
+    },
+    {
+      "mode": "api_key_prepaid",
+      "auth": "Authorization: Bearer gmk_live_...",
+      "packsUsd": [
+        15,
+        30,
+        60
+      ],
+      "url": "https://geomacro.live/pricing"
+    }
+  ],
+  "advisoryOnly": true,
+  "reversible": true,
+  "sideEffects": "none",
+  "support": "contact@geomacro.live"
+}

@@ -5658,6 +5658,37 @@
             "const": false
           }
         }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "description": "RFC 9457 error object.",
+        "required": [
+          "type",
+          "title",
+          "status"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "https://geomacro.live/errors/rate-limit"
+          },
+          "title": {
+            "type": "string",
+            "example": "Too Many Requests"
+          },
+          "status": {
+            "type": "integer",
+            "example": 429
+          },
+          "detail": {
+            "type": "string",
+            "example": "Rate limit exceeded."
+          },
+          "retry_after_seconds": {
+            "type": "integer",
+            "example": 30
+          }
+        }
       }
     },
     "securitySchemes": {
@@ -5665,6 +5696,24 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "GeoMacro customer API key"
+      },
+      "X402PaymentSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "PAYMENT-SIGNATURE",
+        "description": "x402 v2 signed USDC/USDt0 payment proof (Base, Polygon, Arc, X Layer, BNB Smart Chain)."
+      }
+    },
+    "parameters": {
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "description": "Optional key for safe retries of advisory risk calls.",
+        "schema": {
+          "type": "string",
+          "maxLength": 128
+        }
       }
     }
   },
@@ -5689,5 +5738,8 @@
       "name": "Agent Discovery & MCP",
       "description": "MCP, A2A, and OpenAPI machine discovery endpoints."
     }
-  ]
+  ],
+  "x-advisory-only": true,
+  "x-reversible": true,
+  "x-side-effects": "none"
 }

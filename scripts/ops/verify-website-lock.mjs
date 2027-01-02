@@ -281,6 +281,7 @@ const approvedPricing = [
   config.approved_critical_minerals_order_page_20270101,
   config.approved_home_hero_conversion_20270101,
   config.approved_agent_rating_metadata_sync_20270102,
+  config.approved_agent_readiness_batch1_20270102,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
