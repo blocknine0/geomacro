@@ -4,7 +4,7 @@
   "description": "Explainable, fail-closed Pre-Execution Risk Gate and Crypto-Macro Guardrail for AI agents, DeFi protocols, and cross-border USDC/fiat workflows across 100+ countries (Geopolitics, Macro/FX, Critical Minerals). Ed25519-signed advisory verdicts (execution_authorized=false) via x402 v2 mainnet (Base, Polygon, Arc, X Layer, BNB Smart Chain), MCP, A2A, and REST.",
   "url": "https://geomacro.live/apis.json",
   "created": "2026-10-23",
-  "modified": "2026-12-06",
+  "modified": "2027-01-02",
   "specificationVersion": "0.18",
   "tags": [
     "Geopolitics",
@@ -28,7 +28,7 @@
     {
       "aid": "geomacro-live:risk-gate",
       "name": "GeoMacro Global Risk Gate & Crypto-Macro Guardrail API",
-      "description": "Keyless x402 v2 pay-per-call ($0.05 BASIC, $0.15 STANDARD, $0.25 COMPLEX) and API-key risk intelligence covering 100+ countries, bilateral supply-chain corridors, 26 continental RSS wires, and live World Bank, IMF, ECB, US Treasury, Kraken, OFAC/BIS, and State Dept feeds.",
+      "description": "Keyless x402 v2 pay-per-call ($0.05 FOCUSED, $0.15 STANDARD, $0.25 COMPLEX) and API-key risk intelligence covering 100+ countries, bilateral supply-chain corridors, 26 continental RSS wires, and live World Bank, IMF, ECB, US Treasury, Kraken, OFAC/BIS, and State Dept feeds.",
       "image": "https://geomacro.live/favicon.ico",
       "humanURL": "https://geomacro.live/pricing",
       "baseURL": "https://geomacro.live",
@@ -63,7 +63,7 @@
         },
         {
           "type": "StatusPage",
-          "url": "https://geomacro.live/api/health"
+          "url": "https://geomacro.live/status"
         },
         {
           "type": "MCP",
@@ -96,6 +96,10 @@
         {
           "type": "X-Refund-Policy",
           "url": "https://geomacro.live/refund"
+        },
+        {
+          "type": "X-Health-Endpoint",
+          "url": "https://geomacro.live/api/health"
         }
       ]
     },
@@ -125,6 +129,10 @@
         },
         {
           "type": "StatusPage",
+          "url": "https://geomacro.live/status"
+        },
+        {
+          "type": "X-Health-Endpoint",
           "url": "https://geomacro.live/api/health"
         }
       ]
@@ -149,7 +157,7 @@
     },
     {
       "type": "StatusPage",
-      "url": "https://geomacro.live/api/health"
+      "url": "https://geomacro.live/status"
     },
     {
       "type": "Security",

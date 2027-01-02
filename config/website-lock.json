@@ -1390,7 +1390,7 @@
     "paid_and_checkout_acceptance_gates_remain_required": true
   },
   "approved_intelligence_risk_gate_conversion_20261116": {
-    "approval": "Owner explicitly requested the institutional /intelligence hero, source-neutral Risk → Effect → Price Impact preview, tier conversion strip and resolution of the named intelligence freshness/browser health failures on 2026-11-16.",
+    "approval": "Owner explicitly requested the institutional /intelligence hero, source-neutral Risk \u2192 Effect \u2192 Price Impact preview, tier conversion strip and resolution of the named intelligence freshness/browser health failures on 2026-11-16.",
     "purpose": "Improve only the Intelligence route and desk presentation. Preserve unscored public evidence semantics, source attribution, no copyrighted-source republishing, disabled paid execution, and the independent Global Risk presentation lock.",
     "approved_source_commit": "21f7253d9b46ec51f4ec5521d6db8ca9bb3738c9",
     "approved_paths": [
@@ -2564,6 +2564,17 @@
     "exact_blob_lock": true,
     "approved_paths": [
       "src/components/home/commercial-home.tsx"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
+  },
+  "approved_agent_rating_metadata_sync_20270102": {
+    "approval": "Founder approved enriching public/.well-known/agent-registration.json and updating public/apis.json StatusPage, modified date, and FOCUSED tier label on 2027-01-02.",
+    "approved_source_commit": "b0844a014c1211595567d4a6d50fb0beab4c9fdd",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "public/.well-known/agent-registration.json",
+      "public/apis.json"
     ],
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
