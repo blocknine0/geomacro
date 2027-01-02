@@ -4659,12 +4659,7 @@
           "200": {
             "description": "Three networks; actual merchant payment remains gated"
           }
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/IdempotencyKey"
-          }
-        ]
+        }
       }
     },
     "/api/v1/payments/preflight": {
@@ -4713,21 +4708,9 @@
             "description": "Non-payable catalog estimate only"
           },
           "400": {
-            "description": "Invalid rail or pricing tier, no charge",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+            "description": "Invalid rail or pricing tier, no charge"
           }
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/IdempotencyKey"
-          }
-        ]
+        }
       }
     },
     "/api/v1/finds": {
