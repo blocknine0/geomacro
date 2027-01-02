@@ -26,5 +26,14 @@
       "agentId": 1233018,
       "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
     }
+  ],
+  "source": "https://github.com/blocknine0/geomacro",
+  "repository": "https://github.com/blocknine0/geomacro",
+  "documentation": "https://geomacro.live/docs",
+  "statusPage": "https://geomacro.live/status",
+  "openapi": "https://geomacro.live/openapi-x402.json",
+  "supportedTrust": [
+    "reputation",
+    "crypto-economic"
   ]
 }
