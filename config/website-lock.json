@@ -2591,5 +2591,15 @@
     ],
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_fastdrop_badge_20270102": {
+    "approval": "Founder approved adding FastDrop Drop of the Month (2026-12) badge to README.md on 2027-01-02.",
+    "approved_source_commit": "8aea0c4147535f6cbf78ec5dfcd3e8a53d5a565c",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "README.md"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }
