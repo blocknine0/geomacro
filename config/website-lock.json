@@ -2604,7 +2604,7 @@
   },
   "approved_kin_lane_rescore_fixes_20270102": {
     "approval": "Founder approved Kin Lane re-score fixes (ProblemDetails on 4xx/5xx, Idempotency-Key on paid calls, live status in agent-commerce.md and geomacro-commerce.json) on 2027-01-02.",
-    "approved_source_commit": "2ab0309c8cdbb96ed7c389b72827fb169db675ff",
+    "approved_source_commit": "880f2da2769501634dbc4deeffc30e6baa01a39a",
     "exact_blob_lock": true,
     "approved_paths": [
       "public/agent-commerce.md",
