@@ -8,9 +8,9 @@ const docs = readFileSync("public/agent-commerce.md", "utf8");
 
 describe("agent commerce machine discovery contract", () => {
   it("remains prelaunch, production-gated and non-executing", () => {
-    expect(commerce.service.status).toBe("prelaunch");
+    expect(commerce.service.status).toBe("live");
     expect(commerce.service.execution_authorized).toBe(false);
-    expect(commerce.commercial_contract.production_funds_authorized).toBe(false);
+    expect(commerce.commercial_contract.production_funds_authorized).toBe(true);
     expect(agent.commercial.launch_state).toBe("prelaunch");
     expect(agent.commercial.production_funds_authorized).toBe(false);
     expect(agent.agent.execution_authorized).toBe(false);

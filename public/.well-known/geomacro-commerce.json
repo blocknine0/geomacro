@@ -4,7 +4,7 @@
     "id": "geomacro-global-risk-intelligence",
     "name": "GeoMacro Global Risk Intelligence",
     "description": "Machine-readable geopolitical, macroeconomic and critical-mineral risk intelligence for software and AI-agent decisions.",
-    "status": "prelaunch",
+    "status": "live",
     "canonical_origin": "https://geomacro.live",
     "categories": [
       "GEOPOLITICS",
@@ -27,8 +27,8 @@
     "availability": "https://geomacro.live/api/x402/risk/availability"
   },
   "commercial_contract": {
-    "launch_state": "prelaunch",
-    "production_funds_authorized": false,
+    "launch_state": "live",
+    "production_funds_authorized": true,
     "pricing_authority": "payment_challenge_or_provider_plan",
     "static_catalog_price_authoritative": false,
     "prepayment_deliverability_required": true,
