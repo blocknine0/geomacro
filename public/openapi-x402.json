@@ -49,8 +49,29 @@
           },
           "503": {
             "description": "Availability cannot be proven; payment remains disabled"
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/x402/intelligence": {
@@ -64,8 +85,29 @@
           },
           "503": {
             "description": "Production rail is not configured or remains locked"
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       },
       "post": {
         "summary": "Buy adaptive geopolitical and macro risk intelligence via Coinbase-compatible x402",
@@ -116,8 +158,29 @@
           },
           "503": {
             "description": "Provider, delivery ledger, intelligence dependency, or reconciliation state unavailable; fails closed"
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/x402/circle/intelligence": {
@@ -131,8 +194,29 @@
           },
           "503": {
             "description": "Circle production rail is not configured, not currently supported, or remains locked"
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       },
       "post": {
         "summary": "Buy adaptive geopolitical and macro risk intelligence via Circle Gateway x402",
@@ -178,8 +262,29 @@
           },
           "503": {
             "description": "Circle provider, delivery ledger, intelligence dependency, or settlement reconciliation state unavailable; fails closed"
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/x402/nevermined/intelligence": {
@@ -224,8 +329,29 @@
           },
           "503": {
             "description": "Provider or intelligence dependency unavailable; fails closed"
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/intelligence/live-structured": {
@@ -246,7 +372,10 @@
           "503": {
             "description": "Required runtime or product unavailable"
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       },
       "post": {
         "operationId": "queryLiveStructuredResearch",
@@ -344,7 +473,10 @@
               }
             }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/public/global-risk": {
@@ -366,7 +498,10 @@
             "description": "Required runtime or product unavailable"
           }
         },
-        "deprecated": true
+        "deprecated": true,
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/public/risk-indices": {
@@ -387,7 +522,10 @@
           "503": {
             "description": "Required runtime or product unavailable"
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/risk-object-keys": {
@@ -408,7 +546,10 @@
           "503": {
             "description": "Required runtime or product unavailable"
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/health": {
@@ -438,7 +579,10 @@
               "const": "1"
             }
           }
-        ]
+        ],
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/mcp": {
@@ -503,7 +647,10 @@
               }
             }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/a2a": {
@@ -524,7 +671,10 @@
           "503": {
             "description": "Required runtime or product unavailable"
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/agent": {
@@ -534,8 +684,39 @@
         "responses": {
           "200": {
             "description": "Public discovery only; never implies paid readiness."
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary upstream issue; retry_later_or_switch_facilitator.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       },
       "post": {
         "summary": "GEOMACRO AI Agent API",
@@ -2165,7 +2346,10 @@
           "503": {
             "description": "Unavailable or unverified data runtime; no paid delivery"
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/intelligence/query": {
@@ -2186,7 +2370,10 @@
           "503": {
             "description": "Required runtime or product unavailable"
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       },
       "post": {
         "summary": "GEOMACRO Intelligence API",
@@ -2667,7 +2854,10 @@
             "description": "Unavailable or unverified data runtime; no paid delivery"
           }
         },
-        "description": "Use optional product={capability,variant} for an exact Store contract. Structural products require delivery_tier=structural_baseline; full profiles require two or more dimensions. A newly qualified signed object requires a recent issued_after cutoff and an actual verified publisher output. No signer or raw source is created by this request."
+        "description": "Use optional product={capability,variant} for an exact Store contract. Structural products require delivery_tier=structural_baseline; full profiles require two or more dimensions. A newly qualified signed object requires a recent issued_after cutoff and an actual verified publisher output. No signer or raw source is created by this request.",
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/risk-gate": {
@@ -2765,7 +2955,10 @@
             "description": "Unavailable or unverified data runtime; no paid delivery"
           }
         },
-        "description": "One endpoint serves geopolitics, macro/FX and critical minerals. mode=prepare performs no-charge shape validation without credentials, evidence reads or settlement; a paid request omits mode and requires a funded customer API key, evidence eligibility and the existing fail-closed commercial checks."
+        "description": "One endpoint serves geopolitics, macro/FX and critical minerals. mode=prepare performs no-charge shape validation without credentials, evidence reads or settlement; a paid request omits mode and requires a funded customer API key, evidence eligibility and the existing fail-closed commercial checks.",
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/intelligence/geopolitics": {
@@ -2803,7 +2996,10 @@
             },
             "description": "Omit for payment-resource discovery; these research views do not produce signed GROs."
           }
-        ]
+        ],
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       },
       "post": {
         "summary": "Query geopolitics scoped intelligence",
@@ -3230,7 +3426,10 @@
           "503": {
             "description": "Unavailable or unverified data runtime; no paid delivery"
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/intelligence/macro-fx": {
@@ -3268,7 +3467,10 @@
             },
             "description": "Omit for payment-resource discovery; these research views do not produce signed GROs."
           }
-        ]
+        ],
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       },
       "post": {
         "summary": "Query macro FX scoped intelligence",
@@ -3696,7 +3898,10 @@
           "503": {
             "description": "Unavailable or unverified data runtime; no paid delivery"
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/intelligence/critical-minerals": {
@@ -3734,7 +3939,10 @@
             },
             "description": "Omit for payment-resource discovery; these research views do not produce signed GROs."
           }
-        ]
+        ],
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       },
       "post": {
         "summary": "Query critical minerals scoped intelligence",
@@ -4161,7 +4369,10 @@
           "503": {
             "description": "Unavailable or unverified data runtime; no paid delivery"
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/intelligence/availability": {
@@ -4182,7 +4393,10 @@
           "503": {
             "description": "Required runtime or product unavailable"
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       },
       "post": {
         "summary": "Check historical structural baseline availability only; not current signed risk",
@@ -4613,7 +4827,10 @@
             "description": "Unavailable or unverified data runtime; no paid delivery"
           }
         },
-        "description": "Rejects payment and authorization headers. Positive preflight does not charge or prove live payment readiness."
+        "description": "Rejects payment and authorization headers. Positive preflight does not charge or prove live payment readiness.",
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/intelligence/capabilities": {
@@ -4636,8 +4853,39 @@
         "responses": {
           "200": {
             "description": "Active public structured deliverables with source-free boundaries"
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary upstream issue; retry_later_or_switch_facilitator.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/pricing": {
@@ -4647,8 +4895,39 @@
         "responses": {
           "200": {
             "description": "All approved capability/variant USDC amounts, raw data excluded, payment still gated"
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary upstream issue; retry_later_or_switch_facilitator.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/payments/networks": {
@@ -4658,8 +4937,39 @@
         "responses": {
           "200": {
             "description": "Three networks; actual merchant payment remains gated"
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary upstream issue; retry_later_or_switch_facilitator.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/payments/preflight": {
@@ -4709,8 +5019,39 @@
           },
           "400": {
             "description": "Invalid rail or pricing tier, no charge"
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary upstream issue; retry_later_or_switch_facilitator.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/finds": {
@@ -4738,8 +5079,29 @@
           },
           "503": {
             "description": "Publisher journal unavailable"
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/payments/usdc-risk-gate": {
@@ -4750,8 +5112,39 @@
         "responses": {
           "402": {
             "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base (eip155:8453), Polygon (eip155:137), and Arc (eip155:5042) USDC accepts[]."
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary upstream issue; retry_later_or_switch_facilitator.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       },
       "post": {
         "summary": "Keyless x402 v2 Risk Gate (Base, Polygon, Arc USDC) + mode=prepare preflight",
@@ -4780,8 +5173,39 @@
           },
           "402": {
             "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, and Arc USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX)."
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary upstream issue; retry_later_or_switch_facilitator.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/payments/xlayer-risk-gate": {
@@ -4812,8 +5236,39 @@
           },
           "402": {
             "description": "Payment required on X Layer (eip155:196, USDt0 & USDC)."
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary upstream issue; retry_later_or_switch_facilitator.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     },
     "/api/v1/payments/crypto-macro-gate": {
@@ -4831,8 +5286,39 @@
           },
           "402": {
             "description": "HTTP 402 PAYMENT-REQUIRED challenge with Base, Polygon, Arc, and X Layer USDC accepts[]."
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary upstream issue; retry_later_or_switch_facilitator.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       },
       "post": {
         "tags": [
@@ -4865,8 +5351,39 @@
           },
           "402": {
             "description": "Payment required. Returns PAYMENT-REQUIRED header with Base, Polygon, Arc, and X Layer USDC options ($0.05 FOCUSED / $0.15 STANDARD / $0.25 COMPLEX)."
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "example": 30
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary upstream issue; retry_later_or_switch_facilitator.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-advisory-only": true,
+        "x-reversible": true,
+        "x-side-effects": "none"
       }
     }
   },
@@ -5658,6 +6175,37 @@
             "const": false
           }
         }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "description": "RFC 9457 error object.",
+        "required": [
+          "type",
+          "title",
+          "status"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "https://geomacro.live/errors/rate-limit"
+          },
+          "title": {
+            "type": "string",
+            "example": "Too Many Requests"
+          },
+          "status": {
+            "type": "integer",
+            "example": 429
+          },
+          "detail": {
+            "type": "string",
+            "example": "Rate limit exceeded."
+          },
+          "retry_after_seconds": {
+            "type": "integer",
+            "example": 30
+          }
+        }
       }
     },
     "securitySchemes": {
@@ -5665,6 +6213,24 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "GeoMacro customer API key"
+      },
+      "X402PaymentSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "PAYMENT-SIGNATURE",
+        "description": "x402 v2 signed USDC/USDt0 payment proof (Base, Polygon, Arc, X Layer, BNB Smart Chain)."
+      }
+    },
+    "parameters": {
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "description": "Optional key for safe retries of advisory risk calls.",
+        "schema": {
+          "type": "string",
+          "maxLength": 128
+        }
       }
     }
   },
@@ -5689,5 +6255,8 @@
       "name": "Agent Discovery & MCP",
       "description": "MCP, A2A, and OpenAPI machine discovery endpoints."
     }
-  ]
+  ],
+  "x-advisory-only": true,
+  "x-reversible": true,
+  "x-side-effects": "none"
 }
