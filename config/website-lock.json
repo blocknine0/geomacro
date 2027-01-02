@@ -2601,5 +2601,17 @@
     ],
     "website_lock_remains_active": true,
     "global_risk_final_lock_unmodified": true
+  },
+  "approved_kin_lane_rescore_fixes_20270102": {
+    "approval": "Founder approved Kin Lane re-score fixes (ProblemDetails on 4xx/5xx, Idempotency-Key on paid calls, live status in agent-commerce.md and geomacro-commerce.json) on 2027-01-02.",
+    "approved_source_commit": "900cacee27af6a63645dc86d73e81a2970ad9946",
+    "exact_blob_lock": true,
+    "approved_paths": [
+      "public/.well-known/geomacro-commerce.json",
+      "public/agent-commerce.md",
+      "public/openapi-x402.json"
+    ],
+    "website_lock_remains_active": true,
+    "global_risk_final_lock_unmodified": true
   }
 }

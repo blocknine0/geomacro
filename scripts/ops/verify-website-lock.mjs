@@ -283,6 +283,7 @@ const approvedPricing = [
   config.approved_agent_rating_metadata_sync_20270102,
   config.approved_agent_readiness_batch1_20270102,
   config.approved_fastdrop_badge_20270102,
+  config.approved_kin_lane_rescore_fixes_20270102,
     config.approved_paypal_payment_tab_20261223,
   config.approved_security_skillspector_20261221,
   config.approved_bsc_ui_and_discovery_20261216,
